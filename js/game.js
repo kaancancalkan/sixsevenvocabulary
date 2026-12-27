@@ -19,18 +19,36 @@
 
     function renderStages() {
       const pool = getActivePool();
+      const cefrVal = document.getElementById("cefr-filter")?.value || "ALL";
       document.getElementById("total-pool-badge").textContent = pool.length.toLocaleString();
       const allGroups = [...WORLDS, ...CUSTOM_GROUPS];
-      document.getElementById("stages-grid").innerHTML = allGroups.map((g, idx) => {
+      const visibleGroups = allGroups.filter(g => {
+        if (cefrVal === "ALL") return true;
+        return pool.some(w => w.groupId === g.id);
+      });
+
+      document.getElementById("stages-grid").innerHTML = visibleGroups.map((g, idx) => {
         const count = pool.filter(w => w.groupId === g.id).length;
+        const isB1 = g.cefrTier === "B1" || (g.items && g.items.every(w => w.cefr === "B1"));
+        const tierLabel = isB1 ? "B1" : "A1–A2";
+        const tierCls = isB1 ? "bg-purple-600 text-white" : "bg-emerald-500 text-white";
+        const stars = (state.stageStars && state.stageStars[g.id]) || 0;
+        const starHtml = stars > 0 ? "⭐".repeat(stars) + "☆".repeat(3 - stars) : "☆☆☆";
+
         return `<button onclick="startStage('${g.id}')" class="rblx-card p-4 text-left hover:-translate-y-1 transition flex flex-col justify-between gap-2 bg-white">
           <div class="flex items-center justify-between w-full">
             <span class="w-11 h-11 rounded-2xl border-2 border-slate-900 flex items-center justify-center text-2xl shadow-sm" style="background:${g.color}22">${g.icon}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-yellow-300 font-display font-bold text-xs">Stage ${idx + 1}</span>
+            <div class="flex items-center gap-1">
+              <span class="px-2 py-0.5 rounded-full ${tierCls} font-display font-bold text-[11px] border border-slate-900">${tierLabel}</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-900 text-yellow-300 font-display font-bold text-[11px]">Stage ${idx + 1}</span>
+            </div>
           </div>
           <div>
-            <div class="font-display font-bold text-lg text-slate-900">${g.name}</div>
-            <div class="text-xs font-extrabold text-slate-500">${count} words ready</div>
+            <div class="font-display font-bold text-lg text-slate-900 leading-tight">${g.name}</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-xs font-extrabold text-slate-500">${count} words</span>
+              <span class="text-xs tracking-tight text-amber-500 font-bold" title="Best Stars">${starHtml}</span>
+            </div>
           </div>
         </button>`;
       }).join("");
@@ -64,15 +82,32 @@
 
     function replayStage() { if (session) startStage(session.groupId); }
 
-    function renderObbyTrack(hop = false) {
+    function getMiniR6SVG(animClass = "") {
+      return `<svg viewBox="0 0 36 44" class="w-8 h-10 mb-0.5 overflow-visible ${animClass}">
+        <rect x="11" y="30" width="6" height="11" rx="1.5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>
+        <rect x="19" y="30" width="6" height="11" rx="1.5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>
+        <rect x="10" y="16" width="16" height="15" rx="2" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+        <rect x="3" y="17" width="6" height="12" rx="1.5" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+        <rect x="27" y="17" width="6" height="12" rx="1.5" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+        <rect x="12" y="3" width="12" height="12" rx="3" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="15.5" cy="8.5" r="1.2" fill="#0f172a"/>
+        <circle cx="20.5" cy="8.5" r="1.2" fill="#0f172a"/>
+      </svg>`;
+    }
+
+    function renderObbyTrack(mode = "idle") {
       const track = document.getElementById("obby-track");
       const colors = ["#ef4444","#f97316","#facc15","#22c55e","#06b6d4","#3b82f6","#8b5cf6","#ec4899","#14b8a6","#eab308"];
+      const animCls = mode === "hop" ? "mini-hop" : mode === "oof" ? "mini-oof" : "";
       track.innerHTML = Array.from({ length: 10 }, (_, i) => {
         const isHere = i === session.index;
         const passed = i < session.index;
+        const isLast = i === 9;
+        const lavaCls = (isHere && mode === "oof") ? "obby-lava-flash" : "";
         return `<div class="flex flex-col items-center flex-1 relative">
-          ${isHere ? `<div class="text-2xl mb-1 ${hop ? 'mini-hop' : ''}">🧑</div>` : i === 9 ? `<div class="text-xl mb-1">🏁</div>` : `<div class="h-7"></div>`}
-          <div class="w-full h-5 rounded-lg border-2 border-slate-900 rblx-stud-bar shadow-sm ${passed ? 'opacity-55' : ''}" style="background-color:${colors[i]}"></div>
+          ${isLast ? `<div class="checkpoint-beam"></div>` : ""}
+          ${isHere ? getMiniR6SVG(animCls) : isLast ? `<div class="text-2xl mb-1 relative z-10">🏁</div>` : `<div class="h-10"></div>`}
+          <div class="w-full h-5 rounded-lg border-2 border-slate-900 rblx-stud-bar shadow-sm ${passed ? 'opacity-55' : ''} ${lavaCls}" style="background-color:${colors[i]}"></div>
         </div>`;
       }).join("");
     }
@@ -81,12 +116,14 @@
       const w = session.words[session.index];
       session.answered = false;
       document.getElementById("stage-progress-pill").textContent = `${session.index + 1} / ${session.words.length}`;
-      document.getElementById("q-cefr").textContent = w.cefr;
+      const cefrEl = document.getElementById("q-cefr");
+      cefrEl.textContent = w.cefr;
+      cefrEl.className = `px-2.5 py-0.5 rounded-full text-xs font-black border border-slate-900 ${w.cefr === "B1" ? "bg-purple-600 text-white" : w.cefr === "A2" ? "bg-sky-500 text-white" : "bg-emerald-500 text-white"}`;
       document.getElementById("q-group").textContent = w.groupName;
       document.getElementById("q-emoji").textContent = w.emoji;
       document.getElementById("example-banner").classList.add("hidden");
       document.getElementById("next-wrap").classList.add("hidden");
-      renderObbyTrack(false);
+      renderObbyTrack("idle");
 
       if (gameMode === "blitz") {
         document.getElementById("q-prompt").textContent = w.en;
@@ -176,18 +213,18 @@
       }
 
       const mult = isFever ? 2 : 1;
-      const buxGain = 15 * mult;
-      const xpGain = 25 * mult;
+      const b1Bonus = w.cefr === "B1" ? 10 : 0;
+      const buxGain = (15 + (w.cefr === "B1" ? 5 : 0)) * mult;
+      const xpGain = (25 + b1Bonus) * mult;
       session.buxEarned += buxGain;
       session.xpEarned += xpGain;
       state.bux += buxGain;
-      state.xp += xpGain;
 
       Sound.jump();
       Sound.combo(session.streak);
-      animateMascots("dance67");
+      animateMascots(session.streak >= 3 ? "flip" : "dance67");
       triggerCorrect67Burst(session.streak);
-      renderObbyTrack(true);
+      renderObbyTrack("hop");
 
       const rect = el ? el.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight * 0.45, width: 0 };
       const px = rect.left + rect.width / 2, py = rect.top;
@@ -199,6 +236,8 @@
       document.getElementById("example-text").innerHTML = `✅ <strong>${w.en}</strong> — 🇻🇳 ${w.vi} &nbsp;|&nbsp; 🇹🇷 ${w.tr}`;
       banner.classList.remove("hidden");
       document.getElementById("next-wrap").classList.remove("hidden");
+
+      addXP(xpGain);
       saveState();
       updateHUD();
     }
@@ -209,7 +248,12 @@
       setFever(false);
       Sound.oof();
       animateMascots("dizzy");
+      renderObbyTrack("oof");
       triggerWrongOofBurst(wrongWord);
+      setTimeout(() => {
+        showForcefield(1100);
+        Sound.respawn();
+      }, 420);
       updateHUD();
       const list = I18N[state.lang === "tr" ? "tr" : "vi"].oofMsg;
       setSpeech(list[Math.floor(Math.random() * list.length)]);
@@ -219,9 +263,22 @@
       if (session.index + 1 >= session.words.length) {
         document.getElementById("game-stage").classList.add("hidden");
         document.getElementById("stage-complete").classList.remove("hidden");
+
+        const ratio = session.correct / Math.max(1, session.words.length);
+        const stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : 1;
+        if (session.groupId !== "MIXED") {
+          state.stageStars[session.groupId] = Math.max(state.stageStars[session.groupId] || 0, stars);
+        }
+        const clearBonusXP = 50;
+        session.xpEarned += clearBonusXP;
+
+        document.getElementById("stage-stars-display").textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
         document.getElementById("stage-summary").textContent = `Score: ${session.correct}/${session.words.length} • Earned +${session.buxEarned} 🪙 & +${session.xpEarned} XP!`;
         Sound.crate();
+        animateMascots("cheer");
         spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 55, ["6", "7", "🏁", "★"]);
+        addXP(clearBonusXP);
+        renderStages();
       } else {
         session.index++;
         renderQuestion();
@@ -236,19 +293,44 @@
     }
 
     /* =========================================================================
-       7. DRAMATIC 6-7 & OOF! ANIMATIONS + CANVAS CONFETTI
+       7. ROBLOX R6 EMOTES, FORCEFIELD, LEVEL-UP & 6-7 / OOF! ANIMATIONS
        ========================================================================= */
+    function showForcefield(durationMs = 1200) {
+      const ff6 = document.getElementById("ff-6");
+      const ff7 = document.getElementById("ff-7");
+      if (!ff6 || !ff7) return;
+      ff6.classList.remove("hidden");
+      ff7.classList.remove("hidden");
+      setTimeout(() => {
+        ff6.classList.add("hidden");
+        ff7.classList.add("hidden");
+      }, durationMs);
+    }
+
     function animateMascots(type) {
       const a6 = document.getElementById("avatar-6"), a7 = document.getElementById("avatar-7");
       const d6 = document.getElementById("dizzy-6"), d7 = document.getElementById("dizzy-7");
       const f6 = document.getElementById("face-6"), f7 = document.getElementById("face-7");
-      a6.classList.remove("r6-joy", "r6-oof", "r6-dance-67", "r6-dizzy-bonk");
-      a7.classList.remove("r6-joy", "r6-oof", "r6-dance-67", "r6-dizzy-bonk");
+      const allAnimClasses = [
+        "r6-joy", "r6-oof", "r6-dance-67", "r6-dizzy-bonk",
+        "r6-emote-dance", "r6-emote-cheer", "r6-emote-wave", "r6-emote-flip", "r6-levelup"
+      ];
+      a6.classList.remove(...allAnimClasses);
+      a7.classList.remove(...allAnimClasses);
       d6.classList.add("hidden"); d7.classList.add("hidden");
       f6.classList.remove("hidden"); f7.classList.remove("hidden");
       void a6.offsetWidth;
+
       if (type === "dance67") { a6.classList.add("r6-dance-67"); a7.classList.add("r6-dance-67"); }
       else if (type === "joy") { a6.classList.add("r6-joy"); a7.classList.add("r6-joy"); }
+      else if (type === "dance") { a6.classList.add("r6-emote-dance"); a7.classList.add("r6-emote-dance"); }
+      else if (type === "cheer") { a6.classList.add("r6-emote-cheer"); a7.classList.add("r6-emote-cheer"); }
+      else if (type === "wave") { a6.classList.add("r6-emote-wave"); a7.classList.add("r6-emote-wave"); }
+      else if (type === "flip") { a6.classList.add("r6-emote-flip"); a7.classList.add("r6-emote-flip"); }
+      else if (type === "levelup") {
+        a6.classList.add("r6-levelup"); a7.classList.add("r6-levelup");
+        showForcefield(1800);
+      }
       else if (type === "dizzy") {
         a6.classList.add("r6-dizzy-bonk"); a7.classList.add("r6-dizzy-bonk");
         f6.classList.add("hidden"); f7.classList.add("hidden");
@@ -258,6 +340,40 @@
           f6.classList.remove("hidden"); f7.classList.remove("hidden");
         }, 950);
       }
+    }
+
+    function playEmote(emoteName) {
+      Sound.emote();
+      animateMascots(emoteName);
+      const labels = {
+        dance: "🕺 /e dance — Classic Roblox Groove!",
+        cheer: "🎉 /e cheer — Let's gooo Obby squad!",
+        wave:  "👋 /e wave — Hello Blox friends!",
+        flip:  "🤸 /e flip — Pro Obby Backflip!"
+      };
+      setSpeech(labels[emoteName] || "🙌 Roblox Emote!");
+      spawnCubes(window.innerWidth * 0.35, 160, 18, ["★", "6", "7"]);
+    }
+
+    function triggerLevelUpCelebration(newLevel, bonusBux, rank) {
+      Sound.levelUp();
+      animateMascots("levelup");
+      const layer = document.getElementById("answer-fx-layer");
+      const overlay = document.createElement("div");
+      overlay.className = "fx-levelup-overlay";
+      overlay.innerHTML = `
+        <div class="fx-levelup-rays"></div>
+        <div class="fx-levelup-card">
+          <div class="text-5xl mb-1">${rank.icon}</div>
+          <div class="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-wide">${t("levelUpTitle")}</div>
+          <div class="font-display font-bold text-2xl sm:text-3xl text-indigo-800 mt-1">LEVEL ${newLevel} • ${rank.title}</div>
+          <div class="mt-2 inline-block px-4 py-1 rounded-full bg-slate-900 text-yellow-300 font-display font-bold text-base">+${bonusBux} 🪙 BloxBux Bonus!</div>
+        </div>
+      `;
+      layer.appendChild(overlay);
+      spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.45, 70, ["★", "⚡", "6", "7", "👑"]);
+      showToast(`⭐ LEVEL ${newLevel} (${rank.title})! +${bonusBux} 🪙`);
+      setTimeout(() => overlay.remove(), 2500);
     }
 
     function triggerCorrect67Burst(streak = 1) {
@@ -286,6 +402,8 @@
       banner.textContent = "OOF!";
       layer.appendChild(vig);
       layer.appendChild(banner);
+      // Roblox R6 Brick Shatter particles
+      spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.45, 28, null);
       setTimeout(() => { vig.remove(); banner.remove(); }, 1000);
 
       if (correctWord) {

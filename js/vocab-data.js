@@ -81,7 +81,7 @@
         "farmer|nông dân|çiftçi|A1|👩‍🌾","driver|tài xế|şoför|A1|🚖","pilot|phi công|pilot|A1|👨‍✈️","singer|ca sĩ|şarkıcı|A1|🎤",
         "artist|họa sĩ|sanatçı|A1|🎨","actor|diễn viên|oyuncu|A2|🎭","baker|thợ làm bánh|fırıncı|A2|🥖","dentist|nha sĩ|dişçi|A2|🦷",
         "firefighter|lính cứu hỏa|itfaiyeci|A2|🧑‍🚒","engineer|kỹ sư|mühendis|A2|👷","scientist|nhà khoa học|bilim insanı|A2|👩‍🔬","astronaut|phi hành gia|astronot|A2|🧑‍🚀",
-        "vet|bác sĩ thú y|veteriner|A2|🐾","coach|huấn luyện viên|antrenör|A2| whistle","builder|thợ xây|inşaatçı|A2|🧱","writer|nhà văn|yazar|A2|✍️"
+        "vet|bác sĩ thú y|veteriner|A2|🐾","coach|huấn luyện viên|antrenör|A2|📣","builder|thợ xây|inşaatçı|A2|🧱","writer|nhà văn|yazar|A2|✍️"
       ]},
       { id: "sports", name: "Sports Arena", icon: "⚽", color: "#10b981", words: [
         "soccer|bóng đá|futbol|A1|⚽","basketball|bóng rổ|basketbol|A1|🏀","tennis|quần vợt|tenis|A1|🎾","swim|bơi lội|yüzme|A1|🏊",
@@ -138,6 +138,49 @@
         "north|hướng Bắc|kuzey|A2|⬆️","south|hướng Nam|güney|A2|⬇️","east|hướng Đông|doğu|A2|➡️","west|hướng Tây|batı|A2|⬅️",
         "tent|cái lều|çadır|A2|⛺","compass|la bàn|pusula|A2|🧭","camera|máy ảnh|kamera|A1|📷","guide|hướng dẫn viên|rehber|A2|🗣️",
         "bridge|cây cầu|köprü|A2|🌉","path|con đường nhỏ|patika|A2|🥾","adventure|cuộc phiêu lưu|macera|A2|🧭","treasure|kho báu|hazine|A2|💎"
+      ]},
+      /* ==================== B1 INTERMEDIATE ROBLOX WORLDS (120 CURATED B1 WORDS) ==================== */
+      { id: "science_b1", name: "Science Lab (B1)", icon: "🔬", color: "#7c3aed", cefrTier: "B1", words: [
+        "experiment|thí nghiệm|deney|B1|🧪","gravity|trọng lực|yerçekimi|B1|🪐","oxygen|khí oxy|oksijen|B1|🫧","planet|hành tinh|gezegen|B1|🌍",
+        "energy|năng lượng|enerji|B1|⚡","discover|khám phá|keşfetmek|B1|🔭","solution|giải pháp|çözüm|B1|💡","environment|môi trường|çevre|B1|🌱",
+        "climate|khí hậu|iklim|B1|🌤️","recycle|tái chế|geri dönüştürmek|B1|♻️","pollution|ô nhiễm|kirlilik|B1|🏭","solar|năng lượng mặt trời|güneş enerjili|B1|☀️",
+        "telescope|kính thiên văn|teleskop|B1|🔭","chemical|hóa chất|kimyasal|B1|⚗️","electricity|điện năng|elektrik|B1|🔌","microscope|kính hiển vi|mikroskop|B1|🔬",
+        "universe|vũ trụ|evren|B1|🌌","temperature|nhiệt độ|sıcaklık|B1|🌡️","satellite|vệ tinh|uydu|B1|🛰️","research|nghiên cứu|araştırma|B1|📊"
+      ]},
+      { id: "emotions_b1", name: "Mind & Feelings (B1)", icon: "🧠", color: "#db2777", cefrTier: "B1", words: [
+        "confident|tự tin|özgüvenli|B1|😎","anxious|lo lắng|kaygılı|B1|😰","disappointed|thất vọng|hayal kırıklığına uğramış|B1|😞","grateful|biết ơn|minnettar|B1|🙏",
+        "curious|tò mò|meraklı|B1|🧐","jealous|ghen tị|kıskanç|B1|😒","relieved|nhẹ nhõm|rahatlamış|B1|😌","embarrassed|xấu hổ/ngại|utanmış|B1|😳",
+        "determined|quyết tâm|kararlı|B1|💪","enthusiastic|nhiệt huyết|hevesli|B1|🤩","frustrated|bực bội|bıkkın/sinirli|B1|😤","generous|hào phóng|cömert|B1|🎁",
+        "patient|kiên nhẫn|sabırlı|B1|🧘","creative|sáng tạo|yaratıcı|B1|🎨","independent|độc lập|bağımsız|B1|🦅","responsible|có trách nhiệm|sorumlu|B1|📋",
+        "honest|trung thực|dürüst|B1|🤝","polite|lịch sự|nazik|B1|🎩","ambitious|tham vọng|hırslı|B1|🚀","nervous|hồi hộp|gergin|B1|😬"
+      ]},
+      { id: "society_b1", name: "Society & World (B1)", icon: "🌍", color: "#0891b2", cefrTier: "B1", words: [
+        "culture|văn hóa|kültür|B1|🏮","tradition|truyền thống|gelenek|B1|🎎","government|chính phủ|hükümet|B1|🏛️","economy|nền kinh tế|ekonomi|B1|📈",
+        "citizen|công dân|vatandaş|B1|🪪","volunteer|tình nguyện viên|gönüllü|B1|🙋","charity|từ thiện|hayır kurumu|B1|❤️","community|cộng đồng|topluluk|B1|🏘️",
+        "freedom|tự do|özgürlük|B1|🕊️","equality|bình đẳng|eşitlik|B1|⚖️","law|luật pháp|kanun|B1|📜","election|cuộc bầu cử|seçim|B1|🗳️",
+        "newspaper|tờ báo|gazete|B1|📰","journalism|báo chí|gazetecilik|B1|🎙️","debate|tranh luận|tartışma|B1|🗣️","opinion|ý kiến|fikir|B1|💭",
+        "population|dân số|nüfus|B1|👥","global|toàn cầu|küresel|B1|🌐","international|quốc tế|uluslararası|B1|✈️","peaceful|hòa bình|barışçıl|B1|☮️"
+      ]},
+      { id: "work_b1", name: "Career & Business (B1)", icon: "💼", color: "#4f46e5", cefrTier: "B1", words: [
+        "interview|phỏng vấn|mülakat|B1|🤝","salary|tiền lương|maaş|B1|💵","experience|kinh nghiệm|deneyim|B1|🏅","colleague|đồng nghiệp|iş arkadaşı|B1|🧑‍💼",
+        "manager|người quản lý|yönetici|B1|👔","deadline|hạn chót|son teslim tarihi|B1|⏳","project|dự án|proje|B1|📁","presentation|bài thuyết trình|sunum|B1|📽️",
+        "customer|khách hàng|müşteri|B1|🛍️","company|công ty|şirket|B1|🏢","advertise|quảng cáo|reklam yapmak|B1|📢","budget|ngân sách|bütçe|B1|🧮",
+        "profit|lợi nhuận|kâr|B1|💹","contract|hợp đồng|sözleşme|B1|📑","skill|kỹ năng|beceri|B1|🛠️","promote|thăng chức/quảng bá|terfi ettirmek|B1|📈",
+        "apply|ứng tuyển|başvurmak|B1|📝","profession|nghề nghiệp|meslek|B1|💼","opportunity|cơ hội|fırsat|B1|🚪","success|thành công|başarı|B1|🏆"
+      ]},
+      { id: "health_b1", name: "Health & Fitness (B1)", icon: "🏥", color: "#059669", cefrTier: "B1", words: [
+        "nutrition|dinh dưỡng|beslenme|B1|🥗","vitamin|vi-ta-min|vitamin|B1|🍊","exercise|tập thể dục|egzersiz|B1|🏃","medicine|thuốc|ilaç|B1|💊",
+        "symptom|triệu chứng|belirti|B1|🤒","allergy|dị ứng|alerji|B1|🤧","recovery|sự hồi phục|iyileşme|B1|❤️‍🩹","appointment|cuộc hẹn|randevu|B1|📅",
+        "ambulance|xe cứu thương|ambulans|B1|🚑","surgery|phẫu thuật|ameliyat|B1|🏥","mental|tinh thần|zihinsel|B1|🧠","stress|căng thẳng|stres|B1|😫",
+        "habit|thói quen|alışkanlık|B1|🔁","balanced|cân bằng|dengeli|B1|⚖️","hydration|cấp nước|su dengesi|B1|💧","immune|miễn dịch|bağışıklık|B1|🛡️",
+        "injury|chấn thương|yaralanma|B1|🩹","bandage|băng gạc|bandaj|B1|🩹","clinic|phòng khám|klinik|B1|🩺","wellness|sức khỏe toàn diện|sağlıklı yaşam|B1|🌿"
+      ]},
+      { id: "verbs_b1", name: "B1 Power Verbs (B1)", icon: "🚀", color: "#9333ea", cefrTier: "B1", words: [
+        "achieve|đạt được|başarmak|B1|🎯","compare|so sánh|karşılaştırmak|B1|⚖️","complain|phàn nàn|şikayet etmek|B1|😤","confirm|xác nhận|onaylamak|B1|✅",
+        "convince|thuyết phục|ikna etmek|B1|🗣️","create|tạo ra|oluşturmak|B1|✨","decide|quyết định|karar vermek|B1|🤔","describe|mô tả|tanımlamak|B1|📝",
+        "develop|phát triển|geliştirmek|B1|🌱","encourage|khuyến khích|cesaretlendirmek|B1|📣","explain|giải thích|açıklamak|B1|💬","explore|khám phá|keşfetmek|B1|🧭",
+        "improve|cải thiện|iyileştirmek|B1|📈","include|bao gồm|içermek|B1|📦","influence|ảnh hưởng|etkilemek|B1|🌊","organize|tổ chức|düzenlemek|B1|🗂️",
+        "persuade|thuyết phục|ikna etmek|B1|🤝","predict|dự đoán|tahmin etmek|B1|🔮","protect|bảo vệ|korumak|B1|🛡️","recommend|gợi ý/đề xuất|tavsiye etmek|B1|👍"
       ]}
     ];
 
@@ -156,8 +199,7 @@
       });
       CORE_WORDS = WORLDS.flatMap(w => w.items);
 
-      // Generate 5,500+ Grammatically Accurate Mega Practice Pool
-      // Vietnamese: Noun + Adjective | Turkish: Adjective + Noun (or Object + Verb)
+      // Generate 7,000+ Grammatically Accurate Mega Practice Pool (A1, A2 & B1)
       const adjs = [
         { en: "big", vi: "to", tr: "büyük", cefr: "A1" },
         { en: "small", vi: "nhỏ", tr: "küçük", cefr: "A1" },
@@ -206,7 +248,7 @@
           });
         }
       });
-      // Add additional 6-7 themed A2 combinations to comfortably exceed 5,500
+
       const extraAdjs = [
         { en: "blue", vi: "xanh dương", tr: "mavi", cefr: "A1" },
         { en: "red", vi: "đỏ", tr: "kırmızı", cefr: "A1" },
@@ -227,6 +269,42 @@
               vi: `${item.vi} ${a.vi}`,
               tr: `${a.tr} ${item.tr}`,
               cefr: (item.cefr === "A2" || a.cefr === "A2") ? "A2" : "A1",
+              emoji: item.emoji,
+              groupId: item.groupId,
+              groupName: item.groupName
+            });
+          });
+        }
+      });
+
+      // B1 Mega Collocations for Science, Society, Work & Health
+      const b1Adjs = [
+        { en: "important", vi: "quan trọng", tr: "önemli" },
+        { en: "modern", vi: "hiện đại", tr: "modern" },
+        { en: "global", vi: "toàn cầu", tr: "küresel" },
+        { en: "special", vi: "đặc biệt", tr: "özel" },
+        { en: "effective", vi: "hiệu quả", tr: "etkili" },
+        { en: "creative", vi: "sáng tạo", tr: "yaratıcı" },
+        { en: "serious", vi: "nghiêm trọng", tr: "ciddi" },
+        { en: "positive", vi: "tích cực", tr: "olumlu" },
+        { en: "future", vi: "tương lai", tr: "gelecek" },
+        { en: "real", vi: "thực tế", tr: "gerçek" },
+        { en: "major", vi: "lớn/chính", tr: "büyük" },
+        { en: "public", vi: "công cộng", tr: "kamusal" },
+        { en: "digital", vi: "kỹ thuật số", tr: "dijital" },
+        { en: "personal", vi: "cá nhân", tr: "kişisel" },
+        { en: "daily", vi: "hàng ngày", tr: "günlük" }
+      ];
+      const b1NounGroups = new Set(["science_b1", "society_b1", "work_b1", "health_b1"]);
+      const skipB1NonNouns = new Set(["discover", "recycle", "solar", "global", "international", "peaceful", "advertise", "promote", "apply", "mental", "balanced", "immune"]);
+      CORE_WORDS.forEach(item => {
+        if (b1NounGroups.has(item.groupId) && !skipB1NonNouns.has(item.en)) {
+          b1Adjs.forEach(a => {
+            MEGA_WORDS.push({
+              en: `${a.en} ${item.en}`,
+              vi: `${item.vi} ${a.vi}`,
+              tr: `${a.tr} ${item.tr}`,
+              cefr: "B1",
               emoji: item.emoji,
               groupId: item.groupId,
               groupName: item.groupName

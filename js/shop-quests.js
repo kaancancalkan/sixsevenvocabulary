@@ -91,6 +91,7 @@
         ownedArr.push(id);
         if (type === "hat") state.equippedHat = id; else state.equippedPet = id;
         Sound.crate();
+        animateMascots("cheer");
         spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 30);
       }
       saveState();
@@ -105,6 +106,14 @@
         return;
       }
       if (!freeGolden) state.bux -= cost;
+
+      const crateEl = document.getElementById("crate-box-icon");
+      if (crateEl) {
+        crateEl.classList.remove("crate-shaking");
+        void crateEl.offsetWidth;
+        crateEl.classList.add("crate-shaking");
+      }
+
       const pool = [
         ...HATS.filter(h => h.id !== "none").map(h => ({ ...h, kind: "hat" })),
         ...PETS.filter(p => p.id !== "none").map(p => ({ ...p, kind: "pet" }))
@@ -121,6 +130,7 @@
         msg = `🎉 UNLOCKED & EQUIPPED: ${pick.icon} ${pick.name}!`;
       }
       Sound.crate();
+      animateMascots("flip");
       spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.35, 45, ["6", "7", "🎁", "★"]);
       const res = document.getElementById("crate-result");
       if (res) { res.textContent = msg; res.classList.remove("hidden"); }
@@ -213,9 +223,9 @@
       if (!q || q.claimed || q.progress < q.target) return;
       q.claimed = true;
       state.bux += q.reward;
-      state.xp += 50;
       Sound.coin();
       spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 24);
+      addXP(50);
       saveState();
       updateHUD();
       updateQuestHUD();
@@ -227,6 +237,7 @@
       if (!allDone || state.daily.grandClaimed) return;
       state.daily.grandClaimed = true;
       state.bux += 500;
+      addXP(150);
       saveState();
       hatchMysteryCrate(0, true);
       updateHUD();

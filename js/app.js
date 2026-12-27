@@ -29,9 +29,22 @@
     }
 
     function updateHUD() {
+      const info = getLevelInfo(state.xp);
       document.getElementById("hud-bux").textContent = state.bux.toLocaleString();
       document.getElementById("hud-xp").textContent = state.xp.toLocaleString();
       document.getElementById("hud-streak").textContent = session ? session.streak : 0;
+
+      const lvEl = document.getElementById("hud-level");
+      const iconEl = document.getElementById("hud-rank-icon");
+      const badgeEl = document.getElementById("xp-rank-badge");
+      const fillEl = document.getElementById("xp-progress-fill");
+      const textEl = document.getElementById("xp-progress-text");
+
+      if (lvEl) lvEl.textContent = info.level;
+      if (iconEl) iconEl.textContent = info.rank.icon;
+      if (badgeEl) badgeEl.textContent = `${info.rank.icon} Lv.${info.level} • ${info.rank.title}`;
+      if (fillEl) fillEl.style.width = `${info.progressPct}%`;
+      if (textEl) textEl.textContent = `${info.xpInLevel.toLocaleString()} / ${info.xpNeeded.toLocaleString()} XP (${info.progressPct}%)`;
     }
 
     function setSpeech(msg) { document.getElementById("mascot-speech").textContent = msg; }

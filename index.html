@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROBLOX 6-7 VOCAB OBBY! | A1-A2 English (VN / TR)</title>
+  <title>ROBLOX 6-7 VOCAB OBBY! | A1-B1 English (VN / TR)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +21,8 @@
     <div class="floating-obby-part" style="top:34%; left:7%; width:46px; height:20px; background-color:#facc15; animation-delay:0.8s;"></div>
     <div class="floating-obby-part" style="top:22%; right:4%; width:60px; height:22px; background-color:#a855f7; animation-delay:1.4s;"></div>
     <div class="floating-obby-part" style="top:36%; right:7%; width:48px; height:20px; background-color:#38bdf8; animation-delay:0.4s;"></div>
+    <div class="floating-stud-coin" style="top:16%; left:10%; animation-delay:0.2s;"></div>
+    <div class="floating-stud-coin" style="top:14%; right:11%; animation-delay:1.1s;"></div>
   </div>
   <div class="rblx-baseplate" aria-hidden="true"></div>
 
@@ -47,7 +49,7 @@
           <h1 class="font-display font-bold text-base sm:text-xl leading-none tracking-wide text-yellow-300">
             ROBLOX 6-7 VOCAB OBBY!
           </h1>
-          <p class="text-[11px] font-extrabold text-cyan-300 tracking-wider">A1–A2 ENGLISH • 5,500+ POOL</p>
+          <p class="text-[11px] font-extrabold text-cyan-300 tracking-wider">A1–B1 ENGLISH • 7,000+ POOL</p>
         </div>
       </div>
 
@@ -60,6 +62,11 @@
 
       <!-- HUD Stats & Quick Actions -->
       <div class="flex flex-wrap items-center gap-2">
+        <!-- Level Pill -->
+        <div id="hud-level-pill" class="px-2.5 py-1 rounded-xl bg-indigo-500/30 border border-indigo-400 text-indigo-200 font-display font-bold text-sm flex items-center gap-1.5">
+          <span id="hud-rank-icon">🧱</span>
+          <span>Lv.<span id="hud-level">1</span></span>
+        </div>
         <div class="px-2.5 py-1 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-300 font-display font-bold text-sm flex items-center gap-1">
           <span>🪙</span><span id="hud-bux">0</span>
         </div>
@@ -85,8 +92,8 @@
   <!-- ==================== MAIN APP CONTAINER ==================== -->
   <main class="relative z-10 max-w-6xl mx-auto px-3 sm:px-4 pt-4 pb-8 space-y-4">
 
-    <!-- MASCOT STAGE & NAVIGATION BAR -->
-    <section class="rblx-card p-3 sm:p-4 bg-gradient-to-r from-sky-100 via-white to-emerald-100">
+    <!-- MASCOT STAGE, LEVEL BAR & NAVIGATION BAR -->
+    <section class="rblx-card p-3 sm:p-4 bg-gradient-to-r from-sky-100 via-white to-emerald-100 space-y-3">
       <div class="flex flex-col md:flex-row items-center justify-between gap-4">
         <!-- R6 "6" and "7" Blocky Mascots SVG -->
         <div class="flex items-center gap-3 w-full md:w-auto justify-center">
@@ -98,62 +105,76 @@
             <!-- MASCOT "6" -->
             <g id="avatar-6" class="r6-avatar-6">
               <g id="gear-6-back"></g>
-              <rect x="46" y="86" width="17" height="28" rx="3" fill="#1d4ed8" stroke="#1e293b" stroke-width="3" />
-              <rect x="67" y="86" width="17" height="28" rx="3" fill="#1d4ed8" stroke="#1e293b" stroke-width="3" />
+              <g class="r6-leg-l"><rect x="46" y="86" width="17" height="28" rx="3" fill="#1d4ed8" stroke="#1e293b" stroke-width="3" /></g>
+              <g class="r6-leg-r"><rect x="67" y="86" width="17" height="28" rx="3" fill="#1d4ed8" stroke="#1e293b" stroke-width="3" /></g>
               <rect x="44" y="48" width="42" height="40" rx="5" fill="#22c55e" stroke="#1e293b" stroke-width="3" />
               <text x="65" y="79" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#fde047" stroke="#1e293b" stroke-width="2" paint-order="stroke">6</text>
               <g class="r6-arm-a"><rect x="26" y="50" width="15" height="30" rx="4" fill="#fde047" stroke="#1e293b" stroke-width="3" /></g>
               <g class="r6-arm-b"><rect x="89" y="50" width="15" height="30" rx="4" fill="#fde047" stroke="#1e293b" stroke-width="3" /></g>
-              <rect x="49" y="18" width="32" height="28" rx="6" fill="#fde047" stroke="#1e293b" stroke-width="3" />
-              <g id="face-6">
-                <circle cx="59" cy="29" r="2.6" fill="#1e293b" />
-                <circle cx="71" cy="29" r="2.6" fill="#1e293b" />
-                <path d="M58 36 Q65 42 72 36 Z" fill="#1e293b" />
+              <g class="r6-head">
+                <rect x="49" y="18" width="32" height="28" rx="6" fill="#fde047" stroke="#1e293b" stroke-width="3" />
+                <g id="face-6">
+                  <circle cx="59" cy="29" r="2.6" fill="#1e293b" />
+                  <circle cx="71" cy="29" r="2.6" fill="#1e293b" />
+                  <path d="M58 36 Q65 42 72 36 Z" fill="#1e293b" />
+                </g>
+                <g id="dizzy-6" class="hidden">
+                  <text x="65" y="13" text-anchor="middle" font-size="13">💫</text>
+                  <path d="M56 27 L62 33 M62 27 L56 33" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M68 27 L74 33 M74 27 L68 33" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+                <g id="gear-6-front"></g>
               </g>
-              <g id="dizzy-6" class="hidden">
-                <text x="65" y="13" text-anchor="middle" font-size="13">💫</text>
-                <path d="M56 27 L62 33 M62 27 L56 33" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M68 27 L74 33 M74 27 L68 33" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
-              </g>
-              <g id="gear-6-front"></g>
+              <!-- Roblox Spawn Forcefield Ring -->
+              <ellipse id="ff-6" cx="65" cy="66" rx="46" ry="56" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" class="hidden rblx-forcefield" />
             </g>
 
             <!-- MASCOT "7" -->
             <g id="avatar-7" class="r6-avatar-7">
               <g id="gear-7-back"></g>
-              <rect x="164" y="86" width="17" height="28" rx="3" fill="#312e81" stroke="#1e293b" stroke-width="3" />
-              <rect x="185" y="86" width="17" height="28" rx="3" fill="#312e81" stroke="#1e293b" stroke-width="3" />
+              <g class="r6-leg-l"><rect x="164" y="86" width="17" height="28" rx="3" fill="#312e81" stroke="#1e293b" stroke-width="3" /></g>
+              <g class="r6-leg-r"><rect x="185" y="86" width="17" height="28" rx="3" fill="#312e81" stroke="#1e293b" stroke-width="3" /></g>
               <rect x="162" y="48" width="42" height="40" rx="5" fill="#9333ea" stroke="#1e293b" stroke-width="3" />
               <text x="183" y="79" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#22d3ee" stroke="#1e293b" stroke-width="2" paint-order="stroke">7</text>
               <g class="r6-arm-b"><rect x="144" y="50" width="15" height="30" rx="4" fill="#fed7aa" stroke="#1e293b" stroke-width="3" /></g>
               <g class="r6-arm-a"><rect x="207" y="50" width="15" height="30" rx="4" fill="#fed7aa" stroke="#1e293b" stroke-width="3" /></g>
-              <rect x="167" y="18" width="32" height="28" rx="6" fill="#fed7aa" stroke="#1e293b" stroke-width="3" />
-              <path d="M165 24 L167 13 L184 11 L201 15 L201 24 L193 20 L182 22 L172 19 Z" fill="#0ea5e9" stroke="#1e293b" stroke-width="2.5" />
-              <g id="face-7">
-                <circle cx="177" cy="30" r="2.6" fill="#1e293b" />
-                <circle cx="189" cy="30" r="2.6" fill="#1e293b" />
-                <path d="M176 37 Q183 43 190 37 Z" fill="#1e293b" />
+              <g class="r6-head">
+                <rect x="167" y="18" width="32" height="28" rx="6" fill="#fed7aa" stroke="#1e293b" stroke-width="3" />
+                <path d="M165 24 L167 13 L184 11 L201 15 L201 24 L193 20 L182 22 L172 19 Z" fill="#0ea5e9" stroke="#1e293b" stroke-width="2.5" />
+                <g id="face-7">
+                  <circle cx="177" cy="30" r="2.6" fill="#1e293b" />
+                  <circle cx="189" cy="30" r="2.6" fill="#1e293b" />
+                  <path d="M176 37 Q183 43 190 37 Z" fill="#1e293b" />
+                </g>
+                <g id="dizzy-7" class="hidden">
+                  <text x="183" y="12" text-anchor="middle" font-size="13">💫</text>
+                  <path d="M174 28 L180 34 M180 28 L174 34" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M186 28 L192 34 M192 28 L186 34" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+                <g id="gear-7-front"></g>
               </g>
-              <g id="dizzy-7" class="hidden">
-                <text x="183" y="12" text-anchor="middle" font-size="13">💫</text>
-                <path d="M174 28 L180 34 M180 28 L174 34" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M186 28 L192 34 M192 28 L186 34" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
-              </g>
-              <g id="gear-7-front"></g>
+              <!-- Roblox Spawn Forcefield Ring -->
+              <ellipse id="ff-7" cx="183" cy="66" rx="46" ry="56" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" class="hidden rblx-forcefield" />
             </g>
 
             <!-- Floating Blocky Pet -->
             <g id="pet-slot" class="r6-pet-bob"></g>
           </svg>
 
-          <!-- Speech Bubble + Hype Button -->
-          <div class="flex flex-col gap-2 max-w-xs">
+          <!-- Speech Bubble + Hype & Roblox Emotes -->
+          <div class="flex flex-col gap-1.5 max-w-xs">
             <div class="bg-white border-3 border-slate-900 rounded-2xl px-3.5 py-2 shadow-sm text-xs sm:text-sm font-extrabold text-slate-800" id="mascot-speech">
               🙌 6-7! Ready to jump the Roblox Vocab Obby?
             </div>
-            <button onclick="trigger67Hype()" class="rblx-btn btn-rblx-yellow px-3 py-1.5 text-xs sm:text-sm self-start">
-              🙌 6-7! HYPE!
-            </button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="trigger67Hype()" class="rblx-btn btn-rblx-yellow px-2.5 py-1 text-xs">
+                🙌 6-7!
+              </button>
+              <button onclick="playEmote('dance')" class="rblx-btn btn-rblx-purple px-2 py-1 text-[11px]" title="Roblox /e dance">🕺 /e dance</button>
+              <button onclick="playEmote('cheer')" class="rblx-btn btn-rblx-green px-2 py-1 text-[11px]" title="Roblox /e cheer">🎉 /e cheer</button>
+              <button onclick="playEmote('wave')" class="rblx-btn btn-rblx-blue px-2 py-1 text-[11px]" title="Roblox /e wave">👋 /e wave</button>
+              <button onclick="playEmote('flip')" class="rblx-btn btn-rblx-dark px-2 py-1 text-[11px]" title="Roblox Backflip">🤸 /e flip</button>
+            </div>
           </div>
         </div>
 
@@ -165,6 +186,21 @@
           <button onclick="openView('shop')" id="nav-shop" class="rblx-btn btn-rblx-yellow px-3.5 py-2 text-sm">🎁 <span data-i18n="navShop">Crates &amp; Shop</span></button>
           <button onclick="openView('import')" id="nav-import" class="rblx-btn btn-rblx-dark px-3.5 py-2 text-sm">📥 <span data-i18n="navImport">Import 5K+</span></button>
         </nav>
+      </div>
+
+      <!-- ROBLOX LEVEL & XP PROGRESS BAR -->
+      <div class="pt-2 border-t-2 border-slate-900/10 flex flex-col sm:flex-row sm:items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="xp-rank-badge" class="px-3 py-1 rounded-xl bg-slate-900 text-yellow-300 font-display font-bold text-xs sm:text-sm border-2 border-slate-700 shadow-sm">
+            🧱 Lv.1 • Noob Builder
+          </span>
+        </div>
+        <div class="flex-1 h-4 bg-slate-200 rounded-full border-2 border-slate-900 overflow-hidden relative shadow-inner">
+          <div id="xp-progress-fill" class="xp-bar-fill h-full rounded-full" style="width: 0%"></div>
+        </div>
+        <div class="text-xs font-extrabold text-slate-700 shrink-0 text-right">
+          <span id="xp-progress-text">0 / 100 XP</span>
+        </div>
       </div>
     </section>
 
@@ -180,21 +216,22 @@
 
         <div class="flex flex-wrap items-center gap-2">
           <span class="font-display font-bold text-sm text-slate-700">📦 Pool:</span>
-          <button onclick="setPoolMode('core')" id="pool-core" class="rblx-btn btn-rblx-blue px-3 py-1.5 text-xs">Core 400</button>
-          <button onclick="setPoolMode('mega')" id="pool-mega" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs">🚀 5,500+ Mega</button>
+          <button onclick="setPoolMode('core')" id="pool-core" class="rblx-btn btn-rblx-blue px-3 py-1.5 text-xs">Core 520</button>
+          <button onclick="setPoolMode('mega')" id="pool-mega" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs">🚀 7,000+ Mega</button>
           <select id="cefr-filter" onchange="renderStages()" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs bg-yellow-100">
-            <option value="ALL">CEFR: ALL (A1+A2)</option>
+            <option value="ALL">CEFR: ALL (A1–B1)</option>
             <option value="A1">CEFR: A1 Only</option>
             <option value="A2">CEFR: A2 Only</option>
+            <option value="B1">CEFR: B1 Only ⭐</option>
           </select>
         </div>
 
         <button onclick="startStage('MIXED')" class="rblx-btn btn-rblx-purple px-4 py-2 text-sm">
-          🌈 Mixed All! (<span id="total-pool-badge">400</span>)
+          🌈 Mixed All! (<span id="total-pool-badge">520</span>)
         </button>
       </div>
 
-      <!-- 20 Roblox World Groups Grid -->
+      <!-- 26 Roblox World Groups Grid (20 A1-A2 + 6 B1) -->
       <div id="stages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </section>
 
@@ -213,7 +250,7 @@
 
         <!-- LIVE 10-PLATFORM OBBY COURSE TRACK -->
         <div class="bg-gradient-to-b from-sky-200 to-sky-100 border-3 border-slate-900 rounded-2xl p-3 overflow-x-auto">
-          <div id="obby-track" class="flex items-end justify-between gap-1.5 min-w-[460px] pt-8 pb-1 px-2"></div>
+          <div id="obby-track" class="flex items-end justify-between gap-1.5 min-w-[460px] pt-10 pb-1 px-2"></div>
         </div>
 
         <!-- Prompt Card -->
@@ -254,6 +291,7 @@
       <!-- Stage Complete Card -->
       <div id="stage-complete" class="hidden rblx-card p-6 text-center space-y-4 bg-gradient-to-b from-yellow-100 to-white">
         <div class="text-6xl animate-bounce">🏁</div>
+        <div id="stage-stars-display" class="text-4xl tracking-widest">⭐⭐⭐</div>
         <h2 class="font-display font-bold text-3xl text-emerald-600">CHECKPOINT REACHED! 🎉</h2>
         <p id="stage-summary" class="font-extrabold text-slate-700 text-lg"></p>
         <div class="flex flex-wrap justify-center gap-3">
@@ -269,13 +307,14 @@
         <div class="flex flex-wrap items-center gap-2">
           <select id="fc-world" onchange="initFlashcardDeck()" class="px-3 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs sm:text-sm bg-sky-100"></select>
           <select id="fc-pool" onchange="initFlashcardDeck()" class="px-3 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs sm:text-sm bg-purple-100">
-            <option value="core">Core 400</option>
-            <option value="mega">5,500+ Mega</option>
+            <option value="core">Core 520</option>
+            <option value="mega">7,000+ Mega</option>
           </select>
           <select id="fc-cefr" onchange="initFlashcardDeck()" class="px-3 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs sm:text-sm bg-yellow-100">
-            <option value="ALL">A1 + A2</option>
+            <option value="ALL">A1 + A2 + B1</option>
             <option value="A1">A1</option>
             <option value="A2">A2</option>
+            <option value="B1">B1 ⭐</option>
           </select>
         </div>
         <div class="flex items-center gap-2">
@@ -343,11 +382,17 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-display font-bold text-xl text-indigo-700">📚 Blox Vocab Library (<span id="lib-count">0</span> words)</h2>
           <div class="flex flex-wrap items-center gap-2">
-            <input id="lib-search" oninput="libPage=1; renderLibrary();" type="text" placeholder="Search EN / VN / TR..." class="px-3 py-1.5 rounded-xl border-2 border-slate-900 font-bold text-sm w-48 sm:w-60" />
+            <input id="lib-search" oninput="libPage=1; renderLibrary();" type="text" placeholder="Search EN / VN / TR..." class="px-3 py-1.5 rounded-xl border-2 border-slate-900 font-bold text-sm w-44 sm:w-56" />
             <select id="lib-group" onchange="libPage=1; renderLibrary();" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs bg-sky-100"></select>
+            <select id="lib-cefr" onchange="libPage=1; renderLibrary();" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs bg-yellow-100">
+              <option value="ALL">ALL (A1–B1)</option>
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="B1">B1 ⭐</option>
+            </select>
             <select id="lib-pool" onchange="libPage=1; renderLibrary();" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs bg-purple-100">
-              <option value="core">Core 400</option>
-              <option value="mega">5,500+ Mega</option>
+              <option value="core">Core 520</option>
+              <option value="mega">7,000+ Mega</option>
             </select>
           </div>
         </div>
@@ -379,7 +424,7 @@
     <section id="view-shop" class="hidden space-y-4">
       <div class="rblx-card p-5 bg-gradient-to-r from-amber-100 via-yellow-50 to-purple-100 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-4">
-          <div class="text-6xl animate-bounce">🎁</div>
+          <div id="crate-box-icon" class="text-6xl animate-bounce">🎁</div>
           <div>
             <h2 class="font-display font-bold text-2xl text-purple-800">MYSTERY 6-7 CRATE!</h2>
             <p class="text-sm font-extrabold text-slate-700">Hatch a random Roblox Hat or Blocky Pet for your 6 &amp; 7 mascots!</p>
@@ -410,7 +455,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-display font-bold text-2xl text-slate-900">📥 Bulk 5,000+ Word Importer (IndexedDB)</h2>
-            <p class="text-sm font-bold text-slate-600">Import CSV (<code>en,vi,tr,group,cefr,emoji</code>) or JSON arrays as playable Roblox Obby worlds.</p>
+            <p class="text-sm font-bold text-slate-600">Import CSV (<code>en,vi,tr,group,cefr,emoji</code> — A1, A2, or B1) or JSON arrays as playable Roblox Obby worlds.</p>
           </div>
           <div class="flex gap-2">
             <button onclick="downloadSampleCSV()" class="rblx-btn btn-rblx-blue px-3.5 py-2 text-xs sm:text-sm">⬇️ Sample CSV</button>
@@ -422,7 +467,8 @@
 
         <textarea id="import-text" rows="5" placeholder="Paste CSV or JSON here... Example:
 dragon,con rồng,ejderha,Fantasy,A2,🐉
-castle,lâu đài,kale,Fantasy,A1,🏰" class="w-full p-3 rounded-2xl border-3 border-slate-900 font-mono text-xs sm:text-sm"></textarea>
+castle,lâu đài,kale,Fantasy,A1,🏰
+gravity,trọng lực,yerçekimi,Science,B1,🪐" class="w-full p-3 rounded-2xl border-3 border-slate-900 font-mono text-xs sm:text-sm"></textarea>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="import-status" class="text-sm font-extrabold text-emerald-700"></span>

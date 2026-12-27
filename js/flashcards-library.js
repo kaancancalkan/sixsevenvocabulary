@@ -13,6 +13,7 @@
       const cefr = document.getElementById("fc-cefr").value || "ALL";
       let list = getActivePool(pMode, cefr);
       if (wid !== "MIXED") list = list.filter(w => w.groupId === wid);
+      if (!list.length) list = getActivePool(pMode, "ALL");
       fcDeck = [...list].sort(() => Math.random() - 0.5).slice(0, 12);
       fcTotal = fcDeck.length;
       document.getElementById("fc-stage").classList.remove("hidden");
@@ -25,9 +26,10 @@
         document.getElementById("fc-stage").classList.add("hidden");
         document.getElementById("fc-complete-card").classList.remove("hidden");
         state.bux += 100;
-        state.xp += 100;
         Sound.crate();
+        animateMascots("cheer");
         spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 50, ["6", "7", "🏆"]);
+        addXP(100);
         saveState();
         updateHUD();
         return;
@@ -66,10 +68,10 @@
         Sound.oof();
       } else {
         state.bux += 15;
-        state.xp += 10;
         Sound.coin();
         trackQuestProgress("flash_master", 1);
         floatPopup("+15 BUX!", "#fde047", window.innerWidth * 0.5, window.innerHeight * 0.45);
+        addXP(card.cefr === "B1" ? 15 : 10);
         saveState();
         updateHUD();
       }
@@ -91,8 +93,9 @@
     function renderLibrary() {
       const q = (document.getElementById("lib-search").value || "").trim().toLowerCase();
       const gid = document.getElementById("lib-group").value || "ALL";
+      const cefr = document.getElementById("lib-cefr")?.value || "ALL";
       const pMode = document.getElementById("lib-pool").value || "core";
-      let list = getActivePool(pMode, "ALL");
+      let list = getActivePool(pMode, cefr);
       if (gid !== "ALL") list = list.filter(w => w.groupId === gid);
       if (q) list = list.filter(w => w.en.toLowerCase().includes(q) || w.vi.toLowerCase().includes(q) || w.tr.toLowerCase().includes(q));
 
@@ -106,7 +109,7 @@
           <td class="p-2.5">${w.emoji} <span class="text-slate-900">${w.en}</span></td>
           <td class="p-2.5 text-slate-700">${w.vi}</td>
           <td class="p-2.5 text-slate-700">${w.tr}</td>
-          <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-800">${w.cefr}</span></td>
+          <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-xs border cefr-${w.cefr}">${w.cefr}</span></td>
           <td class="p-2.5 text-center"><button onclick="Sound.speak('${w.en.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-sky-500 text-white text-xs">🔊</button></td>
         </tr>
       `).join("");
@@ -165,15 +168,16 @@
     function parseBulkText(text) {
       const trimmed = text.trim();
       if (!trimmed) return [];
+      const normalizeCEFR = val => (["A1", "A2", "B1"].includes(String(val || "").toUpperCase()) ? String(val).toUpperCase() : "A1");
       if (trimmed.startsWith("[")) {
         const arr = JSON.parse(trimmed);
         return arr.filter(x => x.en && (x.vi || x.tr)).map(x => ({
           en: String(x.en).trim(), vi: String(x.vi || x.en).trim(), tr: String(x.tr || x.en).trim(),
-          group: String(x.group || "Imported World").trim(), cefr: x.cefr === "A2" ? "A2" : "A1", emoji: x.emoji || "⭐"
+          group: String(x.group || "Imported World").trim(), cefr: normalizeCEFR(x.cefr), emoji: x.emoji || "⭐"
         }));
       }
       return trimmed.split(/\r?\n/).map(line => line.split(",").map(s => s.trim())).filter(p => p.length >= 3 && p[0].toLowerCase() !== "en").map(p => ({
-        en: p[0], vi: p[1], tr: p[2], group: p[3] || "Imported World", cefr: p[4] === "A2" ? "A2" : "A1", emoji: p[5] || "⭐"
+        en: p[0], vi: p[1], tr: p[2], group: p[3] || "Imported World", cefr: normalizeCEFR(p[4]), emoji: p[5] || "⭐"
       }));
     }
 
@@ -200,7 +204,7 @@
     }
 
     function downloadSampleCSV() {
-      const csv = "en,vi,tr,group,cefr,emoji\ndragon,con rồng,ejderha,Fantasy World,A2,🐉\ncastle,lâu đài,kale,Fantasy World,A1,🏰\nwizard,phù thủy,büyücü,Fantasy World,A2,🧙\nshield,cái khiên,kalkan,Fantasy World,A2,🛡️\n";
+      const csv = "en,vi,tr,group,cefr,emoji\ndragon,con rồng,ejderha,Fantasy World,A2,🐉\ncastle,lâu đài,kale,Fantasy World,A1,🏰\ngravity,trọng lực,yerçekimi,Science Lab,B1,🪐\nexperiment,thí nghiệm,deney,Science Lab,B1,🧪\n";
       const blob = new Blob([csv], { type: "text/csv" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
