@@ -7,19 +7,19 @@
       { id: "tophat", name: "Builder Club Hat", icon: "🎩", price: 180 }
     ];
     const PETS = [
-      { id: "none", name: "No Pet", icon: "🚫", price: 0 },
-      { id: "cat", name: "Adopt Me Cube Cat", icon: "🐱", price: 140 },
+      { id: "none", name: "No Companion", icon: "—", price: 0 },
+      { id: "cat", name: "Cube Cat", icon: "🐱", price: 140 },
       { id: "doge", name: "Golden Doge", icon: "🐶", price: 200 },
       { id: "dragon", name: "Neon 6-7 Dragon", icon: "🐉", price: 320 },
-      { id: "slime", name: "Pet Sim Slime", icon: "🟢", price: 110 }
+      { id: "slime", name: "Studio Slime", icon: "🟢", price: 110 }
     ];
 
     function renderMascotGear() {
       const hat = state.equippedHat;
       const hf = document.getElementById("gear-hero-front");
       const hb = document.getElementById("gear-hero-back");
-      if (hf) hf.innerHTML = "";
-      if (hb) hb.innerHTML = "";
+      if (hf) hf.replaceChildren();
+      if (hb) hb.replaceChildren();
 
       if (hf && hb) {
         if (hat === "crown") {
@@ -47,7 +47,7 @@
       } else if (pet === "slime") {
         petSlot.innerHTML = `<rect x="235" y="68" width="32" height="26" rx="8" fill="#4ade80" stroke="#0f172a" stroke-width="3"/><circle cx="245" cy="80" r="2.4" fill="#0f172a"/><circle cx="257" cy="80" r="2.4" fill="#0f172a"/>`;
       } else {
-        petSlot.innerHTML = "";
+        petSlot.replaceChildren();
       }
     }
 
@@ -55,11 +55,11 @@
       document.getElementById("shop-hats").innerHTML = HATS.map(h => {
         const owned = state.ownedHats.includes(h.id);
         const eq = state.equippedHat === h.id;
-        return `<div class="p-3 rounded-2xl border-2 border-slate-900 bg-slate-50 flex flex-col items-center gap-1.5 text-center">
-          <div class="text-3xl">${h.icon}</div>
-          <div class="font-display font-bold text-sm">${h.name}</div>
-          <button onclick="buyOrEquip('hat','${h.id}',${h.price})" class="rblx-btn ${eq ? 'btn-rblx-green' : owned ? 'btn-rblx-blue' : 'btn-rblx-yellow'} px-3 py-1 text-xs w-full">
-            ${eq ? 'Equipped ✓' : owned ? 'Equip' : `${h.price} 🪙`}
+        return `<div class="shop-item-tile ${eq ? "is-equipped" : ""}">
+          <div class="w-11 h-11 rounded-xl bg-black/5 border-2 border-slate-700/40 flex items-center justify-center text-2xl shadow-sm">${h.icon}</div>
+          <div class="font-display font-bold text-sm leading-tight">${escapeHtmlAttr(h.name)}</div>
+          <button type="button" onclick="buyOrEquip('hat','${h.id}',${h.price})" class="rblx-btn ${eq ? "btn-rblx-green" : owned ? "btn-rblx-blue" : "btn-rblx-yellow"} px-3 py-1.5 text-xs w-full">
+            ${eq ? "Equipped" : owned ? "Equip" : `${h.price} Bux`}
           </button>
         </div>`;
       }).join("");
@@ -67,11 +67,11 @@
       document.getElementById("shop-pets").innerHTML = PETS.map(p => {
         const owned = state.ownedPets.includes(p.id);
         const eq = state.equippedPet === p.id;
-        return `<div class="p-3 rounded-2xl border-2 border-slate-900 bg-slate-50 flex flex-col items-center gap-1.5 text-center">
-          <div class="text-3xl">${p.icon}</div>
-          <div class="font-display font-bold text-sm">${p.name}</div>
-          <button onclick="buyOrEquip('pet','${p.id}',${p.price})" class="rblx-btn ${eq ? 'btn-rblx-green' : owned ? 'btn-rblx-blue' : 'btn-rblx-yellow'} px-3 py-1 text-xs w-full">
-            ${eq ? 'Equipped ✓' : owned ? 'Equip' : `${p.price} 🪙`}
+        return `<div class="shop-item-tile ${eq ? "is-equipped" : ""}">
+          <div class="w-11 h-11 rounded-xl bg-black/5 border-2 border-slate-700/40 flex items-center justify-center text-2xl font-mono font-bold shadow-sm">${p.icon}</div>
+          <div class="font-display font-bold text-sm leading-tight">${escapeHtmlAttr(p.name)}</div>
+          <button type="button" onclick="buyOrEquip('pet','${p.id}',${p.price})" class="rblx-btn ${eq ? "btn-rblx-green" : owned ? "btn-rblx-blue" : "btn-rblx-yellow"} px-3 py-1.5 text-xs w-full">
+            ${eq ? "Equipped" : owned ? "Equip" : `${p.price} Bux`}
           </button>
         </div>`;
       }).join("");
@@ -83,14 +83,14 @@
         if (type === "hat") state.equippedHat = id; else state.equippedPet = id;
         Sound.coin();
       } else {
-        if (state.bux < price) { showToast("Not enough BloxBux! Play Obby or Flashcards! 🪙"); return; }
+        if (state.bux < price) { showToast(`Need ${price} BloxBux — complete Obby stages or flashcards!`); return; }
         state.bux -= price;
         ownedArr.push(id);
         if (type === "hat") state.equippedHat = id; else state.equippedPet = id;
         Sound.crate();
         animateMascots("cheer");
-        if (typeof addRobloxChat === "function") addRobloxChat("Catalog", `Equipped new ${type}: ${id}! ✨`, "text-yellow-300");
-        spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 30);
+        if (typeof addRobloxChat === "function") addRobloxChat("Catalog", `Equipped ${id}`, "text-amber-300");
+        spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 22);
       }
       saveState();
       updateHUD();
@@ -100,7 +100,7 @@
 
     function hatchMysteryCrate(cost = 100, freeGolden = false) {
       if (!freeGolden && state.bux < cost) {
-        showToast("Need 100 🪙 BloxBux to hatch a crate!");
+        showToast("100 BloxBux required to unbox a Mystery Crate.");
         return;
       }
       if (!freeGolden) state.bux -= cost;
@@ -121,16 +121,16 @@
       let msg = "";
       if (ownedArr.includes(pick.id)) {
         state.bux += 60;
-        msg = `🎁 Duplicate ${pick.icon} ${pick.name}! Refunded +60 🪙 BloxBux!`;
+        msg = `Duplicate ${pick.name} — refunded +60 BloxBux`;
       } else {
         ownedArr.push(pick.id);
         if (pick.kind === "hat") state.equippedHat = pick.id; else state.equippedPet = pick.id;
-        msg = `🎉 UNLOCKED & EQUIPPED: ${pick.icon} ${pick.name}!`;
+        msg = `Unlocked & Equipped: ${pick.icon} ${pick.name}`;
       }
       Sound.crate();
       animateMascots("67-happy");
-      if (typeof addRobloxChat === "function") addRobloxChat("Crate", msg, "text-emerald-300");
-      spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.35, 45, ["6", "7", "🎁", "★"]);
+      if (typeof addRobloxChat === "function") addRobloxChat("Crate", msg, "text-emerald-400");
+      spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.35, 32, ["6", "7"]);
       const res = document.getElementById("crate-result");
       if (res) { res.textContent = msg; res.classList.remove("hidden"); }
       showToast(msg);
@@ -141,14 +141,14 @@
     }
 
     /* =========================================================================
-       5. DAILY QUESTS SYSTEM
+       5. DAILY QUESTS SYSTEM (NATIVE TOP-LAYER <dialog>)
        ========================================================================= */
     const QUEST_TEMPLATES = [
       { id: "obby_runner", title: "Tower of Hell Runner", desc: "Answer 8 Obby questions correctly", target: 8, reward: 120 },
       { id: "flash_master", title: "3D Card Collector", desc: "Master 5 Blox Flashcards", target: 5, reward: 100 },
       { id: "fever_hype", title: "6-7 Emote Legend", desc: "Trigger /e 67 or Fever 2 times", target: 2, reward: 90 },
       { id: "spell_pro", title: "Luau Block Speller", desc: "Complete 3 Block Spell words", target: 3, reward: 110 },
-      { id: "audio_ear", title: "Super Listener", desc: "Listen to 4 English pronunciations", target: 4, reward: 80 }
+      { id: "audio_ear", title: "Active Listener", desc: "Listen to 4 English pronunciations", target: 4, reward: 80 }
     ];
 
     function getTodayStr() {
@@ -174,7 +174,7 @@
       q.progress = Math.min(q.target, q.progress + delta);
       if (q.progress === q.target) {
         Sound.coin();
-        showToast(`📜 Quest Ready: ${q.title}! Claim +${q.reward} 🪙!`);
+        showToast(`Quest Complete: ${q.title} (+${q.reward} Bux ready to claim)`);
       }
       saveState();
       updateQuestHUD();
@@ -187,23 +187,23 @@
       document.getElementById("quest-badge").classList.toggle("hidden", !unclaimed);
     }
 
-    function openQuestsModal() {
+    function renderQuestsDialogBody() {
       document.getElementById("dq-streak").textContent = state.daily.streak;
       document.getElementById("dq-list").innerHTML = state.daily.quests.map(q => {
         const pct = Math.round((q.progress / q.target) * 100);
         const ready = q.progress >= q.target && !q.claimed;
-        return `<div class="p-3 rounded-2xl border-2 border-slate-900 bg-white space-y-1.5">
+        return `<div class="p-3.5 rounded-2xl border-2 border-slate-700/40 bg-black/5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="font-display font-bold text-sm text-slate-900">${q.title}</div>
-              <div class="text-xs font-bold text-slate-500">${q.desc} (${q.progress}/${q.target})</div>
+              <div class="font-display font-bold text-sm">${escapeHtmlAttr(q.title)}</div>
+              <div class="text-xs font-semibold xp-meta-text">${escapeHtmlAttr(q.desc)} <span class="font-mono">(${q.progress}/${q.target})</span></div>
             </div>
-            <button onclick="claimQuest('${q.id}')" ${ready ? "" : "disabled"} class="rblx-btn ${q.claimed ? 'btn-rblx-white opacity-60' : ready ? 'btn-rblx-green' : 'btn-rblx-white opacity-60'} px-3 py-1 text-xs">
-              ${q.claimed ? 'Claimed ✓' : `+${q.reward} 🪙`}
+            <button type="button" onclick="claimQuest('${q.id}')" ${ready ? "" : "disabled"} class="rblx-btn ${q.claimed ? "btn-rblx-white" : ready ? "btn-rblx-green" : "btn-rblx-white"} px-3 py-1.5 text-xs shrink-0">
+              ${q.claimed ? "Claimed" : `+${q.reward} Bux`}
             </button>
           </div>
-          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden border border-slate-900">
-            <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all" style="width:${pct}%"></div>
+          <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
+            <div class="h-full bg-emerald-500 transition-all duration-300" style="width:${pct}%"></div>
           </div>
         </div>`;
       }).join("");
@@ -211,11 +211,27 @@
       const allDone = state.daily.quests.every(q => q.progress >= q.target);
       const grandBtn = document.getElementById("dq-grand-btn");
       grandBtn.disabled = !allDone || state.daily.grandClaimed;
-      grandBtn.textContent = state.daily.grandClaimed ? "Claimed ✓" : allDone ? "Claim 500 🪙!" : "Locked";
-      document.getElementById("quests-modal").classList.remove("hidden");
+      grandBtn.className = `rblx-btn ${allDone && !state.daily.grandClaimed ? "btn-rblx-green" : "btn-rblx-dark"} px-4 py-2 text-xs sm:text-sm w-full sm:w-auto shrink-0`;
+      grandBtn.textContent = state.daily.grandClaimed ? "Claimed" : allDone ? "Claim 500 Bux" : "Locked";
     }
 
-    function closeQuestsModal() { document.getElementById("quests-modal").classList.add("hidden"); }
+    function openQuestsModal() {
+      renderQuestsDialogBody();
+      const dlg = document.getElementById("quests-modal");
+      if (!dlg) return;
+      if (typeof dlg.showModal === "function") {
+        if (!dlg.open) dlg.showModal();
+      } else {
+        dlg.setAttribute("open", "");
+      }
+    }
+
+    function closeQuestsModal() {
+      const dlg = document.getElementById("quests-modal");
+      if (!dlg) return;
+      if (typeof dlg.close === "function" && dlg.open) dlg.close();
+      else dlg.removeAttribute("open");
+    }
 
     function claimQuest(id) {
       const q = state.daily.quests.find(x => x.id === id);
@@ -223,12 +239,12 @@
       q.claimed = true;
       state.bux += q.reward;
       Sound.coin();
-      spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 24);
+      spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 20);
       addXP(50);
       saveState();
       updateHUD();
       updateQuestHUD();
-      openQuestsModal();
+      renderQuestsDialogBody();
     }
 
     function claimGrandPrize() {
@@ -241,7 +257,7 @@
       hatchMysteryCrate(0, true);
       updateHUD();
       updateQuestHUD();
-      openQuestsModal();
+      renderQuestsDialogBody();
     }
 
     function startMidnightTimer() {
@@ -258,6 +274,20 @@
       }, 1000);
     }
 
-    /* =========================================================================
-       6. OBBY GAMEPLAY (OBBY BLITZ & BLOCK SPELL) + 6-7 & OOF! ANIMATIONS
-       ========================================================================= */
+    // Safari / older browser light-dismiss fallback for <dialog closedby="any">
+    (function initDialogLightDismissFallback() {
+      if (typeof HTMLDialogElement === "undefined" || "closedBy" in HTMLDialogElement.prototype) return;
+      const outside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      document.addEventListener("DOMContentLoaded", () => {
+        for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOutside = false;
+          dialog.addEventListener("pointerdown", e => { pressedOutside = outside(e, dialog); });
+          dialog.addEventListener("pointerup", e => {
+            if (pressedOutside && outside(e, dialog)) dialog.close();
+          });
+        }
+      });
+    })();

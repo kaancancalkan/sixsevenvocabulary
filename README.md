@@ -1,27 +1,37 @@
-# 🧱 ROBLOX 6-7 VOCAB OBBY! (A1–B1 English • VN / TR)
+# 6-7 VOCAB OBBY — Studio Edition (A1–B1 English • VN / TR)
 
-An interactive Roblox-themed English vocabulary learning game designed for Vietnamese (🇻🇳) and Turkish (🇹🇷) learners across **CEFR A1, A2, and B1** levels.
+A handcrafted, Roblox Studio-inspired English vocabulary game built with modern Baseline Web Platform APIs and **Duolingo-style tap-to-speak audio** for Vietnamese (`VN`) and Turkish (`TR`) learners across **CEFR A1, A2, and B1**.
 
-## ✨ Features
+## Highlights
 
-- **🎮 Roblox R6 Animations & Emotes**: Interactive `/e dance`, `/e cheer`, `/e wave`, `/e flip` emotes, animated mini R6 Obby runner with platform hops, lava-flash OOF! brick shatter, Roblox Spawn Forcefield rings, crate-shake hatching, and full-screen Level-Up celebrations.
-- **⭐ XP & Level / Rank System**: Earn XP from Obby stages, Block Spell, 3D Flashcards, and Daily Quests to climb from **Noob Builder** to **Blox God**, with bonus BloxBux on every level-up and 1–3 ⭐ star ratings per stage.
-- **📚 A1–B1 Vocabulary (520 Core + 7,000+ Mega Pool)**:
-  - 20 A1–A2 Roblox Worlds (400 curated words)
-  - 6 dedicated **B1 Intermediate Worlds** (120 curated B1 words: Science Lab, Mind & Feelings, Society & World, Career & Business, Health & Fitness, B1 Power Verbs)
-  - CEFR filters (`ALL`, `A1`, `A2`, `B1`) across Obby Map, 3D Flashcards, and Library
-  - Bulk CSV/JSON importer powered by IndexedDB
-- **🃏 3D Collectible Flashcards & Audio Pronunciation**: Web Speech API pronunciation, keyboard shortcuts, and 3D flip cards.
-- **🎁 Mystery 6-7 Crates, Shop & Daily Quests**: Unlock hats and blocky pets for the 6 & 7 mascots.
+- **Duolingo-Style Tap-to-Speak & Slow Turtle Mode (`0.68x`)**:
+  - Click or tap **any English word** (or individual word token in multi-word phrases) anywhere in the app to hear real studio human pronunciation (with Neural SpeechSynthesis fallback) and a live 3-bar soundwave animation.
+  - Dedicated **Normal (`R`)** and **Slow Turtle (`S`, pitch-preserved `0.68x`)** audio controls across game stages, flashcards, and the library.
+- **4 Interactive English Game Modes**:
+  1. **Obby Blitz** — Read/hear the English word and pick the matching meaning; reveals clickable English audio chips on all 4 options after answering.
+  2. **EN Pick** — Read the VN/TR meaning and tap the matching English card; tapping any choice immediately pronounces that English word aloud.
+  3. **Tap Pairs** — Duolingo-style 5×5 live word-matching board where every English tile speaks on tap and advances the 3D Obby runner.
+  4. **Luau Spell** — Listen to the target word and assemble letter tiles (tap placed tiles to undo).
+- **Modern Baseline Web Platform Architecture**:
+  - Native adaptive **Light & Dark Mode** via `<meta name="color-scheme" content="light dark">`, CSS `light-dark()`, and zero-FOUC system-revertible theme toggle.
+  - Smooth SPA **View Transitions API** (`document.startViewTransition`) with programmatic accessibility focus routing.
+  - Native top-layer `<dialog closedby="any">` Daily Quests modal with `@starting-style` and discrete `overlay`/`display` transitions.
+  - Physics-tuned articulated **R6 SVG Character Rig** with squash-and-stretch anticipation, blinking idle state, dynamic ground contact shadow, `/e 67` & `/e oof` ragdoll respawn, and pauseable background motion (`WCAG 2.2.2`).
+  - Installable **PWA Web App Manifest** (`manifest.webmanifest`) + offline `localStorage` & `IndexedDB` bulk 5,000+ CSV/JSON importer.
 
-## 🚀 Run Locally
-
-Open `index.html` directly in any modern browser, or serve with a local static server:
+## Run Locally
 
 ```bash
-python3 -m http.server 8000
+npm run dev
+# or: python3 -m http.server 8000
 ```
 
-## 👤 Author
+Validate JavaScript syntax:
 
-© [Kaan Can Calkan](https://kaancancalkan.github.io/)
+```bash
+npm run check
+```
+
+## Author
+
+© [Kaan Can Calkan](https://kaancancalkan.github.io/) — All Rights Reserved.

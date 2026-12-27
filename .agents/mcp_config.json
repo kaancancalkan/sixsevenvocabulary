@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "notebooklm": {
+      "command": "/opt/homebrew/bin/node",
+      "args": [
+        "/Users/macos/.gemini/mcp-servers/notebooklm/node_modules/notebooklm-mcp/dist/index.js"
+      ],
+      "env": {
+        "BROWSER_CHANNEL": "chrome",
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      },
+      "timeoutSeconds": 600
+    }
+  }
+}

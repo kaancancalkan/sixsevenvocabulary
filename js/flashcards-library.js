@@ -3,8 +3,8 @@
 
     function populateFlashcardWorlds() {
       const sel = document.getElementById("fc-world");
-      const all = [{ id: "MIXED", name: "🌈 Mixed All Worlds" }, ...WORLDS, ...CUSTOM_GROUPS];
-      sel.innerHTML = all.map(g => `<option value="${g.id}">${g.icon ? g.icon + " " : ""}${g.name}</option>`).join("");
+      const all = [{ id: "MIXED", name: "Mixed All Worlds" }, ...WORLDS, ...CUSTOM_GROUPS];
+      sel.innerHTML = all.map(g => `<option value="${g.id}">${g.icon ? g.icon + " " : ""}${escapeHtmlAttr(g.name)}</option>`).join("");
     }
 
     function initFlashcardDeck() {
@@ -14,7 +14,7 @@
       let list = getActivePool(pMode, cefr);
       if (wid !== "MIXED") list = list.filter(w => w.groupId === wid);
       if (!list.length) list = getActivePool(pMode, "ALL");
-      fcDeck = [...list].sort(() => Math.random() - 0.5).slice(0, 12);
+      fcDeck = list.toSorted(() => Math.random() - 0.5).slice(0, 12);
       fcTotal = fcDeck.length;
       document.getElementById("fc-stage").classList.remove("hidden");
       document.getElementById("fc-complete-card").classList.add("hidden");
@@ -28,26 +28,38 @@
         state.bux += 100;
         Sound.crate();
         animateMascots("cheer");
-        spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 50, ["6", "7", "🏆"]);
+        spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 36, ["6", "7"]);
         addXP(100);
         saveState();
         updateHUD();
         return;
       }
       const w = fcDeck[0];
-      document.getElementById("fc-card").classList.remove("is-flipped");
+      const cardEl = document.getElementById("fc-card");
+      cardEl.classList.remove("is-flipped", "fc-deal-in");
+      cardEl.style.setProperty("--rx", "0deg");
+      cardEl.style.setProperty("--ry", "0deg");
+      void cardEl.offsetWidth;
+      cardEl.classList.add("fc-deal-in");
+
       document.getElementById("fc-counter").textContent = `${fcTotal - fcDeck.length + 1} / ${fcTotal}`;
       document.getElementById("fc-front-badge").textContent = `${w.cefr} • ${w.groupName.toUpperCase()}`;
-      document.getElementById("fc-emoji").textContent = w.emoji;
-      document.getElementById("fc-en").textContent = w.en;
-      document.getElementById("fc-back-en").textContent = w.en;
+
+      const fcEmoji = document.getElementById("fc-emoji");
+      fcEmoji.textContent = w.emoji;
+      fcEmoji.setAttribute("data-speak", w.en);
+      fcEmoji.setAttribute("data-stop-flip", "1");
+      fcEmoji.title = `Tap to hear "${w.en}"`;
+
+      document.getElementById("fc-en").innerHTML = renderSpeakableWords(w.en, "duo-word-lg");
+      document.getElementById("fc-back-en").innerHTML = renderSpeakableWords(w.en, "duo-word-inline text-amber-300");
 
       let html = "";
       if (state.lang === "vi" || state.lang === "both") {
-        html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/20 text-lg font-extrabold">🇻🇳 ${w.vi}</div>`;
+        html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2"><span class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] text-sky-300">VN</span><span>${escapeHtmlAttr(w.vi)}</span></div>`;
       }
       if (state.lang === "tr" || state.lang === "both") {
-        html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/20 text-lg font-extrabold">🇹🇷 ${w.tr}</div>`;
+        html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2"><span class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] text-amber-300">TR</span><span>${escapeHtmlAttr(w.tr)}</span></div>`;
       }
       document.getElementById("fc-translations").innerHTML = html;
       if (document.getElementById("fc-autospeak").checked) Sound.speak(w.en);
@@ -57,9 +69,13 @@
       document.getElementById("fc-card").classList.toggle("is-flipped");
       Sound.jump();
     }
-    function speakFlashcard() {
-      if (fcDeck.length) { Sound.speak(fcDeck[0].en); trackQuestProgress("audio_ear", 1); }
+
+    function speakFlashcard(slow = false, btnEl = null) {
+      if (fcDeck.length) {
+        Sound.speak(fcDeck[0].en, { slow, triggerEl: btnEl, trackQuest: true });
+      }
     }
+
     function flashcardAction(act) {
       if (!fcDeck.length) return;
       const card = fcDeck.shift();
@@ -68,9 +84,10 @@
         Sound.oof();
       } else {
         state.bux += 15;
+        state.mastered[card.en] = (state.mastered[card.en] || 0) + 1;
         Sound.coin();
         trackQuestProgress("flash_master", 1);
-        floatPopup("+15 BUX!", "#fde047", window.innerWidth * 0.5, window.innerHeight * 0.45);
+        floatPopup("+15 BUX", "#fde047", window.innerWidth * 0.5, window.innerHeight * 0.45);
         addXP(card.cefr === "B1" ? 15 : 10);
         saveState();
         updateHUD();
@@ -78,16 +95,42 @@
       renderFlashcard();
     }
 
+    // Subtle physical 3D tilt on pointer hover for desktop flashcards
+    (function initFlashcardTilt() {
+      document.addEventListener("DOMContentLoaded", () => {
+        const zone = document.getElementById("fc-tilt-zone");
+        const card = document.getElementById("fc-card");
+        if (!zone || !card) return;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        zone.addEventListener("pointermove", e => {
+          if (e.pointerType !== "mouse" || reduced.matches || document.body.classList.contains("ambient-paused")) return;
+          const r = zone.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          card.classList.add("is-tilting");
+          card.style.setProperty("--rx", `${(-ny * 8).toFixed(2)}deg`);
+          card.style.setProperty("--ry", `${(nx * 10).toFixed(2)}deg`);
+        });
+
+        zone.addEventListener("pointerleave", () => {
+          card.classList.remove("is-tilting");
+          card.style.setProperty("--rx", "0deg");
+          card.style.setProperty("--ry", "0deg");
+        });
+      });
+    })();
+
     /* =========================================================================
-       9. PAGINATED BLOX VOCAB LIBRARY
+       9. PAGINATED BLOX VOCAB LIBRARY (EVERY WORD CLICKABLE LIKE DUOLINGO)
        ========================================================================= */
     let libPage = 1;
     const LIB_PER_PAGE = 50;
 
     function populateLibraryGroups() {
       const sel = document.getElementById("lib-group");
-      const all = [{ id: "ALL", name: "All Groups" }, ...WORLDS, ...CUSTOM_GROUPS];
-      sel.innerHTML = all.map(g => `<option value="${g.id}">${g.icon ? g.icon + " " : ""}${g.name}</option>`).join("");
+      const all = [{ id: "ALL", name: "All Worlds" }, ...WORLDS, ...CUSTOM_GROUPS];
+      sel.innerHTML = all.map(g => `<option value="${g.id}">${g.icon ? g.icon + " " : ""}${escapeHtmlAttr(g.name)}</option>`).join("");
     }
 
     function renderLibrary() {
@@ -104,15 +147,31 @@
       libPage = Math.min(Math.max(1, libPage), totalPages);
       const slice = list.slice((libPage - 1) * LIB_PER_PAGE, libPage * LIB_PER_PAGE);
 
-      document.getElementById("lib-tbody").innerHTML = slice.map(w => `
-        <tr class="hover:bg-sky-50">
-          <td class="p-2.5">${w.emoji} <span class="text-slate-900">${w.en}</span></td>
-          <td class="p-2.5 text-slate-700">${w.vi}</td>
-          <td class="p-2.5 text-slate-700">${w.tr}</td>
-          <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-xs border cefr-${w.cefr}">${w.cefr}</span></td>
-          <td class="p-2.5 text-center"><button onclick="Sound.speak('${w.en.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-sky-500 text-white text-xs">🔊</button></td>
-        </tr>
-      `).join("");
+      document.getElementById("lib-tbody").innerHTML = slice.map(w => {
+        const safeEn = escapeHtmlAttr(w.en);
+        return `
+        <tr class="lib-row transition-colors">
+          <td class="p-3">
+            <div class="inline-flex items-center gap-2">
+              <span class="select-none cursor-pointer" data-speak="${safeEn}" title="Tap to pronounce">${w.emoji}</span>
+              ${renderSpeakableWords(w.en, "duo-word-inline font-extrabold")}
+            </div>
+          </td>
+          <td class="p-3 lib-cell-muted">${escapeHtmlAttr(w.vi)}</td>
+          <td class="p-3 lib-cell-muted">${escapeHtmlAttr(w.tr)}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-bold border cefr-${w.cefr}">${w.cefr}</span></td>
+          <td class="p-3 text-center">
+            <div class="inline-flex items-center justify-center gap-1">
+              <button type="button" data-speak="${safeEn}" class="lib-audio-btn" title="Normal speed" aria-label="Pronounce ${safeEn}">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+              </button>
+              <button type="button" data-speak="${safeEn}" data-speak-slow="1" class="lib-audio-btn lib-audio-slow" title="Slow Duolingo turtle speed (0.68x)" aria-label="Pronounce ${safeEn} slowly">
+                🐢
+              </button>
+            </div>
+          </td>
+        </tr>`;
+      }).join("");
       document.getElementById("lib-page-info").textContent = `Page ${libPage} / ${totalPages}`;
     }
 
@@ -154,14 +213,32 @@
     }
 
     function rebuildCustomGroups(rows) {
-      const map = {};
-      rows.forEach(r => {
-        const gName = r.group || "Custom World";
+      const grouped = typeof Object.groupBy === "function"
+        ? Object.groupBy(rows, r => r.group || "Custom World")
+        : rows.reduce((acc, r) => {
+            const k = r.group || "Custom World";
+            (acc[k] ??= []).push(r);
+            return acc;
+          }, Object.create(null));
+
+      CUSTOM_GROUPS = Object.entries(grouped).map(([gName, items]) => {
         const gid = "custom_" + gName.toLowerCase().replace(/[^a-z0-9]+/g, "_");
-        if (!map[gid]) map[gid] = { id: gid, name: gName, icon: "⭐", color: "#f59e0b", items: [] };
-        map[gid].items.push({ en: r.en, vi: r.vi, tr: r.tr, cefr: r.cefr || "A1", emoji: r.emoji || "⭐", groupId: gid, groupName: gName });
+        return {
+          id: gid,
+          name: gName,
+          icon: "⭐",
+          color: "#f59e0b",
+          items: (items ?? []).map(r => ({
+            en: r.en,
+            vi: r.vi,
+            tr: r.tr,
+            cefr: r.cefr || "A1",
+            emoji: r.emoji || "⭐",
+            groupId: gid,
+            groupName: gName
+          }))
+        };
       });
-      CUSTOM_GROUPS = Object.values(map);
       renderStages(); populateFlashcardWorlds(); populateLibraryGroups();
     }
 
@@ -188,7 +265,7 @@
         await saveCustomWordsIDB(rows);
         const all = await loadCustomWordsIDB();
         rebuildCustomGroups(all);
-        document.getElementById("import-status").textContent = `✅ Imported ${rows.length} words! Total custom: ${all.length}.`;
+        document.getElementById("import-status").textContent = `Imported ${rows.length} words (${all.length} total custom entries).`;
         Sound.crate();
       } catch (e) {
         document.getElementById("import-status").textContent = "Parse error: check CSV or JSON format.";
@@ -211,7 +288,3 @@
       a.download = "roblox_67_sample_words.csv";
       a.click();
     }
-
-    /* =========================================================================
-       11. VIEW ROUTING, HUD, KEYBOARD SHORTCUTS, PARTICLES & FOOTER GUARD
-       ========================================================================= */

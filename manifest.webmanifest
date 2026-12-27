@@ -1,0 +1,17 @@
+{
+  "name": "Roblox 6-7 Vocab Obby — Studio Edition",
+  "short_name": "6-7 Vocab Obby",
+  "description": "Duolingo-style tap-to-speak English vocabulary Obby game across 26 A1–B1 worlds (EN / VN / TR).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230b1220'/%3E%3Crect x='28' y='28' width='136' height='136' rx='32' transform='rotate(-10 96 96)' fill='%23facc15' stroke='%23ffffff' stroke-width='10'/%3E%3Ctext x='96' y='120' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='74' fill='%230f172a'%3E67%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
