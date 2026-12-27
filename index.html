@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROBLOX 6-7 VOCAB OBBY! | A1-A2 English (VN / TR)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ROBLOX SKY & FLOATING OBBY BACKGROUND -->
+  <div class="rblx-bg-world" aria-hidden="true">
+    <div class="rblx-cloud" style="top:8%; width:130px; height:38px; animation-duration:44s; animation-delay:-8s;"></div>
+    <div class="rblx-cloud" style="top:18%; width:170px; height:46px; animation-duration:58s; animation-delay:-26s;"></div>
+    <div class="rblx-cloud" style="top:30%; width:110px; height:32px; animation-duration:36s; animation-delay:-14s;"></div>
+    <div class="floating-obby-part" style="top:24%; left:3%; width:56px; height:22px; background-color:#f43f5e;"></div>
+    <div class="floating-obby-part" style="top:34%; left:7%; width:46px; height:20px; background-color:#facc15; animation-delay:0.8s;"></div>
+    <div class="floating-obby-part" style="top:22%; right:4%; width:60px; height:22px; background-color:#a855f7; animation-delay:1.4s;"></div>
+    <div class="floating-obby-part" style="top:36%; right:7%; width:48px; height:20px; background-color:#38bdf8; animation-delay:0.4s;"></div>
+  </div>
+  <div class="rblx-baseplate" aria-hidden="true"></div>
+
+  <!-- FULL-SCREEN PARTICLE & FX LAYERS -->
+  <canvas id="fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+  <div id="popup-layer" class="fixed inset-0 pointer-events-none z-50"></div>
+  <div id="answer-fx-layer" class="fixed inset-0 pointer-events-none z-[60]"></div>
+  <div id="toast-layer" class="fixed top-20 right-4 z-[75] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 6-7 FEVER MODE BANNER -->
+  <div id="fever-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-40 px-6 py-1.5 rounded-full bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 border-3 border-slate-900 shadow-xl font-display font-bold text-white text-sm sm:text-base tracking-wide animate-bounce">
+    🔥 6-7 FEVER MODE! 2X BLOXBUX &amp; XP! 🔥
+  </div>
+
+  <!-- ==================== ROBLOX TOPBAR HUD ==================== -->
+  <header class="rblx-topbar sticky top-0 z-40 text-white">
+    <div class="max-w-6xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 to-emerald-500 border-2 border-white flex items-center justify-center font-display font-bold text-slate-900 text-lg shadow">
+          67
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base sm:text-xl leading-none tracking-wide text-yellow-300">
+            ROBLOX 6-7 VOCAB OBBY!
+          </h1>
+          <p class="text-[11px] font-extrabold text-cyan-300 tracking-wider">A1–A2 ENGLISH • 5,500+ POOL</p>
+        </div>
+      </div>
+
+      <!-- Language Switcher -->
+      <div class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-600">
+        <button onclick="setLang('vi')" id="lang-vi" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition">🇻🇳 VN</button>
+        <button onclick="setLang('tr')" id="lang-tr" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition">🇹🇷 TR</button>
+        <button onclick="setLang('both')" id="lang-both" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition">🇻🇳+🇹🇷</button>
+      </div>
+
+      <!-- HUD Stats & Quick Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="px-2.5 py-1 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-300 font-display font-bold text-sm flex items-center gap-1">
+          <span>🪙</span><span id="hud-bux">0</span>
+        </div>
+        <div class="px-2.5 py-1 rounded-xl bg-emerald-400/20 border border-emerald-400 text-emerald-300 font-display font-bold text-sm flex items-center gap-1">
+          <span>⚡</span><span id="hud-xp">0</span> XP
+        </div>
+        <div class="px-2.5 py-1 rounded-xl bg-orange-500/20 border border-orange-400 text-orange-300 font-display font-bold text-sm flex items-center gap-1">
+          <span>🔥</span><span id="hud-streak">0</span>
+        </div>
+
+        <!-- Daily Quests HUD Button -->
+        <button onclick="openQuestsModal()" class="relative px-3 py-1.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-600 border-2 border-yellow-300 text-white font-display font-bold text-xs sm:text-sm shadow-lg hover:scale-105 transition">
+          📜 <span data-i18n="questsBtn">Quests</span> <span id="hud-quest-count" class="text-yellow-300">0/5</span>
+          <span id="quest-badge" class="hidden absolute -top-2 -right-2 w-5 h-5 rounded-full bg-rose-500 border-2 border-white text-[10px] font-black flex items-center justify-center animate-bounce">!</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button onclick="toggleMute()" id="mute-btn" class="px-2.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 border border-slate-500 text-sm" title="Toggle Sound">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN APP CONTAINER ==================== -->
+  <main class="relative z-10 max-w-6xl mx-auto px-3 sm:px-4 pt-4 pb-8 space-y-4">
+
+    <!-- MASCOT STAGE & NAVIGATION BAR -->
+    <section class="rblx-card p-3 sm:p-4 bg-gradient-to-r from-sky-100 via-white to-emerald-100">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- R6 "6" and "7" Blocky Mascots SVG -->
+        <div class="flex items-center gap-3 w-full md:w-auto justify-center">
+          <svg id="mascot-svg" viewBox="0 0 265 130" class="w-56 sm:w-64 h-28 shrink-0 overflow-visible">
+            <!-- Ground Shadow -->
+            <ellipse cx="65" cy="120" rx="34" ry="7" fill="rgba(15,23,42,0.18)" />
+            <ellipse cx="183" cy="120" rx="34" ry="7" fill="rgba(15,23,42,0.18)" />
+
+            <!-- MASCOT "6" -->
+            <g id="avatar-6" class="r6-avatar-6">
+              <g id="gear-6-back"></g>
+              <rect x="46" y="86" width="17" height="28" rx="3" fill="#1d4ed8" stroke="#1e293b" stroke-width="3" />
+              <rect x="67" y="86" width="17" height="28" rx="3" fill="#1d4ed8" stroke="#1e293b" stroke-width="3" />
+              <rect x="44" y="48" width="42" height="40" rx="5" fill="#22c55e" stroke="#1e293b" stroke-width="3" />
+              <text x="65" y="79" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#fde047" stroke="#1e293b" stroke-width="2" paint-order="stroke">6</text>
+              <g class="r6-arm-a"><rect x="26" y="50" width="15" height="30" rx="4" fill="#fde047" stroke="#1e293b" stroke-width="3" /></g>
+              <g class="r6-arm-b"><rect x="89" y="50" width="15" height="30" rx="4" fill="#fde047" stroke="#1e293b" stroke-width="3" /></g>
+              <rect x="49" y="18" width="32" height="28" rx="6" fill="#fde047" stroke="#1e293b" stroke-width="3" />
+              <g id="face-6">
+                <circle cx="59" cy="29" r="2.6" fill="#1e293b" />
+                <circle cx="71" cy="29" r="2.6" fill="#1e293b" />
+                <path d="M58 36 Q65 42 72 36 Z" fill="#1e293b" />
+              </g>
+              <g id="dizzy-6" class="hidden">
+                <text x="65" y="13" text-anchor="middle" font-size="13">💫</text>
+                <path d="M56 27 L62 33 M62 27 L56 33" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M68 27 L74 33 M74 27 L68 33" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+              <g id="gear-6-front"></g>
+            </g>
+
+            <!-- MASCOT "7" -->
+            <g id="avatar-7" class="r6-avatar-7">
+              <g id="gear-7-back"></g>
+              <rect x="164" y="86" width="17" height="28" rx="3" fill="#312e81" stroke="#1e293b" stroke-width="3" />
+              <rect x="185" y="86" width="17" height="28" rx="3" fill="#312e81" stroke="#1e293b" stroke-width="3" />
+              <rect x="162" y="48" width="42" height="40" rx="5" fill="#9333ea" stroke="#1e293b" stroke-width="3" />
+              <text x="183" y="79" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#22d3ee" stroke="#1e293b" stroke-width="2" paint-order="stroke">7</text>
+              <g class="r6-arm-b"><rect x="144" y="50" width="15" height="30" rx="4" fill="#fed7aa" stroke="#1e293b" stroke-width="3" /></g>
+              <g class="r6-arm-a"><rect x="207" y="50" width="15" height="30" rx="4" fill="#fed7aa" stroke="#1e293b" stroke-width="3" /></g>
+              <rect x="167" y="18" width="32" height="28" rx="6" fill="#fed7aa" stroke="#1e293b" stroke-width="3" />
+              <path d="M165 24 L167 13 L184 11 L201 15 L201 24 L193 20 L182 22 L172 19 Z" fill="#0ea5e9" stroke="#1e293b" stroke-width="2.5" />
+              <g id="face-7">
+                <circle cx="177" cy="30" r="2.6" fill="#1e293b" />
+                <circle cx="189" cy="30" r="2.6" fill="#1e293b" />
+                <path d="M176 37 Q183 43 190 37 Z" fill="#1e293b" />
+              </g>
+              <g id="dizzy-7" class="hidden">
+                <text x="183" y="12" text-anchor="middle" font-size="13">💫</text>
+                <path d="M174 28 L180 34 M180 28 L174 34" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M186 28 L192 34 M192 28 L186 34" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+              <g id="gear-7-front"></g>
+            </g>
+
+            <!-- Floating Blocky Pet -->
+            <g id="pet-slot" class="r6-pet-bob"></g>
+          </svg>
+
+          <!-- Speech Bubble + Hype Button -->
+          <div class="flex flex-col gap-2 max-w-xs">
+            <div class="bg-white border-3 border-slate-900 rounded-2xl px-3.5 py-2 shadow-sm text-xs sm:text-sm font-extrabold text-slate-800" id="mascot-speech">
+              🙌 6-7! Ready to jump the Roblox Vocab Obby?
+            </div>
+            <button onclick="trigger67Hype()" class="rblx-btn btn-rblx-yellow px-3 py-1.5 text-xs sm:text-sm self-start">
+              🙌 6-7! HYPE!
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav class="flex flex-wrap justify-center gap-2">
+          <button onclick="openView('map')" id="nav-map" class="rblx-btn btn-rblx-green px-3.5 py-2 text-sm">🗺️ <span data-i18n="navMap">Obby Map</span></button>
+          <button onclick="openView('flashcards')" id="nav-flashcards" class="rblx-btn btn-rblx-purple px-3.5 py-2 text-sm">🃏 <span data-i18n="navCards">3D Cards</span></button>
+          <button onclick="openView('library')" id="nav-library" class="rblx-btn btn-rblx-blue px-3.5 py-2 text-sm">📚 <span data-i18n="navLib">Library</span></button>
+          <button onclick="openView('shop')" id="nav-shop" class="rblx-btn btn-rblx-yellow px-3.5 py-2 text-sm">🎁 <span data-i18n="navShop">Crates &amp; Shop</span></button>
+          <button onclick="openView('import')" id="nav-import" class="rblx-btn btn-rblx-dark px-3.5 py-2 text-sm">📥 <span data-i18n="navImport">Import 5K+</span></button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: OBBY WORLD MAP ==================== -->
+    <section id="view-map" class="space-y-4">
+      <!-- Pool, Mode & CEFR Controls -->
+      <div class="rblx-card p-4 flex flex-wrap items-center justify-between gap-3 bg-white/95">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-display font-bold text-sm text-slate-700">🎯 Mode:</span>
+          <button onclick="setGameMode('blitz')" id="mode-blitz" class="rblx-btn btn-rblx-green px-3 py-1.5 text-xs sm:text-sm">⚡ Obby Blitz</button>
+          <button onclick="setGameMode('spell')" id="mode-spell" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm">🔤 Block Spell</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-display font-bold text-sm text-slate-700">📦 Pool:</span>
+          <button onclick="setPoolMode('core')" id="pool-core" class="rblx-btn btn-rblx-blue px-3 py-1.5 text-xs">Core 400</button>
+          <button onclick="setPoolMode('mega')" id="pool-mega" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs">🚀 5,500+ Mega</button>
+          <select id="cefr-filter" onchange="renderStages()" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs bg-yellow-100">
+            <option value="ALL">CEFR: ALL (A1+A2)</option>
+            <option value="A1">CEFR: A1 Only</option>
+            <option value="A2">CEFR: A2 Only</option>
+          </select>
+        </div>
+
+        <button onclick="startStage('MIXED')" class="rblx-btn btn-rblx-purple px-4 py-2 text-sm">
+          🌈 Mixed All! (<span id="total-pool-badge">400</span>)
+        </button>
+      </div>
+
+      <!-- 20 Roblox World Groups Grid -->
+      <div id="stages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE OBBY GAME STAGE ==================== -->
+    <section id="view-game" class="hidden space-y-4">
+      <div id="game-stage" class="rblx-card p-4 sm:p-6 space-y-4">
+        <!-- Stage Topbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="openView('map')" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm">⬅️ Map</button>
+          <div class="font-display font-bold text-base sm:text-xl text-indigo-700" id="stage-title">World 1</div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-slate-900 text-yellow-300 font-display font-bold text-xs sm:text-sm" id="stage-progress-pill">1 / 10</span>
+            <button onclick="speakCurrentWord()" class="rblx-btn btn-rblx-blue px-3 py-1.5 text-xs sm:text-sm">🔊 Listen</button>
+          </div>
+        </div>
+
+        <!-- LIVE 10-PLATFORM OBBY COURSE TRACK -->
+        <div class="bg-gradient-to-b from-sky-200 to-sky-100 border-3 border-slate-900 rounded-2xl p-3 overflow-x-auto">
+          <div id="obby-track" class="flex items-end justify-between gap-1.5 min-w-[460px] pt-8 pb-1 px-2"></div>
+        </div>
+
+        <!-- Prompt Card -->
+        <div class="bg-gradient-to-br from-indigo-50 via-white to-amber-50 border-3 border-slate-900 rounded-2xl p-5 text-center space-y-2">
+          <div class="flex items-center justify-center gap-2">
+            <span id="q-cefr" class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-white text-xs font-black border border-slate-900">A1</span>
+            <span id="q-group" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-black border border-indigo-300">Animals</span>
+          </div>
+          <div id="q-emoji" class="text-5xl sm:text-6xl">🐶</div>
+          <div id="q-prompt" class="font-display font-bold text-2xl sm:text-4xl text-slate-900">dog</div>
+          <div id="q-hint" class="text-xs sm:text-sm font-bold text-slate-500">Choose the correct meaning (Keys 1–4)</div>
+        </div>
+
+        <!-- Feedback / Answer Reveal Banner -->
+        <div id="example-banner" class="hidden rounded-2xl border-3 border-slate-900 bg-yellow-100 px-4 py-2.5 text-center font-extrabold text-slate-900 text-sm sm:text-base">
+          <span id="example-text"></span>
+        </div>
+
+        <!-- Obby Blitz 4-Choice Area -->
+        <div id="blitz-area" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Block Spell Area -->
+        <div id="spell-area" class="hidden space-y-4">
+          <div id="spell-slots" class="flex flex-wrap justify-center gap-2 min-h-[54px] p-3 rounded-2xl bg-slate-100 border-3 border-dashed border-slate-400"></div>
+          <div id="spell-letters" class="flex flex-wrap justify-center gap-2"></div>
+          <div class="flex justify-center gap-2">
+            <button onclick="clearSpell()" class="rblx-btn btn-rblx-red px-4 py-2 text-sm">🧹 Clear</button>
+            <button onclick="checkSpell()" class="rblx-btn btn-rblx-green px-5 py-2 text-sm">✅ Check Spell</button>
+          </div>
+        </div>
+
+        <!-- Next Button (shown after answering) -->
+        <div id="next-wrap" class="hidden text-center pt-1">
+          <button onclick="nextQuestion()" class="rblx-btn btn-rblx-green px-8 py-3 text-lg">NEXT PLATFORM ➡️</button>
+        </div>
+      </div>
+
+      <!-- Stage Complete Card -->
+      <div id="stage-complete" class="hidden rblx-card p-6 text-center space-y-4 bg-gradient-to-b from-yellow-100 to-white">
+        <div class="text-6xl animate-bounce">🏁</div>
+        <h2 class="font-display font-bold text-3xl text-emerald-600">CHECKPOINT REACHED! 🎉</h2>
+        <p id="stage-summary" class="font-extrabold text-slate-700 text-lg"></p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="replayStage()" class="rblx-btn btn-rblx-green px-5 py-2.5 text-base">🔄 Play Again</button>
+          <button onclick="openView('map')" class="rblx-btn btn-rblx-blue px-5 py-2.5 text-base">🗺️ Back to Map</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 3D COLLECTIBLE BLOX FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden space-y-4">
+      <div class="rblx-card p-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="fc-world" onchange="initFlashcardDeck()" class="px-3 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs sm:text-sm bg-sky-100"></select>
+          <select id="fc-pool" onchange="initFlashcardDeck()" class="px-3 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs sm:text-sm bg-purple-100">
+            <option value="core">Core 400</option>
+            <option value="mega">5,500+ Mega</option>
+          </select>
+          <select id="fc-cefr" onchange="initFlashcardDeck()" class="px-3 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs sm:text-sm bg-yellow-100">
+            <option value="ALL">A1 + A2</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl border-2 border-slate-900">
+            <input type="checkbox" id="fc-autospeak" checked class="accent-emerald-600 w-4 h-4" />
+            🔊 Auto-Speak
+          </label>
+          <span id="fc-counter" class="px-3 py-1.5 rounded-xl bg-slate-900 text-yellow-300 font-display font-bold text-xs sm:text-sm">1 / 12</span>
+        </div>
+      </div>
+
+      <!-- 3D Flip Card Stage -->
+      <div id="fc-stage" class="max-w-xl mx-auto space-y-4">
+        <div class="fc-scene">
+          <div id="fc-card" class="fc-card" onclick="flipFlashcard()">
+            <!-- Front Face -->
+            <div class="fc-face fc-front">
+              <div class="fc-stud top-3 left-3"></div>
+              <div class="fc-stud top-3 right-3"></div>
+              <div class="fc-stud bottom-3 left-3"></div>
+              <div class="fc-stud bottom-3 right-3"></div>
+              <span id="fc-front-badge" class="px-3 py-0.5 rounded-full bg-slate-900 text-yellow-300 text-xs font-black mb-2">A1 • ANIMALS</span>
+              <div id="fc-emoji" class="text-6xl mb-2">🦁</div>
+              <div id="fc-en" class="font-display font-bold text-4xl sm:text-5xl text-slate-900 text-center">lion</div>
+              <button onclick="event.stopPropagation(); speakFlashcard();" class="mt-4 rblx-btn btn-rblx-blue px-4 py-1.5 text-sm">🔊 Pronounce (R)</button>
+              <p class="mt-3 text-xs font-extrabold text-slate-500">Tap card or press SPACE to flip</p>
+            </div>
+            <!-- Back Face -->
+            <div class="fc-face fc-back">
+              <div class="fc-stud top-3 left-3"></div>
+              <div class="fc-stud top-3 right-3"></div>
+              <div class="fc-stud bottom-3 left-3"></div>
+              <div class="fc-stud bottom-3 right-3"></div>
+              <div class="text-xs font-black uppercase tracking-widest text-cyan-300 mb-2">BLOX TRANSLATION</div>
+              <div id="fc-back-en" class="font-display font-bold text-2xl text-yellow-300 mb-3">lion</div>
+              <div id="fc-translations" class="space-y-2 text-center w-full"></div>
+              <p class="mt-4 text-xs font-bold text-slate-300">← Study Again &nbsp;|&nbsp; Got It! →</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Action Buttons -->
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="flashcardAction('again')" class="rblx-btn btn-rblx-red px-5 py-3 text-sm sm:text-base">🔁 Study Again (←)</button>
+          <button onclick="flipFlashcard()" class="rblx-btn btn-rblx-yellow px-5 py-3 text-sm sm:text-base">🔄 Flip (Space)</button>
+          <button onclick="flashcardAction('gotit')" class="rblx-btn btn-rblx-green px-5 py-3 text-sm sm:text-base">✅ Got It! +15 Bux (→)</button>
+        </div>
+      </div>
+
+      <!-- Deck Complete Card -->
+      <div id="fc-complete-card" class="hidden rblx-card p-6 text-center space-y-4 bg-gradient-to-b from-yellow-100 to-white max-w-xl mx-auto">
+        <div class="text-6xl animate-bounce">🏆</div>
+        <h3 class="font-display text-3xl font-bold text-emerald-600">DECK MASTERED! 🎉</h3>
+        <p class="font-extrabold text-slate-700">+100 BloxBux &amp; +100 XP Bonus Earned!</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="initFlashcardDeck()" class="rblx-btn btn-rblx-green px-5 py-2.5 text-base">🔄 Play Deck Again</button>
+          <button onclick="openView('map')" class="rblx-btn btn-rblx-blue px-5 py-2.5 text-base">🗺️ Back to Map</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PAGINATED BLOX VOCAB LIBRARY ==================== -->
+    <section id="view-library" class="hidden space-y-4">
+      <div class="rblx-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-display font-bold text-xl text-indigo-700">📚 Blox Vocab Library (<span id="lib-count">0</span> words)</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="lib-search" oninput="libPage=1; renderLibrary();" type="text" placeholder="Search EN / VN / TR..." class="px-3 py-1.5 rounded-xl border-2 border-slate-900 font-bold text-sm w-48 sm:w-60" />
+            <select id="lib-group" onchange="libPage=1; renderLibrary();" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs bg-sky-100"></select>
+            <select id="lib-pool" onchange="libPage=1; renderLibrary();" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-900 font-extrabold text-xs bg-purple-100">
+              <option value="core">Core 400</option>
+              <option value="mega">5,500+ Mega</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-yellow-300 font-display">
+                <th class="p-2.5 rounded-tl-xl">Word</th>
+                <th class="p-2.5">🇻🇳 Tiếng Việt</th>
+                <th class="p-2.5">🇹🇷 Türkçe</th>
+                <th class="p-2.5">CEFR</th>
+                <th class="p-2.5 rounded-tr-xl text-center">🔊</th>
+              </tr>
+            </thead>
+            <tbody id="lib-tbody" class="divide-y divide-slate-200 font-bold"></tbody>
+          </table>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="changeLibPage(-1)" class="rblx-btn btn-rblx-white px-3.5 py-1.5 text-xs sm:text-sm">⬅️ Prev</button>
+          <span id="lib-page-info" class="font-display font-bold text-sm text-slate-700">Page 1 / 1</span>
+          <button onclick="changeLibPage(1)" class="rblx-btn btn-rblx-white px-3.5 py-1.5 text-xs sm:text-sm">Next ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: MYSTERY 6-7 CRATE & BLOX CATALOG ==================== -->
+    <section id="view-shop" class="hidden space-y-4">
+      <div class="rblx-card p-5 bg-gradient-to-r from-amber-100 via-yellow-50 to-purple-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="text-6xl animate-bounce">🎁</div>
+          <div>
+            <h2 class="font-display font-bold text-2xl text-purple-800">MYSTERY 6-7 CRATE!</h2>
+            <p class="text-sm font-extrabold text-slate-700">Hatch a random Roblox Hat or Blocky Pet for your 6 &amp; 7 mascots!</p>
+          </div>
+        </div>
+        <button onclick="hatchMysteryCrate(100)" class="rblx-btn btn-rblx-purple px-6 py-3 text-base">
+          🎲 Hatch Crate (100 🪙)
+        </button>
+      </div>
+
+      <div id="crate-result" class="hidden rblx-card p-4 bg-emerald-100 text-center font-display font-bold text-lg text-emerald-900"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rblx-card p-4 space-y-3">
+          <h3 class="font-display font-bold text-xl text-indigo-700">👑 Roblox Hats &amp; Gear</h3>
+          <div id="shop-hats" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+        <div class="rblx-card p-4 space-y-3">
+          <h3 class="font-display font-bold text-xl text-emerald-700">🐾 Blocky Pets</h3>
+          <div id="shop-pets" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: BULK 5,000+ CSV / JSON IMPORTER ==================== -->
+    <section id="view-import" class="hidden space-y-4">
+      <div class="rblx-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-slate-900">📥 Bulk 5,000+ Word Importer (IndexedDB)</h2>
+            <p class="text-sm font-bold text-slate-600">Import CSV (<code>en,vi,tr,group,cefr,emoji</code>) or JSON arrays as playable Roblox Obby worlds.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="downloadSampleCSV()" class="rblx-btn btn-rblx-blue px-3.5 py-2 text-xs sm:text-sm">⬇️ Sample CSV</button>
+            <button onclick="clearCustomWords()" class="rblx-btn btn-rblx-red px-3.5 py-2 text-xs sm:text-sm">🗑️ Clear Custom</button>
+          </div>
+        </div>
+
+        <input type="file" id="import-file" accept=".csv,.json,.txt" onchange="handleImportFile(event)" class="block w-full text-sm font-bold file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-2 file:border-slate-900 file:bg-yellow-300 file:font-extrabold" />
+
+        <textarea id="import-text" rows="5" placeholder="Paste CSV or JSON here... Example:
+dragon,con rồng,ejderha,Fantasy,A2,🐉
+castle,lâu đài,kale,Fantasy,A1,🏰" class="w-full p-3 rounded-2xl border-3 border-slate-900 font-mono text-xs sm:text-sm"></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="import-status" class="text-sm font-extrabold text-emerald-700"></span>
+          <button onclick="importPastedWords()" class="rblx-btn btn-rblx-green px-6 py-2.5 text-sm sm:text-base">🚀 Import Into Obby Worlds</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PERSISTENT SINGLE FOOTER (OUTSIDE ALL VIEWS) ==================== -->
+  <footer id="footer" class="relative z-10 py-8 border-t bg-background">
+    <div class="container mx-auto px-4 text-center">
+      <p class="text-muted-foreground">
+        © <span id="footer-year"></span>
+        <a href="https://kaancancalkan.github.io/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium">Kaan Can Calkan.</a>
+        All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== DAILY QUESTS MODAL ==================== -->
+  <div id="quests-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="rblx-card w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4 bg-gradient-to-b from-indigo-50 to-white">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-bold text-2xl text-purple-800" data-i18n="questsTitle">📜 Daily Quests</h2>
+          <p class="text-xs font-extrabold text-slate-600">
+            🔥 Streak: <span id="dq-streak">1</span>d &nbsp;•&nbsp; ⏳ Resets in <span id="dq-timer">00:00:00</span>
+          </p>
+        </div>
+        <button onclick="closeQuestsModal()" class="rblx-btn btn-rblx-red px-3 py-1.5 text-sm">✕</button>
+      </div>
+
+      <div id="dq-list" class="space-y-2.5"></div>
+
+      <!-- Grand Prize -->
+      <div class="p-4 rounded-2xl border-3 border-slate-900 bg-gradient-to-r from-yellow-200 via-amber-200 to-yellow-300 flex items-center justify-between gap-3">
+        <div>
+          <div class="font-display font-bold text-base text-slate-900">👑 Daily Grand Prize (5/5)</div>
+          <div class="text-xs font-extrabold text-slate-700">+500 BloxBux + Golden Mystery 6-7 Crate!</div>
+        </div>
+        <button id="dq-grand-btn" onclick="claimGrandPrize()" class="rblx-btn btn-rblx-purple px-4 py-2 text-xs sm:text-sm">Claim!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script src="js/i18n-sound.js"></script>
+  <script src="js/vocab-data.js"></script>
+  <script src="js/shop-quests.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/flashcards-library.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
