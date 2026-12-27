@@ -39,12 +39,15 @@
       const badgeEl = document.getElementById("xp-rank-badge");
       const fillEl = document.getElementById("xp-progress-fill");
       const textEl = document.getElementById("xp-progress-text");
+      const textDesktopEl = document.getElementById("xp-progress-text-desktop");
 
       if (lvEl) lvEl.textContent = info.level;
       if (iconEl) iconEl.textContent = info.rank.icon;
       if (badgeEl) badgeEl.textContent = `${info.rank.icon} Lv.${info.level} • ${info.rank.title}`;
       if (fillEl) fillEl.style.width = `${info.progressPct}%`;
-      if (textEl) textEl.textContent = `${info.xpInLevel.toLocaleString()} / ${info.xpNeeded.toLocaleString()} XP (${info.progressPct}%)`;
+      const xpLabel = `${info.xpInLevel.toLocaleString()} / ${info.xpNeeded.toLocaleString()} XP (${info.progressPct}%)`;
+      if (textEl) textEl.textContent = xpLabel;
+      if (textDesktopEl) textDesktopEl.textContent = xpLabel;
     }
 
     function setSpeech(msg) { document.getElementById("mascot-speech").textContent = msg; }

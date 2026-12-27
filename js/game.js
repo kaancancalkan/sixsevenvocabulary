@@ -83,7 +83,7 @@
     function replayStage() { if (session) startStage(session.groupId); }
 
     function getMiniR6SVG(animClass = "") {
-      return `<svg viewBox="0 0 36 44" class="w-8 h-10 mb-0.5 overflow-visible ${animClass}">
+      return `<svg viewBox="0 0 36 44" class="w-6 h-8 sm:w-8 sm:h-10 mb-0.5 overflow-visible ${animClass}">
         <rect x="11" y="30" width="6" height="11" rx="1.5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>
         <rect x="19" y="30" width="6" height="11" rx="1.5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>
         <rect x="10" y="16" width="16" height="15" rx="2" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
@@ -104,10 +104,10 @@
         const passed = i < session.index;
         const isLast = i === 9;
         const lavaCls = (isHere && mode === "oof") ? "obby-lava-flash" : "";
-        return `<div class="flex flex-col items-center flex-1 relative">
+        return `<div class="flex flex-col items-center flex-1 min-w-0 relative">
           ${isLast ? `<div class="checkpoint-beam"></div>` : ""}
-          ${isHere ? getMiniR6SVG(animCls) : isLast ? `<div class="text-2xl mb-1 relative z-10">🏁</div>` : `<div class="h-10"></div>`}
-          <div class="w-full h-5 rounded-lg border-2 border-slate-900 rblx-stud-bar shadow-sm ${passed ? 'opacity-55' : ''} ${lavaCls}" style="background-color:${colors[i]}"></div>
+          ${isHere ? getMiniR6SVG(animCls) : isLast ? `<div class="text-lg sm:text-2xl mb-1 relative z-10">🏁</div>` : `<div class="h-8 sm:h-10"></div>`}
+          <div class="w-full h-4 sm:h-5 rounded-md sm:rounded-lg border-2 border-slate-900 rblx-stud-bar shadow-sm ${passed ? 'opacity-55' : ''} ${lavaCls}" style="background-color:${colors[i]}"></div>
         </div>`;
       }).join("");
     }

@@ -9,14 +9,45 @@
 
     * { box-sizing: border-box; }
 
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       font-family: 'Nunito', sans-serif;
       margin: 0;
       min-height: 100vh;
-      overflow-x: hidden;
       background: linear-gradient(180deg, var(--rblx-sky-top) 0%, var(--rblx-sky-bot) 68%, #86efac 100%);
       color: #0f172a;
       user-select: none;
+    }
+
+    .rblx-hero-banner {
+      position: relative;
+      border: 4px solid #0f172a;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 0 #0f172a, 0 16px 32px rgba(15, 23, 42, 0.22);
+    }
+    .rblx-hero-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .crate-art-frame {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      border: 4px solid #0f172a;
+      box-shadow: 0 6px 0 #0f172a, 0 0 24px rgba(168, 85, 247, 0.55);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .crate-art-frame { width: 104px; height: 104px; }
     }
 
     .font-display { font-family: 'Fredoka', sans-serif; }
@@ -130,7 +161,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
+      touch-action: manipulation;
     }
     .rblx-btn:hover { filter: brightness(1.06); }
     .rblx-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #0f172a; }
@@ -494,10 +526,13 @@
     .fc-card {
       position: relative;
       width: 100%;
-      min-height: 310px;
+      min-height: 280px;
       transform-style: preserve-3d;
       transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
+    }
+    @media (min-width: 640px) {
+      .fc-card { min-height: 320px; }
     }
     .fc-card.is-flipped { transform: rotateY(180deg); }
     .fc-face {
