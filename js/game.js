@@ -3,6 +3,40 @@
     let isFever = false;
     let session = null;
     let spellInput = [];
+    let heroResetTimer = null;
+
+    const ROBLOX_CHAT_LINES = [];
+
+    function addRobloxChat(sender, msg, colorClass = "text-yellow-300") {
+      const logEl = document.getElementById("rblx-chat-log");
+      if (!logEl) return;
+      ROBLOX_CHAT_LINES.push({ sender, msg, colorClass });
+      if (ROBLOX_CHAT_LINES.length > 4) ROBLOX_CHAT_LINES.shift();
+      logEl.innerHTML = ROBLOX_CHAT_LINES.map(line =>
+        `<div class="truncate"><span class="${line.colorClass} font-black">[${line.sender}]:</span> <span class="text-slate-100">${line.msg}</span></div>`
+      ).join("");
+    }
+
+    function setHeroFace(face = "idle") {
+      ["idle", "happy", "fail", "hype"].forEach(f => {
+        const el = document.getElementById(`r6-face-${f}`);
+        if (el) el.classList.toggle("hidden", f !== face);
+      });
+    }
+
+    function setHeroHP(pct = 100) {
+      const fill = document.getElementById("r6-hp-fill");
+      const txt = document.getElementById("r6-hp-text");
+      const clamped = Math.max(0, Math.min(100, pct));
+      if (fill) {
+        fill.style.width = `${clamped}%`;
+        fill.className = `h-full transition-all duration-300 ${clamped <= 25 ? "bg-rose-500" : clamped <= 60 ? "bg-amber-400" : "bg-emerald-400"}`;
+      }
+      if (txt) {
+        txt.textContent = `${clamped} HP`;
+        txt.className = `text-[10px] font-black ${clamped <= 25 ? "text-rose-400" : "text-emerald-300"}`;
+      }
+    }
 
     function setGameMode(m) {
       gameMode = m;
@@ -73,9 +107,11 @@
         answered: false
       };
       setFever(false);
+      setHeroHP(100);
       document.getElementById("stage-title").textContent = session.title;
       document.getElementById("game-stage").classList.remove("hidden");
       document.getElementById("stage-complete").classList.add("hidden");
+      addRobloxChat("Server", `Joined ${session.title}!`, "text-cyan-300");
       openView("game");
       renderQuestion();
     }
@@ -142,7 +178,7 @@
         `).join("");
       } else {
         document.getElementById("q-prompt").textContent = formatMeaning(w);
-        document.getElementById("q-hint").textContent = "Tap the Roblox letter blocks to spell the English word!";
+        document.getElementById("q-hint").textContent = "Tap the Luau letter blocks to spell the English word!";
         document.getElementById("blitz-area").classList.add("hidden");
         document.getElementById("spell-area").classList.remove("hidden");
         initSpell(w.en);
@@ -209,7 +245,11 @@
           Sound.hype();
           Sound.speak("Six! Seven! Fever!");
           setSpeech(t("feverMsg"));
+          addRobloxChat("System", "🔥 6-7 FEVER MODE ACTIVATED! 2x XP & BUX!", "text-fuchsia-300");
         }
+      } else {
+        const list = I18N[state.lang === "tr" ? "tr" : "vi"].happy67 || ["🙌 6-7! GG!"];
+        setSpeech(list[Math.floor(Math.random() * list.length)]);
       }
 
       const mult = isFever ? 2 : 1;
@@ -220,15 +260,16 @@
       session.xpEarned += xpGain;
       state.bux += buxGain;
 
-      Sound.jump();
+      Sound.sixSeven();
       Sound.combo(session.streak);
-      animateMascots(session.streak >= 3 ? "flip" : "dance67");
+      animateMascots("67-happy");
       triggerCorrect67Burst(session.streak);
       renderObbyTrack("hop");
+      addRobloxChat("You", `/e 67 — "${w.en}" +${xpGain} XP! 🙌`, "text-emerald-300");
 
       const rect = el ? el.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight * 0.45, width: 0 };
       const px = rect.left + rect.width / 2, py = rect.top;
-      spawnCubes(px, py, isFever ? 36 : 22, isFever ? ["6", "7"] : null);
+      spawnCubes(px, py, isFever ? 36 : 22, ["6", "7", "★"]);
       floatPopup(`+${buxGain} BUX!`, "#fde047", px, py);
       floatPopup(`+${xpGain} XP!`, "#4ade80", px + 50, py - 24);
 
@@ -247,13 +288,10 @@
       session.streak = 0;
       setFever(false);
       Sound.oof();
-      animateMascots("dizzy");
+      animateMascots("67-fail");
       renderObbyTrack("oof");
       triggerWrongOofBurst(wrongWord);
-      setTimeout(() => {
-        showForcefield(1100);
-        Sound.respawn();
-      }, 420);
+      addRobloxChat("You", "OOF! 💀 6-7 düştü... Respawn!", "text-rose-400");
       updateHUD();
       const list = I18N[state.lang === "tr" ? "tr" : "vi"].oofMsg;
       setSpeech(list[Math.floor(Math.random() * list.length)]);
@@ -275,7 +313,8 @@
         document.getElementById("stage-stars-display").textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
         document.getElementById("stage-summary").textContent = `Score: ${session.correct}/${session.words.length} • Earned +${session.buxEarned} 🪙 & +${session.xpEarned} XP!`;
         Sound.crate();
-        animateMascots("cheer");
+        animateMascots("67-happy");
+        addRobloxChat("Server", `🏁 Checkpoint cleared (${"⭐".repeat(stars)})! +${clearBonusXP} XP`, "text-yellow-300");
         spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 55, ["6", "7", "🏁", "★"]);
         addXP(clearBonusXP);
         renderStages();
@@ -293,71 +332,127 @@
     }
 
     /* =========================================================================
-       7. ROBLOX R6 EMOTES, FORCEFIELD, LEVEL-UP & 6-7 / OOF! ANIMATIONS
+       7. ARTICULATED ROBLOX R6 "6-7" GESTURE, OOF! RAGDOLL & EMOTES
        ========================================================================= */
     function showForcefield(durationMs = 1200) {
-      const ff6 = document.getElementById("ff-6");
-      const ff7 = document.getElementById("ff-7");
-      if (!ff6 || !ff7) return;
-      ff6.classList.remove("hidden");
-      ff7.classList.remove("hidden");
-      setTimeout(() => {
-        ff6.classList.add("hidden");
-        ff7.classList.add("hidden");
-      }, durationMs);
+      const ff = document.getElementById("r6-forcefield");
+      if (!ff) return;
+      ff.classList.remove("hidden");
+      setTimeout(() => ff.classList.add("hidden"), durationMs);
     }
 
     function animateMascots(type) {
-      const a6 = document.getElementById("avatar-6"), a7 = document.getElementById("avatar-7");
-      const d6 = document.getElementById("dizzy-6"), d7 = document.getElementById("dizzy-7");
-      const f6 = document.getElementById("face-6"), f7 = document.getElementById("face-7");
-      const allAnimClasses = [
-        "r6-joy", "r6-oof", "r6-dance-67", "r6-dizzy-bonk",
-        "r6-emote-dance", "r6-emote-cheer", "r6-emote-wave", "r6-emote-flip", "r6-levelup"
-      ];
-      a6.classList.remove(...allAnimClasses);
-      a7.classList.remove(...allAnimClasses);
-      d6.classList.add("hidden"); d7.classList.add("hidden");
-      f6.classList.remove("hidden"); f7.classList.remove("hidden");
-      void a6.offsetWidth;
+      const rig = document.getElementById("r6-hero-rig");
+      if (!rig) return;
 
-      if (type === "dance67") { a6.classList.add("r6-dance-67"); a7.classList.add("r6-dance-67"); }
-      else if (type === "joy") { a6.classList.add("r6-joy"); a7.classList.add("r6-joy"); }
-      else if (type === "dance") { a6.classList.add("r6-emote-dance"); a7.classList.add("r6-emote-dance"); }
-      else if (type === "cheer") { a6.classList.add("r6-emote-cheer"); a7.classList.add("r6-emote-cheer"); }
-      else if (type === "wave") { a6.classList.add("r6-emote-wave"); a7.classList.add("r6-emote-wave"); }
-      else if (type === "flip") { a6.classList.add("r6-emote-flip"); a7.classList.add("r6-emote-flip"); }
-      else if (type === "levelup") {
-        a6.classList.add("r6-levelup"); a7.classList.add("r6-levelup");
-        showForcefield(1800);
+      if (heroResetTimer) {
+        clearTimeout(heroResetTimer);
+        heroResetTimer = null;
       }
-      else if (type === "dizzy") {
-        a6.classList.add("r6-dizzy-bonk"); a7.classList.add("r6-dizzy-bonk");
-        f6.classList.add("hidden"); f7.classList.add("hidden");
-        d6.classList.remove("hidden"); d7.classList.remove("hidden");
+
+      const allStates = [
+        "state-idle", "state-67-happy", "state-67-fail",
+        "state-dance", "state-cheer", "state-wave", "state-flip", "state-levelup"
+      ];
+      rig.classList.remove(...allStates);
+      void rig.offsetWidth;
+
+      let duration = 1450;
+
+      if (type === "67-happy" || type === "dance67" || type === "joy") {
+        rig.classList.add("state-67-happy");
+        setHeroFace("happy");
+        setHeroHP(100);
+        duration = 1500;
+      } else if (type === "67-fail" || type === "dizzy" || type === "oof") {
+        rig.classList.add("state-67-fail");
+        setHeroFace("fail");
+        setHeroHP(0);
+        duration = 1400;
+        // Respawn on SpawnLocation pad with Roblox ForceField dome & 100 HP!
         setTimeout(() => {
-          d6.classList.add("hidden"); d7.classList.add("hidden");
-          f6.classList.remove("hidden"); f7.classList.remove("hidden");
-        }, 950);
+          setHeroHP(100);
+          showForcefield(1250);
+          Sound.respawn();
+        }, 1050);
+      } else if (type === "dance") {
+        rig.classList.add("state-dance");
+        setHeroFace("hype");
+        duration = 1900;
+      } else if (type === "cheer") {
+        rig.classList.add("state-cheer");
+        setHeroFace("happy");
+        duration = 1800;
+      } else if (type === "wave") {
+        rig.classList.add("state-wave");
+        setHeroFace("happy");
+        duration = 1150;
+      } else if (type === "flip") {
+        rig.classList.add("state-flip");
+        setHeroFace("hype");
+        duration = 920;
+      } else if (type === "levelup") {
+        rig.classList.add("state-levelup");
+        setHeroFace("happy");
+        showForcefield(1800);
+        duration = 1550;
+      } else {
+        rig.classList.add("state-idle");
+        setHeroFace("idle");
+        return;
       }
+
+      heroResetTimer = setTimeout(() => {
+        rig.classList.remove(...allStates);
+        rig.classList.add("state-idle");
+        setHeroFace("idle");
+      }, duration);
     }
 
     function playEmote(emoteName) {
+      if (emoteName === "67") {
+        Sound.sixSeven();
+        Sound.speak("Six! Seven!");
+        animateMascots("67-happy");
+        triggerCorrect67Burst(0);
+        trackQuestProgress("fever_hype", 1);
+        const list = I18N[state.lang === "tr" ? "tr" : "vi"].happy67 || ["🙌 SIX! SEVEN!"];
+        setSpeech(list[Math.floor(Math.random() * list.length)]);
+        addRobloxChat("You", "/e 67 🙌 SIX-SEVEN!", "text-yellow-300");
+        return;
+      }
+
+      if (emoteName === "oof") {
+        Sound.oof();
+        animateMascots("67-fail");
+        triggerWrongOofBurst(null);
+        const list = I18N[state.lang === "tr" ? "tr" : "vi"].oofMsg || ["💀 OOF! Respawning..."];
+        setSpeech(list[Math.floor(Math.random() * list.length)]);
+        addRobloxChat("You", "/e oof 💀 R6 Ragdoll Reset!", "text-rose-400");
+        return;
+      }
+
       Sound.emote();
       animateMascots(emoteName);
       const labels = {
         dance: "🕺 /e dance — Classic Roblox Groove!",
         cheer: "🎉 /e cheer — Let's gooo Obby squad!",
         wave:  "👋 /e wave — Hello Blox friends!",
-        flip:  "🤸 /e flip — Pro Obby Backflip!"
+        flip:  "🤸 /e flip — Pro Tower of Hell Backflip!"
       };
       setSpeech(labels[emoteName] || "🙌 Roblox Emote!");
+      addRobloxChat("You", `/e ${emoteName}`, "text-sky-300");
       spawnCubes(window.innerWidth * 0.35, 160, 18, ["★", "6", "7"]);
+    }
+
+    function trigger67Hype() {
+      playEmote("67");
     }
 
     function triggerLevelUpCelebration(newLevel, bonusBux, rank) {
       Sound.levelUp();
       animateMascots("levelup");
+      addRobloxChat("Server", `⭐ LEVEL UP! You are now Lv.${newLevel} ${rank.title}!`, "text-yellow-300");
       const layer = document.getElementById("answer-fx-layer");
       const overlay = document.createElement("div");
       overlay.className = "fx-levelup-overlay";
@@ -390,7 +485,7 @@
     function triggerWrongOofBurst(correctWord = null) {
       const layer = document.getElementById("answer-fx-layer");
       const stageEl = document.getElementById("game-stage");
-      if (stageEl) {
+      if (stageEl && !stageEl.classList.contains("hidden")) {
         stageEl.classList.remove("stage-cam-shake");
         void stageEl.offsetWidth;
         stageEl.classList.add("stage-cam-shake");
@@ -402,7 +497,6 @@
       banner.textContent = "OOF!";
       layer.appendChild(vig);
       layer.appendChild(banner);
-      // Roblox R6 Brick Shatter particles
       spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.45, 28, null);
       setTimeout(() => { vig.remove(); banner.remove(); }, 1000);
 
@@ -411,15 +505,6 @@
         document.getElementById("example-text").innerHTML = `❌ <strong>${correctWord.en}</strong> — 🇻🇳 ${correctWord.vi} &nbsp;|&nbsp; 🇹🇷 ${correctWord.tr}`;
         b.classList.remove("hidden");
       }
-    }
-
-    function trigger67Hype() {
-      Sound.hype();
-      Sound.speak("Six! Seven!");
-      animateMascots("dance67");
-      triggerCorrect67Burst(0);
-      trackQuestProgress("fever_hype", 1);
-      setSpeech("🙌 SIX! SEVEN! Let's crush this Obby!");
     }
 
     function setFever(on) {

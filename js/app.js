@@ -14,7 +14,7 @@
       state.lang = l;
       ["vi", "tr", "both"].forEach(k => {
         const b = document.getElementById(`lang-${k}`);
-        b.className = `px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${k === l ? 'bg-yellow-400 text-slate-900' : 'text-slate-300 hover:text-white'}`;
+        b.className = `px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-extrabold transition ${k === l ? 'bg-yellow-400 text-slate-900' : 'text-slate-300 hover:text-white'}`;
       });
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
       setSpeech(t("welcome"));
@@ -28,6 +28,25 @@
       saveState();
     }
 
+    function renderRobloxLeaderboard() {
+      const lbEl = document.getElementById("rblx-leaderboard-list");
+      if (!lbEl) return;
+      const bots = [
+        { name: "BaconHair99", xp: 180, isMe: false },
+        { name: "NoobMaster67", xp: 520, isMe: false },
+        { name: "ObbyQueen_VN", xp: 940, isMe: false },
+        { name: "BloxKing_TR", xp: 1450, isMe: false },
+        { name: "You (Hero)", xp: state.xp, isMe: true }
+      ];
+      bots.sort((a, b) => b.xp - a.xp);
+      lbEl.innerHTML = bots.slice(0, 4).map((p, idx) => `
+        <div class="flex items-center justify-between gap-1 ${p.isMe ? "text-yellow-300 font-black" : "text-slate-200"}">
+          <span class="truncate">${idx + 1}. ${p.name}</span>
+          <span class="shrink-0 ${p.isMe ? "text-emerald-300" : "text-slate-400"}">${p.xp.toLocaleString()}</span>
+        </div>
+      `).join("");
+    }
+
     function updateHUD() {
       const info = getLevelInfo(state.xp);
       document.getElementById("hud-bux").textContent = state.bux.toLocaleString();
@@ -37,6 +56,7 @@
       const lvEl = document.getElementById("hud-level");
       const iconEl = document.getElementById("hud-rank-icon");
       const badgeEl = document.getElementById("xp-rank-badge");
+      const billboardEl = document.getElementById("r6-billboard-rank");
       const fillEl = document.getElementById("xp-progress-fill");
       const textEl = document.getElementById("xp-progress-text");
       const textDesktopEl = document.getElementById("xp-progress-text-desktop");
@@ -44,10 +64,13 @@
       if (lvEl) lvEl.textContent = info.level;
       if (iconEl) iconEl.textContent = info.rank.icon;
       if (badgeEl) badgeEl.textContent = `${info.rank.icon} Lv.${info.level} • ${info.rank.title}`;
+      if (billboardEl) billboardEl.textContent = `${info.rank.icon} ${info.rank.title} • Lv.${info.level}`;
       if (fillEl) fillEl.style.width = `${info.progressPct}%`;
       const xpLabel = `${info.xpInLevel.toLocaleString()} / ${info.xpNeeded.toLocaleString()} XP (${info.progressPct}%)`;
       if (textEl) textEl.textContent = xpLabel;
       if (textDesktopEl) textDesktopEl.textContent = xpLabel;
+
+      renderRobloxLeaderboard();
     }
 
     function setSpeech(msg) { document.getElementById("mascot-speech").textContent = msg; }
@@ -161,4 +184,8 @@
       renderMascotGear();
       updateHUD();
       renderStages();
+      if (typeof addRobloxChat === "function") {
+        addRobloxChat("Server", "Welcome to ROBLOX 6-7 VOCAB OBBY! 🧱", "text-cyan-300");
+        addRobloxChat("NoobMaster67", "Try /e 67 or /e oof! 🙌💀", "text-yellow-300");
+      }
     };

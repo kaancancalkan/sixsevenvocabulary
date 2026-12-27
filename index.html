@@ -40,16 +40,16 @@
   <!-- ==================== ROBLOX TOPBAR HUD (MOBILE-OPTIMIZED) ==================== -->
   <header class="rblx-topbar sticky top-0 z-40 text-white">
     <div class="max-w-6xl mx-auto px-2.5 sm:px-3 py-2 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-      <!-- Brand -->
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-yellow-400 to-emerald-500 border-2 border-white flex items-center justify-center font-display font-bold text-slate-900 text-sm sm:text-lg shadow shrink-0">
-          67
+      <!-- Authentic Tilted Roblox Logo Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="rblx-logo-tilt">
+          <span class="text-sm sm:text-base">67</span>
         </div>
         <div>
           <h1 class="font-display font-bold text-sm sm:text-xl leading-none tracking-wide text-yellow-300">
             ROBLOX 6-7 OBBY!
           </h1>
-          <p class="text-[10px] sm:text-[11px] font-extrabold text-cyan-300 tracking-wider">A1–B1 ENGLISH • 7,000+ POOL</p>
+          <p class="text-[10px] sm:text-[11px] font-extrabold text-cyan-300 tracking-wider">ROBLOX STUDIO • A1–B1 ENGLISH</p>
         </div>
       </div>
 
@@ -65,10 +65,10 @@
         <div class="flex items-center gap-1.5">
           <!-- Level Pill -->
           <div id="hud-level-pill" class="px-2 sm:px-2.5 py-1 rounded-xl bg-indigo-500/30 border border-indigo-400 text-indigo-200 font-display font-bold text-xs sm:text-sm flex items-center gap-1">
-            <span id="hud-rank-icon">🧱</span>
+            <span id="hud-rank-icon">🥓</span>
             <span>Lv.<span id="hud-level">1</span></span>
           </div>
-          <div class="px-2 sm:px-2.5 py-1 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-300 font-display font-bold text-xs sm:text-sm flex items-center gap-1">
+          <div class="px-2 sm:px-2.5 py-1 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-300 font-display font-bold text-xs sm:text-sm flex items-center gap-1" title="BloxBux (Robux)">
             <span>🪙</span><span id="hud-bux">0</span>
           </div>
           <div class="px-2 sm:px-2.5 py-1 rounded-xl bg-emerald-400/20 border border-emerald-400 text-emerald-300 font-display font-bold text-xs sm:text-sm flex items-center gap-1">
@@ -96,107 +96,190 @@
   <!-- ==================== MAIN APP CONTAINER ==================== -->
   <main class="relative z-10 max-w-6xl mx-auto px-2.5 sm:px-4 pt-3 sm:pt-4 pb-8 space-y-3.5 sm:space-y-4">
 
-    <!-- MASCOT STAGE, LEVEL BAR & NAVIGATION BAR -->
+    <!-- ARTICULATED ROBLOX R6 "6-7" STAGE, IN-GAME CHAT, LEADERBOARD & NAVIGATION -->
     <section class="rblx-card p-3 sm:p-4 bg-gradient-to-r from-sky-100 via-white to-emerald-100 space-y-3">
-      <div class="flex flex-col lg:flex-row items-center justify-between gap-3 sm:gap-4">
-        <!-- R6 "6" and "7" Blocky Mascots SVG -->
-        <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full lg:w-auto justify-center">
-          <svg id="mascot-svg" viewBox="0 0 265 130" class="w-52 sm:w-64 h-24 sm:h-28 shrink-0 overflow-visible">
-            <!-- Ground Shadow -->
-            <ellipse cx="65" cy="120" rx="34" ry="7" fill="rgba(15,23,42,0.18)" />
-            <ellipse cx="183" cy="120" rx="34" ry="7" fill="rgba(15,23,42,0.18)" />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
 
-            <!-- MASCOT "6" -->
-            <g id="avatar-6" class="r6-avatar-6">
-              <g id="gear-6-back"></g>
-              <g class="r6-leg-l"><rect x="46" y="86" width="17" height="28" rx="3" fill="#1d4ed8" stroke="#1e293b" stroke-width="3" /></g>
-              <g class="r6-leg-r"><rect x="67" y="86" width="17" height="28" rx="3" fill="#1d4ed8" stroke="#1e293b" stroke-width="3" /></g>
-              <rect x="44" y="48" width="42" height="40" rx="5" fill="#22c55e" stroke="#1e293b" stroke-width="3" />
-              <text x="65" y="79" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#fde047" stroke="#1e293b" stroke-width="2" paint-order="stroke">6</text>
-              <g class="r6-arm-a"><rect x="26" y="50" width="15" height="30" rx="4" fill="#fde047" stroke="#1e293b" stroke-width="3" /></g>
-              <g class="r6-arm-b"><rect x="89" y="50" width="15" height="30" rx="4" fill="#fde047" stroke="#1e293b" stroke-width="3" /></g>
-              <g class="r6-head">
-                <rect x="49" y="18" width="32" height="28" rx="6" fill="#fde047" stroke="#1e293b" stroke-width="3" />
-                <g id="face-6">
-                  <circle cx="59" cy="29" r="2.6" fill="#1e293b" />
-                  <circle cx="71" cy="29" r="2.6" fill="#1e293b" />
-                  <path d="M58 36 Q65 42 72 36 Z" fill="#1e293b" />
-                </g>
-                <g id="dizzy-6" class="hidden">
-                  <text x="65" y="13" text-anchor="middle" font-size="13">💫</text>
-                  <path d="M56 27 L62 33 M62 27 L56 33" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
-                  <path d="M68 27 L74 33 M74 27 L68 33" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
-                </g>
-                <g id="gear-6-front"></g>
-              </g>
-              <!-- Roblox Spawn Forcefield Ring -->
-              <ellipse id="ff-6" cx="65" cy="66" rx="46" ry="56" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" class="hidden rblx-forcefield" />
+        <!-- LEFT: ARTICULATED ROBLOX R6 HERO ON SPAWNLOCATION PAD -->
+        <div class="lg:col-span-5 r6-stage-box p-2 flex flex-col items-center justify-center">
+          <!-- Overhead Roblox Billboard GUI (Username + Rank + HP Bar) -->
+          <div class="w-full flex items-center justify-between px-2 pt-0.5 mb-1">
+            <span id="r6-billboard-rank" class="px-2.5 py-0.5 rounded-lg bg-slate-900/90 text-yellow-300 font-display font-bold text-[11px] border border-slate-700 shadow">
+              🥓 Bacon Hair • Lv.1
+            </span>
+            <div class="flex items-center gap-1.5 bg-slate-900/90 px-2 py-0.5 rounded-lg border border-slate-700">
+              <div class="w-16 sm:w-20 h-2.5 bg-slate-700 rounded-full overflow-hidden border border-slate-950">
+                <div id="r6-hp-fill" class="h-full bg-emerald-400 transition-all duration-300" style="width: 100%"></div>
+              </div>
+              <span id="r6-hp-text" class="text-[10px] font-black text-emerald-300">100 HP</span>
+            </div>
+          </div>
+
+          <!-- Articulated R6 Hero SVG -->
+          <svg id="r6-hero-svg" viewBox="0 0 300 175" class="w-full max-w-[300px] h-40 sm:h-44 overflow-visible">
+            <!-- Classic Roblox SpawnLocation Pad -->
+            <g id="rblx-spawn-pad">
+              <rect x="64" y="142" width="172" height="22" rx="5" fill="#64748b" stroke="#0f172a" stroke-width="3.5" />
+              <rect x="70" y="145" width="160" height="8" rx="3" fill="#94a3b8" />
+              <!-- Spawn Decal Sunburst -->
+              <circle cx="150" cy="153" r="8" fill="none" stroke="#f8fafc" stroke-width="2.2" />
+              <circle cx="150" cy="153" r="3" fill="#f8fafc" />
+              <line x1="134" y1="153" x2="140" y2="153" stroke="#f8fafc" stroke-width="2" />
+              <line x1="160" y1="153" x2="166" y2="153" stroke="#f8fafc" stroke-width="2" />
+              <ellipse cx="150" cy="148" rx="38" ry="6" fill="rgba(15,23,42,0.22)" />
             </g>
 
-            <!-- MASCOT "7" -->
-            <g id="avatar-7" class="r6-avatar-7">
-              <g id="gear-7-back"></g>
-              <g class="r6-leg-l"><rect x="164" y="86" width="17" height="28" rx="3" fill="#312e81" stroke="#1e293b" stroke-width="3" /></g>
-              <g class="r6-leg-r"><rect x="185" y="86" width="17" height="28" rx="3" fill="#312e81" stroke="#1e293b" stroke-width="3" /></g>
-              <rect x="162" y="48" width="42" height="40" rx="5" fill="#9333ea" stroke="#1e293b" stroke-width="3" />
-              <text x="183" y="79" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#22d3ee" stroke="#1e293b" stroke-width="2" paint-order="stroke">7</text>
-              <g class="r6-arm-b"><rect x="144" y="50" width="15" height="30" rx="4" fill="#fed7aa" stroke="#1e293b" stroke-width="3" /></g>
-              <g class="r6-arm-a"><rect x="207" y="50" width="15" height="30" rx="4" fill="#fed7aa" stroke="#1e293b" stroke-width="3" /></g>
-              <g class="r6-head">
-                <rect x="167" y="18" width="32" height="28" rx="6" fill="#fed7aa" stroke="#1e293b" stroke-width="3" />
-                <path d="M165 24 L167 13 L184 11 L201 15 L201 24 L193 20 L182 22 L172 19 Z" fill="#0ea5e9" stroke="#1e293b" stroke-width="2.5" />
-                <g id="face-7">
-                  <circle cx="177" cy="30" r="2.6" fill="#1e293b" />
-                  <circle cx="189" cy="30" r="2.6" fill="#1e293b" />
-                  <path d="M176 37 Q183 43 190 37 Z" fill="#1e293b" />
-                </g>
-                <g id="dizzy-7" class="hidden">
-                  <text x="183" y="12" text-anchor="middle" font-size="13">💫</text>
-                  <path d="M174 28 L180 34 M180 28 L174 34" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
-                  <path d="M186 28 L192 34 M192 28 L186 34" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" />
-                </g>
-                <g id="gear-7-front"></g>
+            <!-- ARTICULATED R6 HERO RIG -->
+            <g id="r6-hero-rig" class="state-idle">
+              <!-- Back Gear (e.g. Rainbow Obby Wings) -->
+              <g id="gear-hero-back"></g>
+
+              <!-- Left & Right R6 Legs -->
+              <g id="r6-leg-l">
+                <rect x="128" y="118" width="20" height="30" rx="4" fill="#1d4ed8" stroke="#0f172a" stroke-width="3.2" />
+                <rect x="128" y="140" width="20" height="8" rx="2" fill="#0f172a" />
               </g>
-              <!-- Roblox Spawn Forcefield Ring -->
-              <ellipse id="ff-7" cx="183" cy="66" rx="46" ry="56" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" class="hidden rblx-forcefield" />
+              <g id="r6-leg-r">
+                <rect x="152" y="118" width="20" height="30" rx="4" fill="#1d4ed8" stroke="#0f172a" stroke-width="3.2" />
+                <rect x="152" y="140" width="20" height="8" rx="2" fill="#0f172a" />
+              </g>
+
+              <!-- R6 Torso with 6-7 Roblox Jersey -->
+              <g id="r6-torso-group">
+                <rect x="126" y="70" width="48" height="48" rx="6" fill="#22c55e" stroke="#0f172a" stroke-width="3.5" />
+                <!-- Classic Roblox Collar & 67 Emblem -->
+                <path d="M140 70 L150 78 L160 70" fill="none" stroke="#14532d" stroke-width="3" stroke-linecap="round" />
+                <rect x="132" y="81" width="36" height="27" rx="5" fill="#0f172a" />
+                <text x="150" y="102" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#fde047">67</text>
+              </g>
+
+              <!-- Left R6 Arm + Floating "6" Block for 6-7 Gesture -->
+              <g id="r6-arm-l">
+                <rect x="105" y="72" width="19" height="42" rx="5" fill="#fde047" stroke="#0f172a" stroke-width="3.2" />
+                <!-- Palm/Stud highlight -->
+                <rect x="108" y="104" width="13" height="6" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1.5" />
+                <!-- Glowing "6" Gesture Block (visible on 6-7 happy & fail tumble) -->
+                <g id="hand-num-6" opacity="0">
+                  <rect x="94" y="116" width="26" height="26" rx="7" fill="#22c55e" stroke="#0f172a" stroke-width="3" />
+                  <text x="107" y="136" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="19" fill="#fef08a">6</text>
+                </g>
+              </g>
+
+              <!-- Right R6 Arm + Floating "7" Block for 6-7 Gesture -->
+              <g id="r6-arm-r">
+                <rect x="176" y="72" width="19" height="42" rx="5" fill="#fde047" stroke="#0f172a" stroke-width="3.2" />
+                <rect x="179" y="104" width="13" height="6" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1.5" />
+                <!-- Glowing "7" Gesture Block -->
+                <g id="hand-num-7" opacity="0">
+                  <rect x="180" y="116" width="26" height="26" rx="7" fill="#a855f7" stroke="#0f172a" stroke-width="3" />
+                  <text x="193" y="136" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="19" fill="#38bdf8">7</text>
+                </g>
+              </g>
+
+              <!-- R6 Head with Top Stud + 4 Swappable Roblox Faces + Front Gear -->
+              <g id="r6-head-group">
+                <!-- Classic Roblox Head Stud -->
+                <rect x="142" y="31" width="16" height="6" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="2.5" />
+                <rect x="130" y="36" width="40" height="33" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="3.5" />
+
+                <!-- FACE 1: IDLE (Classic Roblox Smile) -->
+                <g id="r6-face-idle">
+                  <circle cx="143" cy="50" r="3" fill="#0f172a" />
+                  <circle cx="157" cy="50" r="3" fill="#0f172a" />
+                  <path d="M142 58 Q150 64 158 58" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+                </g>
+
+                <!-- FACE 2: HAPPY (Star Eyes + Big Joyful Grin + Blush for 6-7 Success!) -->
+                <g id="r6-face-happy" class="hidden">
+                  <text x="142" y="53" text-anchor="middle" font-size="11">⭐</text>
+                  <text x="158" y="53" text-anchor="middle" font-size="11">⭐</text>
+                  <circle cx="136" cy="56" r="3" fill="#fb7185" opacity="0.65" />
+                  <circle cx="164" cy="56" r="3" fill="#fb7185" opacity="0.65" />
+                  <path d="M140 56 Q150 67 160 56 Z" fill="#0f172a" />
+                  <path d="M145 61 Q150 65 155 61 Z" fill="#fb7185" />
+                  <text x="150" y="26" text-anchor="middle" font-size="14">✨</text>
+                </g>
+
+                <!-- FACE 3: FAIL / OOF! (Dizzy X-Eyes + Wavy Sad Mouth + Dizzy Stars) -->
+                <g id="r6-face-fail" class="hidden">
+                  <text x="150" y="26" text-anchor="middle" font-size="14">💫</text>
+                  <path d="M139 46 L146 53 M146 46 L139 53" stroke="#be123c" stroke-width="3" stroke-linecap="round" />
+                  <path d="M154 46 L161 53 M161 46 L154 53" stroke="#be123c" stroke-width="3" stroke-linecap="round" />
+                  <path d="M141 62 Q145 57 150 62 Q155 57 159 62" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" />
+                </g>
+
+                <!-- FACE 4: HYPE (Cool Roblox Shades) -->
+                <g id="r6-face-hype" class="hidden">
+                  <rect x="134" y="44" width="14" height="9" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+                  <rect x="152" y="44" width="14" height="9" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+                  <line x1="148" y1="48" x2="152" y2="48" stroke="#0f172a" stroke-width="2.5" />
+                  <path d="M141 58 Q150 65 159 58 Z" fill="#0f172a" />
+                </g>
+
+                <!-- Front Hat / Gear Slot -->
+                <g id="gear-hero-front"></g>
+              </g>
+
+              <!-- Classic Roblox Spawn ForceField Dome -->
+              <ellipse id="r6-forcefield" cx="150" cy="94" rx="60" ry="68" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="4" stroke-dasharray="11 6" class="hidden rblx-forcefield" />
             </g>
 
-            <!-- Floating Blocky Pet -->
+            <!-- Floating Adopt Me / Pet Sim Blocky Pet -->
             <g id="pet-slot" class="r6-pet-bob"></g>
           </svg>
+        </div>
 
-          <!-- Speech Bubble + Hype & Roblox Emotes -->
-          <div class="flex flex-col gap-2 w-full sm:max-w-xs items-center sm:items-start text-center sm:text-left">
-            <div class="bg-white border-3 border-slate-900 rounded-2xl px-3.5 py-2 shadow-sm text-xs sm:text-sm font-extrabold text-slate-800 w-full" id="mascot-speech">
+        <!-- RIGHT: SPEECH BUBBLE, ROBLOX EMOTE BAR, LIVE CHAT & LEADERBOARD -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-2.5">
+          <!-- Speech Bubble + Emote Bar -->
+          <div class="space-y-2">
+            <div class="bg-white border-3 border-slate-900 rounded-2xl px-3.5 py-2 shadow-sm text-xs sm:text-sm font-extrabold text-slate-800" id="mascot-speech">
               🙌 6-7! Ready to jump the Roblox Vocab Obby?
             </div>
-            <div class="flex flex-wrap justify-center sm:justify-start items-center gap-1.5">
-              <button onclick="trigger67Hype()" class="rblx-btn btn-rblx-yellow px-2.5 py-1.5 text-xs">
-                🙌 6-7!
-              </button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="playEmote('67')" class="rblx-btn btn-rblx-yellow px-2.5 py-1.5 text-xs" title="Signature 6-7 Gesture!">🙌 /e 67</button>
               <button onclick="playEmote('dance')" class="rblx-btn btn-rblx-purple px-2.5 py-1.5 text-[11px]" title="Roblox /e dance">🕺 /e dance</button>
               <button onclick="playEmote('cheer')" class="rblx-btn btn-rblx-green px-2.5 py-1.5 text-[11px]" title="Roblox /e cheer">🎉 /e cheer</button>
               <button onclick="playEmote('wave')" class="rblx-btn btn-rblx-blue px-2.5 py-1.5 text-[11px]" title="Roblox /e wave">👋 /e wave</button>
               <button onclick="playEmote('flip')" class="rblx-btn btn-rblx-dark px-2.5 py-1.5 text-[11px]" title="Roblox Backflip">🤸 /e flip</button>
+              <button onclick="playEmote('oof')" class="rblx-btn btn-rblx-red px-2.5 py-1.5 text-[11px]" title="Test Classic Roblox OOF! Ragdoll">💀 /e oof</button>
             </div>
           </div>
-        </div>
 
-        <!-- Primary Navigation Tabs (Touch-Friendly Mobile Grid) -->
-        <nav class="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2 w-full lg:w-auto">
-          <button onclick="openView('map')" id="nav-map" class="rblx-btn btn-rblx-green px-3 py-2 text-xs sm:text-sm min-h-[42px]">🗺️ <span data-i18n="navMap">Obby Map</span></button>
-          <button onclick="openView('flashcards')" id="nav-flashcards" class="rblx-btn btn-rblx-purple px-3 py-2 text-xs sm:text-sm min-h-[42px]">🃏 <span data-i18n="navCards">3D Cards</span></button>
-          <button onclick="openView('library')" id="nav-library" class="rblx-btn btn-rblx-blue px-3 py-2 text-xs sm:text-sm min-h-[42px]">📚 <span data-i18n="navLib">Library</span></button>
-          <button onclick="openView('shop')" id="nav-shop" class="rblx-btn btn-rblx-yellow px-3 py-2 text-xs sm:text-sm min-h-[42px]">🎁 <span data-i18n="navShop">Crates &amp; Shop</span></button>
-          <button onclick="openView('import')" id="nav-import" class="rblx-btn btn-rblx-dark px-3 py-2 text-xs sm:text-sm min-h-[42px] col-span-2 sm:col-span-1">📥 <span data-i18n="navImport">Import 5K+</span></button>
-        </nav>
+          <!-- Classic Roblox In-Game Chat + Server Leaderboard -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-7 rblx-chat-box p-2.5">
+              <div class="text-[10px] font-black uppercase tracking-wider text-sky-300 mb-1 flex items-center justify-between">
+                <span>💬 Roblox Chat</span>
+                <span class="text-emerald-400">● Server Online</span>
+              </div>
+              <div id="rblx-chat-log" class="space-y-0.5 font-bold min-h-[58px]"></div>
+            </div>
+            <div class="sm:col-span-5 rblx-leaderboard p-2.5">
+              <div class="text-[10px] font-black uppercase tracking-wider text-yellow-300 mb-1 flex items-center justify-between">
+                <span>🏆 Leaderboard</span>
+                <span class="text-slate-400">XP</span>
+              </div>
+              <div id="rblx-leaderboard-list" class="space-y-0.5 font-bold"></div>
+            </div>
+          </div>
+
+          <!-- Primary Navigation Tabs (Touch-Friendly Mobile Grid) -->
+          <nav class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <button onclick="openView('map')" id="nav-map" class="rblx-btn btn-rblx-green px-2.5 py-2 text-xs sm:text-sm min-h-[42px]">🗺️ <span data-i18n="navMap">Obby Map</span></button>
+            <button onclick="openView('flashcards')" id="nav-flashcards" class="rblx-btn btn-rblx-purple px-2.5 py-2 text-xs sm:text-sm min-h-[42px]">🃏 <span data-i18n="navCards">3D Cards</span></button>
+            <button onclick="openView('library')" id="nav-library" class="rblx-btn btn-rblx-blue px-2.5 py-2 text-xs sm:text-sm min-h-[42px]">📚 <span data-i18n="navLib">Library</span></button>
+            <button onclick="openView('shop')" id="nav-shop" class="rblx-btn btn-rblx-yellow px-2.5 py-2 text-xs sm:text-sm min-h-[42px]">🎁 <span data-i18n="navShop">Catalog</span></button>
+            <button onclick="openView('import')" id="nav-import" class="rblx-btn btn-rblx-dark px-2.5 py-2 text-xs sm:text-sm min-h-[42px] col-span-2 sm:col-span-1">📥 <span data-i18n="navImport">Import 5K+</span></button>
+          </nav>
+        </div>
       </div>
 
       <!-- ROBLOX LEVEL & XP PROGRESS BAR -->
       <div class="pt-2 border-t-2 border-slate-900/10 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5">
         <div class="flex items-center justify-between sm:justify-start gap-2 shrink-0">
           <span id="xp-rank-badge" class="px-3 py-1 rounded-xl bg-slate-900 text-yellow-300 font-display font-bold text-xs sm:text-sm border-2 border-slate-700 shadow-sm">
-            🧱 Lv.1 • Noob Builder
+            🥓 Lv.1 • Bacon Hair
           </span>
           <span id="xp-progress-text" class="text-xs font-extrabold text-slate-700 sm:hidden">0 / 100 XP</span>
         </div>
@@ -216,16 +299,16 @@
         <div class="rblx-hero-banner h-44 sm:h-52">
           <img src="assets/hero-obby.jpg" alt="Roblox 6-7 Vocab Obby 3D World" loading="eager" />
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/35 to-transparent flex flex-col justify-end p-4 text-white">
-            <span class="self-start px-2.5 py-0.5 rounded-full bg-yellow-400 text-slate-900 font-display font-bold text-[11px] border-2 border-slate-900 mb-1.5">🔥 6-7 OBBY ARENA</span>
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-yellow-400 text-slate-900 font-display font-bold text-[11px] border-2 border-slate-900 mb-1.5">🔥 TOWER OF HELL • BROOKHAVEN • BLOXBURG</span>
             <h2 class="font-display font-bold text-xl sm:text-2xl leading-tight drop-shadow">Jump 26 Roblox Worlds!</h2>
-            <p class="text-xs font-bold text-sky-200 mt-0.5">A1, A2 &amp; B1 English • Live R6 Emotes &amp; Level Ranks</p>
+            <p class="text-xs font-bold text-sky-200 mt-0.5">A1, A2 &amp; B1 English • Live 6-7 R6 Emotes, Ragdoll OOF &amp; Ranks</p>
           </div>
         </div>
 
         <div class="rblx-hero-banner h-44 sm:h-52 cursor-pointer group" onclick="document.getElementById('cefr-filter').value='B1'; renderStages(); document.getElementById('stages-grid').scrollIntoView({behavior:'smooth'});">
           <img src="assets/b1-worlds.jpg" alt="B1 Science and Adventure Roblox Islands" loading="eager" class="group-hover:scale-105 transition duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-purple-950/90 via-indigo-900/35 to-transparent flex flex-col justify-end p-4 text-white">
-            <span class="self-start px-2.5 py-0.5 rounded-full bg-fuchsia-500 text-white font-display font-bold text-[11px] border-2 border-slate-900 mb-1.5">⭐ NEW B1 INTERMEDIATE</span>
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-fuchsia-500 text-white font-display font-bold text-[11px] border-2 border-slate-900 mb-1.5">⭐ NEW B1 PRO SERVERS</span>
             <h2 class="font-display font-bold text-xl sm:text-2xl leading-tight drop-shadow">6 New B1 Adventure Islands</h2>
             <p class="text-xs font-bold text-purple-200 mt-0.5">Tap to filter 120 curated B1 words (+Bonus XP &amp; BloxBux!)</p>
           </div>
@@ -237,7 +320,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <span class="font-display font-bold text-xs sm:text-sm text-slate-700">🎯 Mode:</span>
           <button onclick="setGameMode('blitz')" id="mode-blitz" class="rblx-btn btn-rblx-green px-3 py-1.5 text-xs sm:text-sm">⚡ Obby Blitz</button>
-          <button onclick="setGameMode('spell')" id="mode-spell" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm">🔤 Block Spell</button>
+          <button onclick="setGameMode('spell')" id="mode-spell" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm">🔤 Luau Spell</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -253,7 +336,7 @@
         </div>
 
         <button onclick="startStage('MIXED')" class="rblx-btn btn-rblx-purple px-4 py-2 text-sm w-full md:w-auto">
-          🌈 Mixed All! (<span id="total-pool-badge">520</span>)
+          🌈 Mixed Obby! (<span id="total-pool-badge">520</span>)
         </button>
       </div>
 
@@ -446,7 +529,7 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 5: MYSTERY 6-7 CRATE & BLOX CATALOG ==================== -->
+    <!-- ==================== VIEW 5: CATALOG AVATAR SHOP & ADOPT ME PETS ==================== -->
     <section id="view-shop" class="hidden space-y-4">
       <div class="rblx-card p-4 sm:p-5 bg-gradient-to-r from-indigo-950 via-purple-900 to-indigo-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
@@ -454,9 +537,9 @@
             <img src="assets/mystery-crate.jpg" alt="Mystery 6-7 Roblox Crate" class="w-full h-full object-cover" />
           </div>
           <div>
-            <span class="inline-block px-2 py-0.5 rounded-full bg-yellow-400 text-slate-900 font-display font-bold text-[10px] mb-1">✨ 3D ROBLOX LOOT</span>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-yellow-400 text-slate-900 font-display font-bold text-[10px] mb-1">✨ ROBLOX CATALOG • LIMITED U</span>
             <h2 class="font-display font-bold text-xl sm:text-2xl text-yellow-300 leading-tight">MYSTERY 6-7 CRATE!</h2>
-            <p class="text-xs sm:text-sm font-bold text-purple-200 mt-0.5">Hatch a random Roblox Hat or Blocky Pet for your 6 &amp; 7 mascots!</p>
+            <p class="text-xs sm:text-sm font-bold text-purple-200 mt-0.5">Hatch Dominus, Valkyrie, or Adopt Me Pets for your R6 Hero!</p>
           </div>
         </div>
         <button onclick="hatchMysteryCrate(100)" class="rblx-btn btn-rblx-yellow px-5 py-3 text-sm sm:text-base w-full sm:w-auto shrink-0">
@@ -468,11 +551,11 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="rblx-card p-4 space-y-3">
-          <h3 class="font-display font-bold text-lg sm:text-xl text-indigo-700">👑 Roblox Hats &amp; Gear</h3>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-indigo-700">👑 Catalog Avatar Shop (Hats &amp; Dominus)</h3>
           <div id="shop-hats" class="grid grid-cols-2 gap-2.5"></div>
         </div>
         <div class="rblx-card p-4 space-y-3">
-          <h3 class="font-display font-bold text-lg sm:text-xl text-emerald-700">🐾 Blocky Pets</h3>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-emerald-700">🐾 Adopt Me &amp; Pet Sim Companions</h3>
           <div id="shop-pets" class="grid grid-cols-2 gap-2.5"></div>
         </div>
       </div>
@@ -483,8 +566,8 @@
       <div class="rblx-card p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div>
-            <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900">📥 Bulk 5,000+ Word Importer (IndexedDB)</h2>
-            <p class="text-xs sm:text-sm font-bold text-slate-600">Import CSV (<code>en,vi,tr,group,cefr,emoji</code> — A1, A2, or B1) or JSON arrays as playable Roblox Obby worlds.</p>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900">📥 Roblox Studio Bulk Word Importer (5,000+)</h2>
+            <p class="text-xs sm:text-sm font-bold text-slate-600">Import CSV (<code>en,vi,tr,group,cefr,emoji</code> — A1, A2, or B1) or JSON arrays as playable Roblox Obby servers.</p>
           </div>
           <div class="flex gap-2">
             <button onclick="downloadSampleCSV()" class="rblx-btn btn-rblx-blue px-3.5 py-2 text-xs sm:text-sm">⬇️ Sample CSV</button>
