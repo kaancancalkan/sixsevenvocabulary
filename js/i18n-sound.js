@@ -359,6 +359,7 @@
     };
 
     // Preload voices early so the best neural voice is ready on first click
+    window.Sound = Sound;
     Sound.initVoices();
 
     /**
