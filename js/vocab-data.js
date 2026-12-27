@@ -133,11 +133,11 @@
         "wifi|mạng wifi|wifi|A1|📶","sound|âm thanh|ses|A1|🔊","light|ánh sáng|ışık|A1|💡","power|năng lượng|güç|A2|⚡"
       ]},
       { id: "travel", name: "World Travel", icon: "✈️", color: "#2563eb", words: [
-        "trip|chuyến đi|gezi|A1|🧳","map|bản đồ|harita|A1|🗺️","bag|hành lý|bavul|A1|🧳","passport|hộ chiếu|pasaport|A2|🛂",
+        "trip|chuyến đi|gezi|A1|🧳","map|bản đồ|harita|A1|🗺️","luggage|hành lý|bagaj|A2|🧳","passport|hộ chiếu|pasaport|A2|🛂",
         "holiday|kỳ nghỉ|tatil|A1|🏖️","world|thế giới|dünya|A1|🌍","country|đất nước|ülke|A1|🏳️","flag|lá cờ|bayrak|A1|🚩",
         "north|hướng Bắc|kuzey|A2|⬆️","south|hướng Nam|güney|A2|⬇️","east|hướng Đông|doğu|A2|➡️","west|hướng Tây|batı|A2|⬅️",
-        "tent|cái lều|çadır|A2|⛺","compass|la bàn|pusula|A2|🧭","camera|máy ảnh|kamera|A1|📷","guide|hướng dẫn viên|rehber|A2|🗣️",
-        "bridge|cây cầu|köprü|A2|🌉","path|con đường nhỏ|patika|A2|🥾","adventure|cuộc phiêu lưu|macera|A2|🧭","treasure|kho báu|hazine|A2|💎"
+        "tent|cái lều|çadır|A2|⛺","compass|la bàn|pusula|A2|🧭","suitcase|va li|bavul|A1|🧳","guide|hướng dẫn viên|rehber|A2|🗣️",
+        "harbor|bến cảng|liman|A2|⚓","path|con đường nhỏ|patika|A2|🥾","adventure|cuộc phiêu lưu|macera|A2|🧭","treasure|kho báu|hazine|A2|💎"
       ]},
       /* ==================== B1 INTERMEDIATE ROBLOX WORLDS (120 CURATED B1 WORDS) ==================== */
       { id: "science_b1", name: "Science Lab (B1)", icon: "🔬", color: "#7c3aed", cefrTier: "B1", words: [
