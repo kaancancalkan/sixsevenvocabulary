@@ -176,26 +176,53 @@
           osc.stop(t0 + dur);
         } catch (e) {}
       },
-      jump() { this.tone(320, 0.12, "square", 0.1); this.tone(540, 0.14, "triangle", 0.12, 0.06); },
-      coin() { this.tone(987, 0.1, "sine", 0.14); this.tone(1318, 0.22, "sine", 0.14, 0.08); },
-      combo(n) { const base = 440 + Math.min(n, 10) * 55; this.tone(base, 0.12, "triangle", 0.15); this.tone(base * 1.25, 0.18, "triangle", 0.15, 0.07); },
-      sixSeven() {
-        // Upbeat dance groove + "6-7! 6-7!" synth bounce riff
-        this.tone(523, 0.09, "triangle", 0.14, 0);
-        this.tone(659, 0.11, "triangle", 0.15, 0.1);
-        this.tone(587, 0.09, "triangle", 0.14, 0.22);
-        this.tone(784, 0.13, "triangle", 0.16, 0.32);
-        this.tone(880, 0.22, "triangle", 0.16, 0.45);
-      },
-      cry() {
-        // Expressive cartoon "wah-wah-waaah" sobbing descending notes
+      jump() {
+        // Classic Roblox Boing / Spring Coil jump sweep
         if (state.muted) return;
         try {
           this.init();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const t0 = this.ctx.currentTime;
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(260, t0);
+          osc.frequency.exponentialRampToValueAtTime(620, t0 + 0.14);
+          gain.gain.setValueAtTime(0.14, t0);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.16);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.onended = () => { try { osc.disconnect(); gain.disconnect(); } catch {} };
+          osc.start(t0);
+          osc.stop(t0 + 0.16);
+        } catch (e) {}
+      },
+      coin() {
+        // BloxBux Stud crystal chime
+        this.tone(987, 0.09, "sine", 0.14, 0);
+        this.tone(1318, 0.18, "sine", 0.15, 0.07);
+        this.tone(1975, 0.14, "triangle", 0.08, 0.12);
+      },
+      combo(n) { const base = 440 + Math.min(n, 10) * 55; this.tone(base, 0.11, "triangle", 0.14); this.tone(base * 1.25, 0.17, "triangle", 0.15, 0.07); },
+      sixSeven() {
+        // Iconic bouncy 6-7 Roblox dance groove (bass punch + "SIX-SEVEN!" 2-step synth riff)
+        this.tone(130, 0.11, "triangle", 0.16, 0);
+        this.tone(523, 0.09, "square", 0.09, 0);
+        this.tone(659, 0.12, "triangle", 0.15, 0.1);
+        this.tone(146, 0.11, "triangle", 0.16, 0.22);
+        this.tone(587, 0.09, "square", 0.09, 0.22);
+        this.tone(784, 0.14, "triangle", 0.16, 0.32);
+        this.tone(1046, 0.24, "triangle", 0.16, 0.44);
+      },
+      cry() {
+        // Roblox blocky thud + dramatic cartoon "wah-wah-waaah" sobbing descending notes
+        if (state.muted) return;
+        this.tone(180, 0.1, "sawtooth", 0.12, 0);
+        try {
+          this.init();
           const notes = [
-            { f1: 480, f2: 410, t: 0,    d: 0.22 },
-            { f1: 430, f2: 355, t: 0.25, d: 0.24 },
-            { f1: 375, f2: 250, t: 0.52, d: 0.42 }
+            { f1: 480, f2: 390, t: 0.04, d: 0.22 },
+            { f1: 420, f2: 330, t: 0.28, d: 0.24 },
+            { f1: 360, f2: 220, t: 0.55, d: 0.44 }
           ];
           for (const n of notes) {
             const osc = this.ctx.createOscillator();
@@ -214,6 +241,37 @@
             osc.stop(this.ctx.currentTime + n.t + n.d);
           }
         } catch (e) {}
+      },
+      bossHit() {
+        // Roblox Linked Sword / Laser Boss Strike
+        if (state.muted) return;
+        try {
+          this.init();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const t0 = this.ctx.currentTime;
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(840, t0);
+          osc.frequency.exponentialRampToValueAtTime(220, t0 + 0.18);
+          gain.gain.setValueAtTime(0.14, t0);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.2);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.onended = () => { try { osc.disconnect(); gain.disconnect(); } catch {} };
+          osc.start(t0);
+          osc.stop(t0 + 0.2);
+        } catch (e) {}
+        this.tone(1174, 0.14, "triangle", 0.12, 0.08);
+      },
+      bossWin() {
+        [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => this.tone(f, 0.22, "triangle", 0.16, i * 0.08));
+      },
+      towerTick() {
+        this.tone(880, 0.05, "square", 0.07, 0);
+      },
+      listenChime() {
+        this.tone(660, 0.09, "sine", 0.11, 0);
+        this.tone(880, 0.13, "sine", 0.11, 0.07);
       },
       hype() { this.tone(523, 0.12, "sawtooth", 0.11); this.tone(659, 0.12, "sawtooth", 0.11, 0.1); this.tone(784, 0.26, "sawtooth", 0.12, 0.2); },
       oof() {

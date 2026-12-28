@@ -6,6 +6,9 @@
     let sentenceState = null;
     let pairsState = null;
     let heroResetTimer = null;
+    let speedrunTimer = null;
+    let speedrunSeconds = 45;
+    let bossState = null;
 
     const ROBLOX_CHAT_LINES = [];
 
@@ -53,12 +56,64 @@
       }
     }
 
+    function stopSpeedrunTimer() {
+      if (speedrunTimer) {
+        clearInterval(speedrunTimer);
+        speedrunTimer = null;
+      }
+    }
+
+    function updateSpeedrunHUD() {
+      const txt = document.getElementById("speedrun-timer-text");
+      const fill = document.getElementById("speedrun-bar-fill");
+      if (txt) {
+        txt.textContent = `${speedrunSeconds}s`;
+        txt.className = `font-mono font-bold text-sm tabular-nums shrink-0 ${speedrunSeconds <= 10 ? "text-rose-400 animate-pulse" : "text-amber-300"}`;
+      }
+      if (fill) {
+        const pct = Math.max(0, Math.min(100, Math.round((speedrunSeconds / 45) * 100)));
+        fill.style.width = `${pct}%`;
+        fill.className = `h-full transition-all duration-300 ${speedrunSeconds <= 10 ? "bg-rose-500" : "bg-gradient-to-r from-amber-400 to-emerald-400"}`;
+      }
+    }
+
+    function startSpeedrunTimer() {
+      stopSpeedrunTimer();
+      speedrunSeconds = 45;
+      updateSpeedrunHUD();
+      speedrunTimer = setInterval(() => {
+        if (typeof currentView !== "undefined" && currentView !== "game") { stopSpeedrunTimer(); return; }
+        if (!session || gameMode !== "speedrun") { stopSpeedrunTimer(); return; }
+        speedrunSeconds = Math.max(0, speedrunSeconds - 1);
+        if (Sound.towerTick) Sound.towerTick(speedrunSeconds <= 10);
+        updateSpeedrunHUD();
+        if (speedrunSeconds <= 0) {
+          stopSpeedrunTimer();
+          Sound.cry();
+          addRobloxChat("Tower", "Time up on Neon Tower! Checkpoint reached.", "text-rose-400");
+          finishStageCheckpoint();
+        }
+      }, 1000);
+    }
+
+    function updateBossHUD() {
+      if (!bossState) return;
+      const bTxt = document.getElementById("boss-hp-text");
+      const bFill = document.getElementById("boss-hp-fill");
+      const sTxt = document.getElementById("boss-squad-hp-text");
+      const sFill = document.getElementById("boss-squad-hp-fill");
+      if (bTxt) bTxt.textContent = `${bossState.bossHp} / ${bossState.bossMax} HP`;
+      if (bFill) bFill.style.width = `${Math.max(0, Math.round((bossState.bossHp / bossState.bossMax) * 100))}%`;
+      if (sTxt) sTxt.textContent = `${bossState.squadHp} HP`;
+      if (sFill) sFill.style.width = `${Math.max(0, Math.round((bossState.squadHp / bossState.squadMax) * 100))}%`;
+    }
+
     function setGameMode(m) {
       gameMode = m;
-      ["blitz", "enpick", "pairs", "sentence", "spell"].forEach(modeId => {
+      ["blitz", "enpick", "listen", "pairs", "sentence", "speedrun", "boss", "spell"].forEach(modeId => {
         const btn = document.getElementById(`mode-${modeId}`);
         if (btn) {
-          btn.className = `rblx-btn ${modeId === m ? "btn-rblx-green" : "btn-rblx-white"} px-3 py-1.5 text-xs sm:text-sm`;
+          btn.classList.toggle("is-active", modeId === m);
         }
       });
       if (currentView === "game" && session) {
@@ -162,13 +217,23 @@
         answered: false
       };
       pairsState = null;
+      stopSpeedrunTimer();
       setFever(false);
       setHeroHP(100);
+      document.getElementById("speedrun-hud")?.classList.toggle("hidden", gameMode !== "speedrun");
+      document.getElementById("boss-hud")?.classList.toggle("hidden", gameMode !== "boss");
+      if (gameMode === "boss") {
+        bossState = { bossHp: 100, bossMax: 100, squadHp: 100, squadMax: 100, defeated: false };
+        updateBossHUD();
+      } else {
+        bossState = null;
+      }
       document.getElementById("stage-title").textContent = session.title;
       document.getElementById("game-stage").classList.remove("hidden");
       document.getElementById("stage-complete").classList.add("hidden");
       addRobloxChat("Server", `Joined ${session.title} (${gameMode.toUpperCase()})`, "text-sky-400");
       openView("game");
+      if (gameMode === "speedrun") startSpeedrunTimer();
       renderQuestion();
     }
 
@@ -280,14 +345,18 @@
 
       renderObbyTrack("idle");
 
-      if (gameMode === "blitz") {
-        // MODE 1: OBBY BLITZ (English Word + Clickable Context Sentence -> Pick Meaning)
+      if (gameMode === "blitz" || gameMode === "speedrun" || gameMode === "boss") {
+        // MODES: OBBY BLITZ, TOWER SPEEDRUN (+3s/-4s, 2x BUX) & 6-7 BOSS RAID (100 HP BOSS)
         const sent = buildWordSentence(w);
         document.getElementById("q-prompt").innerHTML = `
           <div>${renderSpeakableWords(w.en, "duo-word-lg")}</div>
           <div class="mt-2 text-sm sm:text-base font-bold xp-meta-text">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
         `;
-        document.getElementById("q-hint").textContent = "Tap any English word above to hear it • Choose meaning (Keys 1–4)";
+        document.getElementById("q-hint").textContent = gameMode === "speedrun"
+          ? "⚡ Tower Speedrun: Correct +3s • Wrong -4s • 2x BloxBux! (Keys 1–4)"
+          : gameMode === "boss"
+            ? "🐉 6-7 Boss Raid: Hit -20 Boss HP • Wrong -25 Squad HP! (Keys 1–4)"
+            : "Tap any English word above to hear it • Choose meaning (Keys 1–4)";
         document.getElementById("blitz-area").classList.remove("hidden");
         Sound.speak(w.en);
 
@@ -300,6 +369,32 @@
               <span class="leading-snug truncate-2">${escapeHtmlAttr(formatMeaning(opt))}</span>
             </span>
             <span class="choice-en-reveal hidden shrink-0">${renderSpeakableWords(opt.en, "duo-word-sm")}</span>
+          </button>
+        `).join("");
+      } else if (gameMode === "listen") {
+        // MODE 3: DUOLINGO LISTENING OBBY (Audio-first -> pick matching English word)
+        document.getElementById("prompt-audio-bar").classList.add("hidden");
+        emojiEl.textContent = "🎧";
+        document.getElementById("q-prompt").innerHTML = `
+          <div class="flex flex-col items-center gap-2 py-1">
+            <button type="button" onclick="speakCurrentWord(false, this)" class="listen-orb-btn" aria-label="Play studio voice">🔊</button>
+            <button type="button" onclick="speakCurrentWord(true, this)" class="duo-audio-pill duo-audio-pill-slow"><span>🐢</span><span>Slow Turtle (S)</span></button>
+          </div>
+        `;
+        document.getElementById("q-hint").textContent = "Listen to the studio voice and pick the English word you hear! (Keys 1–4)";
+        document.getElementById("blitz-area").classList.remove("hidden");
+        if (Sound.listenChime) Sound.listenChime();
+        Sound.speak(w.en);
+
+        const distractors = pickUniqueDistractors(w, getActivePool(), 3);
+        const options = [w, ...distractors].toSorted(() => Math.random() - 0.5);
+        document.getElementById("blitz-area").innerHTML = options.map((opt, idx) => `
+          <button type="button" data-correct="${opt.en === w.en}" data-opt-en="${escapeHtmlAttr(opt.en)}" onclick="answerEnPick(this, ${opt.en === w.en}, '${escapeHtmlAttr(opt.en)}')" class="choice-tile justify-between">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="choice-keycap">${idx + 1}</span>
+              <span class="font-display font-bold text-base sm:text-lg">${escapeHtmlAttr(opt.en)}</span>
+            </span>
+            <span class="choice-en-reveal hidden text-xs font-bold opacity-75 shrink-0">${opt.emoji} ${escapeHtmlAttr(formatMeaning(opt))}</span>
           </button>
         `).join("");
       } else if (gameMode === "enpick") {
@@ -322,19 +417,19 @@
           </button>
         `).join("");
       } else if (gameMode === "pairs") {
-        // MODE 3: DUOLINGO TAP PAIRS (5 English tiles x 5 Meaning tiles; every English tap speaks!)
+        // MODE 4: DUOLINGO TAP PAIRS (5 English tiles x 5 Meaning tiles; every English tap speaks!)
         qCard.classList.add("hidden");
         document.getElementById("pairs-area").classList.remove("hidden");
         initPairsBoard();
       } else if (gameMode === "sentence") {
-        // MODE 4: DUOLINGO WORD BANK SENTENCE BUILDER (Every tapped word brick speaks aloud!)
+        // MODE 5: DUOLINGO WORD BANK SENTENCE BUILDER (Every tapped word brick speaks aloud!)
         const sent = buildWordSentence(w);
         document.getElementById("q-prompt").textContent = formatSentenceMeaning(sent);
         document.getElementById("q-hint").textContent = "Tap English word bricks to build the sentence — every word speaks when tapped!";
         document.getElementById("sentence-area").classList.remove("hidden");
         initSentenceBuilder(w, sent);
       } else {
-        // MODE 5: LUAU SPELL (Hear & Spell with interactive removable letter slots)
+        // MODE 8: LUAU SPELL (Hear & Spell with interactive removable letter slots)
         document.getElementById("q-prompt").textContent = formatMeaning(w);
         document.getElementById("q-hint").textContent = "Listen & tap letter tiles to spell the English word (tap placed tiles to undo)";
         document.getElementById("spell-area").classList.remove("hidden");
@@ -725,13 +820,40 @@
         setSpeech(list[Math.floor(Math.random() * list.length)]);
       }
 
-      const mult = isFever ? 2 : 1;
+      const mult = (isFever ? 2 : 1) * (gameMode === "speedrun" ? 2 : 1);
       const b1Bonus = w.cefr === "B1" ? 10 : 0;
       const buxGain = (15 + (w.cefr === "B1" ? 5 : 0)) * mult;
-      const xpGain = (25 + b1Bonus) * mult;
+      const xpGain = (25 + b1Bonus) * (isFever ? 2 : 1);
       session.buxEarned += buxGain;
       session.xpEarned += xpGain;
       state.bux += buxGain;
+
+      const rect = el ? el.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight * 0.45, width: 0 };
+      const px = rect.left + rect.width / 2, py = rect.top;
+
+      if (gameMode === "speedrun") {
+        speedrunSeconds = Math.min(60, speedrunSeconds + 3);
+        updateSpeedrunHUD();
+        floatPopup("+3s", "#38bdf8", px, py - 34);
+      } else if (gameMode === "boss" && bossState) {
+        bossState.bossHp = Math.max(0, bossState.bossHp - 20);
+        updateBossHUD();
+        if (Sound.bossHit) Sound.bossHit();
+        floatPopup("-20 BOSS HP", "#fb7185", px, py - 34);
+        if (bossState.bossHp <= 0 && !bossState.defeated) {
+          bossState.defeated = true;
+          state.bux += 150;
+          session.buxEarned += 150;
+          if (Sound.bossWin) Sound.bossWin();
+          addRobloxChat("Boss Raid", "6-7 MEGA NOOB BOSS DEFEATED! +150 BUX CHEST!", "text-amber-300");
+          showToast("🐉 Boss Defeated! +150 BloxBux Boss Chest!");
+          setTimeout(() => {
+            if (session && gameMode === "boss" && !document.getElementById("game-stage")?.classList.contains("hidden")) {
+              finishStageCheckpoint();
+            }
+          }, 1150);
+        }
+      }
 
       Sound.sixSeven();
       Sound.combo(session.streak);
@@ -740,8 +862,6 @@
       renderObbyTrack("hop");
       addRobloxChat("You", `/e 67 — "${w.en}" (+${xpGain} XP)`, "text-emerald-400");
 
-      const rect = el ? el.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight * 0.45, width: 0 };
-      const px = rect.left + rect.width / 2, py = rect.top;
       spawnCubes(px, py, isFever ? 28 : 16, ["6", "7"]);
       floatPopup(`+${buxGain} BUX`, "#fde047", px - 24, py);
       floatPopup(`+${xpGain} XP`, "#4ade80", px + 38, py - 18);
@@ -770,6 +890,23 @@
       animateMascots("67-cry");
       renderObbyTrack("oof");
       triggerWrongOofBurst(wrongWord);
+      if (gameMode === "speedrun") {
+        speedrunSeconds = Math.max(0, speedrunSeconds - 4);
+        updateSpeedrunHUD();
+        floatPopup("-4s", "#fb7185", window.innerWidth * 0.5, window.innerHeight * 0.35);
+        if (speedrunSeconds <= 0) {
+          stopSpeedrunTimer();
+          setTimeout(() => finishStageCheckpoint(), 900);
+        }
+      } else if (gameMode === "boss" && bossState) {
+        bossState.squadHp = Math.max(0, bossState.squadHp - 25);
+        updateBossHUD();
+        floatPopup("-25 SQUAD HP", "#fb7185", window.innerWidth * 0.5, window.innerHeight * 0.35);
+        if (bossState.squadHp <= 0) {
+          addRobloxChat("Boss Raid", "Squad knocked out by 6-7 Boss!", "text-rose-400");
+          setTimeout(() => finishStageCheckpoint(), 1100);
+        }
+      }
       document.getElementById("next-wrap")?.classList.remove("hidden");
       addRobloxChat("You", "/e cry — Wrong answer, wiping tears...", "text-sky-300");
       updateHUD();
@@ -778,6 +915,7 @@
     }
 
     function finishStageCheckpoint() {
+      stopSpeedrunTimer();
       document.getElementById("game-stage").classList.add("hidden");
       document.getElementById("stage-complete").classList.remove("hidden");
 

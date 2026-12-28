@@ -1,5 +1,7 @@
     let fcDeck = [];
     let fcTotal = 0;
+    let fcStreak = 0;
+    let fcQuizAnswered = false;
 
     function populateFlashcardWorlds() {
       const sel = document.getElementById("fc-world");
@@ -16,13 +18,20 @@
       if (!list.length) list = getActivePool(pMode, "ALL");
       fcDeck = list.toSorted(() => Math.random() - 0.5).slice(0, 12);
       fcTotal = fcDeck.length;
+      fcStreak = 0;
+      fcQuizAnswered = false;
       document.getElementById("fc-stage").classList.remove("hidden");
       document.getElementById("fc-complete-card").classList.add("hidden");
       renderFlashcard();
     }
 
     function renderFlashcard() {
+      const fillEl = document.getElementById("fc-progress-fill");
+      const streakEl = document.getElementById("fc-streak-pill");
+      if (streakEl) streakEl.textContent = `🔥 ${fcStreak}`;
+
       if (!fcDeck.length) {
+        if (fillEl) fillEl.style.width = "100%";
         document.getElementById("fc-stage").classList.add("hidden");
         document.getElementById("fc-complete-card").classList.remove("hidden");
         state.bux += 100;
@@ -34,7 +43,15 @@
         updateHUD();
         return;
       }
+
       const w = fcDeck[0];
+      fcQuizAnswered = false;
+      const doneCount = Math.max(0, fcTotal - fcDeck.length);
+      if (fillEl) {
+        const pct = Math.max(8, Math.round(((doneCount + 1) / Math.max(1, fcTotal)) * 100));
+        fillEl.style.width = `${pct}%`;
+      }
+
       const cardEl = document.getElementById("fc-card");
       cardEl.classList.remove("is-flipped", "fc-deal-in");
       cardEl.style.setProperty("--rx", "0deg");
@@ -42,7 +59,7 @@
       void cardEl.offsetWidth;
       cardEl.classList.add("fc-deal-in");
 
-      document.getElementById("fc-counter").textContent = `${fcTotal - fcDeck.length + 1} / ${fcTotal}`;
+      document.getElementById("fc-counter").textContent = `${doneCount + 1} / ${fcTotal}`;
       document.getElementById("fc-front-badge").textContent = `${w.cefr} • ${w.groupName.toUpperCase()}`;
 
       const fcEmoji = document.getElementById("fc-emoji");
@@ -64,7 +81,64 @@
       }
       html += `<div class="mt-2 p-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-200">${renderSpeakableWords(sent.en, "duo-word-sm text-sky-200")}</div>`;
       document.getElementById("fc-translations").innerHTML = html;
+
+      // Duolingo-style 4-tile interactive meaning quiz directly below the 3D Roblox card
+      const quizArea = document.getElementById("fc-quiz-area");
+      if (quizArea && typeof pickUniqueDistractors === "function") {
+        const distractors = pickUniqueDistractors(w, getActivePool(), 3);
+        const options = [w, ...distractors].toSorted(() => Math.random() - 0.5);
+        quizArea.innerHTML = options.map((opt, idx) => `
+          <button type="button" data-fc-correct="${opt.en === w.en}" onclick="answerFlashcardQuiz(this, ${opt.en === w.en})" class="choice-tile justify-between">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="choice-keycap">${idx + 1}</span>
+              <span class="leading-snug truncate-2">${escapeHtmlAttr(formatMeaning(opt))}</span>
+            </span>
+          </button>
+        `).join("");
+      }
+
       if (document.getElementById("fc-autospeak").checked) Sound.speak(w.en);
+    }
+
+    function answerFlashcardQuiz(btn, isRight) {
+      if (!fcDeck.length || fcQuizAnswered) return;
+      fcQuizAnswered = true;
+      const w = fcDeck[0];
+      const streakEl = document.getElementById("fc-streak-pill");
+
+      if (isRight) {
+        if (btn) btn.classList.add("is-correct");
+        fcStreak++;
+        if (streakEl) streakEl.textContent = `🔥 ${fcStreak}`;
+        state.bux += 15;
+        state.mastered[w.en] = (state.mastered[w.en] || 0) + 1;
+        Sound.sixSeven();
+        Sound.speak(w.en);
+        animateMascots("67-happy");
+        if (typeof triggerCorrect67Burst === "function") triggerCorrect67Burst(fcStreak);
+        trackQuestProgress("flash_master", 1);
+        floatPopup("+15 BUX", "#fde047", window.innerWidth * 0.5, window.innerHeight * 0.45);
+        addXP(w.cefr === "B1" ? 15 : 10);
+        saveState();
+        updateHUD();
+        setTimeout(() => {
+          if (fcDeck[0] === w) {
+            fcDeck.shift();
+            renderFlashcard();
+          }
+        }, 1050);
+      } else {
+        if (btn) btn.classList.add("is-wrong");
+        document.querySelectorAll('#fc-quiz-area button[data-fc-correct="true"]').forEach(el => {
+          el.classList.add("is-correct-hint");
+        });
+        fcStreak = 0;
+        if (streakEl) streakEl.textContent = `🔥 0`;
+        document.getElementById("fc-card")?.classList.add("is-flipped");
+        Sound.cry();
+        animateMascots("67-cry");
+        if (typeof triggerWrongOofBurst === "function") triggerWrongOofBurst(null);
+      }
     }
 
     function flipFlashcard() {
@@ -83,13 +157,17 @@
       const card = fcDeck.shift();
       if (act === "again") {
         fcDeck.push(card);
+        fcStreak = 0;
         Sound.cry();
         animateMascots("67-cry");
+        if (typeof triggerWrongOofBurst === "function") triggerWrongOofBurst(null);
       } else {
+        fcStreak++;
         state.bux += 15;
         state.mastered[card.en] = (state.mastered[card.en] || 0) + 1;
         Sound.sixSeven();
         animateMascots("67-happy");
+        if (typeof triggerCorrect67Burst === "function") triggerCorrect67Burst(fcStreak);
         trackQuestProgress("flash_master", 1);
         floatPopup("+15 BUX", "#fde047", window.innerWidth * 0.5, window.innerHeight * 0.45);
         addXP(card.cefr === "B1" ? 15 : 10);
