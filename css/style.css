@@ -2516,6 +2516,45 @@ body.fever-mode {
 .listen-orb-btn:hover { transform: translateY(-2px) scale(1.03); }
 .listen-orb-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #0f172a; }
 
+/* ==================== LOCAL CACHE RESUME BANNER & STAGE PILL ==================== */
+.resume-banner-card {
+  border-color: light-dark(#86efac, rgba(34, 197, 94, 0.45));
+  background: light-dark(
+    linear-gradient(135deg, #f0fdf4 0%, #ffffff 65%, #f8fafc 100%),
+    linear-gradient(135deg, rgba(22, 163, 74, 0.14) 0%, #162033 70%, #1e293b 100%)
+  );
+  box-shadow: 0 3px 12px light-dark(rgba(22, 163, 74, 0.08), rgba(2, 6, 23, 0.35));
+}
+
+.resume-play-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  color: #ffffff;
+  border: 1.5px solid light-dark(#15803d, #4ade80);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+}
+
+.stage-resume-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: light-dark(#dcfce7, rgba(22, 163, 74, 0.22));
+  color: light-dark(#166534, #86efac);
+  border: 1px solid light-dark(#86efac, rgba(74, 222, 128, 0.4));
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
 /* ==================== PERSISTENT FOOTER TOKENS ==================== */
 .bg-background {
   background: rgba(11, 18, 32, 0.95);

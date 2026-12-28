@@ -13,6 +13,11 @@
         welcome: "Chọn 1 chế độ bên dưới để chơi ngay — 2 nhân vật Roblox sẽ nhảy khi đúng và khóc khi sai!",
         feverMsg: "6-7 FEVER! Nhân đôi BloxBux & XP đang kích hoạt!",
         levelUpTitle: "LÊN CẤP ROBLOX!",
+        resumeBannerLabel: "Tiếp tục màn chơi đang dở",
+        resumeBtn: "Tiếp tục ngay",
+        resetProgressBtn: "Chơi lại",
+        savedBadge: "Đang chơi",
+        resumedToast: "Đã tiếp tục từ câu",
         happy67: ["6-7 nhảy cực sung! Chuẩn nhịp rồi, giữ chuỗi combo nhé!", "SIX-SEVEN DANCE! Vũ điệu chiến thắng mượt như pro!", "6-7! Vừa nhảy vừa ăn điểm XP!"],
         oofMsg: ["Hu hu... sai mất rồi! Nhân vật đang khóc nhè, xem đáp án bên dưới nhé!", "Oa oa! Trượt câu này rồi, lau nước mắt thử lại nào!", "Hu hu! Đừng buồn, xem từ đúng rồi nhảy tiếp nhé!"]
       },
@@ -27,6 +32,11 @@
         welcome: "Aşağıdan bir oyun modu seçip hemen başla — doğru yapınca 2 Roblox karakteri dans eder!",
         feverMsg: "6-7 FEVER AKTİF! 2x BloxBux ve 2x XP kazanıyorsun!",
         levelUpTitle: "SEVİYE ATLADIN!",
+        resumeBannerLabel: "Kaldığın Yerden Devam Et",
+        resumeBtn: "Devam Et",
+        resetProgressBtn: "Baştan Başla",
+        savedBadge: "Devam",
+        resumedToast: "Kaldığın yerden devam ediliyor:",
         happy67: ["6-7 DANS ŞOV! Tam isabet, karakter pistin tozunu atıyor!", "SIX-SEVEN! Hem dans hem 6-7 kombosu, seriyi bozma!", "6-7! Harika ritim, BloxBux ve XP eklendi!"],
         oofMsg: ["Ühüü... yanlış oldu, karakter hüngür hüngür ağlıyor! Doğru cevaba göz at.", "Bööhüü! Gözyaşları sel oldu... Doğrusunu öğrenip bir sonrakinde dans edelim!", "Ühüü! Bu soru kaçtı, gözyaşlarını silip devam et!"]
       },
@@ -41,6 +51,11 @@
         welcome: "Pick any game mode below to play right away — 2 Roblox characters dance on correct answers!",
         feverMsg: "6-7 FEVER MODE — 2X BLOXBUX & XP ACTIVE",
         levelUpTitle: "LEVEL UP!",
+        resumeBannerLabel: "Resume Where You Left Off",
+        resumeBtn: "Resume",
+        resetProgressBtn: "Restart",
+        savedBadge: "Resume",
+        resumedToast: "Resumed level at question",
         happy67: ["6-7 VICTORY DANCE! Hitting the groove and juggling 6-7!", "SIX-SEVEN! Smooth R6 dance combo — keep the streak alive!"],
         oofMsg: ["Bwahaha... wrong answer! R6 is crying rivers — check the answer below!"]
       }
@@ -158,6 +173,143 @@
     function t(key) {
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.both[key] || key;
     }
+
+    /* =========================================================================
+       1B. LOCAL CACHE FOR MID-LEVEL CHECKPOINT RESUME (localStorage)
+       ========================================================================= */
+    const LEVEL_CACHE_KEY = "roblox_67_level_cache_v1";
+    const LevelCache = {
+      _default() {
+        return {
+          lastView: "map",
+          gameMode: "blitz",
+          poolMode: "core",
+          cefrFilter: "ALL",
+          lastSessionKey: null,
+          sessions: {}
+        };
+      },
+      load() {
+        try {
+          const raw = localStorage.getItem(LEVEL_CACHE_KEY);
+          if (!raw) return this._default();
+          const parsed = JSON.parse(raw);
+          return {
+            ...this._default(),
+            ...parsed,
+            sessions: parsed && typeof parsed.sessions === "object" && parsed.sessions ? parsed.sessions : {}
+          };
+        } catch (e) {
+          return this._default();
+        }
+      },
+      save(data) {
+        try { localStorage.setItem(LEVEL_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+      },
+      makeKey(groupId, mode) {
+        return `${groupId}::${mode}`;
+      },
+      _isValidSession(s) {
+        return Boolean(
+          s && typeof s === "object" &&
+          Array.isArray(s.words) && s.words.length > 0 &&
+          typeof s.index === "number" && s.index >= 0 && s.index < s.words.length
+        );
+      },
+      setPrefs(prefs = {}) {
+        const data = this.load();
+        if (prefs.lastView) data.lastView = prefs.lastView;
+        if (prefs.gameMode) data.gameMode = prefs.gameMode;
+        if (prefs.poolMode) data.poolMode = prefs.poolMode;
+        if (prefs.cefrFilter) data.cefrFilter = prefs.cefrFilter;
+        this.save(data);
+      },
+      saveSession(sess, mode, extra = {}) {
+        if (!sess || !Array.isArray(sess.words) || !sess.words.length) return;
+        const data = this.load();
+        const key = this.makeKey(sess.groupId, mode);
+        const nextIdx = sess.answered ? sess.index + 1 : sess.index;
+        if (nextIdx >= sess.words.length) {
+          delete data.sessions[key];
+          if (data.lastSessionKey === key) data.lastSessionKey = null;
+          this.save(data);
+          return;
+        }
+        data.sessions[key] = {
+          groupId: sess.groupId,
+          title: sess.title,
+          gameMode: mode,
+          poolMode: extra.poolMode || data.poolMode || "core",
+          words: sess.words,
+          index: nextIdx,
+          correct: Number(sess.correct) || 0,
+          mistakes: Number(sess.mistakes) || 0,
+          streak: Number(sess.streak) || 0,
+          buxEarned: Number(sess.buxEarned) || 0,
+          xpEarned: Number(sess.xpEarned) || 0,
+          speedrunSeconds: typeof extra.speedrunSeconds === "number" ? extra.speedrunSeconds : 45,
+          bossState: extra.bossState ? { ...extra.bossState } : null,
+          pairsBatchStart: typeof extra.pairsBatchStart === "number" ? extra.pairsBatchStart : 0,
+          pairsMatched: Array.isArray(extra.pairsMatched) ? extra.pairsMatched : [],
+          updatedAt: Date.now()
+        };
+        data.lastSessionKey = key;
+        data.gameMode = mode;
+        if (extra.poolMode) data.poolMode = extra.poolMode;
+        // Keep cache bounded to 30 most recent stages
+        const keys = Object.keys(data.sessions);
+        if (keys.length > 30) {
+          keys
+            .sort((a, b) => (data.sessions[a]?.updatedAt || 0) - (data.sessions[b]?.updatedAt || 0))
+            .slice(0, keys.length - 30)
+            .forEach(k => delete data.sessions[k]);
+        }
+        this.save(data);
+      },
+      getSession(groupId, mode) {
+        const data = this.load();
+        const s = data.sessions[this.makeKey(groupId, mode)];
+        return this._isValidSession(s) ? s : null;
+      },
+      getBestSessionForGroup(groupId, preferredMode = null) {
+        const data = this.load();
+        if (preferredMode) {
+          const exact = data.sessions[this.makeKey(groupId, preferredMode)];
+          if (this._isValidSession(exact)) return exact;
+        }
+        const matches = Object.values(data.sessions)
+          .filter(s => s && s.groupId === groupId && this._isValidSession(s))
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        return matches[0] || null;
+      },
+      getLastActiveSession() {
+        const data = this.load();
+        if (data.lastSessionKey && this._isValidSession(data.sessions[data.lastSessionKey])) {
+          return data.sessions[data.lastSessionKey];
+        }
+        const all = Object.values(data.sessions)
+          .filter(s => this._isValidSession(s))
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        return all[0] || null;
+      },
+      clearSession(groupId, mode = null) {
+        const data = this.load();
+        if (mode) {
+          const key = this.makeKey(groupId, mode);
+          delete data.sessions[key];
+          if (data.lastSessionKey === key) data.lastSessionKey = null;
+        } else {
+          for (const k of Object.keys(data.sessions)) {
+            if (data.sessions[k]?.groupId === groupId) {
+              delete data.sessions[k];
+              if (data.lastSessionKey === k) data.lastSessionKey = null;
+            }
+          }
+        }
+        this.save(data);
+      }
+    };
+    window.LevelCache = LevelCache;
 
     /* =========================================================================
        2. WEB AUDIO SYNTHESIZER & SPEECH API (ROBLOX FX)

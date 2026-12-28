@@ -2,7 +2,12 @@
     let prevHudValues = { bux: null, xp: null, streak: null, level: null };
 
     function applyViewDOM(name) {
+      if (currentView === "game" && name !== "game") {
+        if (typeof stopSpeedrunTimer === "function") stopSpeedrunTimer();
+        if (typeof persistCurrentSession === "function") persistCurrentSession();
+      }
       currentView = name;
+      if (typeof LevelCache !== "undefined") LevelCache.setPrefs({ lastView: name });
       ["map", "game", "flashcards", "library", "shop", "import"].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== name);
       });
@@ -11,6 +16,7 @@
         const tab = document.getElementById(`nav-${n}`);
         if (tab) tab.classList.toggle("is-active", n === activeNav);
       });
+      if (name === "map" && typeof renderStages === "function") renderStages();
       if (name === "flashcards") { populateFlashcardWorlds(); initFlashcardDeck(); }
       if (name === "library") { populateLibraryGroups(); renderLibrary(); }
       if (name === "shop") renderShop();
@@ -43,6 +49,7 @@
       if (searchInput) searchInput.placeholder = t("libSearchPlaceholder");
       setSpeech(t("welcome"));
       saveState();
+      if (typeof renderStages === "function") renderStages();
       if (currentView === "flashcards" && fcDeck.length) renderFlashcard();
       if (currentView === "library") renderLibrary();
       if (currentView === "game" && session) {
@@ -347,6 +354,16 @@
       footers.forEach((f, idx) => { if (idx > 0) f.remove(); });
     }
 
+    /* Flush mid-level local cache cleanly on tab close / mobile backgrounding */
+    window.addEventListener("pagehide", () => {
+      if (typeof persistCurrentSession === "function") persistCurrentSession();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && typeof persistCurrentSession === "function") {
+        persistCurrentSession();
+      }
+    });
+
     /* Boot */
     window.onload = async function () {
       loadState();
@@ -358,12 +375,41 @@
       enforceSingleFooter();
       resizeCanvas();
       animateFX();
-      setLang(state.lang);
       syncMuteIcon();
       syncThemeIcon();
       renderMascotGear();
       updateHUD();
+
+      // Restore cached level preferences & auto-resume unfinished level if page was reloaded mid-game
+      const cachedPrefs = typeof LevelCache !== "undefined" ? LevelCache.load() : null;
+      if (cachedPrefs) {
+        if (cachedPrefs.gameMode) {
+          gameMode = cachedPrefs.gameMode;
+          if (typeof syncModeButtons === "function") syncModeButtons(gameMode);
+        }
+        if (cachedPrefs.poolMode && (cachedPrefs.poolMode === "core" || cachedPrefs.poolMode === "mega")) {
+          poolMode = cachedPrefs.poolMode;
+          const coreBtn = document.getElementById("pool-core");
+          const megaBtn = document.getElementById("pool-mega");
+          if (coreBtn) coreBtn.className = `rblx-btn ${poolMode === "core" ? "btn-rblx-blue" : "btn-rblx-white"} px-3 py-1.5 text-xs`;
+          if (megaBtn) megaBtn.className = `rblx-btn ${poolMode === "mega" ? "btn-rblx-purple" : "btn-rblx-white"} px-3 py-1.5 text-xs`;
+        }
+        const cefrSel = document.getElementById("cefr-filter");
+        if (cefrSel && cachedPrefs.cefrFilter) cefrSel.value = cachedPrefs.cefrFilter;
+      }
+
+      setLang(state.lang);
       renderStages();
+
+      if (cachedPrefs && cachedPrefs.lastView === "game" && typeof LevelCache !== "undefined") {
+        const lastSess = LevelCache.getLastActiveSession();
+        if (lastSess && (lastSess.index > 0 || (lastSess.pairsMatched && lastSess.pairsMatched.length > 0) || (lastSess.bossState && lastSess.bossState.bossHp < lastSess.bossState.bossMax))) {
+          gameMode = lastSess.gameMode || gameMode;
+          if (typeof syncModeButtons === "function") syncModeButtons(gameMode);
+          startStage(lastSess.groupId, { resumeAnyMode: false });
+        }
+      }
+
       if (typeof addRobloxChat === "function") {
         addRobloxChat("Server", "Connected to 6-7 Vocab Obby Studio", "text-sky-400");
         addRobloxChat("NoobMaster67", "Tap any English word to hear it like Duolingo!", "text-amber-300");

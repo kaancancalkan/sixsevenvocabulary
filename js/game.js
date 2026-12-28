@@ -77,9 +77,22 @@
       }
     }
 
-    function startSpeedrunTimer() {
+    function persistCurrentSession() {
+      if (!session || typeof LevelCache === "undefined") return;
+      const stageCompleteEl = document.getElementById("stage-complete");
+      if (stageCompleteEl && !stageCompleteEl.classList.contains("hidden")) return;
+      LevelCache.saveSession(session, gameMode, {
+        poolMode,
+        speedrunSeconds,
+        bossState,
+        pairsBatchStart: pairsState ? pairsState.batchStart : 0,
+        pairsMatched: pairsState ? Array.from(pairsState.matched) : []
+      });
+    }
+
+    function startSpeedrunTimer(initialSeconds = 45) {
       stopSpeedrunTimer();
-      speedrunSeconds = 45;
+      speedrunSeconds = Math.max(5, Number(initialSeconds) || 45);
       updateSpeedrunHUD();
       speedrunTimer = setInterval(() => {
         if (typeof currentView !== "undefined" && currentView !== "game") { stopSpeedrunTimer(); return; }
@@ -87,6 +100,7 @@
         speedrunSeconds = Math.max(0, speedrunSeconds - 1);
         if (Sound.towerTick) Sound.towerTick(speedrunSeconds <= 10);
         updateSpeedrunHUD();
+        if (speedrunSeconds > 0 && speedrunSeconds % 3 === 0) persistCurrentSession();
         if (speedrunSeconds <= 0) {
           stopSpeedrunTimer();
           Sound.cry();
@@ -114,14 +128,19 @@
       return `<span>VN: ${escapeHtmlAttr(w.vi)}</span> <span class="opacity-40 mx-1.5">|</span> <span>TR: ${escapeHtmlAttr(w.tr)}</span>`;
     }
 
-    function setGameMode(m, autoLaunch = false) {
-      gameMode = m;
+    function syncModeButtons(m) {
       ["blitz", "enpick", "listen", "pairs", "sentence", "speedrun", "boss", "spell"].forEach(modeId => {
         const btn = document.getElementById(`mode-${modeId}`);
         if (btn) btn.classList.toggle("is-active", modeId === m);
         const inBtn = document.getElementById(`inmode-${modeId}`);
         if (inBtn) inBtn.classList.toggle("is-active", modeId === m);
       });
+    }
+
+    function setGameMode(m, autoLaunch = false) {
+      gameMode = m;
+      syncModeButtons(m);
+      if (typeof LevelCache !== "undefined") LevelCache.setPrefs({ gameMode: m });
       if (currentView === "game" && session) {
         startStage(session.groupId);
       } else if (autoLaunch) {
@@ -133,6 +152,7 @@
       poolMode = p;
       document.getElementById("pool-core").className = `rblx-btn ${p === "core" ? "btn-rblx-blue" : "btn-rblx-white"} px-3 py-1.5 text-xs`;
       document.getElementById("pool-mega").className = `rblx-btn ${p === "mega" ? "btn-rblx-purple" : "btn-rblx-white"} px-3 py-1.5 text-xs`;
+      if (typeof LevelCache !== "undefined") LevelCache.setPrefs({ poolMode: p });
       renderStages();
     }
 
@@ -143,9 +163,63 @@
       document.getElementById("stages-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    function renderResumeBanner() {
+      const banner = document.getElementById("resume-level-banner");
+      if (!banner || typeof LevelCache === "undefined") return;
+      const saved = LevelCache.getLastActiveSession();
+      const hasProgress = Boolean(
+        saved && (
+          saved.index > 0 ||
+          (saved.pairsMatched && saved.pairsMatched.length > 0) ||
+          (saved.bossState && saved.bossState.bossHp < saved.bossState.bossMax)
+        )
+      );
+      if (!hasProgress) {
+        banner.classList.add("hidden");
+        return;
+      }
+      const total = Math.max(1, saved.words.length);
+      const doneCount = saved.gameMode === "pairs"
+        ? Math.min(total, (saved.pairsBatchStart || 0) + (saved.pairsMatched?.length || 0))
+        : Math.min(total, saved.index);
+      const pct = Math.max(8, Math.round((doneCount / total) * 100));
+      const titleEl = document.getElementById("resume-stage-title");
+      const progEl = document.getElementById("resume-stage-progress");
+      const modeEl = document.getElementById("resume-mode-pill");
+      const fillEl = document.getElementById("resume-progress-fill");
+      if (titleEl) titleEl.textContent = saved.title || saved.groupId;
+      if (progEl) progEl.textContent = `${Math.min(doneCount + 1, total)} / ${total}`;
+      if (modeEl) modeEl.textContent = String(saved.gameMode || "blitz").toUpperCase();
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      banner.classList.remove("hidden");
+    }
+
+    function resumeLastLevel() {
+      if (typeof LevelCache === "undefined") return;
+      const saved = LevelCache.getLastActiveSession();
+      if (!saved) {
+        renderResumeBanner();
+        return;
+      }
+      gameMode = saved.gameMode || gameMode;
+      syncModeButtons(gameMode);
+      startStage(saved.groupId, { resumeAnyMode: false });
+    }
+
+    function discardLastLevelCache() {
+      if (typeof LevelCache === "undefined") return;
+      const saved = LevelCache.getLastActiveSession();
+      if (saved) {
+        LevelCache.clearSession(saved.groupId, saved.gameMode);
+      }
+      renderResumeBanner();
+      renderStages();
+    }
+
     function renderStages() {
       const pool = getActivePool();
       const cefrVal = document.getElementById("cefr-filter")?.value || "ALL";
+      if (typeof LevelCache !== "undefined") LevelCache.setPrefs({ cefrFilter: cefrVal });
       document.getElementById("total-pool-badge").textContent = pool.length.toLocaleString();
       const allGroups = [...WORLDS, ...CUSTOM_GROUPS];
       const visibleGroups = allGroups.filter(g => {
@@ -163,8 +237,19 @@
         const tierCls = isB1 ? "cefr-B1" : "cefr-A1";
         const stars = (state.stageStars && state.stageStars[g.id]) || 0;
         const stageNum = String(idx + 1).padStart(2, "0");
+        const cachedStage = typeof LevelCache !== "undefined" ? LevelCache.getBestSessionForGroup(g.id, gameMode) : null;
+        const hasSavedStage = Boolean(
+          cachedStage && (
+            cachedStage.index > 0 ||
+            (cachedStage.pairsMatched && cachedStage.pairsMatched.length > 0) ||
+            (cachedStage.bossState && cachedStage.bossState.bossHp < cachedStage.bossState.bossMax)
+          )
+        );
+        const savedPillHtml = hasSavedStage
+          ? `<span class="stage-resume-pill">▶ ${escapeHtmlAttr(t("savedBadge"))} ${Math.min(cachedStage.index + 1, cachedStage.words.length)}/${cachedStage.words.length}</span>`
+          : "";
 
-        return `<button type="button" onclick="startStage('${g.id}')" class="world-stage-card" style="--world-accent:${g.color}; --stagger:${Math.min(idx, 16)}">
+        return `<button type="button" onclick="startStage('${g.id}', { resumeAnyMode: true })" class="world-stage-card" style="--world-accent:${g.color}; --stagger:${Math.min(idx, 16)}">
           <div class="flex items-start justify-between w-full gap-2">
             <span class="world-icon-tile" style="background:${g.color}20">${g.icon}</span>
             <div class="flex flex-col items-end gap-1">
@@ -173,6 +258,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-slate-900 text-slate-100 font-mono font-bold text-[10px]">#${stageNum}</span>
               </div>
               <div class="flex items-center gap-0.5" title="${stars}/3 Stars">${renderStarTrioSVG(stars)}</div>
+              ${savedPillHtml}
             </div>
           </div>
 
@@ -188,50 +274,94 @@
           </div>
         </button>`;
       }).join("");
+      renderResumeBanner();
     }
 
-    function startStage(groupId) {
-      const pool = getActivePool();
-      let list = groupId === "MIXED" ? pool : pool.filter(w => w.groupId === groupId);
-      if (list.length < 5) list = pool;
+    function startStage(groupId, opts = {}) {
+      const forceFresh = Boolean(opts && opts.forceFresh);
+      const resumeAnyMode = Boolean(opts && opts.resumeAnyMode);
 
-      // Deduplicate by English word AND formatted meaning so Tap Pairs & choices never collide
-      const uniqueStageWords = [];
-      const seenEn = new Set();
-      const seenMeaning = new Set();
-      for (const item of list.toSorted(() => Math.random() - 0.5)) {
-        const kEn = item.en.trim().toLowerCase();
-        const kMean = formatMeaning(item).trim().toLowerCase();
-        if (!seenEn.has(kEn) && !seenMeaning.has(kMean)) {
-          seenEn.add(kEn);
-          seenMeaning.add(kMean);
-          uniqueStageWords.push(item);
-        }
-        if (uniqueStageWords.length >= 10) break;
+      let cached = null;
+      if (!forceFresh && typeof LevelCache !== "undefined") {
+        cached = resumeAnyMode
+          ? LevelCache.getBestSessionForGroup(groupId, gameMode)
+          : LevelCache.getSession(groupId, gameMode);
+      } else if (forceFresh && typeof LevelCache !== "undefined") {
+        LevelCache.clearSession(groupId, gameMode);
       }
-      const shuffled = uniqueStageWords.length >= 4 ? uniqueStageWords : list.toSorted(() => Math.random() - 0.5).slice(0, 10);
-      const grp = [...WORLDS, ...CUSTOM_GROUPS].find(g => g.id === groupId);
 
-      session = {
-        groupId,
-        title: groupId === "MIXED" ? "Mixed Obby Server" : `${grp.icon} ${grp.name}`,
-        words: shuffled,
-        index: 0,
-        correct: 0,
-        mistakes: 0,
-        streak: 0,
-        buxEarned: 0,
-        xpEarned: 0,
-        answered: false
-      };
+      let resumed = false;
+      let restoredPairsMatched = null;
+      let restoredSpeedrunSeconds = 45;
+
+      if (cached && Array.isArray(cached.words) && cached.words.length > 0 && cached.index < cached.words.length) {
+        if (cached.gameMode && cached.gameMode !== gameMode) {
+          gameMode = cached.gameMode;
+          syncModeButtons(gameMode);
+        }
+        session = {
+          groupId: cached.groupId,
+          title: cached.title,
+          words: cached.words,
+          index: cached.index,
+          correct: Number(cached.correct) || 0,
+          mistakes: Number(cached.mistakes) || 0,
+          streak: Number(cached.streak) || 0,
+          buxEarned: Number(cached.buxEarned) || 0,
+          xpEarned: Number(cached.xpEarned) || 0,
+          answered: false
+        };
+        restoredSpeedrunSeconds = typeof cached.speedrunSeconds === "number" ? Math.max(5, cached.speedrunSeconds) : 45;
+        if (gameMode === "pairs" && Array.isArray(cached.pairsMatched) && cached.pairsMatched.length) {
+          restoredPairsMatched = cached.pairsMatched;
+        }
+        resumed = cached.index > 0 || Boolean(restoredPairsMatched) || Boolean(cached.bossState && cached.bossState.bossHp < cached.bossState.bossMax);
+      } else {
+        const pool = getActivePool();
+        let list = groupId === "MIXED" ? pool : pool.filter(w => w.groupId === groupId);
+        if (list.length < 5) list = pool;
+
+        // Deduplicate by English word AND formatted meaning so Tap Pairs & choices never collide
+        const uniqueStageWords = [];
+        const seenEn = new Set();
+        const seenMeaning = new Set();
+        for (const item of list.toSorted(() => Math.random() - 0.5)) {
+          const kEn = item.en.trim().toLowerCase();
+          const kMean = formatMeaning(item).trim().toLowerCase();
+          if (!seenEn.has(kEn) && !seenMeaning.has(kMean)) {
+            seenEn.add(kEn);
+            seenMeaning.add(kMean);
+            uniqueStageWords.push(item);
+          }
+          if (uniqueStageWords.length >= 10) break;
+        }
+        const shuffled = uniqueStageWords.length >= 4 ? uniqueStageWords : list.toSorted(() => Math.random() - 0.5).slice(0, 10);
+        const grp = [...WORLDS, ...CUSTOM_GROUPS].find(g => g.id === groupId);
+
+        session = {
+          groupId,
+          title: groupId === "MIXED" ? "Mixed Obby Server" : `${grp ? grp.icon + " " + grp.name : groupId}`,
+          words: shuffled,
+          index: 0,
+          correct: 0,
+          mistakes: 0,
+          streak: 0,
+          buxEarned: 0,
+          xpEarned: 0,
+          answered: false
+        };
+      }
+
       pairsState = null;
       stopSpeedrunTimer();
-      setFever(false);
+      setFever(session.streak >= 6);
       setHeroHP(100);
       document.getElementById("speedrun-hud")?.classList.toggle("hidden", gameMode !== "speedrun");
       document.getElementById("boss-hud")?.classList.toggle("hidden", gameMode !== "boss");
       if (gameMode === "boss") {
-        bossState = { bossHp: 100, bossMax: 100, squadHp: 100, squadMax: 100, defeated: false };
+        bossState = (resumed && cached && cached.bossState)
+          ? { ...cached.bossState }
+          : { bossHp: 100, bossMax: 100, squadHp: 100, squadMax: 100, defeated: false };
         updateBossHUD();
       } else {
         bossState = null;
@@ -239,13 +369,22 @@
       document.getElementById("stage-title").textContent = session.title;
       document.getElementById("game-stage").classList.remove("hidden");
       document.getElementById("stage-complete").classList.add("hidden");
-      addRobloxChat("Server", `Joined ${session.title} (${gameMode.toUpperCase()})`, "text-sky-400");
+      addRobloxChat("Server", `${resumed ? "Resumed" : "Joined"} ${session.title} (${gameMode.toUpperCase()})`, "text-sky-400");
       openView("game");
-      if (gameMode === "speedrun") startSpeedrunTimer();
+      if (gameMode === "speedrun") startSpeedrunTimer(restoredSpeedrunSeconds);
       renderQuestion();
+      if (gameMode === "pairs" && restoredPairsMatched && pairsState) {
+        pairsState.matched = new Set(restoredPairsMatched.filter(en => pairsState.items.some(it => it.en === en)));
+        renderPairsBoard();
+        document.getElementById("stage-progress-pill").textContent = `${Math.min(pairsState.batchStart + pairsState.matched.size, session.words.length)} / ${session.words.length}`;
+      }
+      persistCurrentSession();
+      if (resumed && !opts.silentResume) {
+        showToast(`▶ ${t("resumedToast")} ${session.index + 1}/${session.words.length}`);
+      }
     }
 
-    function replayStage() { if (session) startStage(session.groupId); }
+    function replayStage() { if (session) startStage(session.groupId, { forceFresh: true }); }
 
     function getMiniR6SVG(animClass = "", mode = "idle") {
       const isCry = mode === "oof" || mode === "cry";
@@ -616,6 +755,7 @@
           renderObbyTrack("hop");
         }
         document.getElementById("stage-progress-pill").textContent = `${Math.min(pairsState.batchStart + pairsState.matched.size, session.words.length)} / ${session.words.length}`;
+        persistCurrentSession();
 
         // Board complete?
         if (pairsState.matched.size >= pairsState.items.length) {
@@ -625,6 +765,7 @@
               session.index = 5;
               initPairsBoard();
               renderObbyTrack("idle");
+              persistCurrentSession();
             } else {
               finishStageCheckpoint();
             }
@@ -640,6 +781,7 @@
         renderObbyTrack("oof");
         updateHUD();
         renderPairsBoard();
+        persistCurrentSession();
         const pairsWrap = document.getElementById("pairs-area");
         if (pairsWrap) {
           pairsWrap.classList.remove("stage-cam-shake");
@@ -885,6 +1027,7 @@
 
       addXP(xpGain);
       saveState();
+      persistCurrentSession();
       updateHUD();
     }
 
@@ -917,6 +1060,7 @@
       }
       document.getElementById("next-wrap")?.classList.remove("hidden");
       addRobloxChat("You", "/e cry — Wrong answer, wiping tears...", "text-sky-300");
+      persistCurrentSession();
       updateHUD();
       const list = (I18N[state.lang] && I18N[state.lang].oofMsg) || I18N.both.oofMsg;
       setSpeech(list[Math.floor(Math.random() * list.length)]);
@@ -924,6 +1068,9 @@
 
     function finishStageCheckpoint() {
       stopSpeedrunTimer();
+      if (session && typeof LevelCache !== "undefined") {
+        LevelCache.clearSession(session.groupId, gameMode);
+      }
       document.getElementById("game-stage").classList.add("hidden");
       document.getElementById("stage-complete").classList.remove("hidden");
 
@@ -962,6 +1109,7 @@
         finishStageCheckpoint();
       } else {
         session.index++;
+        persistCurrentSession();
         renderQuestion();
       }
     }
