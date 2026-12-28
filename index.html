@@ -830,11 +830,11 @@
       </div>
 
       <!-- Segmented Tabs: Daily Quests vs Quest Tree -->
-      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/10 border border-slate-700/30" role="tablist" aria-label="Quest sections">
-        <button type="button" id="quests-tab-daily" role="tab" aria-selected="true" onclick="switchQuestsTab('daily')" class="rblx-btn btn-rblx-green px-3 py-1.5 text-xs sm:text-sm">
+      <div id="quests-tablist" class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/10 border border-slate-700/30" role="tablist" aria-label="Quest sections">
+        <button type="button" id="quests-tab-daily" role="tab" aria-selected="true" tabindex="0" onclick="switchQuestsTab('daily')" class="quest-tab-btn rblx-btn btn-rblx-green px-3 py-1.5 text-xs sm:text-sm">
           <span data-i18n="questsTabDaily">Daily Quests</span>
         </button>
-        <button type="button" id="quests-tab-tree" role="tab" aria-selected="false" onclick="switchQuestsTab('tree')" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm relative">
+        <button type="button" id="quests-tab-tree" role="tab" aria-selected="false" tabindex="-1" onclick="switchQuestsTab('tree')" class="quest-tab-btn rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm relative">
           <span>🌳</span>
           <span data-i18n="questsTabTree">Quest Tree</span>
           <span id="qtree-tab-badge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-mono font-bold leading-none">!</span>
@@ -842,7 +842,7 @@
       </div>
 
       <!-- Panel 1: Daily Quests -->
-      <div id="quests-panel-daily" class="space-y-3">
+      <div id="quests-panel-daily" role="tabpanel" aria-labelledby="quests-tab-daily" class="space-y-3">
         <div id="dq-list" class="space-y-2.5"></div>
 
         <!-- Grand Prize -->
@@ -856,7 +856,7 @@
       </div>
 
       <!-- Panel 2: Progression Quest Tree -->
-      <div id="quests-panel-tree" class="hidden space-y-3">
+      <div id="quests-panel-tree" role="tabpanel" aria-labelledby="quests-tab-tree" hidden class="hidden space-y-3">
         <div class="flex items-center justify-between text-xs font-mono font-bold xp-meta-text px-1">
           <span>3 Roblox Mastery Branches (Tier I → II → III)</span>
           <span id="qtree-summary" class="tabular-nums">0 / 9 Claimed</span>

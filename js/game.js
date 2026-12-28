@@ -132,18 +132,21 @@
       let list = groupId === "MIXED" ? pool : pool.filter(w => w.groupId === groupId);
       if (list.length < 5) list = pool;
 
-      // Deduplicate by English word so Tap Pairs and choices never collide
-      const uniqueByEn = [];
+      // Deduplicate by English word AND formatted meaning so Tap Pairs & choices never collide
+      const uniqueStageWords = [];
       const seenEn = new Set();
+      const seenMeaning = new Set();
       for (const item of list.toSorted(() => Math.random() - 0.5)) {
-        const k = item.en.toLowerCase();
-        if (!seenEn.has(k)) {
-          seenEn.add(k);
-          uniqueByEn.push(item);
+        const kEn = item.en.trim().toLowerCase();
+        const kMean = formatMeaning(item).trim().toLowerCase();
+        if (!seenEn.has(kEn) && !seenMeaning.has(kMean)) {
+          seenEn.add(kEn);
+          seenMeaning.add(kMean);
+          uniqueStageWords.push(item);
         }
-        if (uniqueByEn.length >= 10) break;
+        if (uniqueStageWords.length >= 10) break;
       }
-      const shuffled = uniqueByEn.length >= 4 ? uniqueByEn : list.toSorted(() => Math.random() - 0.5).slice(0, 10);
+      const shuffled = uniqueStageWords.length >= 4 ? uniqueStageWords : list.toSorted(() => Math.random() - 0.5).slice(0, 10);
       const grp = [...WORLDS, ...CUSTOM_GROUPS].find(g => g.id === groupId);
 
       session = {
@@ -213,6 +216,37 @@
       }).join("");
     }
 
+    function pickUniqueDistractors(targetWord, pool, count = 3) {
+      const usedEn = new Set([targetWord.en.trim().toLowerCase()]);
+      const usedVi = new Set([targetWord.vi.trim().toLowerCase()]);
+      const usedTr = new Set([targetWord.tr.trim().toLowerCase()]);
+      const usedMean = new Set([formatMeaning(targetWord).trim().toLowerCase()]);
+      const picked = [];
+
+      const candidates = pool.toSorted(() => Math.random() - 0.5);
+      const tryAddFrom = list => {
+        for (const cand of list) {
+          if (picked.length >= count) return;
+          const kEn = cand.en.trim().toLowerCase();
+          const kVi = cand.vi.trim().toLowerCase();
+          const kTr = cand.tr.trim().toLowerCase();
+          const kMean = formatMeaning(cand).trim().toLowerCase();
+          if (usedEn.has(kEn) || usedVi.has(kVi) || usedTr.has(kTr) || usedMean.has(kMean)) continue;
+          usedEn.add(kEn);
+          usedVi.add(kVi);
+          usedTr.add(kTr);
+          usedMean.add(kMean);
+          picked.push(cand);
+        }
+      };
+
+      tryAddFrom(candidates);
+      if (picked.length < count && typeof CORE_WORDS !== "undefined") {
+        tryAddFrom(CORE_WORDS.toSorted(() => Math.random() - 0.5));
+      }
+      return picked;
+    }
+
     function renderQuestion() {
       const w = session.words[session.index];
       session.answered = false;
@@ -257,7 +291,7 @@
         document.getElementById("blitz-area").classList.remove("hidden");
         Sound.speak(w.en);
 
-        const distractors = getActivePool().filter(x => x.en !== w.en).toSorted(() => Math.random() - 0.5).slice(0, 3);
+        const distractors = pickUniqueDistractors(w, getActivePool(), 3);
         const options = [w, ...distractors].toSorted(() => Math.random() - 0.5);
         document.getElementById("blitz-area").innerHTML = options.map((opt, idx) => `
           <button type="button" data-correct="${opt.en === w.en}" data-opt-en="${escapeHtmlAttr(opt.en)}" onclick="answerBlitz(this, ${opt.en === w.en})" class="choice-tile justify-between">
@@ -275,7 +309,7 @@
         document.getElementById("q-hint").textContent = "Tap the matching English word — every card speaks when tapped! (Keys 1–4)";
         document.getElementById("blitz-area").classList.remove("hidden");
 
-        const distractors = getActivePool().filter(x => x.en !== w.en).toSorted(() => Math.random() - 0.5).slice(0, 3);
+        const distractors = pickUniqueDistractors(w, getActivePool(), 3);
         const options = [w, ...distractors].toSorted(() => Math.random() - 0.5);
         document.getElementById("blitz-area").innerHTML = options.map((opt, idx) => `
           <button type="button" data-correct="${opt.en === w.en}" data-opt-en="${escapeHtmlAttr(opt.en)}" onclick="answerEnPick(this, ${opt.en === w.en}, '${escapeHtmlAttr(opt.en)}')" class="choice-tile justify-between">
@@ -309,10 +343,15 @@
       }
     }
 
-    function revealAllChoiceEnglishChips() {
+    function revealAllChoiceEnglishChips(highlightCorrect = false) {
       document.querySelectorAll("#blitz-area .choice-en-reveal").forEach(el => {
         el.classList.remove("hidden");
       });
+      if (highlightCorrect) {
+        document.querySelectorAll('#blitz-area button[data-correct="true"]').forEach(btn => {
+          btn.classList.add("is-correct-hint");
+        });
+      }
     }
 
     function answerBlitz(btn, isRight) {
@@ -321,11 +360,12 @@
       const tappedEn = btn.getAttribute("data-opt-en");
       if (isRight) {
         btn.classList.add("is-correct");
-        revealAllChoiceEnglishChips();
+        revealAllChoiceEnglishChips(false);
         Sound.speak(w.en, { triggerEl: btn });
         onCorrect(w, btn);
       } else {
         btn.classList.add("is-wrong");
+        revealAllChoiceEnglishChips(true);
         if (tappedEn) Sound.speak(tappedEn, { triggerEl: btn });
         onWrong();
       }
@@ -338,10 +378,11 @@
       const w = session.words[session.index];
       if (isRight) {
         btn.classList.add("is-correct");
-        revealAllChoiceEnglishChips();
+        revealAllChoiceEnglishChips(false);
         onCorrect(w, btn, { skipAutoSpeak: true });
       } else {
         btn.classList.add("is-wrong");
+        revealAllChoiceEnglishChips(true);
         onWrong({ skipOofTone: false });
       }
     }
@@ -586,6 +627,7 @@
         .toLowerCase();
       const target = sentenceState.targetTokens.join(" ").trim().toLowerCase();
       if (attempt === target) {
+        trackQuestProgress("spell_pro", 1);
         Sound.speak(sentenceState.sent.en, { trackQuest: true });
         onCorrect(sentenceState.wordObj, document.getElementById("sentence-slots"), { skipAutoSpeak: true });
       } else {
@@ -718,6 +760,7 @@
     }
 
     function onWrong() {
+      session.answered = true;
       const wrongWord = session && session.words ? session.words[session.index] : null;
       session.mistakes = (session.mistakes || 0) + 1;
       session.streak = 0;
@@ -726,6 +769,7 @@
       animateMascots("67-cry");
       renderObbyTrack("oof");
       triggerWrongOofBurst(wrongWord);
+      document.getElementById("next-wrap")?.classList.remove("hidden");
       addRobloxChat("You", "/e cry — Wrong answer, wiping tears...", "text-sky-300");
       updateHUD();
       const list = (I18N[state.lang] && I18N[state.lang].oofMsg) || I18N.both.oofMsg;

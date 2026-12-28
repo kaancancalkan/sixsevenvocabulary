@@ -379,6 +379,7 @@
 
         if (opts && opts.trackQuest) {
           state.audioCount = (state.audioCount || 0) + 1;
+          saveState();
           if (typeof trackQuestProgress === "function") trackQuestProgress("audio_ear", 1);
           else if (typeof updateQuestHUD === "function") updateQuestHUD();
         }

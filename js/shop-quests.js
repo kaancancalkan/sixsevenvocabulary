@@ -147,7 +147,7 @@
       { id: "obby_runner", title: "Tower of Hell Runner", desc: "Answer 8 Obby questions correctly", target: 8, reward: 120 },
       { id: "flash_master", title: "3D Card Collector", desc: "Master 5 Blox Flashcards", target: 5, reward: 100 },
       { id: "fever_hype", title: "6-7 Emote Legend", desc: "Trigger /e 67 or Fever 2 times", target: 2, reward: 90 },
-      { id: "spell_pro", title: "Luau Block Speller", desc: "Complete 3 Block Spell words", target: 3, reward: 110 },
+      { id: "spell_pro", title: "Luau Block Speller", desc: "Complete 3 Luau Spell or Word Bank challenges", target: 3, reward: 110 },
       { id: "audio_ear", title: "Active Listener", desc: "Listen to 4 English pronunciations", target: 4, reward: 80 }
     ];
 
@@ -256,10 +256,32 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
+    function calendarDayDiff(prevIso, nextIso) {
+      if (!prevIso || !nextIso) return NaN;
+      if (typeof Temporal !== "undefined" && Temporal.PlainDate) {
+        try {
+          const d1 = Temporal.PlainDate.from(prevIso);
+          const d2 = Temporal.PlainDate.from(nextIso);
+          return d1.until(d2, { largestUnit: "days" }).days;
+        } catch (e) {}
+      }
+      const p1 = String(prevIso).split("-").map(Number);
+      const p2 = String(nextIso).split("-").map(Number);
+      if (p1.length !== 3 || p2.length !== 3) return NaN;
+      const utc1 = Date.UTC(p1[0], p1[1] - 1, p1[2]);
+      const utc2 = Date.UTC(p2[0], p2[1] - 1, p2[2]);
+      return Math.round((utc2 - utc1) / 86400000);
+    }
+
     function ensureDailyQuests() {
       const today = getTodayStr();
       if (state.daily.date !== today || !state.daily.quests.length) {
-        state.daily.streak = state.daily.date ? state.daily.streak + 1 : 1;
+        if (state.daily.date && state.daily.date !== today) {
+          const diff = calendarDayDiff(state.daily.date, today);
+          state.daily.streak = diff === 1 ? (Number(state.daily.streak) || 1) + 1 : 1;
+        } else if (!state.daily.date) {
+          state.daily.streak = 1;
+        }
         state.daily.date = today;
         state.daily.grandClaimed = false;
         state.daily.quests = QUEST_TEMPLATES.map(q => ({ ...q, progress: 0, claimed: false }));
@@ -308,15 +330,23 @@
       const isTree = activeQuestsTab === "tree";
 
       if (dailyBtn) {
-        dailyBtn.className = `rblx-btn ${isTree ? "btn-rblx-white" : "btn-rblx-green"} px-3 py-1.5 text-xs sm:text-sm`;
+        dailyBtn.className = `quest-tab-btn rblx-btn ${isTree ? "btn-rblx-white" : "btn-rblx-green"} px-3 py-1.5 text-xs sm:text-sm`;
         dailyBtn.setAttribute("aria-selected", String(!isTree));
+        dailyBtn.tabIndex = isTree ? -1 : 0;
       }
       if (treeBtn) {
-        treeBtn.className = `rblx-btn ${isTree ? "btn-rblx-purple" : "btn-rblx-white"} px-3 py-1.5 text-xs sm:text-sm relative`;
+        treeBtn.className = `quest-tab-btn rblx-btn ${isTree ? "btn-rblx-purple" : "btn-rblx-white"} px-3 py-1.5 text-xs sm:text-sm relative`;
         treeBtn.setAttribute("aria-selected", String(isTree));
+        treeBtn.tabIndex = isTree ? 0 : -1;
       }
-      if (dailyPanel) dailyPanel.classList.toggle("hidden", isTree);
-      if (treePanel) treePanel.classList.toggle("hidden", !isTree);
+      if (dailyPanel) {
+        dailyPanel.classList.toggle("hidden", isTree);
+        dailyPanel.hidden = isTree;
+      }
+      if (treePanel) {
+        treePanel.classList.toggle("hidden", !isTree);
+        treePanel.hidden = !isTree;
+      }
     }
 
     function renderQuestTreeBody() {
@@ -481,6 +511,12 @@
 
     function startMidnightTimer() {
       setInterval(() => {
+        if (getTodayStr() !== state.daily.date) {
+          ensureDailyQuests();
+          if (document.getElementById("quests-modal")?.open) {
+            renderQuestsDialogBody();
+          }
+        }
         const now = new Date();
         const mid = new Date(now);
         mid.setHours(24, 0, 0, 0);
@@ -492,6 +528,23 @@
         if (el) el.textContent = `${h}:${m}:${s}`;
       }, 1000);
     }
+
+    // Keyboard arrow navigation inside the Quests tablist
+    document.addEventListener("DOMContentLoaded", () => {
+      const tablist = document.getElementById("quests-tablist");
+      if (!tablist) return;
+      tablist.addEventListener("keydown", e => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+        e.preventDefault();
+        const nextTab = e.key === "Home"
+          ? "daily"
+          : e.key === "End"
+            ? "tree"
+            : activeQuestsTab === "daily" ? "tree" : "daily";
+        switchQuestsTab(nextTab);
+        document.getElementById(nextTab === "tree" ? "quests-tab-tree" : "quests-tab-daily")?.focus();
+      });
+    });
 
     // Safari / older browser light-dismiss fallback for <dialog closedby="any">
     (function initDialogLightDismissFallback() {
