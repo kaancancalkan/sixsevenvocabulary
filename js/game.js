@@ -533,6 +533,7 @@
         setFever(false);
         Sound.cry();
         animateMascots("67-cry");
+        triggerWrongOofBurst(null);
         renderObbyTrack("oof");
         updateHUD();
         renderPairsBoard();
@@ -973,20 +974,148 @@
       setTimeout(() => overlay.remove(), 2450);
     }
 
+    let centerDuoTimer = null;
+
+    function buildSingleCenterR6(opts) {
+      const { cx, torsoFill, torsoHi, legFill, badgeText, badgeColor, sideClass, mode } = opts;
+      const isDance = mode === "dance";
+      const faceMarkup = isDance
+        ? `
+          <polygon points="-8,-6 -6.5,-2.8 -3,-2.3 -5.5,0 -4.9,3.5 -8,1.8 -11.1,3.5 -10.5,0 -13,-2.3 -9.5,-2.8" fill="#0f172a"/>
+          <polygon points="8,-6 9.5,-2.8 13,-2.3 10.5,0 11.1,3.5 8,1.8 4.9,3.5 5.5,0 3,-2.3 6.5,-2.8" fill="#0f172a"/>
+          <circle cx="-14" cy="5" r="3.2" fill="#fb7185" opacity="0.65"/>
+          <circle cx="14" cy="5" r="3.2" fill="#fb7185" opacity="0.65"/>
+          <path d="M-9.5 6 Q0 16.5 9.5 6 Z" fill="#0f172a"/>
+          <path d="M-5 10.5 Q0 14.5 5 10.5 Z" fill="#fb7185"/>
+        `
+        : `
+          <path d="M-15 -5 Q-10 -3.5 -5.5 -6.5" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M15 -5 Q10 -3.5 5.5 -6.5" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M-12.5 -1.5 L-6 1 L-12.5 3.5" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.5 -1.5 L6 1 L12.5 3.5" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="-14.5" cy="6" r="3.2" fill="#fb7185" opacity="0.7"/>
+          <circle cx="14.5" cy="6" r="3.2" fill="#fb7185" opacity="0.7"/>
+          <rect class="duo-tear-stream" x="-12.5" y="2.5" width="5.5" height="42" rx="2.7" fill="#38bdf8" opacity="0.95"/>
+          <rect class="duo-tear-stream" x="7" y="2.5" width="5.5" height="42" rx="2.7" fill="#38bdf8" opacity="0.95"/>
+          <circle class="duo-drop-l" cx="-16" cy="10" r="2.8" fill="#7dd3fc"/>
+          <circle class="duo-drop-r" cx="16" cy="10" r="2.8" fill="#7dd3fc"/>
+          <path class="duo-sob-mouth" d="M-8 13 Q0 4.5 8 13 Q0 16 -8 13 Z" fill="#0f172a" stroke="#0f172a" stroke-width="1.4"/>
+          <ellipse class="duo-sob-mouth" cx="0" cy="12.5" rx="4" ry="1.7" fill="#fb7185"/>
+        `;
+
+      const extraFX = isDance
+        ? `
+          <g class="duo-float-num">
+            <rect x="-58" y="-66" width="28" height="28" rx="8" fill="${sideClass === 'duo-char-left' ? '#16a34a' : '#7c3aed'}" stroke="#0f172a" stroke-width="2.8"/>
+            <text x="-44" y="-45.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#fef08a">${sideClass === 'duo-char-left' ? '6' : '7'}</text>
+          </g>
+          <text class="duo-music-note" x="38" y="-68" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#fde047" stroke="#0f172a" stroke-width="1.2">${sideClass === 'duo-char-left' ? '♪' : '♫'}</text>
+        `
+        : `
+          <g class="duo-raincloud">
+            <path d="M-22 -86 a10 10 0 0 1 18 -4 a11 11 0 0 1 20 3 a8 8 0 0 1 2 14 h-39 a8 8 0 0 1 -1 -13 Z" fill="#64748b" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="-10" y1="-69" x2="-12" y2="-61" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="0" y1="-69" x2="-2" y2="-60" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="10" y1="-69" x2="8" y2="-61" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        `;
+
+      return `
+        <g transform="translate(${cx}, 148)">
+          <ellipse class="duo-ground-shadow" cx="0" cy="10" rx="34" ry="6" fill="rgba(15,23,42,0.34)"/>
+          ${!isDance ? `<ellipse class="duo-tear-puddle" cx="0" cy="12" rx="44" ry="7" fill="#38bdf8" opacity="0.85"/>` : ""}
+          <g class="duo-rig ${sideClass} ${isDance ? 'duo-is-dancing' : 'duo-is-crying'}">
+            <g class="duo-leg-l">
+              <rect x="-22" y="-26" width="20" height="30" rx="4" fill="${legFill}" stroke="#0f172a" stroke-width="3"/>
+              <rect x="-22" y="-3" width="20" height="7" rx="2" fill="#0f172a"/>
+            </g>
+            <g class="duo-leg-r">
+              <rect x="2" y="-26" width="20" height="30" rx="4" fill="${legFill}" stroke="#0f172a" stroke-width="3"/>
+              <rect x="2" y="-3" width="20" height="7" rx="2" fill="#0f172a"/>
+            </g>
+            <g class="duo-torso">
+              <rect x="-24" y="-74" width="48" height="48" rx="6" fill="${torsoFill}" stroke="#0f172a" stroke-width="3.2"/>
+              <rect x="-21" y="-71" width="42" height="5" rx="2.5" fill="${torsoHi}" opacity="0.55"/>
+              <rect x="-18" y="-63" width="36" height="27" rx="5" fill="#0f172a"/>
+              <text x="0" y="-42.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="21" fill="${badgeColor}">${badgeText}</text>
+            </g>
+            <g class="duo-arm-l">
+              <rect x="-45" y="-72" width="19" height="42" rx="5" fill="#fde047" stroke="#0f172a" stroke-width="3"/>
+              <rect x="-42" y="-40" width="13" height="6" rx="2" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
+            </g>
+            <g class="duo-arm-r">
+              <rect x="26" y="-72" width="19" height="42" rx="5" fill="#fde047" stroke="#0f172a" stroke-width="3"/>
+              <rect x="29" y="-40" width="13" height="6" rx="2" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
+            </g>
+            <g class="duo-head" transform="translate(0, -92)">
+              <rect x="-8" y="-22" width="16" height="6" rx="2" fill="#eab308" stroke="#0f172a" stroke-width="2.4"/>
+              <rect x="-20" y="-17" width="40" height="34" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="3.2"/>
+              <rect x="-16" y="-14" width="14" height="4" rx="2" fill="#fef9c3" opacity="0.7"/>
+              ${faceMarkup}
+            </g>
+            ${extraFX}
+          </g>
+        </g>
+      `;
+    }
+
+    function showCenterDuoOverlay(mode = "dance", streak = 0) {
+      const layer = document.getElementById("answer-fx-layer");
+      if (!layer) return;
+
+      const prev = document.getElementById("duo-center-overlay");
+      if (prev) prev.remove();
+      if (centerDuoTimer) { clearTimeout(centerDuoTimer); centerDuoTimer = null; }
+
+      const isDance = mode === "dance";
+      const titleText = isDance
+        ? (state.lang === "tr" ? "6-7 DANS ŞOV! 🎉" : state.lang === "vi" ? "NHẢY 6-7 CỰC SUNG! 🎉" : "6-7 VICTORY DANCE! 🎉")
+        : (state.lang === "tr" ? "ÜHÜÜ! YANLIŞ CEVAP 😭" : state.lang === "vi" ? "HU HU! SAI MẤT RỒI 😭" : "BOOO-HOO! WRONG! 😭");
+
+      const comboHtml = isDance && streak >= 2
+        ? `<span class="ml-2 px-2 py-0.5 rounded-lg bg-slate-900 text-amber-300 font-mono text-xs font-bold">x${streak} COMBO</span>`
+        : "";
+
+      const charLeft = buildSingleCenterR6({
+        cx: 105, torsoFill: "#16a34a", torsoHi: "#4ade80", legFill: "#1d4ed8",
+        badgeText: "6", badgeColor: "#fde047", sideClass: "duo-char-left", mode
+      });
+      const charRight = buildSingleCenterR6({
+        cx: 235, torsoFill: "#7c3aed", torsoHi: "#c084fc", legFill: "#e11d48",
+        badgeText: "7", badgeColor: "#7dd3fc", sideClass: "duo-char-right", mode
+      });
+
+      const wrap = document.createElement("div");
+      wrap.id = "duo-center-overlay";
+      wrap.className = `duo-center-stage ${isDance ? "duo-mode-dance" : "duo-mode-cry"}`;
+      wrap.innerHTML = `
+        <div class="duo-center-card ${isDance ? "duo-card-dance" : "duo-card-cry"}">
+          <div class="duo-center-badge">${titleText}${comboHtml}</div>
+          <svg viewBox="0 0 340 190" class="w-64 sm:w-80 h-auto overflow-visible mx-auto">
+            <rect x="24" y="154" width="292" height="18" rx="6" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+            <rect x="24" y="148" width="292" height="14" rx="6" fill="#64748b" stroke="#0f172a" stroke-width="3"/>
+            ${charLeft}
+            ${charRight}
+          </svg>
+        </div>
+      `;
+      layer.appendChild(wrap);
+
+      const ttl = isDance ? 1750 : 1850;
+      centerDuoTimer = setTimeout(() => {
+        wrap.remove();
+        centerDuoTimer = null;
+      }, ttl);
+    }
+
     function triggerCorrect67Burst(streak = 1) {
       const layer = document.getElementById("answer-fx-layer");
       const ring = document.createElement("div");
       ring.className = "fx-67-ring";
-      const stamp = document.createElement("div");
-      stamp.className = "fx-67-stamp";
-      stamp.innerHTML = `
-        <div class="fx-67-tile fx-67-tile-6">6</div>
-        <div class="fx-67-tile fx-67-tile-7">7</div>
-        ${streak >= 2 ? `<div class="pl-1 pr-1.5 text-left"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 leading-none">Combo</div><div class="font-display font-bold text-base text-amber-300 leading-tight">x${streak}</div></div>` : ""}
-      `;
       layer.appendChild(ring);
-      layer.appendChild(stamp);
-      setTimeout(() => { ring.remove(); stamp.remove(); }, 920);
+      setTimeout(() => ring.remove(), 700);
+      showCenterDuoOverlay("dance", streak);
+      spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.5, 22, ["6", "7"]);
     }
 
     function triggerWrongOofBurst(correctWord = null) {
@@ -999,13 +1128,10 @@
       }
       const vig = document.createElement("div");
       vig.className = "fx-oof-vignette";
-      const banner = document.createElement("div");
-      banner.className = "fx-oof-banner";
-      banner.textContent = state.lang === "tr" ? "ÜHÜÜ! 😭" : state.lang === "vi" ? "HU HU! 😭" : "BOOO-HOO! 😭";
       layer.appendChild(vig);
-      layer.appendChild(banner);
-      spawnCubes(window.innerWidth * 0.32, window.innerHeight * 0.25, 16, ["💧"]);
-      setTimeout(() => { vig.remove(); banner.remove(); }, 950);
+      setTimeout(() => vig.remove(), 950);
+      showCenterDuoOverlay("cry", 0);
+      spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.45, 20, ["💧"]);
 
       if (correctWord) {
         revealAllChoiceEnglishChips();
