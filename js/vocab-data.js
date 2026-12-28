@@ -15,7 +15,7 @@
       ]},
       { id: "school", name: "School Tower", icon: "🎒", color: "#3b82f6", words: [
         "book|quyển sách|kitap|A1|📘","pen|bút mực|kalem|A1|🖊️","pencil|bút chì|kurşun kalem|A1|✏️","desk|bàn học|sıra|A1|🪑",
-        "teacher|giáo viên|öğretmen|A1|👩‍🏫","student|học sinh|öğrenci|A1|🧑‍🎓","class|lớp học|sınıf|A1|🏫","bag|cặp sách|çanta|A1|🎒",
+        "teacher|giáo viên|öğretmen|A1|👩‍🏫","student|học sinh|öğrenci|A1|🧑‍🎓","class|lớp học|sınıf|A1|🏫","backpack|ba lô|sırt çantası|A1|🎒",
         "paper|giấy|kağıt|A1|📄","ruler|thước kẻ|cetvel|A1|📏","eraser|cục tẩy|silgi|A1|🧽","board|bảng|tahta|A1|📋",
         "math|toán học|matematik|A1|➗","art|mỹ thuật|resim|A1|🎨","music|âm nhạc|müzik|A1|🎵","test|bài kiểm tra|sınav|A1|📝",
         "library|thư viện|kütüphane|A2|📚","homework|bài tập về nhà|ödev|A2|📓","science|khoa học|fen|A2|🔬","history|lịch sử|tarih|A2|🏛️"
@@ -30,14 +30,14 @@
       { id: "body", name: "Body Parkour", icon: "💪", color: "#ef4444", words: [
         "head|cái đầu|baş|A1|🗣️","eye|mắt|göz|A1|👁️","ear|tai|kulak|A1|👂","nose|mũi|burun|A1|👃",
         "mouth|miệng|ağız|A1|👄","hand|bàn tay|el|A1|✋","foot|bàn chân|ayak|A1|🦶","leg|chân|bacak|A1|🦵",
-        "arm|cánh tay|kol|A1|💪","hair|tóc|saç|A1|💇","face|khuôn mặt|yüz|A1|😊","tooth|răng|diş|A1|🦷",
+        "arm|cánh tay|kol|A1|💪","hair|tóc|saç|A1|💇","face|khuôn mặt|yüz (surat)|A1|😊","tooth|răng|diş|A1|🦷",
         "finger|ngón tay|parmak|A1|☝️","heart|trái tim|kalp|A1|❤️","neck|cổ|boyun|A2|🦒","shoulder|vai|omuz|A2|🤷",
         "knee|đầu gối|diz|A2|🦵","back|lưng|sırt|A2|🔙","stomach|bụng|mide|A2|🤢","brain|bộ não|beyin|A2|🧠"
       ]},
       { id: "clothes", name: "Blox Fashion", icon: "👕", color: "#a855f7", words: [
         "shirt|áo sơ mi|gömlek|A1|👕","hat|cái mũ|şapka|A1|🧢","shoe|chiếc giày|ayakkabı|A1|👟","sock|tất/vớ|çorap|A1|🧦",
         "coat|áo khoác|palto|A1|🧥","dress|váy đầm|elbise|A1|👗","pants|quần dài|pantolon|A1|👖","skirt|chân váy|etek|A1|👗",
-        "jacket|áo khoác ngắn|ceket|A1|🧥","glasses|kính mắt|gözlük|A1|👓","watch|đồng hồ|saat|A1|⌚","bag|túi xách|çanta|A1|👜",
+        "jacket|áo khoác ngắn|ceket|A1|🧥","glasses|kính mắt|gözlük|A1|👓","watch|đồng hồ đeo tay|kol saati|A1|⌚","handbag|túi xách|el çantası|A1|👜",
         "boot|ủng/giày bốt|bot|A1|🥾","scarf|khăn quàng|atkı|A2|🧣","glove|găng tay|eldiven|A2|🧤","sweater|áo len|kazak|A2|🧶",
         "belt|thắt lưng|kemer|A2|🥋","pocket|túi áo|cep|A2|👖","uniform|đồng phục|üniforma|A2|👔","sneaker|giày thể thao|spor ayakkabı|A2|👟"
       ]},
@@ -53,10 +53,10 @@
         "black|màu đen|siyah|A1|⚫","white|màu trắng|beyaz|A1|⚪","pink|màu hồng|pembe|A1|🩷","purple|màu tím|mor|A1|🟣",
         "orange|màu cam|turuncu|A1|🟠","brown|màu nâu|kahverengi|A1|🟤","gray|màu xám|gri|A1|🩶","gold|màu vàng kim|altın|A2|🥇",
         "silver|màu bạc|gümüş|A2|🥈","six|số sáu|altı|A1|6️⃣","seven|số bảy|yedi|A1|7️⃣","ten|số mười|on|A1|🔟",
-        "twenty|hai mươi|yirmi|A1|🔢","hundred|một trăm|yüz|A1|💯","first|thứ nhất|birinci|A2|🥇","second|thứ hai|ikinci|A2|🥈"
+        "twenty|hai mươi|yirmi|A1|🔢","hundred|một trăm|yüz (100)|A1|💯","first|hạng nhất|birinci|A2|🥇","second|hạng nhì|ikinci|A2|🥈"
       ]},
       { id: "nature", name: "Nature Obby", icon: "🌲", color: "#16a34a", words: [
-        "sun|mặt trời|güneş|A1|☀️","moon|mặt trăng|ay|A1|🌙","star|ngôi sao|yıldız|A1|⭐","tree|cái cây|ağaç|A1|🌳",
+        "sun|mặt trời|güneş|A1|☀️","moon|mặt trăng|ay (gökyüzü)|A1|🌙","star|ngôi sao|yıldız|A1|⭐","tree|cái cây|ağaç|A1|🌳",
         "flower|bông hoa|çiçek|A1|🌸","grass|cỏ|çimen|A1|🌿","river|dòng sông|nehir|A1|🏞️","sea|biển|deniz|A1|🌊",
         "mountain|ngọn núi|dağ|A1|⛰️","sky|bầu trời|gökyüzü|A1|🌤️","stone|hòn đá|taş|A1|🪨","fire|ngọn lửa|ateş|A1|🔥",
         "leaf|chiếc lá|yaprak|A1|🍃","forest|khu rừng|orman|A2|🌲","island|hòn đảo|ada|A2|🏝️","lake|cái hồ|göl|A2|🏞️",
@@ -84,7 +84,7 @@
         "vet|bác sĩ thú y|veteriner|A2|🐾","coach|huấn luyện viên|antrenör|A2|📣","builder|thợ xây|inşaatçı|A2|🧱","writer|nhà văn|yazar|A2|✍️"
       ]},
       { id: "sports", name: "Sports Arena", icon: "⚽", color: "#10b981", words: [
-        "soccer|bóng đá|futbol|A1|⚽","basketball|bóng rổ|basketbol|A1|🏀","tennis|quần vợt|tenis|A1|🎾","swim|bơi lội|yüzme|A1|🏊",
+        "soccer|bóng đá|futbol|A1|⚽","basketball|bóng rổ|basketbol|A1|🏀","tennis|quần vợt|tenis|A1|🎾","swim|bơi lội|yüzmek|A1|🏊",
         "run|chạy|koşmak|A1|🏃","jump|nhảy|zıplamak|A1|🦘","ball|quả bóng|top|A1|🏐","team|đội|takım|A1|👥",
         "goal|bàn thắng|gol|A1|🥅","win|chiến thắng|kazanmak|A1|🏆","lose|thua|kaybetmek|A1|😢","race|cuộc đua|yarış|A2|🏁",
         "medal|huy chương|madalya|A2|🏅","gym|phòng tập|spor salonu|A2|🏋️","skate|trượt băng|paten|A2|⛸️","chess|cờ vua|satranç|A2|♟️",
@@ -93,19 +93,19 @@
       { id: "hobbies", name: "Fun & Hobbies", icon: "🎮", color: "#8b5cf6", words: [
         "game|trò chơi|oyun|A1|🎮","draw|vẽ|çizmek|A1|🖍️","paint|sơn/vẽ màu|boyamak|A1|🎨","sing|hát|şarkı söylemek|A1|🎤",
         "dance|nhảy múa|dans etmek|A1|💃","read|đọc sách|okumak|A1|📖","cook|nấu ăn|yemek yapmak|A1|🍳","camp|cắm trại|kamp yapmak|A2|⛺",
-        "fish|câu cá|balık tutmak|A2|🎣","photo|bức ảnh|fotoğraf|A1|📷","movie|bộ phim|film|A1|🎬","song|bài hát|şarkı|A1|🎶",
+        "fishing|câu cá|balık tutmak|A2|🎣","photo|bức ảnh|fotoğraf|A1|📷","movie|bộ phim|film|A1|🎬","song|bài hát|şarkı|A1|🎶",
         "guitar|đàn ghi-ta|gitar|A1|🎸","piano|đàn piano|piyano|A1|🎹","drum|cái trống|davul|A2|🥁","puzzle|trò xếp hình|bulmaca|A2|🧩",
         "toy|đồ chơi|oyuncak|A1|🧸","kite|con diều|uçurtma|A2|🪁","magic|ảo thuật|sihir|A2|🪄","comic|truyện tranh|çizgi roman|A2|🗯️"
       ]},
       { id: "city", name: "City Brookhaven", icon: "🏙️", color: "#0284c7", words: [
         "city|thành phố|şehir|A1|🏙️","park|công viên|park|A1|🏞️","school|trường học|okul|A1|🏫","shop|cửa hàng|dükkan|A1|🛍️",
         "bank|ngân hàng|banka|A1|🏦","zoo|sở thú|hayvanat bahçesi|A1|🦒","hotel|khách sạn|otel|A1|🏨","hospital|bệnh viện|hastane|A1|🏥",
-        "cafe|quán cà phê|kafe|A1|☕","market|chợ|pazar|A1|🛒","street|con phố|cadde|A1|🛣️","cinema|rạp chiếu phim|sinema|A2|🍿",
+        "cafe|quán cà phê|kafe|A1|☕","market|khu chợ|çarşı / pazar|A1|🛒","street|con phố|cadde|A1|🛣️","cinema|rạp chiếu phim|sinema|A2|🍿",
         "museum|bảo tàng|müze|A2|🏛️","bakery|tiệm bánh|fırın|A2|🥐","pharmacy|hiệu thuốc|eczane|A2|💊","stadium|sân vận động|stadyum|A2|🏟️",
         "castle|lâu đài|kale|A2|🏰","village|ngôi làng|köy|A2|🏡","farm|trang trại|çiftlik|A1|🚜","tower|tòa tháp|kule|A2|🗼"
       ]},
       { id: "verbs", name: "Action Verbs", icon: "⚡", color: "#f59e0b", words: [
-        "eat|ăn|yemek|A1|🍽️","drink|uống|içmek|A1|🥤","sleep|ngủ|uyumak|A1|😴","walk|đi bộ|yürümek|A1|🚶",
+        "eat|ăn|yemek yemek|A1|🍽️","drink|uống|içmek|A1|🥤","sleep|ngủ|uyumak|A1|😴","walk|đi bộ|yürümek|A1|🚶",
         "play|chơi|oynamak|A1|🎮","open|mở|açmak|A1|🔓","close|đóng|kapatmak|A1|🔒","look|nhìn|bakmak|A1|👀",
         "listen|nghe|dinlemek|A1|🎧","speak|nói|konuşmak|A1|🗣️","write|viết|yazmak|A1|✍️","help|giúp đỡ|yardım etmek|A1|🤝",
         "give|cho/tặng|vermek|A1|🎁","take|lấy|almak|A1|🤲","make|làm/tạo|yapmak|A1|🛠️","find|tìm thấy|bulmak|A1|🔍",
@@ -121,8 +121,8 @@
       { id: "time", name: "Time & Calendar", icon: "⏰", color: "#14b8a6", words: [
         "day|ngày|gün|A1|☀️","night|đêm|gece|A1|🌙","morning|buổi sáng|sabah|A1|🌅","evening|buổi tối|akşam|A1|🌆",
         "today|hôm nay|bugün|A1|📅","tomorrow|ngày mai|yarın|A1|⏭️","yesterday|hôm qua|dün|A1|⏮️","week|tuần|hafta|A1|🗓️",
-        "month|tháng|ay|A1|📆","year|năm|yıl|A1|🎆","hour|giờ|saat|A1|⏰","minute|phút|dakika|A1|⏱️",
-        "Monday|thứ Hai|Pazartesi|A1|1️⃣","Friday|thứ Sáu|Cuma|A1|5️⃣","Sunday|Chủ Nhật|Pazar|A1|7️⃣","early|sớm|erken|A2|🐓",
+        "month|tháng|ay (takvim)|A1|📆","year|năm|yıl|A1|🎆","hour|giờ đồng hồ|saat (süre)|A1|⏰","minute|phút|dakika|A1|⏱️",
+        "Monday|thứ Hai (tuần)|Pazartesi|A1|1️⃣","Friday|thứ Sáu|Cuma|A1|5️⃣","Sunday|Chủ Nhật|Pazar (gün)|A1|7️⃣","early|sớm|erken|A2|🐓",
         "late|muộn|geç|A2|⌛","always|luôn luôn|her zaman|A2|♾️","never|không bao giờ|asla|A2|🚫","birthday|sinh nhật|doğum günü|A1|🎂"
       ]},
       { id: "tech", name: "Tech & Gaming", icon: "💻", color: "#06b6d4", words: [
@@ -130,7 +130,7 @@
         "keyboard|bàn phím|klavye|A2|⌨️","robot|người máy|robot|A1|🤖","internet|mạng internet|internet|A1|🌐","video|video|video|A1|📹",
         "camera|máy ảnh|kamera|A1|📸","battery|pin|pil|A2|🔋","button|nút bấm|düğme|A2|🔘","click|nhấp chuột|tıklamak|A2|👆",
         "code|mã lệnh|kod|A2|👨‍💻","app|ứng dụng|uygulama|A2|📲","level|cấp độ|seviye|A2|🆙","avatar|hình đại diện|avatar|A2|🧑",
-        "wifi|mạng wifi|wifi|A1|📶","sound|âm thanh|ses|A1|🔊","light|ánh sáng|ışık|A1|💡","power|năng lượng|güç|A2|⚡"
+        "wifi|mạng wifi|wifi|A1|📶","sound|âm thanh|ses|A1|🔊","light|ánh sáng|ışık|A1|💡","power|nguồn sức mạnh|güç|A2|⚡"
       ]},
       { id: "travel", name: "World Travel", icon: "✈️", color: "#2563eb", words: [
         "trip|chuyến đi|gezi|A1|🧳","map|bản đồ|harita|A1|🗺️","luggage|hành lý|bagaj|A2|🧳","passport|hộ chiếu|pasaport|A2|🛂",
@@ -142,7 +142,7 @@
       /* ==================== B1 INTERMEDIATE ROBLOX WORLDS (120 CURATED B1 WORDS) ==================== */
       { id: "science_b1", name: "Science Lab (B1)", icon: "🔬", color: "#7c3aed", cefrTier: "B1", words: [
         "experiment|thí nghiệm|deney|B1|🧪","gravity|trọng lực|yerçekimi|B1|🪐","oxygen|khí oxy|oksijen|B1|🫧","planet|hành tinh|gezegen|B1|🌍",
-        "energy|năng lượng|enerji|B1|⚡","discover|khám phá|keşfetmek|B1|🔭","solution|giải pháp|çözüm|B1|💡","environment|môi trường|çevre|B1|🌱",
+        "energy|năng lượng|enerji|B1|⚡","discover|phát hiện ra|bulup keşfetmek|B1|🔭","solution|giải pháp|çözüm|B1|💡","environment|môi trường|çevre|B1|🌱",
         "climate|khí hậu|iklim|B1|🌤️","recycle|tái chế|geri dönüştürmek|B1|♻️","pollution|ô nhiễm|kirlilik|B1|🏭","solar|năng lượng mặt trời|güneş enerjili|B1|☀️",
         "telescope|kính thiên văn|teleskop|B1|🔭","chemical|hóa chất|kimyasal|B1|⚗️","electricity|điện năng|elektrik|B1|🔌","microscope|kính hiển vi|mikroskop|B1|🔬",
         "universe|vũ trụ|evren|B1|🌌","temperature|nhiệt độ|sıcaklık|B1|🌡️","satellite|vệ tinh|uydu|B1|🛰️","research|nghiên cứu|araştırma|B1|📊"
@@ -177,10 +177,10 @@
       ]},
       { id: "verbs_b1", name: "B1 Power Verbs (B1)", icon: "🚀", color: "#9333ea", cefrTier: "B1", words: [
         "achieve|đạt được|başarmak|B1|🎯","compare|so sánh|karşılaştırmak|B1|⚖️","complain|phàn nàn|şikayet etmek|B1|😤","confirm|xác nhận|onaylamak|B1|✅",
-        "convince|thuyết phục|ikna etmek|B1|🗣️","create|tạo ra|oluşturmak|B1|✨","decide|quyết định|karar vermek|B1|🤔","describe|mô tả|tanımlamak|B1|📝",
-        "develop|phát triển|geliştirmek|B1|🌱","encourage|khuyến khích|cesaretlendirmek|B1|📣","explain|giải thích|açıklamak|B1|💬","explore|khám phá|keşfetmek|B1|🧭",
+        "convince|thuyết phục (làm tin)|inandırmak|B1|🗣️","create|tạo ra|oluşturmak|B1|✨","decide|quyết định|karar vermek|B1|🤔","describe|mô tả|tanımlamak|B1|📝",
+        "develop|phát triển|geliştirmek|B1|🌱","encourage|khuyến khích|cesaretlendirmek|B1|📣","explain|giải thích|açıklamak|B1|💬","explore|thám hiểm|araştırıp gezmek|B1|🧭",
         "improve|cải thiện|iyileştirmek|B1|📈","include|bao gồm|içermek|B1|📦","influence|ảnh hưởng|etkilemek|B1|🌊","organize|tổ chức|düzenlemek|B1|🗂️",
-        "persuade|thuyết phục|ikna etmek|B1|🤝","predict|dự đoán|tahmin etmek|B1|🔮","protect|bảo vệ|korumak|B1|🛡️","recommend|gợi ý/đề xuất|tavsiye etmek|B1|👍"
+        "persuade|vận động thuyết phục|ikna etmek|B1|🤝","predict|dự đoán|tahmin etmek|B1|🔮","protect|bảo vệ|korumak|B1|🛡️","recommend|gợi ý/đề xuất|tavsiye etmek|B1|👍"
       ]}
     ];
 
@@ -327,6 +327,138 @@
       if (state.lang === "vi") return `🇻🇳 ${w.vi}`;
       if (state.lang === "tr") return `🇹🇷 ${w.tr}`;
       return `🇻🇳 ${w.vi}  •  🇹🇷 ${w.tr}`;
+    }
+
+    /**
+     * Generate a grammatically natural A1–B1 contextual sentence in EN, VN, and TR
+     * for Duolingo-style word-by-word tap-to-speak & Word Bank Sentence Builder.
+     */
+    const EXTRA_VERBS_SET = new Set(["discover", "recycle", "advertise", "promote", "apply", "swim", "run", "jump", "win", "lose", "skate", "draw", "paint", "sing", "dance", "read", "cook", "camp", "click"]);
+    const EXTRA_ADJS_SET = new Set(["solar", "global", "international", "peaceful", "mental", "balanced", "immune"]);
+    const NUMBER_WORDS_SET = new Set(["six", "seven", "ten", "twenty", "hundred"]);
+    const ORDINAL_WORDS_SET = new Set(["first", "second"]);
+    const COMPASS_WORDS_SET = new Set(["north", "south", "east", "west"]);
+    const TIME_ADVERBS_SET = new Set(["today", "tomorrow", "yesterday", "early", "late"]);
+    const FREQ_ADVERBS_SET = new Set(["always", "never"]);
+
+    function buildWordSentence(w) {
+      const en = String(w.en || "").trim();
+      const lower = en.toLowerCase();
+      const vi = String(w.vi || en).trim();
+      const tr = String(w.tr || en).trim();
+      const gid = w.groupId || "";
+
+      if (/^(see|find|love)\s+a\s+/i.test(en)) {
+        return {
+          en: `We can ${en} right here`,
+          vi: `Chúng ta có thể ${vi} ngay tại đây`,
+          tr: `Tam burada ${tr} çok güzel`
+        };
+      }
+      if (NUMBER_WORDS_SET.has(lower)) {
+        return {
+          en: `I can count to ${en} easily`,
+          vi: `Tôi đếm đến ${vi} rất dễ dàng`,
+          tr: `Kolayca ${tr} sayısına kadar sayarım`
+        };
+      }
+      if (ORDINAL_WORDS_SET.has(lower)) {
+        return {
+          en: `You finished in ${en} place`,
+          vi: `Bạn đã về đích ở vị trí ${vi}`,
+          tr: `Yarışı ${tr} sırada bitirdin`
+        };
+      }
+      if (COMPASS_WORDS_SET.has(lower)) {
+        return {
+          en: `The island is in the ${en}`,
+          vi: `Hòn đảo nằm ở ${vi}`,
+          tr: `Ada ${tr} yönünde bulunuyor`
+        };
+      }
+      if (FREQ_ADVERBS_SET.has(lower)) {
+        return {
+          en: `We ${en} help our good friends`,
+          vi: `Chúng tôi ${vi} giúp đỡ bạn tốt`,
+          tr: `İyi arkadaşlarımıza ${tr} yardım ederiz`
+        };
+      }
+      if (TIME_ADVERBS_SET.has(lower)) {
+        const capTr = tr.charAt(0).toUpperCase() + tr.slice(1);
+        return {
+          en: `We play a fun game ${en}`,
+          vi: `Chúng tôi chơi trò vui vào ${vi}`,
+          tr: `${capTr} eğlenceli bir oyun oynuyoruz`
+        };
+      }
+      if (gid === "verbs" || gid === "verbs_b1" || EXTRA_VERBS_SET.has(lower) || /(mak|mek)$/i.test(tr)) {
+        return {
+          en: `It is time to ${en} now`,
+          vi: `Đã đến lúc ${vi} ngay bây giờ`,
+          tr: `Şimdi ${tr} zamanı`
+        };
+      }
+      if (gid === "emotions_b1") {
+        return {
+          en: `I feel very ${en} today`,
+          vi: `Hôm nay tôi cảm thấy rất ${vi}`,
+          tr: `Bugün kendimi çok ${tr} hissediyorum`
+        };
+      }
+      if (gid === "adjectives" || gid === "colors" || gid === "weather" || EXTRA_ADJS_SET.has(en.toLowerCase())) {
+        return {
+          en: `Everything looks ${en} today`,
+          vi: `Hôm nay mọi thứ trông thật ${vi}`,
+          tr: `Bugün her şey ${tr} görünüyor`
+        };
+      }
+      if (gid === "animals") {
+        const capVi = vi.charAt(0).toUpperCase() + vi.slice(1);
+        return {
+          en: `That ${en} over there is cute`,
+          vi: `${capVi} ở đằng kia rất dễ thương`,
+          tr: `Oradaki ${tr} çok sevimli`
+        };
+      }
+      if (gid === "food") {
+        return {
+          en: `I really like this ${en}`,
+          vi: `Tôi thực sự thích ${vi} này`,
+          tr: `Bu ${tr} gerçekten çok lezzetli`
+        };
+      }
+      if (gid === "city" || gid === "house" || gid === "travel" || gid === "nature") {
+        return {
+          en: `We are near the ${en} now`,
+          vi: `Bây giờ chúng tôi đang ở gần ${vi}`,
+          tr: `Şu anda ${tr} yakınındayız`
+        };
+      }
+      if (gid === "jobs" || gid === "family") {
+        return {
+          en: `That ${en} is very helpful`,
+          vi: `${vi} đó rất hay giúp đỡ`,
+          tr: `O ${tr} çok yardımsever`
+        };
+      }
+      if (gid === "time") {
+        return {
+          en: `Every ${en} brings new fun`,
+          vi: `Mỗi ${vi} đều mang lại niềm vui mới`,
+          tr: `Her ${tr} yeni bir eğlence getirir`
+        };
+      }
+      return {
+        en: `This ${en} is very useful`,
+        vi: `${vi} này rất hữu ích`,
+        tr: `Bu ${tr} çok faydalı`
+      };
+    }
+
+    function formatSentenceMeaning(sent) {
+      if (state.lang === "vi") return `🇻🇳 ${sent.vi}`;
+      if (state.lang === "tr") return `🇹🇷 ${sent.tr}`;
+      return `🇻🇳 ${sent.vi}  •  🇹🇷 ${sent.tr}`;
     }
 
     /* =========================================================================

@@ -13,7 +13,7 @@
   <title>ROBLOX 6-7 VOCAB OBBY — Studio Edition (A1–B1 EN • VN • TR)</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='48' height='48' rx='12' transform='rotate(-10 32 32)' fill='%23facc15' stroke='%230f172a' stroke-width='5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='26' fill='%230f172a'%3E67%3C/text%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -191,6 +191,8 @@
                 <line x1="134" y1="149" x2="140" y2="149" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" />
                 <line x1="160" y1="149" x2="166" y2="149" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" />
                 <ellipse id="r6-ground-shadow" cx="150" cy="146" rx="36" ry="5.5" fill="rgba(15,23,42,0.32)" />
+                <!-- Expanding Blue Tear Puddle on Pad (visible when crying) -->
+                <ellipse id="r6-tear-puddle" cx="150" cy="147" rx="44" ry="6.5" fill="#38bdf8" opacity="0" />
               </g>
 
               <!-- ARTICULATED R6 HERO RIG -->
@@ -220,20 +222,22 @@
                   <rect x="105" y="72" width="19" height="42" rx="5" fill="#fde047" stroke="#0f172a" stroke-width="3" />
                   <rect x="108" y="75" width="5" height="24" rx="2" fill="#fef9c3" opacity="0.65" />
                   <rect x="108" y="104" width="13" height="6" rx="2" fill="#eab308" stroke="#0f172a" stroke-width="1.5" />
-                  <g id="hand-num-6" opacity="0">
-                    <rect x="94" y="116" width="26" height="26" rx="7" fill="#16a34a" stroke="#0f172a" stroke-width="2.8" />
-                    <text x="107" y="135.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#fef08a">6</text>
-                  </g>
                 </g>
 
                 <g id="r6-arm-r">
                   <rect x="176" y="72" width="19" height="42" rx="5" fill="#fde047" stroke="#0f172a" stroke-width="3" />
                   <rect x="179" y="75" width="5" height="24" rx="2" fill="#fef9c3" opacity="0.65" />
                   <rect x="179" y="104" width="13" height="6" rx="2" fill="#eab308" stroke="#0f172a" stroke-width="1.5" />
-                  <g id="hand-num-7" opacity="0">
-                    <rect x="180" y="116" width="26" height="26" rx="7" fill="#7c3aed" stroke="#0f172a" stroke-width="2.8" />
-                    <text x="193" y="135.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#7dd3fc">7</text>
-                  </g>
+                </g>
+
+                <!-- Upright Floating "6" & "7" Blocks Juggled Above Hands -->
+                <g id="hand-num-6" opacity="0">
+                  <rect x="54" y="42" width="28" height="28" rx="8" fill="#16a34a" stroke="#0f172a" stroke-width="2.8" />
+                  <text x="68" y="62.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#fef08a">6</text>
+                </g>
+                <g id="hand-num-7" opacity="0">
+                  <rect x="218" y="42" width="28" height="28" rx="8" fill="#7c3aed" stroke="#0f172a" stroke-width="2.8" />
+                  <text x="232" y="62.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#7dd3fc">7</text>
                 </g>
 
                 <g id="r6-head-group">
@@ -256,6 +260,32 @@
                     <path d="M145 61 Q150 65 155 61 Z" fill="#fb7185" />
                   </g>
 
+                  <!-- FACE 3: CRYING (Sad brows, squeezed watery eyes, streaming waterfall tears & quivering sob mouth) -->
+                  <g id="r6-face-cry" class="hidden">
+                    <!-- Sad Worried Brows -->
+                    <path d="M135 45.5 Q140 46.5 144.5 43.5" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+                    <path d="M165 45.5 Q160 46.5 155.5 43.5" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+                    <!-- Squeezed Watery Crying Eyes (> <) -->
+                    <path d="M137.5 48.5 L144 51 L137.5 53.5" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M162.5 48.5 L156 51 L162.5 53.5" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- Flushed Crying Cheeks -->
+                    <circle cx="135.5" cy="56" r="3.2" fill="#fb7185" opacity="0.65" />
+                    <circle cx="164.5" cy="56" r="3.2" fill="#fb7185" opacity="0.65" />
+                    <!-- Animated Waterfall Tear Streams & Flying Droplets -->
+                    <g class="r6-tear-streams">
+                      <rect class="r6-tear-col-l" x="137.5" y="52.5" width="5.5" height="36" rx="2.7" fill="#38bdf8" opacity="0.92" />
+                      <rect class="r6-tear-col-r" x="157" y="52.5" width="5.5" height="36" rx="2.7" fill="#38bdf8" opacity="0.92" />
+                      <circle class="r6-teardrop-l1" cx="134" cy="60" r="2.6" fill="#7dd3fc" />
+                      <circle class="r6-teardrop-l2" cx="131" cy="70" r="2.1" fill="#38bdf8" />
+                      <circle class="r6-teardrop-r1" cx="166" cy="60" r="2.6" fill="#7dd3fc" />
+                      <circle class="r6-teardrop-r2" cx="169" cy="70" r="2.1" fill="#38bdf8" />
+                    </g>
+                    <!-- Quivering Wailing Sob Mouth -->
+                    <path class="r6-sob-mouth" d="M142.5 63.5 Q150 55.5 157.5 63.5 Q150 66 142.5 63.5 Z" fill="#0f172a" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round" />
+                    <ellipse class="r6-sob-mouth" cx="150" cy="63" rx="3.8" ry="1.6" fill="#fb7185" />
+                  </g>
+
+                  <!-- FACE 3B: FAIL / OOF RAGDOLL (kept for optional /e oof) -->
                   <g id="r6-face-fail" class="hidden">
                     <path d="M139 46.5 L146 53.5 M146 46.5 L139 53.5" stroke="#be123c" stroke-width="2.8" stroke-linecap="round" />
                     <path d="M154 46.5 L161 53.5 M161 46.5 L154 53.5" stroke="#be123c" stroke-width="2.8" stroke-linecap="round" />
@@ -273,6 +303,18 @@
                 </g>
 
                 <ellipse id="r6-forcefield" cx="150" cy="94" rx="60" ry="68" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" class="hidden rblx-forcefield" />
+
+                <!-- Dance Music Notes & Sad Raincloud FX Overlays -->
+                <g id="r6-dance-notes" opacity="0" pointer-events="none">
+                  <text class="dance-note-l" x="78" y="54" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#fde047" stroke="#0f172a" stroke-width="1">♪</text>
+                  <text class="dance-note-r" x="214" y="48" font-family="Fredoka, sans-serif" font-weight="700" font-size="19" fill="#4ade80" stroke="#0f172a" stroke-width="1">♫</text>
+                </g>
+                <g id="r6-cry-cloud" opacity="0" pointer-events="none">
+                  <path d="M132 22 a9 9 0 0 1 16 -4 a10 10 0 0 1 18 3 a7 7 0 0 1 2 13 h-35 a7 7 0 0 1 -1 -12 Z" fill="#64748b" stroke="#0f172a" stroke-width="2.2" />
+                  <line class="cloud-drop-1" x1="142" y1="37" x2="140" y2="43" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+                  <line class="cloud-drop-2" x1="152" y1="37" x2="150" y2="44" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+                  <line class="cloud-drop-3" x1="162" y1="37" x2="160" y2="43" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+                </g>
               </g>
 
               <g id="pet-slot" class="r6-pet-bob"></g>
@@ -281,12 +323,12 @@
 
           <!-- Compact Viewport Emote Dock -->
           <div class="emote-dock z-10" role="toolbar" aria-label="Character Emotes">
-            <button type="button" onclick="playEmote('67')" class="emote-chip emote-chip-featured" title="Signature 6-7 Gesture">/e 67</button>
+            <button type="button" onclick="playEmote('67')" class="emote-chip emote-chip-featured" title="6-7 Dance Combo!">/e 67</button>
             <button type="button" onclick="playEmote('dance')" class="emote-chip" title="Dance">/e dance</button>
             <button type="button" onclick="playEmote('cheer')" class="emote-chip" title="Cheer">/e cheer</button>
             <button type="button" onclick="playEmote('wave')" class="emote-chip" title="Wave">/e wave</button>
             <button type="button" onclick="playEmote('flip')" class="emote-chip" title="Backflip">/e flip</button>
-            <button type="button" onclick="playEmote('oof')" class="emote-chip emote-chip-danger" title="Ragdoll Reset">/e oof</button>
+            <button type="button" onclick="playEmote('cry')" class="emote-chip emote-chip-danger" title="Cry Emote">/e cry</button>
           </div>
         </div>
 
@@ -406,13 +448,14 @@
       <!-- Studio Filter & 4-Mode Workbench -->
       <div class="rblx-card workbench-bar p-3.5 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-3">
-          <!-- 4 English Game Modes -->
+          <!-- 5 English Game Modes -->
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="workbench-label">Mode</span>
             <div class="workbench-seg flex-wrap">
               <button type="button" onclick="setGameMode('blitz')" id="mode-blitz" class="rblx-btn btn-rblx-green px-3 py-1.5 text-xs sm:text-sm" title="English Word -> Pick Meaning">Obby Blitz</button>
               <button type="button" onclick="setGameMode('enpick')" id="mode-enpick" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm" title="Meaning -> Tap & Hear English Choices">EN Pick</button>
               <button type="button" onclick="setGameMode('pairs')" id="mode-pairs" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm" title="Duolingo Tap-to-Speak Word Pairs">Tap Pairs</button>
+              <button type="button" onclick="setGameMode('sentence')" id="mode-sentence" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm" title="Duolingo Word Bank Sentence Builder">Word Bank</button>
               <button type="button" onclick="setGameMode('spell')" id="mode-spell" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm" title="Listen & Tap Letter Tiles">Luau Spell</button>
             </div>
           </div>
@@ -515,6 +558,16 @@
           </div>
         </div>
 
+        <!-- Duolingo Word Bank Sentence Builder Area -->
+        <div id="sentence-area" class="hidden space-y-3.5">
+          <div id="sentence-slots" class="spell-slot-tray items-center"></div>
+          <div id="sentence-bank" class="flex flex-wrap justify-center gap-2"></div>
+          <div class="flex justify-center gap-2.5 pt-1">
+            <button type="button" onclick="clearSentenceBuilder()" class="rblx-btn btn-rblx-white px-4 py-2 text-sm">Reset Words</button>
+            <button type="button" onclick="checkSentenceBuilder()" class="rblx-btn btn-rblx-green px-5 py-2 text-sm">Check Sentence</button>
+          </div>
+        </div>
+
         <!-- Luau Block Spell Area -->
         <div id="spell-area" class="hidden space-y-3.5">
           <div id="spell-slots" class="spell-slot-tray"></div>
@@ -582,7 +635,7 @@
       <div id="fc-stage" class="max-w-xl mx-auto space-y-4">
         <div class="fc-deck-stack">
           <div class="fc-scene" id="fc-tilt-zone">
-            <div id="fc-card" class="fc-card" onclick="flipFlashcard()">
+            <div id="fc-card" class="fc-card" onclick="if(!event.target.closest('[data-stop-flip]')) flipFlashcard()">
               <!-- Front Face -->
               <div class="fc-face fc-front">
                 <div class="fc-stud top-3.5 left-3.5"></div>

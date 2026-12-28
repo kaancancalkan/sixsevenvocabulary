@@ -8,8 +8,8 @@
         welcome: "Sẵn sàng chinh phục 26 thế giới Roblox Vocab Obby chưa? Chọn một bản đồ để bắt đầu.",
         feverMsg: "6-7 FEVER! Nhân đôi BloxBux & XP đang kích hoạt!",
         levelUpTitle: "LÊN CẤP ROBLOX!",
-        happy67: ["6-7 chuẩn nhịp! Tiếp tục giữ chuỗi combo nhé.", "SIX-SEVEN! Nhảy mượt như pro Tower of Hell!", "6-7! Phản xạ cực nhanh, cộng thêm XP!"],
-        oofMsg: ["OOF! Trượt nhịp 6-7 rồi — đang hồi sinh trên SpawnLocation...", "OOF! Chạm gạch lava! Đã bật ForceField, xem đáp án bên dưới nhé.", "OOF! Thử lại ở bệ tiếp theo nào!"]
+        happy67: ["6-7 nhảy cực sung! Chuẩn nhịp rồi, giữ chuỗi combo nhé!", "SIX-SEVEN DANCE! Vũ điệu chiến thắng mượt như pro!", "6-7! Vừa nhảy vừa ăn điểm XP!"],
+        oofMsg: ["Hu hu... sai mất rồi! Nhân vật đang khóc nhè, xem đáp án bên dưới nhé!", "Oa oa! Trượt câu này rồi, lau nước mắt thử lại nào!", "Hu hu! Đừng buồn, xem từ đúng rồi nhảy tiếp nhé!"]
       },
       tr: {
         navMap: "Obby Haritası", navCards: "3D Kartlar", navLib: "Kütüphane", navShop: "Catalog", navImport: "5K+ Yükle",
@@ -17,8 +17,8 @@
         welcome: "26 Roblox dünyasında kelime parkuruna hazır mısın? Başlamak için bir harita seç.",
         feverMsg: "6-7 FEVER AKTİF! 2x BloxBux ve 2x XP kazanıyorsun!",
         levelUpTitle: "SEVİYE ATLADIN!",
-        happy67: ["6-7 tam isabet! Seriyi bozmadan devam et.", "SIX-SEVEN! Gerçek bir Tower of Hell oyuncusu!", "6-7! Harika refleks, BloxBux ve XP eklendi."],
-        oofMsg: ["OOF! 6-7 kaçtı, karakter dağıldı — SpawnLocation üzerinde doğuyor...", "OOF! Lav bloğuna bastın! ForceField açıldı, doğru cevaba göz at.", "OOF! Sorun yok, bir sonraki platformda toparla!"]
+        happy67: ["6-7 DANS ŞOV! Tam isabet, karakter pistin tozunu atıyor!", "SIX-SEVEN! Hem dans hem 6-7 kombosu, seriyi bozma!", "6-7! Harika ritim, BloxBux ve XP eklendi!"],
+        oofMsg: ["Ühüü... yanlış oldu, karakter hüngür hüngür ağlıyor! Doğru cevaba göz at.", "Bööhüü! Gözyaşları sel oldu... Doğrusunu öğrenip bir sonrakinde dans edelim!", "Ühüü! Bu soru kaçtı, gözyaşlarını silip devam et!"]
       },
       both: {
         navMap: "Obby Map", navCards: "3D Cards", navLib: "Library", navShop: "Catalog", navImport: "Import 5K+",
@@ -26,8 +26,8 @@
         welcome: "Ready to run 26 Roblox worlds? Pick a stage below or test /e 67 in the viewport.",
         feverMsg: "6-7 FEVER MODE — 2X BLOXBUX & XP ACTIVE",
         levelUpTitle: "LEVEL UP!",
-        happy67: ["6-7 nailed! Clean landing on the next stud.", "SIX-SEVEN! Smooth R6 combo — keep the streak alive!"],
-        oofMsg: ["OOF! Missed the jump — respawning with ForceField..."]
+        happy67: ["6-7 VICTORY DANCE! Hitting the groove and juggling 6-7!", "SIX-SEVEN! Smooth R6 dance combo — keep the streak alive!"],
+        oofMsg: ["Bwahaha... wrong answer! R6 is crying rivers — check the answer below!"]
       }
     };
 
@@ -45,6 +45,8 @@
       mastered: {},
       stageStars: {},
       feverCount: 0,
+      audioCount: 0,
+      questTreeClaimed: {},
       daily: { date: "", streak: 1, grandClaimed: false, quests: [] }
     };
 
@@ -58,9 +60,10 @@
       { minLv: 30, title: "Roblox Admin",      icon: "👑" }
     ];
 
+    // Matches Master Design Guideline: XP for Level L -> L+1 is 100 + (L - 1) * 50
     function getXPForLevel(lvl) {
       if (lvl <= 1) return 0;
-      return Math.floor(100 * (lvl - 1) + 40 * (lvl - 1) * (lvl - 2));
+      return Math.floor(100 * (lvl - 1) + 25 * (lvl - 1) * (lvl - 2));
     }
 
     function getRankForLevel(lvl) {
@@ -100,7 +103,10 @@
       state.level = info.level;
 
       if (info.level > oldLevel) {
-        const bonusBux = 50 * info.level;
+        let bonusBux = 0;
+        for (let lv = oldLevel + 1; lv <= info.level; lv++) {
+          bonusBux += 50 * lv;
+        }
         state.bux += bonusBux;
         saveState();
         if (typeof triggerLevelUpCelebration === "function") {
@@ -109,14 +115,25 @@
       } else {
         saveState();
       }
+      if (typeof updateQuestHUD === "function") updateQuestHUD();
       if (typeof updateHUD === "function") updateHUD();
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) state = { ...state, ...JSON.parse(raw) };
-        if (!state.stageStars) state.stageStars = {};
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            mastered: parsed.mastered || {},
+            stageStars: parsed.stageStars || {},
+            questTreeClaimed: parsed.questTreeClaimed || {},
+            audioCount: Number(parsed.audioCount) || 0,
+            daily: { ...state.daily, ...(parsed.daily || {}) }
+          };
+        }
         state.level = getLevelInfo(state.xp).level;
       } catch (e) {}
     }
@@ -137,30 +154,60 @@
         if (this.ctx.state === "suspended") this.ctx.resume();
       },
       tone(freq, dur, type = "sine", vol = 0.14, delay = 0) {
-        if (state.muted) return;
+        if (state.muted || vol <= 0) return;
         try {
           this.init();
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
+          const t0 = this.ctx.currentTime + delay;
           osc.type = type;
-          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
-          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
-          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(Math.max(0.002, vol), t0);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
-          osc.start(this.ctx.currentTime + delay);
-          osc.stop(this.ctx.currentTime + delay + dur);
+          osc.onended = () => {
+            try { osc.disconnect(); gain.disconnect(); } catch {}
+          };
+          osc.start(t0);
+          osc.stop(t0 + dur);
         } catch (e) {}
       },
       jump() { this.tone(320, 0.12, "square", 0.1); this.tone(540, 0.14, "triangle", 0.12, 0.06); },
       coin() { this.tone(987, 0.1, "sine", 0.14); this.tone(1318, 0.22, "sine", 0.14, 0.08); },
       combo(n) { const base = 440 + Math.min(n, 10) * 55; this.tone(base, 0.12, "triangle", 0.15); this.tone(base * 1.25, 0.18, "triangle", 0.15, 0.07); },
       sixSeven() {
-        // Rhythmic upbeat "6-7! 6-7!" bounce riff
-        this.tone(587, 0.11, "triangle", 0.15, 0);
-        this.tone(659, 0.14, "triangle", 0.16, 0.12);
-        this.tone(784, 0.12, "triangle", 0.15, 0.26);
-        this.tone(880, 0.22, "triangle", 0.16, 0.38);
+        // Upbeat dance groove + "6-7! 6-7!" synth bounce riff
+        this.tone(523, 0.09, "triangle", 0.14, 0);
+        this.tone(659, 0.11, "triangle", 0.15, 0.1);
+        this.tone(587, 0.09, "triangle", 0.14, 0.22);
+        this.tone(784, 0.13, "triangle", 0.16, 0.32);
+        this.tone(880, 0.22, "triangle", 0.16, 0.45);
+      },
+      cry() {
+        // Expressive cartoon "wah-wah-waaah" sobbing descending notes
+        if (state.muted) return;
+        try {
+          this.init();
+          const notes = [
+            { f1: 480, f2: 410, t: 0,    d: 0.22 },
+            { f1: 430, f2: 355, t: 0.25, d: 0.24 },
+            { f1: 375, f2: 250, t: 0.52, d: 0.42 }
+          ];
+          for (const n of notes) {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(n.f1, this.ctx.currentTime + n.t);
+            osc.frequency.linearRampToValueAtTime(n.f2, this.ctx.currentTime + n.t + n.d);
+            gain.gain.setValueAtTime(0.16, this.ctx.currentTime + n.t);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + n.t + n.d);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(this.ctx.currentTime + n.t);
+            osc.stop(this.ctx.currentTime + n.t + n.d);
+          }
+        } catch (e) {}
       },
       hype() { this.tone(523, 0.12, "sawtooth", 0.11); this.tone(659, 0.12, "sawtooth", 0.11, 0.1); this.tone(784, 0.26, "sawtooth", 0.12, 0.2); },
       oof() {
@@ -185,6 +232,7 @@
       preferredVoice: null,
       _voicesInitialized: false,
       _speakingEls: new Set(),
+      _speakSeq: 0,
 
       initVoices() {
         if (this._voicesInitialized || !("speechSynthesis" in window)) return;
@@ -300,7 +348,10 @@
           for (const entry of data || []) {
             if (Array.isArray(entry.phonetics)) phonetics.push(...entry.phonetics);
           }
-          const urls = phonetics.map(p => p && p.audio).filter(Boolean);
+          const urls = phonetics
+            .map(p => p && p.audio)
+            .filter(Boolean)
+            .map(u => (u.startsWith("//") ? "https:" + u : u));
           const bestUrl =
             urls.find(u => /-us\.mp3/i.test(u)) ||
             urls.find(u => /-uk\.mp3/i.test(u)) ||
@@ -315,23 +366,30 @@
       },
 
       async speak(text, opts = {}) {
-        if (state.muted || !text) return;
-        const clean = String(text).trim();
+        const clean = String(text ?? "").trim();
         if (!clean) return;
         const slow = Boolean(opts && opts.slow);
         const triggerEl = (opts && opts.triggerEl) || null;
-        if (opts && opts.trackQuest && typeof trackQuestProgress === "function") {
-          trackQuestProgress("audio_ear", 1);
+
+        if (opts && opts.trackQuest) {
+          state.audioCount = (state.audioCount || 0) + 1;
+          if (typeof trackQuestProgress === "function") trackQuestProgress("audio_ear", 1);
+          else if (typeof updateQuestHUD === "function") updateQuestHUD();
         }
+
+        if (state.muted) return;
 
         this.initVoices();
         this.stopSpeech();
+        const seq = ++this._speakSeq;
 
-        // Use real human studio pronunciation for single English words
-        const isSingleWord = /^[a-zA-Z'-]+$/.test(clean);
+        // Strip outer punctuation so sentence-edge words still match real human dictionary MP3s
+        const strippedWord = clean.replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, "");
+        const isSingleWord = /^[a-zA-Z'-]+$/.test(strippedWord);
         if (isSingleWord) {
-          const url = await this.fetchHumanAudioUrl(clean);
-          if (url && !state.muted) {
+          const url = await this.fetchHumanAudioUrl(strippedWord);
+          if (seq !== this._speakSeq || state.muted) return;
+          if (url) {
             try {
               const audio = new Audio(url);
               audio.volume = 1.0;
@@ -339,21 +397,22 @@
               if ("webkitPreservesPitch" in audio) audio.webkitPreservesPitch = true;
               audio.playbackRate = slow ? 0.68 : 1.0;
               this.currentAudio = audio;
-              this._markSpeaking(clean, triggerEl, true);
+              this._markSpeaking(strippedWord, triggerEl, true);
               const clear = () => {
                 if (this.currentAudio === audio) this.currentAudio = null;
-                this._markSpeaking("", null, false);
+                if (seq === this._speakSeq) this._markSpeaking("", null, false);
               };
               audio.addEventListener("ended", clear, { once: true });
               audio.addEventListener("error", clear, { once: true });
               await audio.play();
               return;
             } catch (e) {
-              this._markSpeaking("", null, false);
+              if (seq === this._speakSeq) this._markSpeaking("", null, false);
             }
           }
         }
 
+        if (seq !== this._speakSeq || state.muted) return;
         this.speakNeuralFallback(clean, { slow, triggerEl });
       }
     };
@@ -379,13 +438,14 @@
      * Every individual English word in a phrase (or single word) is clickable
      * and pronounces itself immediately with a subtle animated audio underline & wave!
      */
-    function renderSpeakableWords(enText, extraCls = "") {
+    function renderSpeakableWords(enText, extraCls = "", stopProp = true) {
       const raw = String(enText ?? "").trim();
       if (!raw) return "";
+      const stopAttr = stopProp ? ' data-stop-flip="1"' : "";
       const parts = raw.split(/\s+/);
       if (parts.length === 1) {
         const safe = escapeHtmlAttr(raw);
-        return `<span role="button" tabindex="0" data-speak="${safe}" data-stop-flip="1" class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safe}&quot;">
+        return `<span role="button" tabindex="0" data-speak="${safe}"${stopAttr} class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safe}&quot;">
           <span class="duo-word-text">${safe}</span>
           <span class="duo-wave" aria-hidden="true"><i></i><i></i><i></i></span>
         </span>`;
@@ -395,10 +455,10 @@
         const cleanTok = tok.replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, "") || tok;
         const safeTok = escapeHtmlAttr(cleanTok);
         const safeDisp = escapeHtmlAttr(tok);
-        return `<span role="button" tabindex="0" data-speak="${safeTok}" data-stop-flip="1" class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safeTok}&quot;"><span class="duo-word-text">${safeDisp}</span></span>`;
+        return `<span role="button" tabindex="0" data-speak="${safeTok}"${stopAttr} class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safeTok}&quot;"><span class="duo-word-text">${safeDisp}</span></span>`;
       }).join(" ");
       const safeFull = escapeHtmlAttr(raw);
-      return `<span class="inline-flex flex-wrap items-center justify-center gap-1.5">${tokensHtml}<button type="button" data-speak="${safeFull}" data-stop-flip="1" class="duo-phrase-speaker" title="Pronounce full phrase &quot;${safeFull}&quot;" aria-label="Pronounce ${safeFull}"><svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg></button></span>`;
+      return `<span class="inline-flex flex-wrap items-center justify-center gap-1.5">${tokensHtml}<button type="button" data-speak="${safeFull}"${stopAttr} class="duo-phrase-speaker" title="Pronounce full phrase &quot;${safeFull}&quot;" aria-label="Pronounce ${safeFull}"><svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg></button></span>`;
     }
 
     // Global Event Delegation for Duolingo-style tap-to-speak anywhere in the DOM

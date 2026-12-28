@@ -54,6 +54,7 @@
       document.getElementById("fc-en").innerHTML = renderSpeakableWords(w.en, "duo-word-lg");
       document.getElementById("fc-back-en").innerHTML = renderSpeakableWords(w.en, "duo-word-inline text-amber-300");
 
+      const sent = buildWordSentence(w);
       let html = "";
       if (state.lang === "vi" || state.lang === "both") {
         html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2"><span class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] text-sky-300">VN</span><span>${escapeHtmlAttr(w.vi)}</span></div>`;
@@ -61,6 +62,7 @@
       if (state.lang === "tr" || state.lang === "both") {
         html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2"><span class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] text-amber-300">TR</span><span>${escapeHtmlAttr(w.tr)}</span></div>`;
       }
+      html += `<div class="mt-2 p-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-200">${renderSpeakableWords(sent.en, "duo-word-sm text-sky-200")}</div>`;
       document.getElementById("fc-translations").innerHTML = html;
       if (document.getElementById("fc-autospeak").checked) Sound.speak(w.en);
     }
@@ -81,11 +83,13 @@
       const card = fcDeck.shift();
       if (act === "again") {
         fcDeck.push(card);
-        Sound.oof();
+        Sound.cry();
+        animateMascots("67-cry");
       } else {
         state.bux += 15;
         state.mastered[card.en] = (state.mastered[card.en] || 0) + 1;
-        Sound.coin();
+        Sound.sixSeven();
+        animateMascots("67-happy");
         trackQuestProgress("flash_master", 1);
         floatPopup("+15 BUX", "#fde047", window.innerWidth * 0.5, window.innerHeight * 0.45);
         addXP(card.cefr === "B1" ? 15 : 10);
@@ -149,12 +153,16 @@
 
       document.getElementById("lib-tbody").innerHTML = slice.map(w => {
         const safeEn = escapeHtmlAttr(w.en);
+        const sent = buildWordSentence(w);
         return `
         <tr class="lib-row transition-colors">
           <td class="p-3">
-            <div class="inline-flex items-center gap-2">
-              <span class="select-none cursor-pointer" data-speak="${safeEn}" title="Tap to pronounce">${w.emoji}</span>
-              ${renderSpeakableWords(w.en, "duo-word-inline font-extrabold")}
+            <div class="flex flex-col gap-0.5">
+              <div class="inline-flex items-center gap-2">
+                <span class="select-none cursor-pointer" data-speak="${safeEn}" title="Tap to pronounce">${w.emoji}</span>
+                ${renderSpeakableWords(w.en, "duo-word-inline font-extrabold")}
+              </div>
+              <div class="text-[11px] xp-meta-text pl-6">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
             </div>
           </td>
           <td class="p-3 lib-cell-muted">${escapeHtmlAttr(w.vi)}</td>

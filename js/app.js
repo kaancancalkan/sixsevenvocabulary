@@ -351,4 +351,7 @@
         addRobloxChat("Server", "Connected to 6-7 Vocab Obby Studio", "text-sky-400");
         addRobloxChat("NoobMaster67", "Tap any English word to hear it like Duolingo!", "text-amber-300");
       }
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
     };

@@ -3,6 +3,7 @@
     let isFever = false;
     let session = null;
     let spellInput = [];
+    let sentenceState = null;
     let pairsState = null;
     let heroResetTimer = null;
 
@@ -32,7 +33,7 @@
     }
 
     function setHeroFace(face = "idle") {
-      ["idle", "happy", "fail", "hype"].forEach(f => {
+      ["idle", "happy", "cry", "fail", "hype"].forEach(f => {
         const el = document.getElementById(`r6-face-${f}`);
         if (el) el.classList.toggle("hidden", f !== face);
       });
@@ -54,7 +55,7 @@
 
     function setGameMode(m) {
       gameMode = m;
-      ["blitz", "enpick", "pairs", "spell"].forEach(modeId => {
+      ["blitz", "enpick", "pairs", "sentence", "spell"].forEach(modeId => {
         const btn = document.getElementById(`mode-${modeId}`);
         if (btn) {
           btn.className = `rblx-btn ${modeId === m ? "btn-rblx-green" : "btn-rblx-white"} px-3 py-1.5 text-xs sm:text-sm`;
@@ -170,16 +171,25 @@
 
     function replayStage() { if (session) startStage(session.groupId); }
 
-    function getMiniR6SVG(animClass = "") {
+    function getMiniR6SVG(animClass = "", mode = "idle") {
+      const isCry = mode === "oof" || mode === "cry";
+      const isDance = mode === "hop";
       return `<svg viewBox="0 0 36 44" class="w-6 h-8 sm:w-8 sm:h-10 mb-1 overflow-visible ${animClass}">
         <rect x="11" y="30" width="6" height="11" rx="1.5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>
         <rect x="19" y="30" width="6" height="11" rx="1.5" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>
         <rect x="10" y="16" width="16" height="15" rx="2" fill="#16a34a" stroke="#0f172a" stroke-width="2"/>
-        <rect x="3" y="17" width="6" height="12" rx="1.5" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
-        <rect x="27" y="17" width="6" height="12" rx="1.5" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+        <rect x="3" y="${isDance ? 11 : 17}" width="6" height="12" rx="1.5" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+        <rect x="27" y="${isDance ? 11 : 17}" width="6" height="12" rx="1.5" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
         <rect x="12" y="3" width="12" height="12" rx="3" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
-        <circle cx="15.5" cy="8.5" r="1.2" fill="#0f172a"/>
-        <circle cx="20.5" cy="8.5" r="1.2" fill="#0f172a"/>
+        ${isCry ? `
+          <rect x="13.8" y="9" width="2.4" height="11" rx="1.2" fill="#38bdf8"/>
+          <rect x="19.8" y="9" width="2.4" height="11" rx="1.2" fill="#38bdf8"/>
+          <path d="M15.5 12.8 Q18 10.6 20.5 12.8" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+        ` : `
+          <circle cx="15.5" cy="8.5" r="1.2" fill="#0f172a"/>
+          <circle cx="20.5" cy="8.5" r="1.2" fill="#0f172a"/>
+          ${isDance ? `<text x="-2" y="9" font-size="8" font-weight="900" fill="#16a34a">6</text><text x="32" y="9" font-size="8" font-weight="900" fill="#7c3aed">7</text>` : ""}
+        `}
       </svg>`;
     }
 
@@ -197,7 +207,7 @@
         const stateCls = isHere ? "is-current" : passed ? "is-passed" : "";
         return `<div class="flex flex-col items-center flex-1 min-w-0 relative">
           ${isLast ? `<div class="checkpoint-beam"></div>` : ""}
-          ${isHere ? getMiniR6SVG(animCls) : isLast ? `<div class="text-base sm:text-xl mb-1.5 relative z-10 select-none">🏁</div>` : `<div class="h-8 sm:h-10 mb-1"></div>`}
+          ${isHere ? getMiniR6SVG(animCls, mode) : isLast ? `<div class="text-base sm:text-xl mb-1.5 relative z-10 select-none">🏁</div>` : `<div class="h-8 sm:h-10 mb-1"></div>`}
           <div class="obby-platform-3d ${stateCls} ${lavaCls}" style="--plat-color:${colors[i % colors.length]}"></div>
         </div>`;
       }).join("");
@@ -229,6 +239,7 @@
       document.getElementById("next-wrap").classList.add("hidden");
       document.getElementById("blitz-area").classList.add("hidden");
       document.getElementById("spell-area").classList.add("hidden");
+      document.getElementById("sentence-area")?.classList.add("hidden");
       document.getElementById("pairs-area").classList.add("hidden");
       document.getElementById("prompt-audio-bar").classList.remove("hidden");
       qCard.classList.remove("hidden");
@@ -236,9 +247,13 @@
       renderObbyTrack("idle");
 
       if (gameMode === "blitz") {
-        // MODE 1: OBBY BLITZ (English Word -> Pick Meaning, every English word clickable!)
-        document.getElementById("q-prompt").innerHTML = renderSpeakableWords(w.en, "duo-word-lg");
-        document.getElementById("q-hint").textContent = "Tap any English word to hear it • Choose meaning (Keys 1–4)";
+        // MODE 1: OBBY BLITZ (English Word + Clickable Context Sentence -> Pick Meaning)
+        const sent = buildWordSentence(w);
+        document.getElementById("q-prompt").innerHTML = `
+          <div>${renderSpeakableWords(w.en, "duo-word-lg")}</div>
+          <div class="mt-2 text-sm sm:text-base font-bold xp-meta-text">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
+        `;
+        document.getElementById("q-hint").textContent = "Tap any English word above to hear it • Choose meaning (Keys 1–4)";
         document.getElementById("blitz-area").classList.remove("hidden");
         Sound.speak(w.en);
 
@@ -267,7 +282,7 @@
             <span class="flex items-center gap-2.5 min-w-0">
               <span class="choice-keycap">${idx + 1}</span>
               <span class="text-lg select-none">${opt.emoji}</span>
-              <span class="font-display font-bold text-base sm:text-lg">${renderSpeakableWords(opt.en, "duo-word-inline")}</span>
+              <span class="font-display font-bold text-base sm:text-lg">${renderSpeakableWords(opt.en, "duo-word-inline", false)}</span>
             </span>
             <span class="choice-en-reveal hidden text-xs font-bold opacity-75 shrink-0">${escapeHtmlAttr(formatMeaning(opt))}</span>
           </button>
@@ -277,8 +292,15 @@
         qCard.classList.add("hidden");
         document.getElementById("pairs-area").classList.remove("hidden");
         initPairsBoard();
+      } else if (gameMode === "sentence") {
+        // MODE 4: DUOLINGO WORD BANK SENTENCE BUILDER (Every tapped word brick speaks aloud!)
+        const sent = buildWordSentence(w);
+        document.getElementById("q-prompt").textContent = formatSentenceMeaning(sent);
+        document.getElementById("q-hint").textContent = "Tap English word bricks to build the sentence — every word speaks when tapped!";
+        document.getElementById("sentence-area").classList.remove("hidden");
+        initSentenceBuilder(w, sent);
       } else {
-        // MODE 4: LUAU SPELL (Hear & Spell with interactive removable letter slots)
+        // MODE 5: LUAU SPELL (Hear & Spell with interactive removable letter slots)
         document.getElementById("q-prompt").textContent = formatMeaning(w);
         document.getElementById("q-hint").textContent = "Listen & tap letter tiles to spell the English word (tap placed tiles to undo)";
         document.getElementById("spell-area").classList.remove("hidden");
@@ -468,8 +490,8 @@
         session.mistakes = (session.mistakes || 0) + 1;
         session.streak = 0;
         setFever(false);
-        Sound.oof();
-        animateMascots("67-fail");
+        Sound.cry();
+        animateMascots("67-cry");
         renderObbyTrack("oof");
         updateHUD();
         renderPairsBoard();
@@ -479,6 +501,95 @@
           void pairsWrap.offsetWidth;
           pairsWrap.classList.add("stage-cam-shake");
         }
+      }
+    }
+
+    /* =========================================================================
+       DUOLINGO WORD BANK SENTENCE BUILDER (EVERY WORD BRICK SPEAKS ON TAP!)
+       ========================================================================= */
+    function initSentenceBuilder(w, sent) {
+      const targetTokens = sent.en.split(/\s+/).filter(Boolean);
+      const distractorPool = ["always", "never", "quickly", "happy", "small", "blue", "under", "maybe"]
+        .filter(d => !targetTokens.some(t => t.toLowerCase() === d.toLowerCase()))
+        .toSorted(() => Math.random() - 0.5)
+        .slice(0, 2);
+      const bank = [...targetTokens, ...distractorPool]
+        .map((word, idx) => ({ id: idx, word }))
+        .toSorted(() => Math.random() - 0.5);
+
+      sentenceState = {
+        wordObj: w,
+        sent,
+        targetTokens,
+        bank,
+        pickedIds: []
+      };
+      renderSentenceBuilder();
+    }
+
+    function renderSentenceBuilder() {
+      if (!sentenceState) return;
+      const slotsEl = document.getElementById("sentence-slots");
+      const bankEl = document.getElementById("sentence-bank");
+      const pickedSet = new Set(sentenceState.pickedIds);
+
+      if (!sentenceState.pickedIds.length) {
+        slotsEl.innerHTML = `<span class="text-xs font-bold xp-meta-text self-center select-none">Tap English words below to assemble the sentence...</span>`;
+      } else {
+        slotsEl.innerHTML = sentenceState.pickedIds.map((id, pos) => {
+          const tok = sentenceState.bank.find(b => b.id === id);
+          const safeWord = escapeHtmlAttr(tok.word);
+          return `<button type="button" onclick="unpickSentenceWord(${pos}, '${safeWord}', this)" class="duo-bank-brick is-placed">
+            <span>${safeWord}</span>
+            <span class="duo-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>`;
+        }).join("");
+      }
+
+      bankEl.innerHTML = sentenceState.bank.map(item => {
+        const used = pickedSet.has(item.id);
+        const safeWord = escapeHtmlAttr(item.word);
+        return `<button type="button" ${used ? "disabled" : ""} onclick="pickSentenceWord(${item.id}, '${safeWord}', this)" class="duo-bank-brick ${used ? "is-used" : ""}">
+          <span>${safeWord}</span>
+          <span class="duo-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>`;
+      }).join("");
+    }
+
+    function pickSentenceWord(id, wordText, btnEl) {
+      if (!sentenceState || (session && session.answered)) return;
+      if (sentenceState.pickedIds.includes(id)) return;
+      Sound.speak(wordText, { triggerEl: btnEl, trackQuest: true });
+      sentenceState.pickedIds.push(id);
+      renderSentenceBuilder();
+    }
+
+    function unpickSentenceWord(pos, wordText, btnEl) {
+      if (!sentenceState || (session && session.answered)) return;
+      Sound.speak(wordText, { triggerEl: btnEl, trackQuest: true });
+      sentenceState.pickedIds.splice(pos, 1);
+      renderSentenceBuilder();
+    }
+
+    function clearSentenceBuilder() {
+      if (!sentenceState || (session && session.answered)) return;
+      sentenceState.pickedIds = [];
+      renderSentenceBuilder();
+    }
+
+    function checkSentenceBuilder() {
+      if (!sentenceState || !session || session.answered) return;
+      const attempt = sentenceState.pickedIds
+        .map(id => sentenceState.bank.find(b => b.id === id)?.word || "")
+        .join(" ")
+        .trim()
+        .toLowerCase();
+      const target = sentenceState.targetTokens.join(" ").trim().toLowerCase();
+      if (attempt === target) {
+        Sound.speak(sentenceState.sent.en, { trackQuest: true });
+        onCorrect(sentenceState.wordObj, document.getElementById("sentence-slots"), { skipAutoSpeak: true });
+      } else {
+        onWrong();
       }
     }
 
@@ -592,8 +703,12 @@
       floatPopup(`+${buxGain} BUX`, "#fde047", px - 24, py);
       floatPopup(`+${xpGain} XP`, "#4ade80", px + 38, py - 18);
 
+      const sent = buildWordSentence(w);
       const banner = document.getElementById("example-banner");
-      document.getElementById("example-text").innerHTML = `${renderSpeakableWords(w.en, "duo-word-inline text-emerald-800 dark:text-emerald-300")} <span class="opacity-50 mx-1.5">—</span> <span>VN: ${escapeHtmlAttr(w.vi)}</span> <span class="opacity-40 mx-1.5">|</span> <span>TR: ${escapeHtmlAttr(w.tr)}</span>`;
+      document.getElementById("example-text").innerHTML = `
+        <div>${renderSpeakableWords(w.en, "duo-word-inline text-emerald-700 dark:text-emerald-300")} <span class="opacity-50 mx-1.5">—</span> <span>VN: ${escapeHtmlAttr(w.vi)}</span> <span class="opacity-40 mx-1.5">|</span> <span>TR: ${escapeHtmlAttr(w.tr)}</span></div>
+        <div class="mt-1 text-xs font-bold opacity-85">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
+      `;
       banner.classList.remove("hidden");
       document.getElementById("next-wrap").classList.remove("hidden");
 
@@ -607,11 +722,11 @@
       session.mistakes = (session.mistakes || 0) + 1;
       session.streak = 0;
       setFever(false);
-      Sound.oof();
-      animateMascots("67-fail");
+      Sound.cry();
+      animateMascots("67-cry");
       renderObbyTrack("oof");
       triggerWrongOofBurst(wrongWord);
-      addRobloxChat("You", "OOF! Missed jump — respawning...", "text-rose-400");
+      addRobloxChat("You", "/e cry — Wrong answer, wiping tears...", "text-sky-300");
       updateHUD();
       const list = (I18N[state.lang] && I18N[state.lang].oofMsg) || I18N.both.oofMsg;
       setSpeech(list[Math.floor(Math.random() * list.length)]);
@@ -662,7 +777,9 @@
 
     function speakCurrentWord(slow = false, btnEl = null) {
       if (session && session.words[session.index]) {
-        Sound.speak(session.words[session.index].en, { slow, triggerEl: btnEl, trackQuest: true });
+        const w = session.words[session.index];
+        const textToSpeak = gameMode === "sentence" ? buildWordSentence(w).en : w.en;
+        Sound.speak(textToSpeak, { slow, triggerEl: btnEl, trackQuest: true });
       }
     }
 
@@ -686,19 +803,27 @@
       }
 
       const allStates = [
-        "state-idle", "state-67-happy", "state-67-fail",
+        "state-idle", "state-67-happy", "state-67-cry", "state-67-fail",
         "state-dance", "state-cheer", "state-wave", "state-flip", "state-levelup"
       ];
       rig.classList.remove(...allStates);
       void rig.offsetWidth;
 
-      let duration = 1450;
+      let duration = 1950;
 
       if (type === "67-happy" || type === "dance67" || type === "joy") {
         rig.classList.add("state-67-happy");
         setHeroFace("happy");
         setHeroHP(100);
-        duration = 1500;
+        duration = 1950;
+      } else if (type === "67-cry" || type === "cry") {
+        rig.classList.add("state-67-cry");
+        setHeroFace("cry");
+        setHeroHP(40);
+        duration = 2100;
+        setTimeout(() => {
+          setHeroHP(100);
+        }, 1750);
       } else if (type === "67-fail" || type === "dizzy" || type === "oof") {
         rig.classList.add("state-67-fail");
         setHeroFace("fail");
@@ -756,13 +881,13 @@
         return;
       }
 
-      if (emoteName === "oof") {
-        Sound.oof();
-        animateMascots("67-fail");
+      if (emoteName === "cry" || emoteName === "oof") {
+        Sound.cry();
+        animateMascots("67-cry");
         triggerWrongOofBurst(null);
         const list = (I18N[state.lang] && I18N[state.lang].oofMsg) || I18N.both.oofMsg;
         setSpeech(list[Math.floor(Math.random() * list.length)]);
-        addRobloxChat("You", "/e oof — R6 Ragdoll Reset", "text-rose-400");
+        addRobloxChat("You", "/e cry — Crying rivers on SpawnLocation!", "text-sky-300");
         return;
       }
 
@@ -832,16 +957,20 @@
       vig.className = "fx-oof-vignette";
       const banner = document.createElement("div");
       banner.className = "fx-oof-banner";
-      banner.textContent = "OOF!";
+      banner.textContent = state.lang === "tr" ? "ÜHÜÜ! 😭" : state.lang === "vi" ? "HU HU! 😭" : "BOOO-HOO! 😭";
       layer.appendChild(vig);
       layer.appendChild(banner);
-      spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.35, 18, null);
-      setTimeout(() => { vig.remove(); banner.remove(); }, 880);
+      spawnCubes(window.innerWidth * 0.32, window.innerHeight * 0.25, 16, ["💧"]);
+      setTimeout(() => { vig.remove(); banner.remove(); }, 950);
 
       if (correctWord) {
         revealAllChoiceEnglishChips();
+        const sent = buildWordSentence(correctWord);
         const b = document.getElementById("example-banner");
-        document.getElementById("example-text").innerHTML = `<span class="text-rose-700 font-black mr-1">Answer:</span> ${renderSpeakableWords(correctWord.en, "duo-word-inline")} <span class="opacity-50 mx-1.5">—</span> <span>VN: ${escapeHtmlAttr(correctWord.vi)}</span> <span class="opacity-40 mx-1.5">|</span> <span>TR: ${escapeHtmlAttr(correctWord.tr)}</span>`;
+        document.getElementById("example-text").innerHTML = `
+          <div><span class="text-rose-600 font-black mr-1">Answer:</span> ${renderSpeakableWords(correctWord.en, "duo-word-inline")} <span class="opacity-50 mx-1.5">—</span> <span>VN: ${escapeHtmlAttr(correctWord.vi)}</span> <span class="opacity-40 mx-1.5">|</span> <span>TR: ${escapeHtmlAttr(correctWord.tr)}</span></div>
+          <div class="mt-1 text-xs font-bold opacity-85">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
+        `;
         b.classList.remove("hidden");
       }
     }
