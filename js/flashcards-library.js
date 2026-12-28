@@ -220,9 +220,21 @@
       const gid = document.getElementById("lib-group").value || "ALL";
       const cefr = document.getElementById("lib-cefr")?.value || "ALL";
       const pMode = document.getElementById("lib-pool").value || "core";
+      const showVi = state.lang === "vi" || state.lang === "both";
+      const showTr = state.lang === "tr" || state.lang === "both";
+
+      document.getElementById("lib-th-vi")?.classList.toggle("hidden", !showVi);
+      document.getElementById("lib-th-tr")?.classList.toggle("hidden", !showTr);
+
       let list = getActivePool(pMode, cefr);
       if (gid !== "ALL") list = list.filter(w => w.groupId === gid);
-      if (q) list = list.filter(w => w.en.toLowerCase().includes(q) || w.vi.toLowerCase().includes(q) || w.tr.toLowerCase().includes(q));
+      if (q) {
+        list = list.filter(w =>
+          w.en.toLowerCase().includes(q) ||
+          (showVi && w.vi.toLowerCase().includes(q)) ||
+          (showTr && w.tr.toLowerCase().includes(q))
+        );
+      }
 
       document.getElementById("lib-count").textContent = list.length.toLocaleString();
       const totalPages = Math.max(1, Math.ceil(list.length / LIB_PER_PAGE));
@@ -243,8 +255,8 @@
               <div class="text-[11px] xp-meta-text pl-6">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
             </div>
           </td>
-          <td class="p-3 lib-cell-muted">${escapeHtmlAttr(w.vi)}</td>
-          <td class="p-3 lib-cell-muted">${escapeHtmlAttr(w.tr)}</td>
+          ${showVi ? `<td class="p-3 lib-cell-muted">${escapeHtmlAttr(w.vi)}</td>` : ""}
+          ${showTr ? `<td class="p-3 lib-cell-muted">${escapeHtmlAttr(w.tr)}</td>` : ""}
           <td class="p-3"><span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-bold border cefr-${w.cefr}">${w.cefr}</span></td>
           <td class="p-3 text-center">
             <div class="inline-flex items-center justify-center gap-1">

@@ -108,16 +108,24 @@
       if (sFill) sFill.style.width = `${Math.max(0, Math.round((bossState.squadHp / bossState.squadMax) * 100))}%`;
     }
 
-    function setGameMode(m) {
+    function formatRevealMeaning(w) {
+      if (state.lang === "vi") return `<span>${escapeHtmlAttr(w.vi)}</span>`;
+      if (state.lang === "tr") return `<span>${escapeHtmlAttr(w.tr)}</span>`;
+      return `<span>VN: ${escapeHtmlAttr(w.vi)}</span> <span class="opacity-40 mx-1.5">|</span> <span>TR: ${escapeHtmlAttr(w.tr)}</span>`;
+    }
+
+    function setGameMode(m, autoLaunch = false) {
       gameMode = m;
       ["blitz", "enpick", "listen", "pairs", "sentence", "speedrun", "boss", "spell"].forEach(modeId => {
         const btn = document.getElementById(`mode-${modeId}`);
-        if (btn) {
-          btn.classList.toggle("is-active", modeId === m);
-        }
+        if (btn) btn.classList.toggle("is-active", modeId === m);
+        const inBtn = document.getElementById(`inmode-${modeId}`);
+        if (inBtn) inBtn.classList.toggle("is-active", modeId === m);
       });
       if (currentView === "game" && session) {
         startStage(session.groupId);
+      } else if (autoLaunch) {
+        startStage(session ? session.groupId : "MIXED");
       }
     }
 
@@ -869,7 +877,7 @@
       const sent = buildWordSentence(w);
       const banner = document.getElementById("example-banner");
       document.getElementById("example-text").innerHTML = `
-        <div>${renderSpeakableWords(w.en, "duo-word-inline text-emerald-700 dark:text-emerald-300")} <span class="opacity-50 mx-1.5">—</span> <span>VN: ${escapeHtmlAttr(w.vi)}</span> <span class="opacity-40 mx-1.5">|</span> <span>TR: ${escapeHtmlAttr(w.tr)}</span></div>
+        <div>${renderSpeakableWords(w.en, "duo-word-inline text-emerald-700 dark:text-emerald-300")} <span class="opacity-50 mx-1.5">—</span> ${formatRevealMeaning(w)}</div>
         <div class="mt-1 text-xs font-bold opacity-85">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
       `;
       banner.classList.remove("hidden");
@@ -1276,7 +1284,7 @@
         const sent = buildWordSentence(correctWord);
         const b = document.getElementById("example-banner");
         document.getElementById("example-text").innerHTML = `
-          <div><span class="text-rose-600 font-black mr-1">Answer:</span> ${renderSpeakableWords(correctWord.en, "duo-word-inline")} <span class="opacity-50 mx-1.5">—</span> <span>VN: ${escapeHtmlAttr(correctWord.vi)}</span> <span class="opacity-40 mx-1.5">|</span> <span>TR: ${escapeHtmlAttr(correctWord.tr)}</span></div>
+          <div><span class="text-rose-600 font-black mr-1">${escapeHtmlAttr(t("answerLabel"))}:</span> ${renderSpeakableWords(correctWord.en, "duo-word-inline")} <span class="opacity-50 mx-1.5">—</span> ${formatRevealMeaning(correctWord)}</div>
           <div class="mt-1 text-xs font-bold opacity-85">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
         `;
         b.classList.remove("hidden");

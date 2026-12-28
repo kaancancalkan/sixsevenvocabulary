@@ -39,10 +39,27 @@
         if (b) b.classList.toggle("is-active", k === l);
       });
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      const searchInput = document.getElementById("lib-search");
+      if (searchInput) searchInput.placeholder = t("libSearchPlaceholder");
       setSpeech(t("welcome"));
       saveState();
       if (currentView === "flashcards" && fcDeck.length) renderFlashcard();
-      if (currentView === "game" && session && !session.answered) renderQuestion();
+      if (currentView === "library") renderLibrary();
+      if (currentView === "game" && session) {
+        if (!session.answered) {
+          renderQuestion();
+        } else if (session.words[session.index] && typeof formatRevealMeaning === "function") {
+          const w = session.words[session.index];
+          const sent = buildWordSentence(w);
+          const ex = document.getElementById("example-text");
+          if (ex) {
+            ex.innerHTML = `
+              <div>${renderSpeakableWords(w.en, "duo-word-inline")} <span class="opacity-50 mx-1.5">—</span> ${formatRevealMeaning(w)}</div>
+              <div class="mt-1 text-xs font-bold opacity-85">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
+            `;
+          }
+        }
+      }
     }
 
     /* =========================================================================
@@ -302,7 +319,7 @@
 
       const keyLower = e.key.toLowerCase();
       if (currentView === "game") {
-        if ((gameMode === "blitz" || gameMode === "enpick") && ["1","2","3","4"].includes(e.key)) {
+        if (["blitz", "enpick", "listen", "speedrun", "boss"].includes(gameMode) && ["1","2","3","4"].includes(e.key)) {
           const btns = document.querySelectorAll("#blitz-area button");
           const b = btns[Number(e.key) - 1];
           if (b) b.click();
