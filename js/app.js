@@ -49,6 +49,7 @@
       if (searchInput) searchInput.placeholder = t("libSearchPlaceholder");
       setSpeech(t("welcome"));
       saveState();
+      if (window.CloudSync) window.CloudSync.updateUI();
       if (typeof renderStages === "function") renderStages();
       if (currentView === "flashcards" && fcDeck.length) renderFlashcard();
       if (currentView === "library") renderLibrary();
@@ -354,13 +355,15 @@
       footers.forEach((f, idx) => { if (idx > 0) f.remove(); });
     }
 
-    /* Flush mid-level local cache cleanly on tab close / mobile backgrounding */
+    /* Flush mid-level local cache & Firebase Cloud sync cleanly on tab close / mobile backgrounding */
     window.addEventListener("pagehide", () => {
       if (typeof persistCurrentSession === "function") persistCurrentSession();
+      if (window.CloudSync) window.CloudSync.flush();
     });
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden" && typeof persistCurrentSession === "function") {
-        persistCurrentSession();
+      if (document.visibilityState === "hidden") {
+        if (typeof persistCurrentSession === "function") persistCurrentSession();
+        if (window.CloudSync) window.CloudSync.flush();
       }
     });
 
@@ -408,6 +411,10 @@
           if (typeof syncModeButtons === "function") syncModeButtons(gameMode);
           startStage(lastSess.groupId, { resumeAnyMode: false });
         }
+      }
+
+      if (window.CloudSync) {
+        window.CloudSync.init();
       }
 
       if (typeof addRobloxChat === "function") {

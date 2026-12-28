@@ -94,8 +94,16 @@
           </div>
         </div>
 
-        <!-- Quests & Theme / Motion / Audio Utility Buttons -->
+        <!-- Cloud Sync, Quests & Theme / Motion / Audio Utility Buttons -->
         <div class="flex items-center gap-1.5">
+          <button type="button" onclick="openCloudModal()" id="cloud-sync-btn" class="hud-quest-btn" title="Firebase Cloud Auto-Save">
+            <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+            <svg class="w-3.5 h-3.5 text-sky-300 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M6.2 15.5h8.2a3.3 3.3 0 0 0 .5-6.56A4.8 4.8 0 0 0 5.6 7.4a3.6 3.6 0 0 0 .6 8.1Z"/>
+            </svg>
+            <span id="cloud-status-label" class="text-xs">Local</span>
+          </button>
+
           <button type="button" onclick="openQuestsModal()" class="hud-quest-btn">
             <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h10A1.5 1.5 0 0 1 16.5 5v11.5l-3.2-1.8-3.3 1.8-3.3-1.8-3.2 1.8V5A1.5 1.5 0 0 1 5 3.5Zm2.5 4h5m-5 3h3"/>
@@ -841,12 +849,53 @@
     </div>
   </dialog>
 
+  <!-- ==================== FIREBASE CLOUD AUTO-SAVE DIALOG ==================== -->
+  <dialog id="cloud-modal" closedby="any" aria-labelledby="cloud-dialog-title" class="quests-dialog">
+    <div class="quests-dialog-surface p-4 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h1 id="cloud-dialog-title" class="font-display font-bold text-xl sm:text-2xl" data-i18n="cloudTitle">Firebase Cloud Auto-Save</h1>
+          <p class="text-xs font-mono font-bold xp-meta-text mt-0.5">
+            <span id="cloud-modal-status">Local</span> &nbsp;•&nbsp; Last Sync: <span id="cloud-last-sync" class="tabular-nums">—</span>
+          </p>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" autofocus class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs" aria-label="Close Cloud Sync">✕</button>
+        </form>
+      </div>
+
+      <div class="p-3.5 rounded-2xl border border-slate-500/25 bg-black/5 space-y-2.5">
+        <div id="cloud-account-info" class="text-xs sm:text-sm font-bold">Firebase not connected yet (saving locally).</div>
+        <div id="cloud-error-box" class="hidden text-xs font-bold text-rose-500"></div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" id="cloud-google-btn" onclick="CloudSync.signInWithGoogle()" class="rblx-btn btn-rblx-blue px-3.5 py-2 text-xs sm:text-sm" data-i18n="cloudSignInGoogle">Sign in with Google</button>
+          <button type="button" id="cloud-syncnow-btn" onclick="CloudSync.pushNow('manual')" class="rblx-btn btn-rblx-green px-3.5 py-2 text-xs sm:text-sm" data-i18n="cloudSyncNow" disabled>Sync Now</button>
+          <button type="button" id="cloud-signout-btn" onclick="CloudSync.signOutAccount()" class="hidden rblx-btn btn-rblx-white px-3.5 py-2 text-xs sm:text-sm" data-i18n="cloudSignOut">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label for="cloud-config-input" class="block text-xs font-mono font-bold uppercase tracking-wider xp-meta-text">Firebase Web Config (JSON / JS)</label>
+        <textarea id="cloud-config-input" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="studio-textarea w-full p-3 rounded-xl border-2 border-slate-900 font-mono text-[11px]"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="cloud-config-feedback" class="text-xs font-bold"></span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="handleResetCloudConfig()" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs">Reset</button>
+            <button type="button" onclick="handleSaveCloudConfig()" class="rblx-btn btn-rblx-purple px-4 py-1.5 text-xs sm:text-sm" data-i18n="cloudSaveConfig">Connect Firebase</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <!-- ==================== JAVASCRIPT ENGINE ==================== -->
   <script src="js/i18n-sound.js"></script>
   <script src="js/vocab-data.js"></script>
   <script src="js/shop-quests.js"></script>
   <script src="js/game.js"></script>
   <script src="js/flashcards-library.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-sync.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

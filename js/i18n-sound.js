@@ -18,6 +18,24 @@
         resetProgressBtn: "Chơi lại",
         savedBadge: "Đang chơi",
         resumedToast: "Đã tiếp tục từ câu",
+        cloudTitle: "Đồng bộ đám mây Firebase",
+        cloudLocalOnly: "Cục bộ",
+        cloudConnecting: "Đang kết nối...",
+        cloudSyncing: "Đang lưu...",
+        cloudSynced: "Đám mây",
+        cloudOffline: "Ngoại tuyến",
+        cloudError: "Lỗi",
+        cloudGuestLabel: "ID khách đám mây",
+        cloudNotConnectedDesc: "Chưa kết nối Firebase (đang lưu trên máy).",
+        cloudSignInGoogle: "Đăng nhập Google",
+        cloudSyncNow: "Đồng bộ ngay",
+        cloudSignOut: "Đăng xuất",
+        cloudSaveConfig: "Kết nối Firebase",
+        cloudConfigSaved: "Đã kết nối Firebase Cloud!",
+        cloudNeedConfig: "Hãy dán cấu hình Firebase trước.",
+        cloudSignedInToast: "Đã đăng nhập Google & đồng bộ đám mây!",
+        cloudSignedOutToast: "Đã đăng xuất tài khoản Google.",
+        cloudRestoredToast: "Đã tải tiến độ mới nhất từ đám mây!",
         happy67: ["6-7 nhảy cực sung! Chuẩn nhịp rồi, giữ chuỗi combo nhé!", "SIX-SEVEN DANCE! Vũ điệu chiến thắng mượt như pro!", "6-7! Vừa nhảy vừa ăn điểm XP!"],
         oofMsg: ["Hu hu... sai mất rồi! Nhân vật đang khóc nhè, xem đáp án bên dưới nhé!", "Oa oa! Trượt câu này rồi, lau nước mắt thử lại nào!", "Hu hu! Đừng buồn, xem từ đúng rồi nhảy tiếp nhé!"]
       },
@@ -37,6 +55,24 @@
         resetProgressBtn: "Baştan Başla",
         savedBadge: "Devam",
         resumedToast: "Kaldığın yerden devam ediliyor:",
+        cloudTitle: "Firebase Bulut Senkronizasyon",
+        cloudLocalOnly: "Yerel",
+        cloudConnecting: "Bağlanıyor...",
+        cloudSyncing: "Kaydediliyor...",
+        cloudSynced: "Bulut",
+        cloudOffline: "Çevrimdışı",
+        cloudError: "Hata",
+        cloudGuestLabel: "Misafir Bulut ID",
+        cloudNotConnectedDesc: "Firebase bağlı değil (veriler yerel kaydediliyor).",
+        cloudSignInGoogle: "Google ile Giriş Yap",
+        cloudSyncNow: "Şimdi Eşitle",
+        cloudSignOut: "Çıkış Yap",
+        cloudSaveConfig: "Firebase Bağla",
+        cloudConfigSaved: "Firebase Bulut bağlantısı kuruldu!",
+        cloudNeedConfig: "Önce Firebase yapılandırmasını yapıştırın.",
+        cloudSignedInToast: "Google ile giriş yapıldı, bulut kaydı aktif!",
+        cloudSignedOutToast: "Google hesabından çıkış yapıldı.",
+        cloudRestoredToast: "En güncel ilerleme buluttan geri yüklendi!",
         happy67: ["6-7 DANS ŞOV! Tam isabet, karakter pistin tozunu atıyor!", "SIX-SEVEN! Hem dans hem 6-7 kombosu, seriyi bozma!", "6-7! Harika ritim, BloxBux ve XP eklendi!"],
         oofMsg: ["Ühüü... yanlış oldu, karakter hüngür hüngür ağlıyor! Doğru cevaba göz at.", "Bööhüü! Gözyaşları sel oldu... Doğrusunu öğrenip bir sonrakinde dans edelim!", "Ühüü! Bu soru kaçtı, gözyaşlarını silip devam et!"]
       },
@@ -56,6 +92,24 @@
         resetProgressBtn: "Restart",
         savedBadge: "Resume",
         resumedToast: "Resumed level at question",
+        cloudTitle: "Firebase Cloud Auto-Save",
+        cloudLocalOnly: "Local",
+        cloudConnecting: "Connecting...",
+        cloudSyncing: "Saving...",
+        cloudSynced: "Cloud",
+        cloudOffline: "Offline",
+        cloudError: "Error",
+        cloudGuestLabel: "Guest Cloud ID",
+        cloudNotConnectedDesc: "Firebase not connected yet (saving locally).",
+        cloudSignInGoogle: "Sign in with Google",
+        cloudSyncNow: "Sync Now",
+        cloudSignOut: "Sign Out",
+        cloudSaveConfig: "Connect Firebase",
+        cloudConfigSaved: "Firebase Cloud connected!",
+        cloudNeedConfig: "Paste your Firebase config first.",
+        cloudSignedInToast: "Signed in with Google — Cloud Sync active!",
+        cloudSignedOutToast: "Signed out of Google account.",
+        cloudRestoredToast: "Synced latest progress from Firebase Cloud!",
         happy67: ["6-7 VICTORY DANCE! Hitting the groove and juggling 6-7!", "SIX-SEVEN! Smooth R6 dance combo — keep the streak alive!"],
         oofMsg: ["Bwahaha... wrong answer! R6 is crying rivers — check the answer below!"]
       }
@@ -169,6 +223,7 @@
     }
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (window.CloudSync) window.CloudSync.schedulePush("state");
     }
     function t(key) {
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.both[key] || key;
@@ -205,6 +260,7 @@
       },
       save(data) {
         try { localStorage.setItem(LEVEL_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+        if (window.CloudSync) window.CloudSync.schedulePush("levelCache");
       },
       makeKey(groupId, mode) {
         return `${groupId}::${mode}`;

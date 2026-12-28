@@ -1,4 +1,4 @@
-const CACHE_NAME = "roblox-67-vocab-v2";
+const CACHE_NAME = "roblox-67-vocab-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,6 +9,8 @@ const CORE_ASSETS = [
   "./js/shop-quests.js",
   "./js/game.js",
   "./js/flashcards-library.js",
+  "./js/firebase-config.js",
+  "./js/firebase-sync.js",
   "./js/app.js",
   "./assets/hero-obby.jpg",
   "./assets/b1-worlds.jpg",

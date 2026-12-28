@@ -1102,6 +1102,7 @@
       spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 36, ["6", "7"]);
       addXP(clearBonusXP);
       renderStages();
+      if (window.CloudSync) window.CloudSync.flush();
     }
 
     function nextQuestion() {
