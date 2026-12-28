@@ -2211,21 +2211,23 @@ body.fever-mode {
 .duo-center-card {
   position: relative;
   border-radius: 26px;
-  border: 3.5px solid #0f172a;
-  padding: 1rem 1.35rem 0.9rem;
+  border: 2px solid light-dark(rgba(15, 23, 42, 0.16), rgba(148, 163, 184, 0.28));
+  padding: 1.05rem 1.45rem 0.95rem;
   text-align: center;
-  box-shadow: 0 12px 0 #0f172a, 0 24px 54px rgba(2, 6, 23, 0.45);
-  animation: duoOverlayInOut 1.75s var(--ease-out-quint) forwards;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 18px 46px rgba(2, 6, 23, 0.28), 0 4px 0 rgba(15, 23, 42, 0.18);
+  animation: duoOverlayInOut 1.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .duo-card-dance {
-  background: radial-gradient(circle at 50% 25%, #fef9c3 0%, #dcfce7 58%, #86efac 100%);
-  box-shadow: 0 12px 0 #0f172a, 0 0 42px rgba(250, 204, 21, 0.65);
+  background: radial-gradient(circle at 50% 22%, #fefce8 0%, #dcfce7 62%, #bbf7d0 100%);
+  box-shadow: 0 20px 50px rgba(22, 163, 74, 0.28), 0 0 0 3px rgba(250, 204, 21, 0.55);
 }
 
 .duo-card-cry {
-  background: radial-gradient(circle at 50% 25%, #e0f2fe 0%, #bae6fd 58%, #7dd3fc 100%);
-  box-shadow: 0 12px 0 #0f172a, 0 0 42px rgba(56, 189, 248, 0.6);
+  background: radial-gradient(circle at 50% 22%, #f0f9ff 0%, #e0f2fe 62%, #bae6fd 100%);
+  box-shadow: 0 20px 50px rgba(14, 165, 233, 0.28), 0 0 0 3px rgba(56, 189, 248, 0.5);
   animation-duration: 1.85s;
 }
 
@@ -2242,7 +2244,7 @@ body.fever-mode {
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.02em;
-  border: 2px solid #facc15;
+  border: 1.5px solid #facc15;
 }
 
 .duo-card-cry .duo-center-badge {
@@ -2253,6 +2255,7 @@ body.fever-mode {
 /* Joint origins for Dual Center R6 Characters */
 .duo-rig        { transform-origin: 0px 4px; }
 .duo-torso      { transform-origin: 0px -50px; }
+.duo-head       { transform-origin: 0px -92px; }
 .duo-arm-l      { transform-origin: -26px -70px; }
 .duo-arm-r      { transform-origin: 26px -70px; }
 .duo-leg-l      { transform-origin: -12px -26px; }
@@ -2260,124 +2263,145 @@ body.fever-mode {
 .duo-sob-mouth  { transform-origin: 0px 12px; }
 .duo-tear-puddle { transform-origin: 0px 12px; }
 
-/* DUAL DANCE CHOREOGRAPHY */
+/* DUAL DANCE CHOREOGRAPHY (v3.0 Spring Physics) */
 @keyframes duoDanceBounce {
   0%, 100% { transform: translate(0, 0) scale(1, 1) rotate(0deg); }
-  15%      { transform: translate(-10px, -18px) scale(0.96, 1.06) rotate(-8deg); }
-  30%      { transform: translate(0, 3px) scale(1.06, 0.92) rotate(0deg); }
-  48%      { transform: translate(10px, -19px) scale(0.96, 1.06) rotate(8deg); }
-  64%      { transform: translate(0, 3px) scale(1.06, 0.92) rotate(0deg); }
-  82%      { transform: translate(0, -24px) scale(0.94, 1.08) rotate(0deg); }
+  12%      { transform: translate(0, 4px) scale(1.07, 0.91) rotate(0deg); }
+  28%      { transform: translate(-11px, -21px) scale(0.94, 1.08) rotate(-9deg); }
+  45%      { transform: translate(0, 3px) scale(1.06, 0.92) rotate(0deg); }
+  62%      { transform: translate(11px, -22px) scale(0.94, 1.08) rotate(9deg); }
+  78%      { transform: translate(0, 3px) scale(1.06, 0.92) rotate(0deg); }
+  90%      { transform: translate(0, -16px) scale(0.96, 1.06) rotate(0deg); }
+}
+@keyframes duoDanceTorso {
+  0%, 100% { transform: rotate(0deg); }
+  28%      { transform: rotate(7deg); }
+  62%      { transform: rotate(-7deg); }
 }
 @keyframes duoDanceArmL {
-  0%, 100% { transform: rotate(45deg); }
-  25%, 75% { transform: rotate(142deg); }
+  0%, 100% { transform: rotate(42deg); }
+  25%, 75% { transform: rotate(148deg); }
   50%      { transform: rotate(52deg); }
 }
 @keyframes duoDanceArmR {
-  0%, 100% { transform: rotate(-135deg); }
-  25%, 75% { transform: rotate(-52deg); }
-  50%      { transform: rotate(-142deg); }
+  0%, 100% { transform: rotate(-142deg); }
+  25%, 75% { transform: rotate(-48deg); }
+  50%      { transform: rotate(-148deg); }
 }
 @keyframes duoDanceLegL {
   0%, 100% { transform: rotate(0deg); }
-  25%      { transform: rotate(28deg); }
-  50%      { transform: rotate(-16deg); }
-  75%      { transform: rotate(26deg); }
+  25%      { transform: rotate(30deg); }
+  50%      { transform: rotate(-18deg); }
+  75%      { transform: rotate(28deg); }
 }
 @keyframes duoDanceLegR {
   0%, 100% { transform: rotate(0deg); }
-  25%      { transform: rotate(16deg); }
-  50%      { transform: rotate(-28deg); }
-  75%      { transform: rotate(-22deg); }
+  25%      { transform: rotate(18deg); }
+  50%      { transform: rotate(-30deg); }
+  75%      { transform: rotate(-24deg); }
 }
 @keyframes duoFloatPop {
-  0%, 100% { transform: translateY(4px) scale(0.92) rotate(-6deg); }
-  50%      { transform: translateY(-14px) scale(1.14) rotate(6deg); }
+  0%, 100% { transform: translateY(4px) scale(0.9) rotate(-7deg); }
+  50%      { transform: translateY(-16px) scale(1.18) rotate(7deg); }
 }
 
-.duo-is-dancing { animation: duoDanceBounce 0.92s var(--ease-out-quint) infinite; }
+.duo-is-dancing { animation: duoDanceBounce 0.88s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
 .duo-char-right.duo-is-dancing { animation-delay: -0.22s; }
-.duo-is-dancing .duo-arm-l { animation: duoDanceArmL 0.65s ease-in-out infinite; }
-.duo-is-dancing .duo-arm-r { animation: duoDanceArmR 0.65s ease-in-out infinite; }
-.duo-is-dancing .duo-leg-l { animation: duoDanceLegL 0.65s ease-in-out infinite; }
-.duo-is-dancing .duo-leg-r { animation: duoDanceLegR 0.65s ease-in-out infinite; }
+.duo-is-dancing .duo-torso { animation: duoDanceTorso 0.88s ease-in-out infinite; }
+.duo-is-dancing .duo-arm-l { animation: duoDanceArmL 0.62s ease-in-out infinite; }
+.duo-is-dancing .duo-arm-r { animation: duoDanceArmR 0.62s ease-in-out infinite; }
+.duo-is-dancing .duo-leg-l { animation: duoDanceLegL 0.62s ease-in-out infinite; }
+.duo-is-dancing .duo-leg-r { animation: duoDanceLegR 0.62s ease-in-out infinite; }
 .duo-is-dancing .duo-float-num,
-.duo-is-dancing .duo-music-note { animation: duoFloatPop 0.72s ease-in-out infinite; }
+.duo-is-dancing .duo-music-note { animation: duoFloatPop 0.68s ease-in-out infinite; }
 
-/* DUAL CRYING CHOREOGRAPHY */
+/* DUAL CRYING CHOREOGRAPHY (v3.0 Sob Shiver + Tear Physics) */
 @keyframes duoCrySlump {
-  0%, 100% { transform: translateY(2px) scale(1.02, 0.96); }
-  25%, 75% { transform: translateY(10px) scale(1.06, 0.91); }
-  50%      { transform: translateY(6px) scale(0.99, 0.96); }
+  0%, 100% { transform: translate(0, 2px) scale(1.02, 0.96); }
+  20%      { transform: translate(-2px, 10px) scale(1.06, 0.91); }
+  45%      { transform: translate(2px, 6px) scale(0.99, 0.96); }
+  70%      { transform: translate(-2px, 11px) scale(1.07, 0.90); }
 }
 @keyframes duoCryArmL {
   0%, 100% { transform: rotate(-118deg); }
-  50%      { transform: rotate(-132deg); }
+  50%      { transform: rotate(-134deg); }
 }
 @keyframes duoCryArmR {
   0%, 100% { transform: rotate(118deg); }
-  50%      { transform: rotate(132deg); }
+  50%      { transform: rotate(134deg); }
 }
 @keyframes duoTearFlow {
-  0%, 100% { transform: scaleY(0.88); opacity: 0.85; }
-  50%      { transform: scaleY(1.12); opacity: 1; }
+  0%, 100% { transform: scaleY(0.86); opacity: 0.85; }
+  50%      { transform: scaleY(1.16); opacity: 1; }
 }
 @keyframes duoDropSplashL {
   0%   { transform: translate(0, 0) scale(0.8); opacity: 1; }
-  100% { transform: translate(-22px, 34px) scale(1.1); opacity: 0; }
+  100% { transform: translate(-24px, 36px) scale(1.15); opacity: 0; }
 }
 @keyframes duoDropSplashR {
   0%   { transform: translate(0, 0) scale(0.8); opacity: 1; }
-  100% { transform: translate(22px, 34px) scale(1.1); opacity: 0; }
+  100% { transform: translate(24px, 36px) scale(1.15); opacity: 0; }
+}
+@keyframes duoPuddleRipple {
+  0%, 100% { transform: scaleX(0.94); opacity: 0.78; }
+  50%      { transform: scaleX(1.1); opacity: 0.96; }
 }
 @keyframes duoCloudBob {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(4px); }
 }
 
-.duo-is-crying { animation: duoCrySlump 0.62s ease-in-out infinite; }
+.duo-is-crying { animation: duoCrySlump 0.58s ease-in-out infinite; }
 .duo-char-right.duo-is-crying { animation-delay: -0.18s; }
-.duo-is-crying .duo-arm-l { animation: duoCryArmL 0.45s ease-in-out infinite; }
-.duo-is-crying .duo-arm-r { animation: duoCryArmR 0.45s ease-in-out infinite; }
-.duo-is-crying .duo-tear-stream { animation: duoTearFlow 0.28s ease-in-out infinite; transform-origin: center top; }
-.duo-is-crying .duo-drop-l { animation: duoDropSplashL 0.5s ease-in infinite; }
-.duo-is-crying .duo-drop-r { animation: duoDropSplashR 0.5s ease-in 0.16s infinite; }
-.duo-is-crying .duo-sob-mouth { animation: sobMouthQuiver 0.24s ease-in-out infinite; }
-.duo-is-crying .duo-raincloud { animation: duoCloudBob 0.85s ease-in-out infinite; }
+.duo-is-crying .duo-arm-l { animation: duoCryArmL 0.42s ease-in-out infinite; }
+.duo-is-crying .duo-arm-r { animation: duoCryArmR 0.42s ease-in-out infinite; }
+.duo-is-crying .duo-tear-stream { animation: duoTearFlow 0.26s ease-in-out infinite; transform-origin: center top; }
+.duo-is-crying .duo-drop-l { animation: duoDropSplashL 0.48s ease-in infinite; }
+.duo-is-crying .duo-drop-r { animation: duoDropSplashR 0.48s ease-in 0.16s infinite; }
+.duo-is-crying .duo-sob-mouth { animation: sobMouthQuiver 0.22s ease-in-out infinite; }
+.duo-is-crying .duo-raincloud { animation: duoCloudBob 0.82s ease-in-out infinite; }
+.duo-mode-cry .duo-tear-puddle { animation: duoPuddleRipple 0.75s ease-in-out infinite; }
 
-/* ==================== 6-7 ROBLOX GAME MODES HUB, BOSS/SPEEDRUN & DUO FLASHCARDS ==================== */
+/* ==================== v3.0 CALM MATTE 8-MODE HUB, BOSS/SPEEDRUN & DUO FLASHCARDS ==================== */
 .mode-hub-card {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 5px;
-  padding: 12px 13px;
-  border-radius: 14px;
-  border: 1.5px solid light-dark(#e2e8f0, #334155);
-  background: var(--rblx-surface-muted);
+  padding: 13px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--mode-border, light-dark(#e2e8f0, #334155));
+  background: var(--mode-bg, var(--rblx-surface-muted));
   color: var(--rblx-text);
   text-align: left;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-  transition: transform 0.14s var(--ease-spring), box-shadow 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+  box-shadow: 0 3px 0 var(--mode-lip, light-dark(#cbd5e1, #0f172a)), 0 4px 12px rgba(15, 23, 42, 0.05);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, border-color 0.16s ease, filter 0.16s ease;
 }
 .mode-hub-card:hover {
-  transform: translateY(-2px);
-  border-color: light-dark(#94a3b8, #64748b);
-  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
-  background: var(--rblx-surface);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 0 var(--mode-lip, light-dark(#cbd5e1, #0f172a)), 0 12px 22px rgba(15, 23, 42, 0.1);
+  filter: brightness(1.02);
 }
 .mode-hub-card:active {
-  transform: translateY(1px);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--mode-lip, light-dark(#cbd5e1, #0f172a));
 }
 .mode-hub-card.is-active {
-  background: light-dark(#f0fdf4, rgba(22, 163, 74, 0.18));
-  border-color: #16a34a;
-  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+  box-shadow: 0 3px 0 var(--mode-lip, #16a34a), 0 0 0 2.5px var(--mode-ring, #16a34a);
 }
+
+/* Pastel Matte Mode Tints (v3.0 UI System — Light & Dark Adaptive) */
+#mode-blitz    { --mode-bg: light-dark(#fffbeb, rgba(245, 158, 11, 0.14)); --mode-border: light-dark(#fcd34d, rgba(245, 158, 11, 0.42)); --mode-lip: light-dark(#f59e0b, #78350f); --mode-ring: #f59e0b; }
+#mode-enpick   { --mode-bg: light-dark(#f0f9ff, rgba(14, 165, 233, 0.14)); --mode-border: light-dark(#7dd3fc, rgba(56, 189, 248, 0.42)); --mode-lip: light-dark(#0284c7, #0c4a6e); --mode-ring: #0ea5e9; }
+#mode-listen   { --mode-bg: light-dark(#f5f3ff, rgba(139, 92, 246, 0.15)); --mode-border: light-dark(#c4b5fd, rgba(167, 139, 250, 0.42)); --mode-lip: light-dark(#7c3aed, #4c1d95); --mode-ring: #8b5cf6; }
+#mode-pairs    { --mode-bg: light-dark(#f0fdf4, rgba(34, 197, 94, 0.14));  --mode-border: light-dark(#86efac, rgba(74, 222, 128, 0.42));  --mode-lip: light-dark(#16a34a, #14532d); --mode-ring: #22c55e; }
+#mode-sentence { --mode-bg: light-dark(#fff7ed, rgba(249, 115, 22, 0.14)); --mode-border: light-dark(#fdba74, rgba(251, 146, 60, 0.42)); --mode-lip: light-dark(#ea580c, #7c2d12); --mode-ring: #f97316; }
+#mode-speedrun { --mode-bg: light-dark(#f0fdfa, rgba(20, 184, 166, 0.14)); --mode-border: light-dark(#5eead4, rgba(45, 212, 191, 0.42)); --mode-lip: light-dark(#0d9488, #134e4a); --mode-ring: #14b8a6; }
+#mode-boss     { --mode-bg: light-dark(#fff1f2, rgba(244, 63, 94, 0.15));  --mode-border: light-dark(#fda4af, rgba(251, 113, 133, 0.42)); --mode-lip: light-dark(#e11d48, #881337); --mode-ring: #f43f5e; }
+#mode-spell    { --mode-bg: light-dark(#fefce8, rgba(234, 179, 8, 0.14));  --mode-border: light-dark(#fde047, rgba(250, 204, 21, 0.42));  --mode-lip: light-dark(#ca8a04, #713f12); --mode-ring: #eab308; }
 
 .inmode-pill {
   padding: 5px 10px;
@@ -2389,9 +2413,9 @@ body.fever-mode {
   font-weight: 600;
   font-size: 11.5px;
   cursor: pointer;
-  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
 }
-.inmode-pill:hover { color: var(--rblx-text); border-color: light-dark(#94a3b8, #64748b); }
+.inmode-pill:hover { color: var(--rblx-text); border-color: light-dark(#94a3b8, #64748b); transform: translateY(-1px); }
 .inmode-pill.is-active {
   background: #16a34a;
   border-color: #16a34a;
@@ -2443,14 +2467,18 @@ body.fever-mode {
 }
 
 .speedrun-hud-bar {
-  background: linear-gradient(135deg, #0f172a 0%, #312e81 100%);
-  border: 2.5px solid #facc15;
-  box-shadow: 0 4px 0 #020617;
+  background:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.92) 0%, rgba(19, 78, 74, 0.84) 100%),
+    url('../assets/arena-boss-speedrun.jpg') center/cover no-repeat;
+  border: 1.5px solid rgba(45, 212, 191, 0.65);
+  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.25);
 }
 .boss-hud-bar {
-  background: linear-gradient(135deg, #1e1b4b 0%, #4c0519 100%);
-  border: 2.5px solid #f43f5e;
-  box-shadow: 0 4px 0 #020617;
+  background:
+    linear-gradient(90deg, rgba(30, 27, 75, 0.92) 0%, rgba(76, 5, 25, 0.84) 100%),
+    url('../assets/arena-boss-speedrun.jpg') center/cover no-repeat;
+  border: 1.5px solid rgba(251, 113, 133, 0.65);
+  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.25);
 }
 
 .fc-duo-progress {

@@ -1,33 +1,41 @@
-# ROBLOX 6-7 VOCAB OBBY — Antigravity Master Design & Engineering Guideline
+# ROBLOX 6-7 VOCAB OBBY — Antigravity Master Design & Animation Guideline (v3.0)
 
-> Drop this file into Antigravity IDE as your master design & architecture reference for **ROBLOX 6-7 VOCAB OBBY**.
+> Master UI, Animation, Sound, and Architecture specification for **ROBLOX 6-7 VOCAB OBBY** (synced with NotebookLM MCP).
 
-## 1. Visual Identity & Design Tokens
-- **Theme**: Playful, tactile **Roblox Studio / Classic Obby** aesthetic (sky-to-grass backdrop, studded baseplate, floating Obby bricks, chunky `#0f172a` borders, 3D tactile button depth).
-- **Fonts**: `'Fredoka', sans-serif` (Display / Headings / Buttons / Numbers) + `'Nunito', sans-serif` (Body / Translations).
-- **Palette**:
-  - Sky: `#38bdf8` → `#bae6fd` → `#86efac` | Grass Baseplate: `#22c55e` (border `#15803d`)
-  - Outline / Shadow: `#0f172a` (`border: 3px–4px`, hard drop shadow `0 5px 0 #0f172a` / `0 8px 0 #0f172a`)
-  - BloxBux Gold: `#facc15` / `#fde047`
-  - CEFR Badges: `A1` Emerald (`#16a34a`), `A2` Sky (`#0284c7`), `B1` Purple (`#9333ea`)
-- **Logo**: `.rblx-logo-tilt` (36×36px tilted `-14deg` square with upright `67`).
-- **3D Assets (`assets/`)**: `hero-obby.jpg`, `b1-worlds.jpg`, `mystery-crate.jpg`.
+## 1. Calm Matte UI System (v3.0 Low Eye-Fatigue Standard)
+- **Philosophy**: Tactile Duolingo clarity × Roblox 6-7 charm — zero visual clutter, zero loud sky gradients, zero harsh 3px black outlines.
+- **Surfaces**:
+  - Light mode canvas: `#f4f6fa` | Elevated cards: `#ffffff` | Soft borders: `1.5px solid #cbd5e1` | Soft shadow: `0 4px 14px rgba(15, 23, 42, 0.06)` + tactile `3px` bottom lip.
+  - Dark mode canvas: `#0f172a` | Elevated cards: `#1e293b` | Soft borders: `1.5px solid #334155` | Soft glow elevation.
+- **Typography**: `'Fredoka', sans-serif` (Display / Titles / Mode Cards / Keycaps) + `'Nunito', sans-serif` (Body / Translations / Sentences).
+- **Compact Studio Header**: Mini R6 preview + `/e 67` & `/e cry` quick emote buttons + Navigation tabs (`Worlds`, `Flashcards`, `Library`, `Shop`, `Import`) + slim XP progress rail.
+- **Above-the-Fold 8-Mode Hub (4×2 Grid)**:
+  1. `blitz` — **Obby Blitz** (Soft Amber `#fef3c7` / `#f59e0b`): EN → Meaning 4-choice.
+  2. `enpick` — **EN Pick** (Soft Sky `#e0f2fe` / `#0284c7`): Meaning → Tap English (each tile speaks on tap).
+  3. `listen` — **Listening Obby** (Soft Violet `#ede9fe` / `#7c3aed`): Audio-first + Slow Turtle (`S`).
+  4. `pairs` — **Tap Pairs / Match Madness** (Soft Emerald `#dcfce7` / `#16a34a`): 5×5 Duolingo-style tap matching.
+  5. `sentence` — **Word Bank** (Soft Coral `#ffedd5` / `#ea580c`): Tap-to-speak sentence assembly.
+  6. `speedrun` — **Tower Speedrun** (Soft Teal `#ccfbf1` / `#0d9488`): 45s timer, `+3s / -4s`, `2x` BloxBux.
+  7. `boss` — **6-7 Boss Raid** (Soft Rose `#ffe4e6` / `#e11d48`): 100 HP Boss vs 100 HP Squad, `+150 Bux` Chest.
+  8. `spell` — **Luau Spell** (Soft Gold `#fef9c3` / `#ca8a04`): Interactive letter tile spelling.
+- **1-Click Launch & In-Game Switcher**: Clicking any mode card launches `#view-game` immediately (`setGameMode(mode, true)`), with an in-game 8-mode switcher bar (`#inmode-*`) and `1–4` keyboard shortcuts across all choice modes.
+- **Strict Language Isolation**: `vi` shows zero Turkish; `tr` shows zero Vietnamese; `both` shows both cleanly.
 
-## 2. Articulated Roblox R6 Rig & Animations (`#r6-hero-svg`, `viewBox="0 0 300 175"`)
-- **Joint Origins**:
-  - `#r6-hero-rig` (`150px 142px`), `#r6-head-group` (`150px 64px`), `#r6-torso-group` (`150px 98px`), `#r6-arm-l` (`122px 74px`), `#r6-arm-r` (`178px 74px`), `#r6-leg-l` (`138px 118px`), `#r6-leg-r` (`162px 118px`).
-- **4 Swappable Faces (`setHeroFace`)**: `idle` (classic smile), `happy` (star eyes + blush + big grin), `fail` (red X-eyes + wavy frown + dizzy stars), `hype` (cool shades).
-- **Core States (`animateMascots`)**:
-  - `state-idle`: Subtle breathing bob + opposite arm sway.
-  - `state-67-happy` (`/e 67` & correct answer): Palms-up alternating seesaw arm motion + popping `#hand-num-6` & `#hand-num-7` blocks + joyful hop + `happy` face + `Sound.sixSeven()`.
-  - `state-67-fail` (`/e oof` & wrong answer): Blocks tumble, limbs visibly detach/ragdoll apart, `fail` face, HP drops to `0 HP` (red), then respawns on SpawnLocation pad with glowing cyan `#r6-forcefield` dome + `100 HP` (green) + `Sound.respawn()`.
-  - Emotes: `state-dance` (`/e dance`), `state-cheer` (`/e cheer`), `state-wave` (`/e wave`), `state-flip` (`/e flip`), `state-levelup`.
+## 2. Dual-Character Roblox R6 Animation System (`showCenterDuoOverlay`)
+- **Center-Screen Stage (`.duo-center-stage`)**: Appears dead-center over the viewport on every correct or wrong answer without blocking layout flow.
+- **Characters**:
+  - **Character 6 (Left)**: Emerald torso (`#16a34a`) with bold yellow `6`, blue legs (`#1d4ed8`), yellow R6 head.
+  - **Character 7 (Right)**: Royal purple torso (`#7c3aed`) with cyan `7`, crimson legs (`#e11d48`), yellow R6 head.
+- **State A — 6-7 Victory Dance (`.duo-mode-dance`, `1750ms`)**: Spring-physics alternating jump & squash-and-stretch (`cubic-bezier(0.34, 1.56, 0.64, 1)`), opposite-phase seesaw arms raising `6` and `7`, star-shaped happy eyes + blush, floating golden `6`/`7` blocks and musical notes (`♪`, `♫`), plus combo badge.
+- **State B — Wrong Answer Cry (`.duo-mode-cry`, `1850ms`)**: Synchronized hunched sob-shiver, animated sky-blue waterfall tear streams (`duo-tear-stream`), bouncing droplets, pulsing tear puddle beneath both feet, bobbing grey rainclouds with falling rainlines, and stage camera shake.
 
-## 3. Roblox UI Widgets & Systems
-- **Overhead Billboard GUI**: `#r6-billboard-rank` + live HP bar (`#r6-hp-fill`, `#r6-hp-text`).
-- **Live Roblox Chat (`#rblx-chat-log`)**: Translucent 4-line feed logging server joins, `/e 67`, `/e oof`, Fever, Crate hatches, and Level-Ups.
-- **Server Leaderboard (`#rblx-leaderboard-list`)**: Live XP ranking vs. `BaconHair99`, `NoobMaster67`, `ObbyQueen_VN`, `BloxKing_TR`.
-- **Levels & 7 Roblox Ranks**: XP per level = `100 + (L - 1) * 50`. Ranks: `Bacon Hair` (Lv.1), `Guest 67` (Lv.3), `Obby Runner` (Lv.6), `Tower of Hell Pro` (Lv.10), `Bloxburg Builder` (Lv.15), `Dominus Legend` (Lv.20), `Roblox Admin` (Lv.30).
-- **Catalog Shop & Pets**: Hats (`Blox Crown`, `6-7 Dominus Aureus`, `Rainbow Obby Wings`, `Valkyrie Helm`, `Builder Club Hat`), Pets (`Adopt Me Cube Cat`, `Golden Doge`, `Neon 6-7 Dragon`, `Pet Sim Slime`), Mystery 6-7 Crate (`100 🪙`).
-- **Vocabulary Architecture**: 26 Roblox Worlds (20 A1–A2 + 6 B1 = **520 Core Words**; **6,540 Mega Pool**), EN + VN + TR, plus IndexedDB Bulk 5,000+ CSV/JSON Importer.
-- **Mobile & Footer Rules**: `max-width: 100vw; overflow-x: hidden;`, `touch-action: manipulation`, 10-platform Obby track with zero horizontal scroll, and a single persistent `<footer id="footer">` outside all views linking to `https://kaancancalkan.github.io/`.
+## 3. Visual Assets (`assets/`)
+- `assets/ui-design-v3.jpg` — Calm Matte 8-Mode Hub & Duolingo Question Card UI showcase.
+- `assets/anim-duo-67-sheet.jpg` — 3D Keyframe Sheet for 2-Character R6 6-7 Victory Dance & Wrong Answer Cry.
+- `assets/arena-boss-speedrun.jpg` — 3D Arena Key Art for 6-7 Boss Raid & Neon Tower Speedrun.
+- Legacy 3D assets: `assets/mystery-crate.jpg`, `assets/hero-obby.jpg`, `assets/b1-worlds.jpg`.
+
+## 4. Levels, Quests, Vocabulary & Guardrails
+- **Levels & Ranks**: XP per level `100 + (L - 1) * 50`, 7 Roblox Ranks (`Bacon Hair` → `Roblox Admin`).
+- **Vocabulary**: 26 Roblox Worlds (20 A1–A2 + 6 B1 = 520 Core Words; 6,540 Mega Pool) + IndexedDB 5,000+ CSV/JSON importer.
+- **Mobile & Footer**: `max-width: 100vw; overflow-x: hidden;`, `touch-action: manipulation`, single persistent `<footer id="footer">` outside all views linking to `https://kaancancalkan.github.io/`.
