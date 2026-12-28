@@ -10,7 +10,7 @@
         "apple|quả táo|elma|A1|🍎","banana|quả chuối|muz|A1|🍌","bread|bánh mì|ekmek|A1|🍞","milk|sữa|süt|A1|🥛",
         "water|nước|su|A1|💧","rice|cơm|pilav|A1|🍚","egg|trứng|yumurta|A1|🥚","cheese|phô mai|peynir|A1|🧀",
         "cake|bánh ngọt|pasta|A1|🍰","pizza|bánh pizza|pizza|A1|🍕","chicken|thịt gà|tavuk|A1|🍗","soup|súp|çorba|A1|🍲",
-        "orange|quả cam|portakal|A1|🍊","grape|quả nho|üzüm|A1|🍇","tea|trà|çay|A1|🍵","coffee|cà phê|kahve|A1|☕",
+        "mango|quả xoài|mango|A1|🥭","grape|quả nho|üzüm|A1|🍇","tea|trà|çay|A1|🍵","coffee|cà phê|kahve|A1|☕",
         "honey|mật ong|bal|A2|🍯","salad|rau trộn|salata|A2|🥗","butter|bơ|tereyağı|A2|🧈","noodle|mì|erişte|A2|🍜"
       ]},
       { id: "school", name: "School Tower", icon: "🎒", color: "#3b82f6", words: [
@@ -334,12 +334,17 @@
      * for Duolingo-style word-by-word tap-to-speak & Word Bank Sentence Builder.
      */
     const EXTRA_VERBS_SET = new Set(["discover", "recycle", "advertise", "promote", "apply", "swim", "run", "jump", "win", "lose", "skate", "draw", "paint", "sing", "dance", "read", "cook", "camp", "click"]);
+    const GERUND_WORDS_SET = new Set(["fishing", "boxing"]);
     const EXTRA_ADJS_SET = new Set(["solar", "global", "international", "peaceful", "mental", "balanced", "immune"]);
     const NUMBER_WORDS_SET = new Set(["six", "seven", "ten", "twenty", "hundred"]);
     const ORDINAL_WORDS_SET = new Set(["first", "second"]);
     const COMPASS_WORDS_SET = new Set(["north", "south", "east", "west"]);
     const TIME_ADVERBS_SET = new Set(["today", "tomorrow", "yesterday", "early", "late"]);
     const FREQ_ADVERBS_SET = new Set(["always", "never"]);
+    const PLURAL_NOUNS_SET = new Set(["pants", "glasses", "stairs"]);
+    const SEASON_WORDS_SET = new Set(["spring", "summer", "autumn", "winter"]);
+    const WEATHER_NOUNS_SET = new Set(["rain", "snow", "wind", "cloud", "storm", "fog", "ice", "thunder"]);
+    const SKY_OBJECTS_SET = new Set(["sun", "moon", "star", "sky", "rainbow"]);
 
     function buildWordSentence(w) {
       const en = String(w.en || "").trim();
@@ -356,8 +361,9 @@
         };
       }
       if (NUMBER_WORDS_SET.has(lower)) {
+        const numPhrase = lower === "hundred" ? "one hundred" : en;
         return {
-          en: `I can count to ${en} easily`,
+          en: `I can count to ${numPhrase} easily`,
           vi: `Tôi đếm đến ${vi} rất dễ dàng`,
           tr: `Kolayca ${tr} sayısına kadar sayarım`
         };
@@ -391,7 +397,56 @@
           tr: `${capTr} eğlenceli bir oyun oynuyoruz`
         };
       }
-      if (gid === "verbs" || gid === "verbs_b1" || EXTRA_VERBS_SET.has(lower) || /(mak|mek)$/i.test(tr)) {
+      if (GERUND_WORDS_SET.has(lower)) {
+        return {
+          en: `I really enjoy ${en} with friends`,
+          vi: `Tôi rất thích ${vi} cùng bạn bè`,
+          tr: `Arkadaşlarla ${tr} çok keyifli`
+        };
+      }
+      if (SEASON_WORDS_SET.has(lower)) {
+        return {
+          en: `My favorite season is ${en}`,
+          vi: `Mùa yêu thích của tôi là ${vi}`,
+          tr: `En sevdiğim mevsim ${tr}`
+        };
+      }
+      if (WEATHER_NOUNS_SET.has(lower)) {
+        if (lower === "thunder") {
+          return {
+            en: "We can hear thunder outside today",
+            vi: `Hôm nay chúng ta nghe thấy ${vi} bên ngoài`,
+            tr: `Bugün dışarıda ${tr} duyuyoruz`
+          };
+        }
+        if (lower === "wind") {
+          return {
+            en: "We can feel strong wind today",
+            vi: `Hôm nay chúng ta cảm thấy ${vi} mạnh`,
+            tr: `Bugün güçlü ${tr} hissediyoruz`
+          };
+        }
+        return {
+          en: `We can see ${en} outside today`,
+          vi: `Hôm nay chúng ta thấy ${vi} bên ngoài`,
+          tr: `Bugün dışarıda ${tr} görüyoruz`
+        };
+      }
+      if (SKY_OBJECTS_SET.has(lower)) {
+        return {
+          en: `Look up at the ${en} now`,
+          vi: `Hãy nhìn lên ${vi} ngay bây giờ`,
+          tr: `Şimdi yukarıdaki ${tr} manzarasına bak`
+        };
+      }
+      if (PLURAL_NOUNS_SET.has(lower)) {
+        return {
+          en: `These ${en} are very useful`,
+          vi: `${vi} này rất hữu ích`,
+          tr: `Bu ${tr} çok kullanışlı`
+        };
+      }
+      if (gid === "verbs" || gid === "verbs_b1" || EXTRA_VERBS_SET.has(lower)) {
         return {
           en: `It is time to ${en} now`,
           vi: `Đã đến lúc ${vi} ngay bây giờ`,
@@ -405,7 +460,14 @@
           tr: `Bugün kendimi çok ${tr} hissediyorum`
         };
       }
-      if (gid === "adjectives" || gid === "colors" || gid === "weather" || EXTRA_ADJS_SET.has(en.toLowerCase())) {
+      if (gid === "weather") {
+        return {
+          en: `The weather is ${en} today`,
+          vi: `Hôm nay thời tiết thật ${vi}`,
+          tr: `Bugün hava çok ${tr}`
+        };
+      }
+      if (gid === "adjectives" || gid === "colors" || EXTRA_ADJS_SET.has(lower)) {
         return {
           en: `Everything looks ${en} today`,
           vi: `Hôm nay mọi thứ trông thật ${vi}`,

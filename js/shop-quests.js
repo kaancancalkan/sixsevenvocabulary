@@ -141,7 +141,7 @@
     }
 
     /* =========================================================================
-       5. DAILY QUESTS SYSTEM (NATIVE TOP-LAYER <dialog>)
+       5. DAILY QUESTS & PROGRESSION QUEST TREE (NATIVE TOP-LAYER <dialog>)
        ========================================================================= */
     const QUEST_TEMPLATES = [
       { id: "obby_runner", title: "Tower of Hell Runner", desc: "Answer 8 Obby questions correctly", target: 8, reward: 120 },
@@ -150,6 +150,106 @@
       { id: "spell_pro", title: "Luau Block Speller", desc: "Complete 3 Block Spell words", target: 3, reward: 110 },
       { id: "audio_ear", title: "Active Listener", desc: "Listen to 4 English pronunciations", target: 4, reward: 80 }
     ];
+
+    const B1_WORLD_IDS = ["science_b1", "emotions_b1", "society_b1", "work_b1", "health_b1", "verbs_b1"];
+
+    const QUEST_TREE_BRANCHES = [
+      {
+        id: "obby_path",
+        name: "Obby Runner Path",
+        icon: "🏃",
+        accent: "#22c55e",
+        nodes: [
+          {
+            id: "tree_obby_1", tier: 1, req: null,
+            title: "Spawn Pad Rookie", desc: "Reach Player Level 2",
+            target: 2, rewardBux: 100, rewardXP: 40,
+            getProgress: () => getLevelInfo(state.xp).level
+          },
+          {
+            id: "tree_obby_2", tier: 2, req: "tree_obby_1",
+            title: "Checkpoint Sprinter", desc: "Clear 3 Obby Worlds with stars",
+            target: 3, rewardBux: 180, rewardXP: 80,
+            getProgress: () => Object.values(state.stageStars || {}).filter(s => s > 0).length
+          },
+          {
+            id: "tree_obby_3", tier: 3, req: "tree_obby_2",
+            title: "Tower of Hell Climber", desc: "Reach Level 6 (Obby Runner Rank)",
+            target: 6, rewardBux: 350, rewardXP: 150,
+            getProgress: () => getLevelInfo(state.xp).level
+          }
+        ]
+      },
+      {
+        id: "vocab_path",
+        name: "Vocab & B1 Scholar Path",
+        icon: "📚",
+        accent: "#8b5cf6",
+        nodes: [
+          {
+            id: "tree_vocab_1", tier: 1, req: null,
+            title: "Word Collector", desc: "Master 5 English words",
+            target: 5, rewardBux: 100, rewardXP: 40,
+            getProgress: () => Object.keys(state.mastered || {}).length
+          },
+          {
+            id: "tree_vocab_2", tier: 2, req: "tree_vocab_1",
+            title: "Polyglot Builder", desc: "Master 20 English words",
+            target: 20, rewardBux: 220, rewardXP: 90,
+            getProgress: () => Object.keys(state.mastered || {}).length
+          },
+          {
+            id: "tree_vocab_3", tier: 3, req: "tree_vocab_2",
+            title: "B1 Island Explorer", desc: "Clear any B1 Intermediate Island",
+            target: 1, rewardBux: 400, rewardXP: 180,
+            getProgress: () => B1_WORLD_IDS.filter(id => (state.stageStars || {})[id] > 0).length
+          }
+        ]
+      },
+      {
+        id: "studio_path",
+        name: "Studio & Voice Master Path",
+        icon: "🔊",
+        accent: "#0ea5e9",
+        nodes: [
+          {
+            id: "tree_voice_1", tier: 1, req: null,
+            title: "Tap-to-Speak Listener", desc: "Listen to 5 English pronunciations",
+            target: 5, rewardBux: 80, rewardXP: 35,
+            getProgress: () => Number(state.audioCount) || 0
+          },
+          {
+            id: "tree_voice_2", tier: 2, req: "tree_voice_1",
+            title: "6-7 Fever Starter", desc: "Trigger 6-7 Fever Mode 2 times",
+            target: 2, rewardBux: 180, rewardXP: 80,
+            getProgress: () => Number(state.feverCount) || 0
+          },
+          {
+            id: "tree_voice_3", tier: 3, req: "tree_voice_2",
+            title: "Studio Voice Pro", desc: "Listen to 20 English pronunciations",
+            target: 20, rewardBux: 300, rewardXP: 140,
+            getProgress: () => Number(state.audioCount) || 0
+          }
+        ]
+      }
+    ];
+
+    let activeQuestsTab = "daily";
+
+    function getAllQuestTreeNodes() {
+      return QUEST_TREE_BRANCHES.flatMap(b => b.nodes);
+    }
+
+    function getQuestTreeNodeStatus(node) {
+      const claimedMap = state.questTreeClaimed || {};
+      const claimed = Boolean(claimedMap[node.id]);
+      const prereqMet = !node.req || Boolean(claimedMap[node.req]);
+      const rawCurrent = Math.max(0, Number(node.getProgress()) || 0);
+      const current = Math.min(node.target, rawCurrent);
+      const pct = Math.min(100, Math.round((current / node.target) * 100));
+      const ready = prereqMet && !claimed && rawCurrent >= node.target;
+      return { current, rawCurrent, target: node.target, pct, prereqMet, ready, claimed };
+    }
 
     function getTodayStr() {
       const d = new Date();
@@ -170,7 +270,10 @@
 
     function trackQuestProgress(id, delta = 1) {
       const q = state.daily.quests.find(x => x.id === id);
-      if (!q || q.progress >= q.target) return;
+      if (!q || q.progress >= q.target) {
+        updateQuestHUD();
+        return;
+      }
       q.progress = Math.min(q.target, q.progress + delta);
       if (q.progress === q.target) {
         Sound.coin();
@@ -182,9 +285,122 @@
 
     function updateQuestHUD() {
       const done = state.daily.quests.filter(q => q.progress >= q.target).length;
-      const unclaimed = state.daily.quests.some(q => q.progress >= q.target && !q.claimed) || (done === 5 && !state.daily.grandClaimed);
-      document.getElementById("hud-quest-count").textContent = `${done}/5`;
-      document.getElementById("quest-badge").classList.toggle("hidden", !unclaimed);
+      const dailyUnclaimed = state.daily.quests.some(q => q.progress >= q.target && !q.claimed) || (done === 5 && !state.daily.grandClaimed);
+      const treeReadyCount = getAllQuestTreeNodes().filter(n => getQuestTreeNodeStatus(n).ready).length;
+      const unclaimed = dailyUnclaimed || treeReadyCount > 0;
+      const countEl = document.getElementById("hud-quest-count");
+      if (countEl) countEl.textContent = `${done}/5`;
+      const badgeEl = document.getElementById("quest-badge");
+      if (badgeEl) badgeEl.classList.toggle("hidden", !unclaimed);
+      const treeBadgeEl = document.getElementById("qtree-tab-badge");
+      if (treeBadgeEl) {
+        treeBadgeEl.classList.toggle("hidden", treeReadyCount === 0);
+        treeBadgeEl.textContent = String(treeReadyCount);
+      }
+    }
+
+    function switchQuestsTab(tab) {
+      activeQuestsTab = tab === "tree" ? "tree" : "daily";
+      const dailyBtn = document.getElementById("quests-tab-daily");
+      const treeBtn = document.getElementById("quests-tab-tree");
+      const dailyPanel = document.getElementById("quests-panel-daily");
+      const treePanel = document.getElementById("quests-panel-tree");
+      const isTree = activeQuestsTab === "tree";
+
+      if (dailyBtn) {
+        dailyBtn.className = `rblx-btn ${isTree ? "btn-rblx-white" : "btn-rblx-green"} px-3 py-1.5 text-xs sm:text-sm`;
+        dailyBtn.setAttribute("aria-selected", String(!isTree));
+      }
+      if (treeBtn) {
+        treeBtn.className = `rblx-btn ${isTree ? "btn-rblx-purple" : "btn-rblx-white"} px-3 py-1.5 text-xs sm:text-sm relative`;
+        treeBtn.setAttribute("aria-selected", String(isTree));
+      }
+      if (dailyPanel) dailyPanel.classList.toggle("hidden", isTree);
+      if (treePanel) treePanel.classList.toggle("hidden", !isTree);
+    }
+
+    function renderQuestTreeBody() {
+      const listEl = document.getElementById("qtree-list");
+      const summaryEl = document.getElementById("qtree-summary");
+      if (!listEl) return;
+
+      const allNodes = getAllQuestTreeNodes();
+      const claimedCount = allNodes.filter(n => Boolean((state.questTreeClaimed || {})[n.id])).length;
+      if (summaryEl) summaryEl.textContent = `${claimedCount} / ${allNodes.length} Claimed`;
+
+      listEl.innerHTML = QUEST_TREE_BRANCHES.map(branch => {
+        const nodesHtml = branch.nodes.map((node, idx) => {
+          const st = getQuestTreeNodeStatus(node);
+          const tierLabel = ["I", "II", "III"][node.tier - 1] || String(node.tier);
+          const btnClass = st.claimed
+            ? "btn-rblx-white"
+            : st.ready
+              ? "btn-rblx-green"
+              : "btn-rblx-white";
+          const btnLabel = st.claimed
+            ? "Claimed ✓"
+            : !st.prereqMet
+              ? "🔒 Locked"
+              : st.ready
+                ? `Claim +${node.rewardBux}`
+                : `+${node.rewardBux} Bux`;
+          const connector = idx < branch.nodes.length - 1
+            ? `<div class="ml-5 h-3 w-0.5 ${st.claimed ? "bg-emerald-500" : "bg-slate-500/35"}"></div>`
+            : "";
+
+          return `<div>
+            <div class="p-3 rounded-2xl border-2 ${st.ready ? "border-emerald-500 bg-emerald-500/10" : st.claimed ? "border-slate-500/30 bg-black/5 opacity-80" : !st.prereqMet ? "border-slate-700/25 bg-black/5 opacity-60" : "border-slate-700/40 bg-black/5"} space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="w-7 h-7 rounded-lg flex items-center justify-center font-mono font-bold text-xs shrink-0 ${st.claimed ? "bg-emerald-600 text-white" : st.prereqMet ? "bg-slate-900 text-amber-300" : "bg-slate-700/40 text-slate-400"}">${tierLabel}</span>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-sm leading-tight">${escapeHtmlAttr(node.title)}</div>
+                    <div class="text-xs font-semibold xp-meta-text">${escapeHtmlAttr(node.desc)} <span class="font-mono">(${st.current}/${st.target})</span></div>
+                    <div class="text-[11px] font-mono font-bold text-amber-500">+${node.rewardBux} Bux • +${node.rewardXP} XP</div>
+                  </div>
+                </div>
+                <button type="button" onclick="claimQuestTreeNode('${node.id}')" ${st.ready ? "" : "disabled"} class="rblx-btn ${btnClass} px-3 py-1.5 text-xs shrink-0">
+                  ${btnLabel}
+                </button>
+              </div>
+              <div class="w-full h-1.5 bg-slate-500/20 rounded-full overflow-hidden">
+                <div class="h-full transition-all duration-300" style="width:${st.pct}%; background:${branch.accent};"></div>
+              </div>
+            </div>
+            ${connector}
+          </div>`;
+        }).join("");
+
+        return `<div class="p-3 rounded-2xl border-2 border-slate-700/35 bg-black/5 space-y-2">
+          <div class="flex items-center gap-2 font-display font-bold text-sm">
+            <span>${branch.icon}</span>
+            <span>${escapeHtmlAttr(branch.name)}</span>
+          </div>
+          <div>${nodesHtml}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function claimQuestTreeNode(id) {
+      const node = getAllQuestTreeNodes().find(n => n.id === id);
+      if (!node) return;
+      const st = getQuestTreeNodeStatus(node);
+      if (!st.ready || st.claimed) return;
+
+      if (!state.questTreeClaimed) state.questTreeClaimed = {};
+      state.questTreeClaimed[node.id] = true;
+      state.bux += node.rewardBux;
+      Sound.levelUp();
+      spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 24, ["6", "7"]);
+      if (typeof addRobloxChat === "function") {
+        addRobloxChat("QuestTree", `Unlocked ${node.title} (+${node.rewardBux} Bux)`, "text-purple-300");
+      }
+      showToast(`Quest Tree: ${node.title} (+${node.rewardBux} Bux, +${node.rewardXP} XP)`);
+      addXP(node.rewardXP);
+      saveState();
+      updateHUD();
+      updateQuestHUD();
+      renderQuestsDialogBody();
     }
 
     function renderQuestsDialogBody() {
@@ -213,6 +429,9 @@
       grandBtn.disabled = !allDone || state.daily.grandClaimed;
       grandBtn.className = `rblx-btn ${allDone && !state.daily.grandClaimed ? "btn-rblx-green" : "btn-rblx-dark"} px-4 py-2 text-xs sm:text-sm w-full sm:w-auto shrink-0`;
       grandBtn.textContent = state.daily.grandClaimed ? "Claimed" : allDone ? "Claim 500 Bux" : "Locked";
+
+      renderQuestTreeBody();
+      switchQuestsTab(activeQuestsTab);
     }
 
     function openQuestsModal() {

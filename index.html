@@ -814,30 +814,54 @@
     </div>
   </footer>
 
-  <!-- ==================== NATIVE TOP-LAYER DAILY QUESTS DIALOG ==================== -->
+  <!-- ==================== NATIVE TOP-LAYER DAILY QUESTS & QUEST TREE DIALOG ==================== -->
   <dialog id="quests-modal" closedby="any" aria-labelledby="quests-dialog-title" class="quests-dialog">
     <div class="quests-dialog-surface p-4 sm:p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h1 id="quests-dialog-title" class="font-display font-bold text-xl sm:text-2xl" data-i18n="questsTitle">Daily Quests</h1>
+          <h1 id="quests-dialog-title" class="font-display font-bold text-xl sm:text-2xl" data-i18n="questsTitle">Quests &amp; Quest Tree</h1>
           <p class="text-xs font-mono font-bold xp-meta-text mt-0.5">
             Streak: <span id="dq-streak">1</span>d &nbsp;•&nbsp; Resets in <span id="dq-timer" class="tabular-nums">00:00:00</span>
           </p>
         </div>
         <form method="dialog">
-          <button type="submit" value="close" autofocus class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs" aria-label="Close Daily Quests">✕</button>
+          <button type="submit" value="close" autofocus class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs" aria-label="Close Quests">✕</button>
         </form>
       </div>
 
-      <div id="dq-list" class="space-y-2.5"></div>
+      <!-- Segmented Tabs: Daily Quests vs Quest Tree -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/10 border border-slate-700/30" role="tablist" aria-label="Quest sections">
+        <button type="button" id="quests-tab-daily" role="tab" aria-selected="true" onclick="switchQuestsTab('daily')" class="rblx-btn btn-rblx-green px-3 py-1.5 text-xs sm:text-sm">
+          <span data-i18n="questsTabDaily">Daily Quests</span>
+        </button>
+        <button type="button" id="quests-tab-tree" role="tab" aria-selected="false" onclick="switchQuestsTab('tree')" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm relative">
+          <span>🌳</span>
+          <span data-i18n="questsTabTree">Quest Tree</span>
+          <span id="qtree-tab-badge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-mono font-bold leading-none">!</span>
+        </button>
+      </div>
 
-      <!-- Grand Prize -->
-      <div class="grand-prize-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div class="font-display font-bold text-sm sm:text-base text-slate-900">Daily Completion Chest (5/5)</div>
-          <div class="text-xs font-bold text-slate-700">+500 BloxBux, +150 XP &amp; Bonus Mystery 6-7 Crate</div>
+      <!-- Panel 1: Daily Quests -->
+      <div id="quests-panel-daily" class="space-y-3">
+        <div id="dq-list" class="space-y-2.5"></div>
+
+        <!-- Grand Prize -->
+        <div class="grand-prize-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-display font-bold text-sm sm:text-base text-slate-900">Daily Completion Chest (5/5)</div>
+            <div class="text-xs font-bold text-slate-700">+500 BloxBux, +150 XP &amp; Bonus Mystery 6-7 Crate</div>
+          </div>
+          <button type="button" id="dq-grand-btn" onclick="claimGrandPrize()" class="rblx-btn btn-rblx-dark px-4 py-2 text-xs sm:text-sm w-full sm:w-auto shrink-0">Locked</button>
         </div>
-        <button type="button" id="dq-grand-btn" onclick="claimGrandPrize()" class="rblx-btn btn-rblx-dark px-4 py-2 text-xs sm:text-sm w-full sm:w-auto shrink-0">Locked</button>
+      </div>
+
+      <!-- Panel 2: Progression Quest Tree -->
+      <div id="quests-panel-tree" class="hidden space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono font-bold xp-meta-text px-1">
+          <span>3 Roblox Mastery Branches (Tier I → II → III)</span>
+          <span id="qtree-summary" class="tabular-nums">0 / 9 Claimed</span>
+        </div>
+        <div id="qtree-list" class="space-y-3.5"></div>
       </div>
     </div>
   </dialog>

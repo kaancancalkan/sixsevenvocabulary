@@ -4,7 +4,8 @@
     const I18N = {
       vi: {
         navMap: "Bản đồ Obby", navCards: "Thẻ 3D", navLib: "Thư viện", navShop: "Catalog", navImport: "Nhập 5K+",
-        questsBtn: "Nhiệm vụ", questsTitle: "Nhiệm vụ hàng ngày",
+        questsBtn: "Nhiệm vụ", questsTitle: "Nhiệm vụ & Cây kỹ năng",
+        questsTabDaily: "Hàng ngày", questsTabTree: "Cây nhiệm vụ",
         welcome: "Sẵn sàng chinh phục 26 thế giới Roblox Vocab Obby chưa? Chọn một bản đồ để bắt đầu.",
         feverMsg: "6-7 FEVER! Nhân đôi BloxBux & XP đang kích hoạt!",
         levelUpTitle: "LÊN CẤP ROBLOX!",
@@ -13,7 +14,8 @@
       },
       tr: {
         navMap: "Obby Haritası", navCards: "3D Kartlar", navLib: "Kütüphane", navShop: "Catalog", navImport: "5K+ Yükle",
-        questsBtn: "Görevler", questsTitle: "Günlük Görevler",
+        questsBtn: "Görevler", questsTitle: "Görevler & Görev Ağacı",
+        questsTabDaily: "Günlük Görevler", questsTabTree: "Görev Ağacı",
         welcome: "26 Roblox dünyasında kelime parkuruna hazır mısın? Başlamak için bir harita seç.",
         feverMsg: "6-7 FEVER AKTİF! 2x BloxBux ve 2x XP kazanıyorsun!",
         levelUpTitle: "SEVİYE ATLADIN!",
@@ -22,7 +24,8 @@
       },
       both: {
         navMap: "Obby Map", navCards: "3D Cards", navLib: "Library", navShop: "Catalog", navImport: "Import 5K+",
-        questsBtn: "Quests", questsTitle: "Daily Quests",
+        questsBtn: "Quests", questsTitle: "Quests & Quest Tree",
+        questsTabDaily: "Daily Quests", questsTabTree: "Quest Tree",
         welcome: "Ready to run 26 Roblox worlds? Pick a stage below or test /e 67 in the viewport.",
         feverMsg: "6-7 FEVER MODE — 2X BLOXBUX & XP ACTIVE",
         levelUpTitle: "LEVEL UP!",
@@ -151,7 +154,7 @@
       ctx: null,
       init() {
         if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-        if (this.ctx.state === "suspended") this.ctx.resume();
+        if (this.ctx.state === "suspended") this.ctx.resume?.().catch?.(() => {});
       },
       tone(freq, dur, type = "sine", vol = 0.14, delay = 0) {
         if (state.muted || vol <= 0) return;
@@ -204,6 +207,9 @@
             gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + n.t + n.d);
             osc.connect(gain);
             gain.connect(this.ctx.destination);
+            osc.onended = () => {
+              try { osc.disconnect(); gain.disconnect(); } catch {}
+            };
             osc.start(this.ctx.currentTime + n.t);
             osc.stop(this.ctx.currentTime + n.t + n.d);
           }
