@@ -324,9 +324,7 @@
     }
 
     function formatMeaning(w) {
-      if (state.lang === "vi") return `🇻🇳 ${w.vi}`;
-      if (state.lang === "tr") return `🇹🇷 ${w.tr}`;
-      return `🇻🇳 ${w.vi}  •  🇹🇷 ${w.tr}`;
+      return state.lang === "tr" ? `🇹🇷 ${w.tr}` : `🇻🇳 ${w.vi}`;
     }
 
     /**
@@ -518,9 +516,7 @@
     }
 
     function formatSentenceMeaning(sent) {
-      if (state.lang === "vi") return `🇻🇳 ${sent.vi}`;
-      if (state.lang === "tr") return `🇹🇷 ${sent.tr}`;
-      return `🇻🇳 ${sent.vi}  •  🇹🇷 ${sent.tr}`;
+      return state.lang === "tr" ? `🇹🇷 ${sent.tr}` : `🇻🇳 ${sent.vi}`;
     }
 
     /* =========================================================================

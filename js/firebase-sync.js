@@ -112,6 +112,7 @@
     const base = cloudNewer ? { ...localState, ...cloudState } : { ...cloudState, ...localState };
     const nextState = {
       ...base,
+      lang: base.lang === "tr" ? "tr" : "vi",
       xp: mergedXp,
       bux: mergedBux,
       ownedHats,
@@ -453,7 +454,7 @@
 
     async saveConfigFromInput(rawText) {
       const parsed = parseFirebaseConfigInput(rawText);
-      if (!parsed) return { ok: false, error: "Invalid Firebase config (apiKey & projectId required)." };
+      if (!parsed) return { ok: false, error: typeof t === "function" ? t("cloudInvalidConfig") : "Invalid Firebase config." };
       try {
         localStorage.setItem(FB_CONFIG_OVERRIDE_KEY, JSON.stringify(parsed));
       } catch (e) {}

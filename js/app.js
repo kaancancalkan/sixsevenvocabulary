@@ -39,10 +39,11 @@
     }
 
     function setLang(l) {
-      state.lang = l;
-      ["vi", "tr", "both"].forEach(k => {
+      const safeLang = l === "tr" ? "tr" : "vi";
+      state.lang = safeLang;
+      ["vi", "tr"].forEach(k => {
         const b = document.getElementById(`lang-${k}`);
-        if (b) b.classList.toggle("is-active", k === l);
+        if (b) b.classList.toggle("is-active", k === safeLang);
       });
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
       const searchInput = document.getElementById("lib-search");
@@ -51,8 +52,14 @@
       saveState();
       if (window.CloudSync) window.CloudSync.updateUI();
       if (typeof renderStages === "function") renderStages();
+      if (typeof populateFlashcardWorlds === "function") populateFlashcardWorlds();
+      if (typeof populateLibraryGroups === "function") populateLibraryGroups();
       if (currentView === "flashcards" && fcDeck.length) renderFlashcard();
       if (currentView === "library") renderLibrary();
+      if (currentView === "shop" && typeof renderShop === "function") renderShop();
+      if (document.getElementById("quests-modal")?.open && typeof renderQuestsDialogBody === "function") {
+        renderQuestsDialogBody();
+      }
       if (currentView === "game" && session) {
         if (!session.answered) {
           renderQuestion();

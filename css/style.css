@@ -750,7 +750,7 @@ body.ambient-paused .r6-eye {
 }
 .nav-tab {
   min-height: 42px;
-  padding: 8px 10px;
+  padding: 9px 12px;
   border-radius: 11px;
   border: 2px solid transparent;
   background: transparent;
@@ -758,16 +758,24 @@ body.ambient-paused .r6-eye {
   font-family: 'Fredoka', sans-serif;
   font-weight: 600;
   font-size: 13px;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
   cursor: pointer;
   touch-action: manipulation;
   transition:
     background-color 0.18s var(--ease-out-quint),
     color 0.18s ease,
     transform 0.16s var(--ease-spring);
+}
+@media (max-width: 639px) {
+  .nav-tab {
+    font-size: 12px;
+    padding: 8px 8px;
+    gap: 5px;
+  }
 }
 .nav-tab:hover:not(.is-active) {
   background: var(--rblx-surface);

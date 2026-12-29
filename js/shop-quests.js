@@ -59,7 +59,7 @@
           <div class="w-11 h-11 rounded-xl bg-black/5 border-2 border-slate-700/40 flex items-center justify-center text-2xl shadow-sm">${h.icon}</div>
           <div class="font-display font-bold text-sm leading-tight">${escapeHtmlAttr(h.name)}</div>
           <button type="button" onclick="buyOrEquip('hat','${h.id}',${h.price})" class="rblx-btn ${eq ? "btn-rblx-green" : owned ? "btn-rblx-blue" : "btn-rblx-yellow"} px-3 py-1.5 text-xs w-full">
-            ${eq ? "Equipped" : owned ? "Equip" : `${h.price} Bux`}
+            ${eq ? escapeHtmlAttr(t("shopEquipped")) : owned ? escapeHtmlAttr(t("shopEquip")) : `${h.price} Bux`}
           </button>
         </div>`;
       }).join("");
@@ -71,7 +71,7 @@
           <div class="w-11 h-11 rounded-xl bg-black/5 border-2 border-slate-700/40 flex items-center justify-center text-2xl font-mono font-bold shadow-sm">${p.icon}</div>
           <div class="font-display font-bold text-sm leading-tight">${escapeHtmlAttr(p.name)}</div>
           <button type="button" onclick="buyOrEquip('pet','${p.id}',${p.price})" class="rblx-btn ${eq ? "btn-rblx-green" : owned ? "btn-rblx-blue" : "btn-rblx-yellow"} px-3 py-1.5 text-xs w-full">
-            ${eq ? "Equipped" : owned ? "Equip" : `${p.price} Bux`}
+            ${eq ? escapeHtmlAttr(t("shopEquipped")) : owned ? escapeHtmlAttr(t("shopEquip")) : `${p.price} Bux`}
           </button>
         </div>`;
       }).join("");
@@ -83,7 +83,7 @@
         if (type === "hat") state.equippedHat = id; else state.equippedPet = id;
         Sound.coin();
       } else {
-        if (state.bux < price) { showToast(`Need ${price} BloxBux — complete Obby stages or flashcards!`); return; }
+        if (state.bux < price) { showToast(`${price} Bux — ${t("shopNeedBuxToast")}`); return; }
         state.bux -= price;
         ownedArr.push(id);
         if (type === "hat") state.equippedHat = id; else state.equippedPet = id;
@@ -100,7 +100,7 @@
 
     function hatchMysteryCrate(cost = 100, freeGolden = false) {
       if (!freeGolden && state.bux < cost) {
-        showToast("100 BloxBux required to unbox a Mystery Crate.");
+        showToast(t("shopCrateNeedBux"));
         return;
       }
       if (!freeGolden) state.bux -= cost;
@@ -121,11 +121,11 @@
       let msg = "";
       if (ownedArr.includes(pick.id)) {
         state.bux += 60;
-        msg = `Duplicate ${pick.name} — refunded +60 BloxBux`;
+        msg = `${t("shopCrateDupPrefix")} ${pick.name} ${t("shopCrateDupSuffix")}`;
       } else {
         ownedArr.push(pick.id);
         if (pick.kind === "hat") state.equippedHat = pick.id; else state.equippedPet = pick.id;
-        msg = `Unlocked & Equipped: ${pick.icon} ${pick.name}`;
+        msg = `${t("shopCrateUnlockPrefix")} ${pick.icon} ${pick.name}`;
       }
       Sound.crate();
       animateMascots("67-happy");
@@ -143,12 +143,62 @@
     /* =========================================================================
        5. DAILY QUESTS & PROGRESSION QUEST TREE (NATIVE TOP-LAYER <dialog>)
        ========================================================================= */
+    function qLoc(obj, field) {
+      const key = state.lang === "tr" ? `${field}Tr` : `${field}Vi`;
+      return (obj && obj[key]) || (obj && obj[field]) || "";
+    }
+
     const QUEST_TEMPLATES = [
-      { id: "obby_runner", title: "Tower of Hell Runner", desc: "Answer 8 Obby questions correctly", target: 8, reward: 120 },
-      { id: "flash_master", title: "3D Card Collector", desc: "Master 5 Blox Flashcards", target: 5, reward: 100 },
-      { id: "fever_hype", title: "6-7 Emote Legend", desc: "Trigger /e 67 or Fever 2 times", target: 2, reward: 90 },
-      { id: "spell_pro", title: "Luau Block Speller", desc: "Complete 3 Luau Spell or Word Bank challenges", target: 3, reward: 110 },
-      { id: "audio_ear", title: "Active Listener", desc: "Listen to 4 English pronunciations", target: 4, reward: 80 }
+      {
+        id: "obby_runner",
+        title: "Tower of Hell Runner",
+        titleVi: "Chạy tháp Obby",
+        titleTr: "Obby Kule Koşucusu",
+        desc: "Answer 8 Obby questions correctly",
+        descVi: "Trả lời đúng 8 câu hỏi Obby",
+        descTr: "8 Obby sorusunu doğru yanıtla",
+        target: 8, reward: 120
+      },
+      {
+        id: "flash_master",
+        title: "3D Card Collector",
+        titleVi: "Sưu tầm thẻ 3D",
+        titleTr: "3D Kart Koleksiyoncusu",
+        desc: "Master 5 Blox Flashcards",
+        descVi: "Thuộc 5 thẻ từ vựng 3D",
+        descTr: "5 adet 3D kartı başarıyla öğren",
+        target: 5, reward: 100
+      },
+      {
+        id: "fever_hype",
+        title: "6-7 Emote Legend",
+        titleVi: "Huyền thoại 6-7 Fever",
+        titleTr: "6-7 Fever Efsanesi",
+        desc: "Trigger /e 67 or Fever 2 times",
+        descVi: "Kích hoạt /e 67 hoặc Fever 2 lần",
+        descTr: "/e 67 veya Fever modunu 2 kez tetikle",
+        target: 2, reward: 90
+      },
+      {
+        id: "spell_pro",
+        title: "Luau Block Speller",
+        titleVi: "Cao thủ đánh vần Luau",
+        titleTr: "Luau Heceleme Ustası",
+        desc: "Complete 3 Luau Spell or Word Bank challenges",
+        descVi: "Hoàn thành 3 thử thách Đánh vần hoặc Ghép câu",
+        descTr: "3 Luau Hecele veya Cümle Kur görevini tamamla",
+        target: 3, reward: 110
+      },
+      {
+        id: "audio_ear",
+        title: "Active Listener",
+        titleVi: "Thính giả chăm chỉ",
+        titleTr: "Aktif Dinleyici",
+        desc: "Listen to 4 English pronunciations",
+        descVi: "Nghe 4 lượt phát âm tiếng Anh",
+        descTr: "4 İngilizce telaffuzu dinle",
+        target: 4, reward: 80
+      }
     ];
 
     const B1_WORLD_IDS = ["science_b1", "emotions_b1", "society_b1", "work_b1", "health_b1", "verbs_b1"];
@@ -157,24 +207,29 @@
       {
         id: "obby_path",
         name: "Obby Runner Path",
+        nameVi: "Nhánh Chạy Obby",
+        nameTr: "Obby Koşucu Yolu",
         icon: "🏃",
         accent: "#22c55e",
         nodes: [
           {
             id: "tree_obby_1", tier: 1, req: null,
-            title: "Spawn Pad Rookie", desc: "Reach Player Level 2",
+            title: "Spawn Pad Rookie", titleVi: "Tân binh Spawn", titleTr: "Spawn Çaylağı",
+            desc: "Reach Player Level 2", descVi: "Đạt Cấp người chơi 2", descTr: "Oyuncu Seviyesi 2'ye ulaş",
             target: 2, rewardBux: 100, rewardXP: 40,
             getProgress: () => getLevelInfo(state.xp).level
           },
           {
             id: "tree_obby_2", tier: 2, req: "tree_obby_1",
-            title: "Checkpoint Sprinter", desc: "Clear 3 Obby Worlds with stars",
+            title: "Checkpoint Sprinter", titleVi: "Chinh phục 3 Thế giới", titleTr: "Checkpoint Koşucusu",
+            desc: "Clear 3 Obby Worlds with stars", descVi: "Hoàn thành 3 thế giới Obby có sao", descTr: "3 Obby dünyasını yıldızla tamamla",
             target: 3, rewardBux: 180, rewardXP: 80,
             getProgress: () => Object.values(state.stageStars || {}).filter(s => s > 0).length
           },
           {
             id: "tree_obby_3", tier: 3, req: "tree_obby_2",
-            title: "Tower of Hell Climber", desc: "Reach Level 6 (Obby Runner Rank)",
+            title: "Tower of Hell Climber", titleVi: "Bậc thầy leo tháp", titleTr: "Kule Tırmanıcısı",
+            desc: "Reach Level 6 (Obby Runner Rank)", descVi: "Đạt Cấp 6 (Hạng Obby Runner)", descTr: "Seviye 6'ya ulaş (Obby Runner)",
             target: 6, rewardBux: 350, rewardXP: 150,
             getProgress: () => getLevelInfo(state.xp).level
           }
@@ -183,24 +238,29 @@
       {
         id: "vocab_path",
         name: "Vocab & B1 Scholar Path",
+        nameVi: "Nhánh Từ vựng & B1",
+        nameTr: "Kelime & B1 Bilgini Yolu",
         icon: "📚",
         accent: "#8b5cf6",
         nodes: [
           {
             id: "tree_vocab_1", tier: 1, req: null,
-            title: "Word Collector", desc: "Master 5 English words",
+            title: "Word Collector", titleVi: "Người sưu tầm từ", titleTr: "Kelime Toplayıcısı",
+            desc: "Master 5 English words", descVi: "Thuộc 5 từ tiếng Anh", descTr: "5 İngilizce kelime öğren",
             target: 5, rewardBux: 100, rewardXP: 40,
             getProgress: () => Object.keys(state.mastered || {}).length
           },
           {
             id: "tree_vocab_2", tier: 2, req: "tree_vocab_1",
-            title: "Polyglot Builder", desc: "Master 20 English words",
+            title: "Polyglot Builder", titleVi: "Kỹ sư đa ngôn ngữ", titleTr: "Çok Dilli Usta",
+            desc: "Master 20 English words", descVi: "Thuộc 20 từ tiếng Anh", descTr: "20 İngilizce kelime öğren",
             target: 20, rewardBux: 220, rewardXP: 90,
             getProgress: () => Object.keys(state.mastered || {}).length
           },
           {
             id: "tree_vocab_3", tier: 3, req: "tree_vocab_2",
-            title: "B1 Island Explorer", desc: "Clear any B1 Intermediate Island",
+            title: "B1 Island Explorer", titleVi: "Nhà thám hiểm đảo B1", titleTr: "B1 Adası Kaşifi",
+            desc: "Clear any B1 Intermediate Island", descVi: "Hoàn thành 1 đảo trung cấp B1", descTr: "Herhangi bir B1 adasını tamamla",
             target: 1, rewardBux: 400, rewardXP: 180,
             getProgress: () => B1_WORLD_IDS.filter(id => (state.stageStars || {})[id] > 0).length
           }
@@ -209,24 +269,29 @@
       {
         id: "studio_path",
         name: "Studio & Voice Master Path",
+        nameVi: "Nhánh Giọng đọc Studio",
+        nameTr: "Stüdyo & Telaffuz Yolu",
         icon: "🔊",
         accent: "#0ea5e9",
         nodes: [
           {
             id: "tree_voice_1", tier: 1, req: null,
-            title: "Tap-to-Speak Listener", desc: "Listen to 5 English pronunciations",
+            title: "Tap-to-Speak Listener", titleVi: "Chạm để nghe", titleTr: "Dokun-Dinle Uzmanı",
+            desc: "Listen to 5 English pronunciations", descVi: "Nghe 5 lượt phát âm tiếng Anh", descTr: "5 İngilizce telaffuzu dinle",
             target: 5, rewardBux: 80, rewardXP: 35,
             getProgress: () => Number(state.audioCount) || 0
           },
           {
             id: "tree_voice_2", tier: 2, req: "tree_voice_1",
-            title: "6-7 Fever Starter", desc: "Trigger 6-7 Fever Mode 2 times",
+            title: "6-7 Fever Starter", titleVi: "Người châm lửa 6-7 Fever", titleTr: "6-7 Fever Başlatıcısı",
+            desc: "Trigger 6-7 Fever Mode 2 times", descVi: "Kích hoạt chế độ 6-7 Fever 2 lần", descTr: "6-7 Fever modunu 2 kez tetikle",
             target: 2, rewardBux: 180, rewardXP: 80,
             getProgress: () => Number(state.feverCount) || 0
           },
           {
             id: "tree_voice_3", tier: 3, req: "tree_voice_2",
-            title: "Studio Voice Pro", desc: "Listen to 20 English pronunciations",
+            title: "Studio Voice Pro", titleVi: "Chuyên gia luyện nghe", titleTr: "Stüdyo Ses Profesyoneli",
+            desc: "Listen to 20 English pronunciations", descVi: "Nghe 20 lượt phát âm tiếng Anh", descTr: "20 İngilizce telaffuzu dinle",
             target: 20, rewardBux: 300, rewardXP: 140,
             getProgress: () => Number(state.audioCount) || 0
           }
@@ -299,7 +364,8 @@
       q.progress = Math.min(q.target, q.progress + delta);
       if (q.progress === q.target) {
         Sound.coin();
-        showToast(`Quest Complete: ${q.title} (+${q.reward} Bux ready to claim)`);
+        const tpl = QUEST_TEMPLATES.find(x => x.id === q.id) || q;
+        showToast(`${t("questCompleteToastPrefix")} ${qLoc(tpl, "title")} (+${q.reward} ${t("questCompleteToastSuffix")})`);
       }
       saveState();
       updateQuestHUD();
@@ -356,7 +422,7 @@
 
       const allNodes = getAllQuestTreeNodes();
       const claimedCount = allNodes.filter(n => Boolean((state.questTreeClaimed || {})[n.id])).length;
-      if (summaryEl) summaryEl.textContent = `${claimedCount} / ${allNodes.length} Claimed`;
+      if (summaryEl) summaryEl.textContent = `${claimedCount} / ${allNodes.length} ${t("questsClaimedSuffix")}`;
 
       listEl.innerHTML = QUEST_TREE_BRANCHES.map(branch => {
         const nodesHtml = branch.nodes.map((node, idx) => {
@@ -368,11 +434,11 @@
               ? "btn-rblx-green"
               : "btn-rblx-white";
           const btnLabel = st.claimed
-            ? "Claimed ✓"
+            ? t("questsClaimedCheck")
             : !st.prereqMet
-              ? "🔒 Locked"
+              ? `🔒 ${t("questsLocked")}`
               : st.ready
-                ? `Claim +${node.rewardBux}`
+                ? `${t("questsClaimBtn")} +${node.rewardBux}`
                 : `+${node.rewardBux} Bux`;
           const connector = idx < branch.nodes.length - 1
             ? `<div class="ml-5 h-3 w-0.5 ${st.claimed ? "bg-emerald-500" : "bg-slate-500/35"}"></div>`
@@ -384,13 +450,13 @@
                 <div class="flex items-start gap-2.5 min-w-0">
                   <span class="w-7 h-7 rounded-lg flex items-center justify-center font-mono font-bold text-xs shrink-0 ${st.claimed ? "bg-emerald-600 text-white" : st.prereqMet ? "bg-slate-900 text-amber-300" : "bg-slate-700/40 text-slate-400"}">${tierLabel}</span>
                   <div class="min-w-0">
-                    <div class="font-display font-bold text-sm leading-tight">${escapeHtmlAttr(node.title)}</div>
-                    <div class="text-xs font-semibold xp-meta-text">${escapeHtmlAttr(node.desc)} <span class="font-mono">(${st.current}/${st.target})</span></div>
+                    <div class="font-display font-bold text-sm leading-tight">${escapeHtmlAttr(qLoc(node, "title"))}</div>
+                    <div class="text-xs font-semibold xp-meta-text">${escapeHtmlAttr(qLoc(node, "desc"))} <span class="font-mono">(${st.current}/${st.target})</span></div>
                     <div class="text-[11px] font-mono font-bold text-amber-500">+${node.rewardBux} Bux • +${node.rewardXP} XP</div>
                   </div>
                 </div>
                 <button type="button" onclick="claimQuestTreeNode('${node.id}')" ${st.ready ? "" : "disabled"} class="rblx-btn ${btnClass} px-3 py-1.5 text-xs shrink-0">
-                  ${btnLabel}
+                  ${escapeHtmlAttr(btnLabel)}
                 </button>
               </div>
               <div class="w-full h-1.5 bg-slate-500/20 rounded-full overflow-hidden">
@@ -404,7 +470,7 @@
         return `<div class="p-3 rounded-2xl border-2 border-slate-700/35 bg-black/5 space-y-2">
           <div class="flex items-center gap-2 font-display font-bold text-sm">
             <span>${branch.icon}</span>
-            <span>${escapeHtmlAttr(branch.name)}</span>
+            <span>${escapeHtmlAttr(qLoc(branch, "name"))}</span>
           </div>
           <div>${nodesHtml}</div>
         </div>`;
@@ -423,9 +489,9 @@
       Sound.levelUp();
       spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 24, ["6", "7"]);
       if (typeof addRobloxChat === "function") {
-        addRobloxChat("QuestTree", `Unlocked ${node.title} (+${node.rewardBux} Bux)`, "text-purple-300");
+        addRobloxChat("QuestTree", `Unlocked ${qLoc(node, "title")} (+${node.rewardBux} Bux)`, "text-purple-300");
       }
-      showToast(`Quest Tree: ${node.title} (+${node.rewardBux} Bux, +${node.rewardXP} XP)`);
+      showToast(`${t("questTreeToastPrefix")} ${qLoc(node, "title")} (+${node.rewardBux} Bux, +${node.rewardXP} XP)`);
       addXP(node.rewardXP);
       saveState();
       updateHUD();
@@ -436,16 +502,17 @@
     function renderQuestsDialogBody() {
       document.getElementById("dq-streak").textContent = state.daily.streak;
       document.getElementById("dq-list").innerHTML = state.daily.quests.map(q => {
+        const tpl = QUEST_TEMPLATES.find(x => x.id === q.id) || q;
         const pct = Math.round((q.progress / q.target) * 100);
         const ready = q.progress >= q.target && !q.claimed;
         return `<div class="p-3.5 rounded-2xl border-2 border-slate-700/40 bg-black/5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="font-display font-bold text-sm">${escapeHtmlAttr(q.title)}</div>
-              <div class="text-xs font-semibold xp-meta-text">${escapeHtmlAttr(q.desc)} <span class="font-mono">(${q.progress}/${q.target})</span></div>
+              <div class="font-display font-bold text-sm">${escapeHtmlAttr(qLoc(tpl, "title"))}</div>
+              <div class="text-xs font-semibold xp-meta-text">${escapeHtmlAttr(qLoc(tpl, "desc"))} <span class="font-mono">(${q.progress}/${q.target})</span></div>
             </div>
             <button type="button" onclick="claimQuest('${q.id}')" ${ready ? "" : "disabled"} class="rblx-btn ${q.claimed ? "btn-rblx-white" : ready ? "btn-rblx-green" : "btn-rblx-white"} px-3 py-1.5 text-xs shrink-0">
-              ${q.claimed ? "Claimed" : `+${q.reward} Bux`}
+              ${q.claimed ? escapeHtmlAttr(t("questsClaimed")) : `+${q.reward} Bux`}
             </button>
           </div>
           <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
@@ -458,7 +525,7 @@
       const grandBtn = document.getElementById("dq-grand-btn");
       grandBtn.disabled = !allDone || state.daily.grandClaimed;
       grandBtn.className = `rblx-btn ${allDone && !state.daily.grandClaimed ? "btn-rblx-green" : "btn-rblx-dark"} px-4 py-2 text-xs sm:text-sm w-full sm:w-auto shrink-0`;
-      grandBtn.textContent = state.daily.grandClaimed ? "Claimed" : allDone ? "Claim 500 Bux" : "Locked";
+      grandBtn.textContent = state.daily.grandClaimed ? t("questsClaimed") : allDone ? t("questsClaim500") : t("questsLocked");
 
       renderQuestTreeBody();
       switchQuestsTab(activeQuestsTab);

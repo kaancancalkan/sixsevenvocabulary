@@ -123,9 +123,9 @@
     }
 
     function formatRevealMeaning(w) {
-      if (state.lang === "vi") return `<span>${escapeHtmlAttr(w.vi)}</span>`;
-      if (state.lang === "tr") return `<span>${escapeHtmlAttr(w.tr)}</span>`;
-      return `<span>VN: ${escapeHtmlAttr(w.vi)}</span> <span class="opacity-40 mx-1.5">|</span> <span>TR: ${escapeHtmlAttr(w.tr)}</span>`;
+      return state.lang === "tr"
+        ? `<span>${escapeHtmlAttr(w.tr)}</span>`
+        : `<span>${escapeHtmlAttr(w.vi)}</span>`;
     }
 
     function syncModeButtons(m) {
@@ -268,8 +268,8 @@
               <div class="world-mastery-fill" style="width:${masteryPct}%"></div>
             </div>
             <div class="flex items-center justify-between text-[11px] font-bold stage-card-meta">
-              <span>${count} words</span>
-              <span class="font-mono text-[10px] tabular-nums opacity-80">${masteredInGroup}/${count} learned</span>
+              <span>${count} ${escapeHtmlAttr(t("wordsUnit"))}</span>
+              <span class="font-mono text-[10px] tabular-nums opacity-80">${masteredInGroup}/${count} ${escapeHtmlAttr(t("learnedUnit"))}</span>
             </div>
           </div>
         </button>`;
@@ -340,7 +340,7 @@
 
         session = {
           groupId,
-          title: groupId === "MIXED" ? "Mixed Obby Server" : `${grp ? grp.icon + " " + grp.name : groupId}`,
+          title: groupId === "MIXED" ? t("mixedServerTitle") : `${grp ? grp.icon + " " + grp.name : groupId}`,
           words: shuffled,
           index: 0,
           correct: 0,
@@ -500,10 +500,10 @@
           <div class="mt-2 text-sm sm:text-base font-bold xp-meta-text">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
         `;
         document.getElementById("q-hint").textContent = gameMode === "speedrun"
-          ? "⚡ Tower Speedrun: Correct +3s • Wrong -4s • 2x BloxBux! (Keys 1–4)"
+          ? t("hintSpeedrun")
           : gameMode === "boss"
-            ? "🐉 6-7 Boss Raid: Hit -20 Boss HP • Wrong -25 Squad HP! (Keys 1–4)"
-            : "Tap any English word above to hear it • Choose meaning (Keys 1–4)";
+            ? t("hintBoss")
+            : t("hintBlitz");
         document.getElementById("blitz-area").classList.remove("hidden");
         Sound.speak(w.en);
 
@@ -525,10 +525,10 @@
         document.getElementById("q-prompt").innerHTML = `
           <div class="flex flex-col items-center gap-2 py-1">
             <button type="button" onclick="speakCurrentWord(false, this)" class="listen-orb-btn" aria-label="Play studio voice">🔊</button>
-            <button type="button" onclick="speakCurrentWord(true, this)" class="duo-audio-pill duo-audio-pill-slow"><span>🐢</span><span>Slow Turtle (S)</span></button>
+            <button type="button" onclick="speakCurrentWord(true, this)" class="duo-audio-pill duo-audio-pill-slow"><span>🐢</span><span>${escapeHtmlAttr(t("slowTurtleBtn"))}</span></button>
           </div>
         `;
-        document.getElementById("q-hint").textContent = "Listen to the studio voice and pick the English word you hear! (Keys 1–4)";
+        document.getElementById("q-hint").textContent = t("hintListen");
         document.getElementById("blitz-area").classList.remove("hidden");
         if (Sound.listenChime) Sound.listenChime();
         Sound.speak(w.en);
@@ -548,7 +548,7 @@
         // MODE 2: DUOLINGO EN PICK (Meaning -> Tap English Choice; clicking ANY choice speaks that English word!)
         document.getElementById("prompt-audio-bar").classList.add("hidden");
         document.getElementById("q-prompt").textContent = formatMeaning(w);
-        document.getElementById("q-hint").textContent = "Tap the matching English word — every card speaks when tapped! (Keys 1–4)";
+        document.getElementById("q-hint").textContent = t("hintEnpick");
         document.getElementById("blitz-area").classList.remove("hidden");
 
         const distractors = pickUniqueDistractors(w, getActivePool(), 3);
@@ -572,13 +572,13 @@
         // MODE 5: DUOLINGO WORD BANK SENTENCE BUILDER (Every tapped word brick speaks aloud!)
         const sent = buildWordSentence(w);
         document.getElementById("q-prompt").textContent = formatSentenceMeaning(sent);
-        document.getElementById("q-hint").textContent = "Tap English word bricks to build the sentence — every word speaks when tapped!";
+        document.getElementById("q-hint").textContent = t("hintSentence");
         document.getElementById("sentence-area").classList.remove("hidden");
         initSentenceBuilder(w, sent);
       } else {
         // MODE 8: LUAU SPELL (Hear & Spell with interactive removable letter slots)
         document.getElementById("q-prompt").textContent = formatMeaning(w);
-        document.getElementById("q-hint").textContent = "Listen & tap letter tiles to spell the English word (tap placed tiles to undo)";
+        document.getElementById("q-hint").textContent = t("hintSpell");
         document.getElementById("spell-area").classList.remove("hidden");
         Sound.speak(w.en);
         initSpell(w.en);
@@ -657,7 +657,7 @@
       const totalBoards = session.words.length > 5 ? 2 : 1;
       const statusEl = document.getElementById("pairs-board-status");
       if (statusEl) {
-        statusEl.textContent = `Board ${boardNum}/${totalBoards} • Tap any English tile to hear it & match its translation`;
+        statusEl.textContent = `${t("pairsBoardPrefix")} ${boardNum}/${totalBoards} • ${t("pairsHint")}`;
       }
 
       enCol.innerHTML = pairsState.enOrder.map(item => {
@@ -821,7 +821,7 @@
       const pickedSet = new Set(sentenceState.pickedIds);
 
       if (!sentenceState.pickedIds.length) {
-        slotsEl.innerHTML = `<span class="text-xs font-bold xp-meta-text self-center select-none">Tap English words below to assemble the sentence...</span>`;
+        slotsEl.innerHTML = `<span class="text-xs font-bold xp-meta-text self-center select-none">${escapeHtmlAttr(t("sentencePlaceholder"))}</span>`;
       } else {
         slotsEl.innerHTML = sentenceState.pickedIds.map((id, pos) => {
           const tok = sentenceState.bank.find(b => b.id === id);
@@ -966,7 +966,7 @@
           addRobloxChat("System", "6-7 FEVER MODE ACTIVATED (2x XP & BUX)", "text-fuchsia-400");
         }
       } else {
-        const list = (I18N[state.lang] && I18N[state.lang].happy67) || I18N.both.happy67;
+        const list = (I18N[state.lang] && I18N[state.lang].happy67) || I18N.vi.happy67;
         setSpeech(list[Math.floor(Math.random() * list.length)]);
       }
 
@@ -996,7 +996,7 @@
           session.buxEarned += 150;
           if (Sound.bossWin) Sound.bossWin();
           addRobloxChat("Boss Raid", "6-7 MEGA NOOB BOSS DEFEATED! +150 BUX CHEST!", "text-amber-300");
-          showToast("🐉 Boss Defeated! +150 BloxBux Boss Chest!");
+          showToast(t("bossDefeatedToast"));
           setTimeout(() => {
             if (session && gameMode === "boss" && !document.getElementById("game-stage")?.classList.contains("hidden")) {
               finishStageCheckpoint();
@@ -1062,7 +1062,7 @@
       addRobloxChat("You", "/e cry — Wrong answer, wiping tears...", "text-sky-300");
       persistCurrentSession();
       updateHUD();
-      const list = (I18N[state.lang] && I18N[state.lang].oofMsg) || I18N.both.oofMsg;
+      const list = (I18N[state.lang] && I18N[state.lang].oofMsg) || I18N.vi.oofMsg;
       setSpeech(list[Math.floor(Math.random() * list.length)]);
     }
 
@@ -1087,7 +1087,7 @@
       session.xpEarned += clearBonusXP;
 
       document.getElementById("stage-stars-display").innerHTML = renderStarTrioSVG(stars, "w-9 h-9");
-      document.getElementById("stage-summary").textContent = `Completed ${session.words.length} words • Earned +${session.buxEarned} BloxBux & +${session.xpEarned} XP`;
+      document.getElementById("stage-summary").textContent = `${t("completedWordsPrefix")} ${session.words.length} ${t("wordsUnit")} • ${t("earnedPrefix")} +${session.buxEarned} BloxBux & +${session.xpEarned} XP`;
 
       const recapEl = document.getElementById("stage-words-recap");
       if (recapEl) {
@@ -1215,7 +1215,7 @@
         animateMascots("67-happy");
         triggerCorrect67Burst(0);
         trackQuestProgress("fever_hype", 1);
-        const list = (I18N[state.lang] && I18N[state.lang].happy67) || I18N.both.happy67;
+        const list = (I18N[state.lang] && I18N[state.lang].happy67) || I18N.vi.happy67;
         setSpeech(list[Math.floor(Math.random() * list.length)]);
         addRobloxChat("You", "/e 67 — SIX-SEVEN!", "text-amber-300");
         return;
@@ -1225,7 +1225,7 @@
         Sound.cry();
         animateMascots("67-cry");
         triggerWrongOofBurst(null);
-        const list = (I18N[state.lang] && I18N[state.lang].oofMsg) || I18N.both.oofMsg;
+        const list = (I18N[state.lang] && I18N[state.lang].oofMsg) || I18N.vi.oofMsg;
         setSpeech(list[Math.floor(Math.random() * list.length)]);
         addRobloxChat("You", "/e cry — Crying rivers on SpawnLocation!", "text-sky-300");
         return;
@@ -1258,14 +1258,14 @@
       overlay.innerHTML = `
         <div class="fx-levelup-card">
           <div class="text-4xl mb-2">${rank.icon}</div>
-          <div class="font-mono font-bold text-xs uppercase tracking-widest text-emerald-600">${t("levelUpTitle")}</div>
-          <div class="font-display font-bold text-2xl sm:text-3xl mt-1">Level ${newLevel} • ${escapeHtmlAttr(rank.title)}</div>
-          <div class="mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-slate-900 text-amber-300 font-mono font-bold text-sm">+${bonusBux} BloxBux Bonus</div>
+          <div class="font-mono font-bold text-xs uppercase tracking-widest text-emerald-600">${escapeHtmlAttr(t("levelUpTitle"))}</div>
+          <div class="font-display font-bold text-2xl sm:text-3xl mt-1">${escapeHtmlAttr(t("levelLabel"))} ${newLevel} • ${escapeHtmlAttr(rank.title)}</div>
+          <div class="mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-slate-900 text-amber-300 font-mono font-bold text-sm">+${bonusBux} ${escapeHtmlAttr(t("levelUpBonusSuffix"))}</div>
         </div>
       `;
       layer.appendChild(overlay);
       spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.45, 48, ["6", "7"]);
-      showToast(`Level ${newLevel} Unlocked (${rank.title}) • +${bonusBux} BloxBux`);
+      showToast(`${t("levelUnlockedToast")} ${newLevel} (${rank.title}) • +${bonusBux} BloxBux`);
       setTimeout(() => overlay.remove(), 2450);
     }
 
@@ -1363,12 +1363,10 @@
       if (centerDuoTimer) { clearTimeout(centerDuoTimer); centerDuoTimer = null; }
 
       const isDance = mode === "dance";
-      const titleText = isDance
-        ? (state.lang === "tr" ? "6-7 DANS ŞOV! 🎉" : state.lang === "vi" ? "NHẢY 6-7 CỰC SUNG! 🎉" : "6-7 VICTORY DANCE! 🎉")
-        : (state.lang === "tr" ? "ÜHÜÜ! YANLIŞ CEVAP 😭" : state.lang === "vi" ? "HU HU! SAI MẤT RỒI 😭" : "BOOO-HOO! WRONG! 😭");
+      const titleText = isDance ? t("duoDanceTitle") : t("duoCryTitle");
 
       const comboHtml = isDance && streak >= 2
-        ? `<span class="ml-2 px-2 py-0.5 rounded-lg bg-slate-900 text-amber-300 font-mono text-xs font-bold">x${streak} COMBO</span>`
+        ? `<span class="ml-2 px-2 py-0.5 rounded-lg bg-slate-900 text-amber-300 font-mono text-xs font-bold">x${streak} ${escapeHtmlAttr(t("comboSuffix"))}</span>`
         : "";
 
       const charLeft = buildSingleCenterR6({

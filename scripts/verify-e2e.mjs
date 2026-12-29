@@ -267,7 +267,7 @@ function runDataAndEngineAudit() {
 
     // Simulate 1,000 random 4-option questions across languages & pools to confirm 0 duplicate choices
     let duplicateOptionQuestions = 0;
-    for (const lang of ["both", "tr", "vi"]) {
+    for (const lang of ["tr", "vi"]) {
       state.lang = lang;
       for (const pMode of ["core", "mega"]) {
         const pool = getActivePool(pMode, "ALL");
@@ -282,7 +282,7 @@ function runDataAndEngineAudit() {
         }
       }
     }
-    state.lang = "both";
+    state.lang = "vi";
 
     // Check XP progression curve & multi-level jump reward math
     const lv1 = getXPForLevel(1); // 0
@@ -468,7 +468,7 @@ server.listen(0, "127.0.0.1", async () => {
     await page.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(250);
 
-    // 1. Dark / Light color-scheme toggle + Mute toggle + Language switcher (TR / VI / BOTH)
+    // 1. Dark / Light color-scheme toggle + Mute toggle + Language switcher (TR / VI)
     await page.click("#theme-btn");
     const darkMeta = await page.locator('meta[name="color-scheme"]').getAttribute("content");
     await page.click("#theme-btn");
@@ -476,7 +476,7 @@ server.listen(0, "127.0.0.1", async () => {
 
     await page.click("#lang-tr");
     const trNavText = (await page.locator("#nav-map").textContent()).trim();
-    await page.click("#lang-both");
+    await page.click("#lang-vi");
 
     await page.click("#mute-btn");
     const mutedOffVisible = await page.locator("#mute-icon-off:not(.hidden)").count();

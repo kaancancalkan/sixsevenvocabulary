@@ -5,8 +5,11 @@
 
     function populateFlashcardWorlds() {
       const sel = document.getElementById("fc-world");
-      const all = [{ id: "MIXED", name: "Mixed All Worlds" }, ...WORLDS, ...CUSTOM_GROUPS];
+      if (!sel) return;
+      const prevVal = sel.value || "MIXED";
+      const all = [{ id: "MIXED", name: t("fcMixedWorlds") }, ...WORLDS, ...CUSTOM_GROUPS];
       sel.innerHTML = all.map(g => `<option value="${g.id}">${g.icon ? g.icon + " " : ""}${escapeHtmlAttr(g.name)}</option>`).join("");
+      sel.value = all.some(g => g.id === prevVal) ? prevVal : "MIXED";
     }
 
     function initFlashcardDeck() {
@@ -73,11 +76,10 @@
 
       const sent = buildWordSentence(w);
       let html = "";
-      if (state.lang === "vi" || state.lang === "both") {
-        html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2"><span class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] text-sky-300">VN</span><span>${escapeHtmlAttr(w.vi)}</span></div>`;
-      }
-      if (state.lang === "tr" || state.lang === "both") {
+      if (state.lang === "tr") {
         html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2"><span class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] text-amber-300">TR</span><span>${escapeHtmlAttr(w.tr)}</span></div>`;
+      } else {
+        html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2"><span class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] text-sky-300">VN</span><span>${escapeHtmlAttr(w.vi)}</span></div>`;
       }
       html += `<div class="mt-2 p-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-200">${renderSpeakableWords(sent.en, "duo-word-sm text-sky-200")}</div>`;
       document.getElementById("fc-translations").innerHTML = html;
@@ -211,8 +213,11 @@
 
     function populateLibraryGroups() {
       const sel = document.getElementById("lib-group");
-      const all = [{ id: "ALL", name: "All Worlds" }, ...WORLDS, ...CUSTOM_GROUPS];
+      if (!sel) return;
+      const prevVal = sel.value || "ALL";
+      const all = [{ id: "ALL", name: t("libAllWorlds") }, ...WORLDS, ...CUSTOM_GROUPS];
       sel.innerHTML = all.map(g => `<option value="${g.id}">${g.icon ? g.icon + " " : ""}${escapeHtmlAttr(g.name)}</option>`).join("");
+      sel.value = all.some(g => g.id === prevVal) ? prevVal : "ALL";
     }
 
     function renderLibrary() {
@@ -220,8 +225,8 @@
       const gid = document.getElementById("lib-group").value || "ALL";
       const cefr = document.getElementById("lib-cefr")?.value || "ALL";
       const pMode = document.getElementById("lib-pool").value || "core";
-      const showVi = state.lang === "vi" || state.lang === "both";
-      const showTr = state.lang === "tr" || state.lang === "both";
+      const showVi = state.lang !== "tr";
+      const showTr = state.lang === "tr";
 
       document.getElementById("lib-th-vi")?.classList.toggle("hidden", !showVi);
       document.getElementById("lib-th-tr")?.classList.toggle("hidden", !showTr);
@@ -270,7 +275,7 @@
           </td>
         </tr>`;
       }).join("");
-      document.getElementById("lib-page-info").textContent = `Page ${libPage} / ${totalPages}`;
+      document.getElementById("lib-page-info").textContent = `${t("libPageLabel")} ${libPage} / ${totalPages}`;
     }
 
     function changeLibPage(d) { libPage += d; renderLibrary(); }
@@ -307,7 +312,7 @@
       tx.objectStore("customWords").clear();
       CUSTOM_GROUPS = [];
       renderStages(); populateFlashcardWorlds(); populateLibraryGroups();
-      document.getElementById("import-status").textContent = "Cleared all custom imported words.";
+      document.getElementById("import-status").textContent = t("importClearedMsg");
     }
 
     function rebuildCustomGroups(rows) {
@@ -359,14 +364,14 @@
     async function importPastedWords() {
       try {
         const rows = parseBulkText(document.getElementById("import-text").value);
-        if (!rows.length) { document.getElementById("import-status").textContent = "No valid rows found."; return; }
+        if (!rows.length) { document.getElementById("import-status").textContent = t("importNoRowsMsg"); return; }
         await saveCustomWordsIDB(rows);
         const all = await loadCustomWordsIDB();
         rebuildCustomGroups(all);
-        document.getElementById("import-status").textContent = `Imported ${rows.length} words (${all.length} total custom entries).`;
+        document.getElementById("import-status").textContent = `${t("importSuccessPrefix")} ${rows.length} ${t("importSuccessMid")} ${all.length} ${t("importSuccessSuffix")}`;
         Sound.crate();
       } catch (e) {
-        document.getElementById("import-status").textContent = "Parse error: check CSV or JSON format.";
+        document.getElementById("import-status").textContent = t("importErrorMsg");
       }
     }
 
