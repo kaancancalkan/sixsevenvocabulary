@@ -1,4 +1,4 @@
-/* Verified CEFR A1 Vocabulary (50 entries) — see data/SOURCES.md */
+/* Verified CEFR A1 Vocabulary (100 entries) — see data/SOURCES.md */
 window.VOCAB_A1 = [
   {
     "id": "a1_u01_dog_noun",
@@ -837,6 +837,834 @@ window.VOCAB_A1 = [
       "en": "Are you hungry after playing soccer all afternoon?",
       "vi": "Bạn có đói bụng sau cả buổi chiều đá bóng không?",
       "tr": "Bütün öğleden sonra futbol oynadıktan sonra aç mısın?"
+    }
+  },
+  {
+    "id": "a1_u03_mother_noun",
+    "en": "mother",
+    "pos": "noun",
+    "ipa": "/ˈməðɝ/",
+    "vi": "mẹ",
+    "tr": "anne",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l1",
+    "emoji": "👩",
+    "example": {
+      "en": "My mother works at a hospital near our street.",
+      "vi": "Mẹ tôi làm việc tại một bệnh viện gần phố nhà tôi.",
+      "tr": "Annem sokağımızın yakınındaki bir hastanede çalışıyor."
+    }
+  },
+  {
+    "id": "a1_u03_father_noun",
+    "en": "father",
+    "pos": "noun",
+    "ipa": "/ˈfɑðɝ/",
+    "vi": "bố, cha",
+    "tr": "baba",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l1",
+    "emoji": "👨",
+    "example": {
+      "en": "His father taught him how to ride a bike.",
+      "vi": "Bố anh ấy đã dạy anh ấy cách đi xe đạp.",
+      "tr": "Babası ona bisiklete binmeyi öğretti."
+    }
+  },
+  {
+    "id": "a1_u03_parent_noun",
+    "en": "parent",
+    "pos": "noun",
+    "ipa": "/ˈpɛɹənt/",
+    "vi": "phụ huynh, cha mẹ",
+    "tr": "ebeveyn",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l1",
+    "example": {
+      "en": "Both parents came to watch the school music show.",
+      "vi": "Cả bố và mẹ đều đến xem buổi diễn âm nhạc ở trường.",
+      "tr": "Her iki ebeveyn de okuldaki müzik gösterisini izlemeye geldi."
+    }
+  },
+  {
+    "id": "a1_u03_sister_noun",
+    "en": "sister",
+    "pos": "noun",
+    "ipa": "/ˈsɪstɝ/",
+    "vi": "chị gái, em gái",
+    "tr": "kız kardeş",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l1",
+    "emoji": "👧",
+    "example": {
+      "en": "My older sister helps me check my math homework.",
+      "vi": "Chị gái giúp tôi kiểm tra bài tập toán về nhà.",
+      "tr": "Ablam matematik ödevimi kontrol etmeme yardım ediyor."
+    }
+  },
+  {
+    "id": "a1_u03_brother_noun",
+    "en": "brother",
+    "pos": "noun",
+    "ipa": "/ˈbɹəðɝ/",
+    "vi": "anh trai, em trai",
+    "tr": "erkek kardeş",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l1",
+    "emoji": "👦",
+    "example": {
+      "en": "Her younger brother shares a bedroom with their cousin.",
+      "vi": "Em trai cô ấy ở chung phòng ngủ với anh họ.",
+      "tr": "Küçük erkek kardeşi yatak odasını kuzenleriyle paylaşıyor."
+    }
+  },
+  {
+    "id": "a1_u03_baby_noun",
+    "en": "baby",
+    "pos": "noun",
+    "ipa": "/ˈbeɪbi/",
+    "vi": "em bé",
+    "tr": "bebek",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l2",
+    "emoji": "👶",
+    "example": {
+      "en": "Speak quietly because the baby is sleeping right now.",
+      "vi": "Hãy nói khẽ vì em bé đang ngủ ngay lúc này.",
+      "tr": "Sessiz konuş çünkü bebek şu anda uyuyor."
+    }
+  },
+  {
+    "id": "a1_u03_child_noun",
+    "en": "child",
+    "pos": "noun",
+    "ipa": "/ˈtʃaɪɫd/",
+    "vi": "đứa trẻ, trẻ em",
+    "tr": "çocuk",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l2",
+    "emoji": "🧒",
+    "example": {
+      "en": "Six happy children played ball in the sunny park.",
+      "vi": "Sáu đứa trẻ vui vẻ chơi bóng trong công viên nắng đẹp.",
+      "tr": "Altı mutlu çocuk güneşli parkta top oynadı."
+    }
+  },
+  {
+    "id": "a1_u03_son_noun",
+    "en": "son",
+    "pos": "noun",
+    "ipa": "/ˈsən/",
+    "vi": "con trai",
+    "tr": "oğul",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l2",
+    "example": {
+      "en": "Their oldest son studies art in a big city.",
+      "vi": "Con trai lớn của họ học mỹ thuật ở thành phố lớn.",
+      "tr": "En büyük oğulları büyük bir şehirde sanat okuyor."
+    }
+  },
+  {
+    "id": "a1_u03_daughter_noun",
+    "en": "daughter",
+    "pos": "noun",
+    "ipa": "/ˈdɔtɝ/",
+    "vi": "con gái",
+    "tr": "kız evlat",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l2",
+    "example": {
+      "en": "They bought a small blue bike for their daughter.",
+      "vi": "Họ mua một chiếc xe đạp xanh nhỏ cho con gái.",
+      "tr": "Kızları için küçük mavi bir bisiklet aldılar."
+    }
+  },
+  {
+    "id": "a1_u03_family_noun",
+    "en": "family",
+    "pos": "noun",
+    "ipa": "/ˈfæməɫi/",
+    "vi": "gia đình",
+    "tr": "aile",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l2",
+    "example": {
+      "en": "Our whole family visits the sea every August.",
+      "vi": "Cả gia đình chúng tôi đi thăm biển vào mỗi tháng Tám.",
+      "tr": "Bütün ailemiz her ağustos ayında denize gider."
+    }
+  },
+  {
+    "id": "a1_u03_grandmother_noun",
+    "en": "grandmother",
+    "pos": "noun",
+    "ipa": "/ˈɡɹændˌməðɝ/",
+    "vi": "bà",
+    "tr": "büyükanne",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l3",
+    "emoji": "👵",
+    "example": {
+      "en": "My grandmother tells wonderful old stories after evening tea.",
+      "vi": "Bà tôi kể những câu chuyện xưa tuyệt hay sau trà tối.",
+      "tr": "Büyükannem akşam çayından sonra harika eski hikayeler anlatır."
+    }
+  },
+  {
+    "id": "a1_u03_grandfather_noun",
+    "en": "grandfather",
+    "pos": "noun",
+    "ipa": "/ˈɡɹænˌfɑðɝ/",
+    "vi": "ông",
+    "tr": "büyükbaba",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l3",
+    "emoji": "👴",
+    "example": {
+      "en": "Her grandfather grows red tomatoes in his backyard garden.",
+      "vi": "Ông cô ấy trồng cà chua đỏ trong mảnh vườn sau nhà.",
+      "tr": "Büyükbabası arka bahçesinde kırmızı domates yetiştiriyor."
+    }
+  },
+  {
+    "id": "a1_u03_uncle_noun",
+    "en": "uncle",
+    "pos": "noun",
+    "ipa": "/ˈəŋkəɫ/",
+    "vi": "chú, bác, cậu",
+    "tr": "amca, dayı",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l3",
+    "example": {
+      "en": "Uncle Nam fixed our broken kitchen chair yesterday.",
+      "vi": "Chú Nam đã sửa chiếc ghế bếp hỏng hôm qua.",
+      "tr": "Nam Amca dün kırık mutfak sandalyemizi tamir etti."
+    }
+  },
+  {
+    "id": "a1_u03_aunt_noun",
+    "en": "aunt",
+    "pos": "noun",
+    "ipa": "/ˈænt/",
+    "vi": "cô, dì, bác gái",
+    "tr": "teyze, hala",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l3",
+    "example": {
+      "en": "My aunt sent me a warm sweater for winter.",
+      "vi": "Dì tôi gửi tặng tôi một chiếc áo len ấm mùa đông.",
+      "tr": "Teyzem kış için bana sıcak bir kazak gönderdi."
+    }
+  },
+  {
+    "id": "a1_u03_cousin_noun",
+    "en": "cousin",
+    "pos": "noun",
+    "ipa": "/ˈkəzən/",
+    "vi": "anh chị em họ",
+    "tr": "kuzen",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l3",
+    "example": {
+      "en": "Two cousins from Ankara stayed with us last weekend.",
+      "vi": "Hai anh em họ từ Ankara ở cùng chúng tôi cuối tuần trước.",
+      "tr": "Geçen hafta sonu Ankara'dan iki kuzen bizde kaldı."
+    }
+  },
+  {
+    "id": "a1_u03_friend_noun",
+    "en": "friend",
+    "pos": "noun",
+    "ipa": "/ˈfɹɛnd/",
+    "vi": "người bạn",
+    "tr": "arkadaş",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l4",
+    "example": {
+      "en": "A true friend listens carefully when you feel sad.",
+      "vi": "Một người bạn thật sự luôn lắng nghe khi bạn buồn.",
+      "tr": "Gerçek bir arkadaş üzgün hissettiğinde dikkatle dinler."
+    }
+  },
+  {
+    "id": "a1_u03_neighbor_noun",
+    "en": "neighbor",
+    "pos": "noun",
+    "ipa": "/ˈneɪbɝ/",
+    "vi": "hàng xóm",
+    "tr": "komşu",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l4",
+    "example": {
+      "en": "Our kind neighbor watered the plants during our trip.",
+      "vi": "Người hàng xóm tốt bụng đã tưới cây trong chuyến đi của chúng tôi.",
+      "tr": "Nazik komşumuz gezimiz sırasında çiçekleri suladı."
+    }
+  },
+  {
+    "id": "a1_u03_boy_noun",
+    "en": "boy",
+    "pos": "noun",
+    "ipa": "/ˈbɔɪ/",
+    "vi": "cậu bé",
+    "tr": "erkek çocuk, oğlan",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l4",
+    "emoji": "👦",
+    "example": {
+      "en": "That tall boy in the green shirt plays basketball.",
+      "vi": "Cậu bé cao mặc áo sơ mi xanh lá chơi bóng rổ.",
+      "tr": "Yeşil gömlekli o uzun boylu oğlan basketbol oynuyor."
+    }
+  },
+  {
+    "id": "a1_u03_girl_noun",
+    "en": "girl",
+    "pos": "noun",
+    "ipa": "/ˈɡɝɫ/",
+    "vi": "cô bé",
+    "tr": "kız",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l4",
+    "emoji": "👧",
+    "example": {
+      "en": "A clever girl answered the teacher's hard question first.",
+      "vi": "Một cô bé thông minh trả lời câu hỏi khó đầu tiên.",
+      "tr": "Zeki bir kız öğretmenin zor sorusunu ilk olarak yanıtladı."
+    }
+  },
+  {
+    "id": "a1_u03_man_noun",
+    "en": "man",
+    "pos": "noun",
+    "ipa": "/ˈmæn/",
+    "vi": "người đàn ông",
+    "tr": "adam",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l4",
+    "emoji": "👨",
+    "example": {
+      "en": "An old man was reading a newspaper on the bench.",
+      "vi": "Một người đàn ông lớn tuổi đọc báo trên ghế dài.",
+      "tr": "Yaşlı bir adam bankta gazete okuyordu."
+    }
+  },
+  {
+    "id": "a1_u03_woman_noun",
+    "en": "woman",
+    "pos": "noun",
+    "ipa": "/ˈwʊmən/",
+    "vi": "người phụ nữ",
+    "tr": "kadın",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l5",
+    "emoji": "👩",
+    "example": {
+      "en": "The woman in the blue coat is our new doctor.",
+      "vi": "Người phụ nữ mặc áo khoác xanh là bác sĩ mới của chúng tôi.",
+      "tr": "Mavi paltolu kadın bizim yeni doktorumuz."
+    }
+  },
+  {
+    "id": "a1_u03_person_noun",
+    "en": "person",
+    "pos": "noun",
+    "ipa": "/ˈpɝsən/",
+    "vi": "người",
+    "tr": "kişi, insan",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l5",
+    "example": {
+      "en": "Only four people can sit at this small table.",
+      "vi": "Chỉ bốn người có thể ngồi quanh chiếc bàn nhỏ này.",
+      "tr": "Bu küçük masada yalnızca dört kişi oturabilir."
+    }
+  },
+  {
+    "id": "a1_u03_name_noun",
+    "en": "name",
+    "pos": "noun",
+    "ipa": "/ˈneɪm/",
+    "vi": "tên",
+    "tr": "isim, ad",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l5",
+    "example": {
+      "en": "Write your full name clearly at the top, please.",
+      "vi": "Vui lòng viết rõ họ tên đầy đủ ở phía trên.",
+      "tr": "Lütfen tam adınızı üst kısma okunaklı şekilde yazın."
+    }
+  },
+  {
+    "id": "a1_u03_young_adj",
+    "en": "young",
+    "pos": "adj",
+    "ipa": "/ˈjəŋ/",
+    "vi": "trẻ",
+    "tr": "genç",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l5",
+    "example": {
+      "en": "Young trees need plenty of sunlight and regular water.",
+      "vi": "Cây non cần nhiều ánh nắng và nước tưới đều đặn.",
+      "tr": "Genç ağaçların bol güneş ışığına ve düzenli suya ihtiyacı vardır."
+    }
+  },
+  {
+    "id": "a1_u03_old_adj",
+    "en": "old",
+    "pos": "adj",
+    "ipa": "/ˈoʊɫd/",
+    "vi": "cũ, già",
+    "tr": "yaşlı, eski",
+    "cefr": "A1",
+    "unitId": "u03",
+    "lessonId": "u03_l5",
+    "example": {
+      "en": "This wooden bridge is very old but still strong.",
+      "vi": "Cây cầu gỗ này rất cũ nhưng vẫn còn chắc chắn.",
+      "tr": "Bu ahşap köprü çok eski ama hala sağlam."
+    }
+  },
+  {
+    "id": "a1_u04_house_noun",
+    "en": "house",
+    "pos": "noun",
+    "ipa": "/ˈhaʊs/",
+    "vi": "ngôi nhà",
+    "tr": "ev",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l1",
+    "emoji": "🏠",
+    "synGroup": "house_home",
+    "example": {
+      "en": "They painted their small house bright yellow last spring.",
+      "vi": "Họ sơn ngôi nhà nhỏ màu vàng tươi mùa xuân trước.",
+      "tr": "Geçen bahar küçük evlerini parlak sarıya boyadılar."
+    }
+  },
+  {
+    "id": "a1_u04_home_noun",
+    "en": "home",
+    "pos": "noun",
+    "ipa": "/ˈhoʊm/",
+    "vi": "tổ ấm, nhà",
+    "tr": "yuva, ev",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l1",
+    "synGroup": "house_home",
+    "example": {
+      "en": "Dad usually gets home from work at six o'clock.",
+      "vi": "Bố thường đi làm về đến nhà lúc sáu giờ.",
+      "tr": "Babam işten eve genelde saat altıda döner."
+    }
+  },
+  {
+    "id": "a1_u04_room_noun",
+    "en": "room",
+    "pos": "noun",
+    "ipa": "/ˈɹum/",
+    "vi": "căn phòng",
+    "tr": "oda",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l1",
+    "example": {
+      "en": "Sunlight fills this corner room every clear afternoon.",
+      "vi": "Ánh nắng tràn ngập căn phòng góc này mỗi chiều quang đãng.",
+      "tr": "Güneş ışığı her açık öğleden sonra bu köşe odayı doldurur."
+    }
+  },
+  {
+    "id": "a1_u04_kitchen_noun",
+    "en": "kitchen",
+    "pos": "noun",
+    "ipa": "/ˈkɪtʃən/",
+    "vi": "nhà bếp",
+    "tr": "mutfak",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l1",
+    "example": {
+      "en": "Something delicious is baking inside the warm kitchen.",
+      "vi": "Một món gì đó rất ngon đang nướng trong bếp ấm.",
+      "tr": "Sıcak mutfakta çok lezzetli bir şey pişiyor."
+    }
+  },
+  {
+    "id": "a1_u04_bedroom_noun",
+    "en": "bedroom",
+    "pos": "noun",
+    "ipa": "/ˈbɛˌdɹum/",
+    "vi": "phòng ngủ",
+    "tr": "yatak odası",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l1",
+    "example": {
+      "en": "Keep your bedroom tidy so you can find your books.",
+      "vi": "Hãy giữ phòng ngủ gọn gàng để dễ tìm sách vở.",
+      "tr": "Kitaplarını bulabilmek için yatak odanı düzenli tut."
+    }
+  },
+  {
+    "id": "a1_u04_bathroom_noun",
+    "en": "bathroom",
+    "pos": "noun",
+    "ipa": "/ˈbæˌθɹum/",
+    "vi": "phòng tắm",
+    "tr": "banyo",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l2",
+    "example": {
+      "en": "Wash your hands with soap in the clean bathroom.",
+      "vi": "Hãy rửa tay bằng xà phòng trong phòng tắm sạch sẽ.",
+      "tr": "Temiz banyoda ellerini sabunla yıka."
+    }
+  },
+  {
+    "id": "a1_u04_garden_noun",
+    "en": "garden",
+    "pos": "noun",
+    "ipa": "/ˈɡɑɹdən/",
+    "vi": "khu vườn",
+    "tr": "bahçe",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l2",
+    "emoji": "🌻",
+    "example": {
+      "en": "White roses grow along the fence in our garden.",
+      "vi": "Hoa hồng trắng mọc dọc hàng rào trong vườn nhà tôi.",
+      "tr": "Bahçemizde çitin boyunca beyaz güller yetişiyor."
+    }
+  },
+  {
+    "id": "a1_u04_door_noun",
+    "en": "door",
+    "pos": "noun",
+    "ipa": "/ˈdɔɹ/",
+    "vi": "cánh cửa",
+    "tr": "kapı",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l2",
+    "emoji": "🚪",
+    "example": {
+      "en": "Please lock the back door before going to bed.",
+      "vi": "Làm ơn khóa cửa sau trước khi đi ngủ.",
+      "tr": "Yatmadan önce lütfen arka kapıyı kilitle."
+    }
+  },
+  {
+    "id": "a1_u04_window_noun",
+    "en": "window",
+    "pos": "noun",
+    "ipa": "/ˈwɪndoʊ/",
+    "vi": "cửa sổ",
+    "tr": "pencere",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l2",
+    "emoji": "🪟",
+    "example": {
+      "en": "Open the wide window to let fresh air inside.",
+      "vi": "Hãy mở rộng cửa sổ để đón không khí trong lành.",
+      "tr": "İçeri temiz hava girmesi için geniş pencereyi aç."
+    }
+  },
+  {
+    "id": "a1_u04_wall_noun",
+    "en": "wall",
+    "pos": "noun",
+    "ipa": "/ˈwɔɫ/",
+    "vi": "bức tường",
+    "tr": "duvar",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l2",
+    "example": {
+      "en": "She hung three family photos on the white wall.",
+      "vi": "Cô ấy treo ba bức ảnh gia đình lên tường trắng.",
+      "tr": "Beyaz duvara üç aile fotoğrafı astı."
+    }
+  },
+  {
+    "id": "a1_u04_floor_noun",
+    "en": "floor",
+    "pos": "noun",
+    "ipa": "/ˈfɫɔɹ/",
+    "vi": "sàn nhà, tầng",
+    "tr": "zemin, kat",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l3",
+    "example": {
+      "en": "Do not leave wet shoes on the wooden floor.",
+      "vi": "Đừng để giày ướt trên sàn nhà bằng gỗ.",
+      "tr": "Ahşap zeminin üzerinde ıslak ayakkabı bırakma."
+    }
+  },
+  {
+    "id": "a1_u04_roof_noun",
+    "en": "roof",
+    "pos": "noun",
+    "ipa": "/ˈɹuf/",
+    "vi": "mái nhà",
+    "tr": "çatı",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l3",
+    "example": {
+      "en": "Heavy snow covered every red roof in the village.",
+      "vi": "Tuyết dày phủ kín mọi mái nhà đỏ trong ngôi làng.",
+      "tr": "Yoğun kar köydeki her kırmızı çatıyı kapladı."
+    }
+  },
+  {
+    "id": "a1_u04_stairs_noun",
+    "en": "stairs",
+    "pos": "noun",
+    "ipa": "/ˈstɛɹz/",
+    "vi": "cầu thang",
+    "tr": "merdiven",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l3",
+    "emoji": "🪜",
+    "example": {
+      "en": "Walk carefully down the narrow stairs with that box.",
+      "vi": "Hãy bước cẩn thận xuống cầu thang hẹp khi bê hộp đó.",
+      "tr": "Elindeki o kutuyla dar merdivenlerden dikkatlice in."
+    }
+  },
+  {
+    "id": "a1_u04_key_noun",
+    "en": "key",
+    "pos": "noun",
+    "ipa": "/ˈki/",
+    "vi": "chìa khóa",
+    "tr": "anahtar",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l3",
+    "emoji": "🔑",
+    "example": {
+      "en": "I left my house key inside my coat pocket.",
+      "vi": "Tôi để quên chìa khóa nhà trong túi áo khoác.",
+      "tr": "Ev anahtarımı palto cebimin içinde unuttum."
+    }
+  },
+  {
+    "id": "a1_u04_table_noun",
+    "en": "table",
+    "pos": "noun",
+    "ipa": "/ˈteɪbəɫ/",
+    "vi": "cái bàn",
+    "tr": "masa",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l3",
+    "emoji": "🍽️",
+    "example": {
+      "en": "Set four plates and spoons on the dinner table.",
+      "vi": "Hãy đặt bốn chiếc đĩa và thìa lên bàn ăn tối.",
+      "tr": "Yemek masasına dört tabak ve kaşık koy."
+    }
+  },
+  {
+    "id": "a1_u04_chair_noun",
+    "en": "chair",
+    "pos": "noun",
+    "ipa": "/ˈtʃɛɹ/",
+    "vi": "cái ghế",
+    "tr": "sandalye",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l4",
+    "emoji": "🪑",
+    "example": {
+      "en": "Pull another chair closer so grandma can sit down.",
+      "vi": "Kéo thêm một chiếc ghế lại gần để bà ngồi xuống.",
+      "tr": "Büyükannenin oturabilmesi için bir sandalye daha yaklaştır."
+    }
+  },
+  {
+    "id": "a1_u04_bed_noun",
+    "en": "bed",
+    "pos": "noun",
+    "ipa": "/ˈbɛd/",
+    "vi": "cái giường",
+    "tr": "yatak",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l4",
+    "emoji": "🛏️",
+    "example": {
+      "en": "This new bed feels soft and warm at night.",
+      "vi": "Chiếc giường mới này êm ái và ấm áp vào ban đêm.",
+      "tr": "Bu yeni yatak geceleri yumuşak ve sıcak hissettiriyor."
+    }
+  },
+  {
+    "id": "a1_u04_sofa_noun",
+    "en": "sofa",
+    "pos": "noun",
+    "ipa": "/ˈsoʊfə/",
+    "vi": "ghế sô-pha",
+    "tr": "kanepe",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l4",
+    "emoji": "🛋️",
+    "example": {
+      "en": "Two tired kids fell asleep on the living room sofa.",
+      "vi": "Hai đứa trẻ mệt nhoài ngủ thiếp trên ghế sô-pha phòng khách.",
+      "tr": "İki yorgun çocuk oturma odasındaki kanepede uyuyakaldı."
+    }
+  },
+  {
+    "id": "a1_u04_desk_noun",
+    "en": "desk",
+    "pos": "noun",
+    "ipa": "/ˈdɛsk/",
+    "vi": "bàn học, bàn làm việc",
+    "tr": "çalışma masası, sıra",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l4",
+    "example": {
+      "en": "Keep only your notebook and pen on the study desk.",
+      "vi": "Chỉ để vở ghi và bút mực trên bàn học thôi.",
+      "tr": "Çalışma masasının üzerinde sadece defterini ve kalemini tut."
+    }
+  },
+  {
+    "id": "a1_u04_lamp_noun",
+    "en": "lamp",
+    "pos": "noun",
+    "ipa": "/ˈɫæmp/",
+    "vi": "cái đèn bàn",
+    "tr": "lamba",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l4",
+    "emoji": "💡",
+    "example": {
+      "en": "Turn on the reading lamp when the room gets dark.",
+      "vi": "Hãy bật đèn đọc sách khi căn phòng bắt đầu tối.",
+      "tr": "Oda karardığında okuma lambasını aç."
+    }
+  },
+  {
+    "id": "a1_u04_clock_noun",
+    "en": "clock",
+    "pos": "noun",
+    "ipa": "/ˈkɫɑk/",
+    "vi": "đồng hồ treo tường",
+    "tr": "duvar saati",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l5",
+    "emoji": "🕒",
+    "example": {
+      "en": "The round wall clock shows ten minutes past eight.",
+      "vi": "Chiếc đồng hồ tròn trên tường chỉ tám giờ mười phút.",
+      "tr": "Yuvarlak duvar saati sekizi on geçtiğini gösteriyor."
+    }
+  },
+  {
+    "id": "a1_u04_mirror_noun",
+    "en": "mirror",
+    "pos": "noun",
+    "ipa": "/ˈmɪɹɝ/",
+    "vi": "cái gương",
+    "tr": "ayna",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l5",
+    "emoji": "🪞",
+    "example": {
+      "en": "He checked his hair in the bathroom mirror.",
+      "vi": "Anh ấy chỉnh lại mái tóc trước chiếc gương phòng tắm.",
+      "tr": "Banyo aynasında saçını kontrol etti."
+    }
+  },
+  {
+    "id": "a1_u04_fridge_noun",
+    "en": "fridge",
+    "pos": "noun",
+    "ipa": "/ˈfɹɪdʒ/",
+    "vi": "tủ lạnh",
+    "tr": "buzdolabı",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l5",
+    "emoji": "🧊",
+    "example": {
+      "en": "Put the cold milk back inside the kitchen fridge.",
+      "vi": "Hãy cất sữa lạnh trở lại vào trong tủ lạnh bếp.",
+      "tr": "Soğuk sütü mutfaktaki buzdolabının içine geri koy."
+    }
+  },
+  {
+    "id": "a1_u04_clean_adj",
+    "en": "clean",
+    "pos": "adj",
+    "ipa": "/ˈkɫin/",
+    "vi": "sạch sẽ",
+    "tr": "temiz",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l5",
+    "example": {
+      "en": "Wear a clean shirt for your school photo tomorrow.",
+      "vi": "Hãy mặc một chiếc áo sơ mi sạch để chụp ảnh trường ngày mai.",
+      "tr": "Yarınki okul fotoğrafın için temiz bir gömlek giy."
+    }
+  },
+  {
+    "id": "a1_u04_live_verb",
+    "en": "live",
+    "pos": "verb",
+    "ipa": "/ˈɫaɪv/",
+    "vi": "sống, cư trú",
+    "tr": "yaşamak, oturmak",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l5",
+    "example": {
+      "en": "My aunt and uncle live near the central train station.",
+      "vi": "Cô chú tôi sống ở gần nhà ga tàu trung tâm.",
+      "tr": "Teyzem ve eniştem merkez tren istasyonunun yakınında yaşıyor."
     }
   }
 ];

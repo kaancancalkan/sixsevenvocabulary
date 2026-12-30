@@ -2,11 +2,27 @@
   "apple": [
     "/ˈæpəɫ/"
   ],
+  "aunt": [
+    "/ˈænt/",
+    "/ˈɔnt/"
+  ],
+  "baby": [
+    "/ˈbeɪbi/"
+  ],
   "banana": [
     "/bəˈnænə/"
   ],
+  "bathroom": [
+    "/ˈbæˌθɹum/"
+  ],
   "bear": [
     "/ˈbɛɹ/"
+  ],
+  "bed": [
+    "/ˈbɛd/"
+  ],
+  "bedroom": [
+    "/ˈbɛˌdɹum/"
   ],
   "bee": [
     "/ˈbi/"
@@ -14,11 +30,17 @@
   "bird": [
     "/ˈbɝd/"
   ],
+  "boy": [
+    "/ˈbɔɪ/"
+  ],
   "bread": [
     "/ˈbɹɛd/"
   ],
   "breakfast": [
     "/ˈbɹɛkfəst/"
+  ],
+  "brother": [
+    "/ˈbɹəðɝ/"
   ],
   "cake": [
     "/ˈkeɪk/"
@@ -26,15 +48,30 @@
   "cat": [
     "/ˈkæt/"
   ],
+  "chair": [
+    "/ˈtʃɛɹ/"
+  ],
   "cheese": [
     "/ˈtʃiz/"
   ],
   "chicken": [
     "/ˈtʃɪkən/"
   ],
+  "child": [
+    "/ˈtʃaɪɫd/"
+  ],
+  "clean": [
+    "/ˈkɫin/"
+  ],
+  "clock": [
+    "/ˈkɫɑk/"
+  ],
   "coffee": [
     "/ˈkɑfi/",
     "/ˈkɔfi/"
+  ],
+  "cousin": [
+    "/ˈkəzən/"
   ],
   "cow": [
     "/ˈkaʊ/"
@@ -42,11 +79,20 @@
   "cute": [
     "/ˈkjut/"
   ],
+  "daughter": [
+    "/ˈdɔtɝ/"
+  ],
+  "desk": [
+    "/ˈdɛsk/"
+  ],
   "dinner": [
     "/ˈdɪnɝ/"
   ],
   "dog": [
     "/ˈdɔɡ/"
+  ],
+  "door": [
+    "/ˈdɔɹ/"
   ],
   "drink": [
     "/ˈdɹɪŋk/"
@@ -63,11 +109,27 @@
   "elephant": [
     "/ˈɛɫəfənt/"
   ],
+  "family": [
+    "/ˈfæməɫi/",
+    "/ˈfæmɫi/"
+  ],
+  "father": [
+    "/ˈfɑðɝ/"
+  ],
   "feed": [
     "/ˈfid/"
   ],
   "fish": [
     "/ˈfɪʃ/"
+  ],
+  "floor": [
+    "/ˈfɫɔɹ/"
+  ],
+  "fridge": [
+    "/ˈfɹɪdʒ/"
+  ],
+  "friend": [
+    "/ˈfɹɛnd/"
   ],
   "friendly": [
     "/ˈfɹɛndɫi/",
@@ -76,11 +138,30 @@
   "frog": [
     "/ˈfɹɑɡ/"
   ],
+  "garden": [
+    "/ˈɡɑɹdən/"
+  ],
+  "girl": [
+    "/ˈɡɝɫ/"
+  ],
+  "grandfather": [
+    "/ˈɡɹænˌfɑðɝ/",
+    "/ˈɡɹændˌfɑðɝ/"
+  ],
+  "grandmother": [
+    "/ˈɡɹændˌməðɝ/"
+  ],
   "grape": [
     "/ˈɡɹeɪp/"
   ],
+  "home": [
+    "/ˈhoʊm/"
+  ],
   "horse": [
     "/ˈhɔɹs/"
+  ],
+  "house": [
+    "/ˈhaʊs/"
   ],
   "hungry": [
     "/ˈhəŋɡɹi/"
@@ -88,14 +169,30 @@
   "juice": [
     "/ˈdʒus/"
   ],
+  "key": [
+    "/ˈki/"
+  ],
+  "kitchen": [
+    "/ˈkɪtʃən/"
+  ],
+  "lamp": [
+    "/ˈɫæmp/"
+  ],
   "lemon": [
     "/ˈɫɛmən/"
   ],
   "lion": [
     "/ˈɫaɪən/"
   ],
+  "live": [
+    "/ˈɫaɪv/",
+    "/ˈɫɪv/"
+  ],
   "lunch": [
     "/ˈɫəntʃ/"
+  ],
+  "man": [
+    "/ˈmæn/"
   ],
   "meat": [
     "/ˈmit/"
@@ -103,15 +200,36 @@
   "milk": [
     "/ˈmɪɫk/"
   ],
+  "mirror": [
+    "/ˈmɪɹɝ/"
+  ],
   "monkey": [
     "/ˈməŋki/"
+  ],
+  "mother": [
+    "/ˈməðɝ/"
   ],
   "mouse": [
     "/ˈmaʊs/"
   ],
+  "name": [
+    "/ˈneɪm/"
+  ],
+  "neighbor": [
+    "/ˈneɪbɝ/"
+  ],
+  "old": [
+    "/ˈoʊɫd/"
+  ],
   "orange": [
     "/ˈɔɹəndʒ/",
     "/ˈɔɹɪndʒ/"
+  ],
+  "parent": [
+    "/ˈpɛɹənt/"
+  ],
+  "person": [
+    "/ˈpɝsən/"
   ],
   "pet": [
     "/ˈpɛt/"
@@ -126,20 +244,42 @@
   "rice": [
     "/ˈɹaɪs/"
   ],
+  "roof": [
+    "/ˈɹuf/",
+    "/ˈɹʊf/"
+  ],
+  "room": [
+    "/ˈɹum/"
+  ],
   "salt": [
     "/ˈsɔɫt/"
   ],
   "sheep": [
     "/ˈʃip/"
   ],
+  "sister": [
+    "/ˈsɪstɝ/"
+  ],
   "snake": [
     "/ˈsneɪk/"
+  ],
+  "sofa": [
+    "/ˈsoʊfə/"
+  ],
+  "son": [
+    "/ˈsən/"
   ],
   "soup": [
     "/ˈsup/"
   ],
+  "stairs": [
+    "/ˈstɛɹz/"
+  ],
   "sugar": [
     "/ˈʃʊɡɝ/"
+  ],
+  "table": [
+    "/ˈteɪbəɫ/"
   ],
   "tea": [
     "/ˈti/"
@@ -147,10 +287,25 @@
   "tiger": [
     "/ˈtaɪɡɝ/"
   ],
+  "uncle": [
+    "/ˈəŋkəɫ/"
+  ],
+  "wall": [
+    "/ˈwɔɫ/"
+  ],
   "water": [
     "/ˈwɔtɝ/"
   ],
   "wild": [
     "/ˈwaɪɫd/"
+  ],
+  "window": [
+    "/ˈwɪndoʊ/"
+  ],
+  "woman": [
+    "/ˈwʊmən/"
+  ],
+  "young": [
+    "/ˈjəŋ/"
   ]
 }

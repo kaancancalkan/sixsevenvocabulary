@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (2 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (4 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -144,6 +144,154 @@ window.CURRICULUM_UNITS = [
           "a1_u02_eat_verb",
           "a1_u02_drink_verb",
           "a1_u02_hungry_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u03",
+    "cefr": "A1",
+    "order": 3,
+    "icon": "users",
+    "color": "#ec4899",
+    "legacyWorlds": [
+      "family"
+    ],
+    "titleVi": "Gia đình & Con người",
+    "titleTr": "Aile ve İnsanlar",
+    "lessons": [
+      {
+        "id": "u03_l1",
+        "titleVi": "Cha mẹ & Anh chị em",
+        "titleTr": "Anne Baba ve Kardeşler",
+        "wordIds": [
+          "a1_u03_mother_noun",
+          "a1_u03_father_noun",
+          "a1_u03_parent_noun",
+          "a1_u03_sister_noun",
+          "a1_u03_brother_noun"
+        ]
+      },
+      {
+        "id": "u03_l2",
+        "titleVi": "Con cái trong nhà",
+        "titleTr": "Ailedeki Çocuklar",
+        "wordIds": [
+          "a1_u03_baby_noun",
+          "a1_u03_child_noun",
+          "a1_u03_son_noun",
+          "a1_u03_daughter_noun",
+          "a1_u03_family_noun"
+        ]
+      },
+      {
+        "id": "u03_l3",
+        "titleVi": "Ông bà & Họ hàng",
+        "titleTr": "Büyükanne, Büyükbaba ve Akrabalar",
+        "wordIds": [
+          "a1_u03_grandmother_noun",
+          "a1_u03_grandfather_noun",
+          "a1_u03_uncle_noun",
+          "a1_u03_aunt_noun",
+          "a1_u03_cousin_noun"
+        ]
+      },
+      {
+        "id": "u03_l4",
+        "titleVi": "Bạn bè & Hàng xóm",
+        "titleTr": "Arkadaşlar ve Komşular",
+        "wordIds": [
+          "a1_u03_friend_noun",
+          "a1_u03_neighbor_noun",
+          "a1_u03_boy_noun",
+          "a1_u03_girl_noun",
+          "a1_u03_man_noun"
+        ]
+      },
+      {
+        "id": "u03_l5",
+        "titleVi": "Con người & Tuổi tác",
+        "titleTr": "İnsanlar ve Yaş",
+        "wordIds": [
+          "a1_u03_woman_noun",
+          "a1_u03_person_noun",
+          "a1_u03_name_noun",
+          "a1_u03_young_adj",
+          "a1_u03_old_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u04",
+    "cefr": "A1",
+    "order": 4,
+    "icon": "home",
+    "color": "#eab308",
+    "legacyWorlds": [
+      "house"
+    ],
+    "titleVi": "Ngôi nhà & Đồ đạc",
+    "titleTr": "Ev ve Eşyalar",
+    "lessons": [
+      {
+        "id": "u04_l1",
+        "titleVi": "Các phòng trong nhà",
+        "titleTr": "Evdeki Odalar",
+        "wordIds": [
+          "a1_u04_house_noun",
+          "a1_u04_home_noun",
+          "a1_u04_room_noun",
+          "a1_u04_kitchen_noun",
+          "a1_u04_bedroom_noun"
+        ]
+      },
+      {
+        "id": "u04_l2",
+        "titleVi": "Cửa, Tường & Vườn",
+        "titleTr": "Kapı, Pencere ve Bahçe",
+        "wordIds": [
+          "a1_u04_bathroom_noun",
+          "a1_u04_garden_noun",
+          "a1_u04_door_noun",
+          "a1_u04_window_noun",
+          "a1_u04_wall_noun"
+        ]
+      },
+      {
+        "id": "u04_l3",
+        "titleVi": "Cấu trúc ngôi nhà",
+        "titleTr": "Evin Bölümleri",
+        "wordIds": [
+          "a1_u04_floor_noun",
+          "a1_u04_roof_noun",
+          "a1_u04_stairs_noun",
+          "a1_u04_key_noun",
+          "a1_u04_table_noun"
+        ]
+      },
+      {
+        "id": "u04_l4",
+        "titleVi": "Nội thất phòng khách",
+        "titleTr": "Oda Mobilyaları",
+        "wordIds": [
+          "a1_u04_chair_noun",
+          "a1_u04_bed_noun",
+          "a1_u04_sofa_noun",
+          "a1_u04_desk_noun",
+          "a1_u04_lamp_noun"
+        ]
+      },
+      {
+        "id": "u04_l5",
+        "titleVi": "Vật dụng & Sinh hoạt",
+        "titleTr": "Ev Eşyaları ve Yaşam",
+        "wordIds": [
+          "a1_u04_clock_noun",
+          "a1_u04_mirror_noun",
+          "a1_u04_fridge_noun",
+          "a1_u04_clean_adj",
+          "a1_u04_live_verb"
         ]
       }
     ]
