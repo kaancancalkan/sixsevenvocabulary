@@ -509,15 +509,21 @@
 
         const distractors = pickUniqueDistractors(w, getActivePool(), 3);
         const options = [w, ...distractors].toSorted(() => Math.random() - 0.5);
-        document.getElementById("blitz-area").innerHTML = options.map((opt, idx) => `
-          <button type="button" data-correct="${opt.en === w.en}" data-opt-en="${escapeHtmlAttr(opt.en)}" onclick="answerBlitz(this, ${opt.en === w.en})" class="choice-tile justify-between">
-            <span class="flex items-center gap-2.5 min-w-0">
+        document.getElementById("blitz-area").innerHTML = options.map((opt, idx) => {
+          const safeEn = escapeHtmlAttr(opt.en);
+          const isRight = opt.en === w.en;
+          return `
+          <div class="choice-tile" data-correct="${isRight}" data-opt-en="${safeEn}">
+            <button type="button" class="choice-answer-btn" data-correct="${isRight}" data-opt-en="${safeEn}" data-choice-index="${idx}" onclick="answerBlitz(this, ${isRight})">
               <span class="choice-keycap">${idx + 1}</span>
               <span class="leading-snug truncate-2">${escapeHtmlAttr(formatMeaning(opt))}</span>
-            </span>
-            <span class="choice-en-reveal hidden shrink-0">${renderSpeakableWords(opt.en, "duo-word-sm")}</span>
-          </button>
-        `).join("");
+            </button>
+            <button type="button" class="choice-speak-btn choice-en-reveal hidden" data-speak="${safeEn}" aria-label="Pronounce ${safeEn}">
+              <span class="choice-speak-word">${safeEn}</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+            </button>
+          </div>`;
+        }).join("");
       } else if (gameMode === "listen") {
         // MODE 3: DUOLINGO LISTENING OBBY (Audio-first -> pick matching English word)
         document.getElementById("prompt-audio-bar").classList.add("hidden");
@@ -535,17 +541,23 @@
 
         const distractors = pickUniqueDistractors(w, getActivePool(), 3);
         const options = [w, ...distractors].toSorted(() => Math.random() - 0.5);
-        document.getElementById("blitz-area").innerHTML = options.map((opt, idx) => `
-          <button type="button" data-correct="${opt.en === w.en}" data-opt-en="${escapeHtmlAttr(opt.en)}" onclick="answerEnPick(this, ${opt.en === w.en}, '${escapeHtmlAttr(opt.en)}')" class="choice-tile justify-between">
-            <span class="flex items-center gap-2.5 min-w-0">
+        document.getElementById("blitz-area").innerHTML = options.map((opt, idx) => {
+          const safeEn = escapeHtmlAttr(opt.en);
+          const isRight = opt.en === w.en;
+          return `
+          <div class="choice-tile" data-correct="${isRight}" data-opt-en="${safeEn}">
+            <button type="button" class="choice-answer-btn" data-correct="${isRight}" data-opt-en="${safeEn}" data-choice-index="${idx}" onclick="answerEnPick(this, ${isRight}, '${safeEn}')">
               <span class="choice-keycap">${idx + 1}</span>
-              <span class="font-display font-bold text-base sm:text-lg">${escapeHtmlAttr(opt.en)}</span>
-            </span>
-            <span class="choice-en-reveal hidden text-xs font-bold opacity-75 shrink-0">${opt.emoji} ${escapeHtmlAttr(formatMeaning(opt))}</span>
-          </button>
-        `).join("");
+              <span class="font-display font-bold text-base sm:text-lg">${safeEn}</span>
+              <span class="choice-en-reveal hidden text-xs font-bold opacity-75 ml-auto">${opt.emoji} ${escapeHtmlAttr(formatMeaning(opt))}</span>
+            </button>
+            <button type="button" class="choice-speak-btn" data-speak="${safeEn}" aria-label="Pronounce ${safeEn}">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+            </button>
+          </div>`;
+        }).join("");
       } else if (gameMode === "enpick") {
-        // MODE 2: DUOLINGO EN PICK (Meaning -> Tap English Choice; clicking ANY choice speaks that English word!)
+        // MODE 2: DUOLINGO EN PICK (Meaning -> Tap English Choice; sibling speaker button avoids nested buttons!)
         document.getElementById("prompt-audio-bar").classList.add("hidden");
         document.getElementById("q-prompt").textContent = formatMeaning(w);
         document.getElementById("q-hint").textContent = t("hintEnpick");
@@ -553,16 +565,22 @@
 
         const distractors = pickUniqueDistractors(w, getActivePool(), 3);
         const options = [w, ...distractors].toSorted(() => Math.random() - 0.5);
-        document.getElementById("blitz-area").innerHTML = options.map((opt, idx) => `
-          <button type="button" data-correct="${opt.en === w.en}" data-opt-en="${escapeHtmlAttr(opt.en)}" onclick="answerEnPick(this, ${opt.en === w.en}, '${escapeHtmlAttr(opt.en)}')" class="choice-tile justify-between">
-            <span class="flex items-center gap-2.5 min-w-0">
+        document.getElementById("blitz-area").innerHTML = options.map((opt, idx) => {
+          const safeEn = escapeHtmlAttr(opt.en);
+          const isRight = opt.en === w.en;
+          return `
+          <div class="choice-tile" data-correct="${isRight}" data-opt-en="${safeEn}">
+            <button type="button" class="choice-answer-btn" data-correct="${isRight}" data-opt-en="${safeEn}" data-choice-index="${idx}" onclick="answerEnPick(this, ${isRight}, '${safeEn}')">
               <span class="choice-keycap">${idx + 1}</span>
               <span class="text-lg select-none">${opt.emoji}</span>
-              <span class="font-display font-bold text-base sm:text-lg">${renderSpeakableWords(opt.en, "duo-word-inline", false)}</span>
-            </span>
-            <span class="choice-en-reveal hidden text-xs font-bold opacity-75 shrink-0">${escapeHtmlAttr(formatMeaning(opt))}</span>
-          </button>
-        `).join("");
+              <span class="font-display font-bold text-base sm:text-lg">${safeEn}</span>
+              <span class="choice-en-reveal hidden text-xs font-bold opacity-75 ml-auto">${escapeHtmlAttr(formatMeaning(opt))}</span>
+            </button>
+            <button type="button" class="choice-speak-btn" data-speak="${safeEn}" aria-label="Pronounce ${safeEn}">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+            </button>
+          </div>`;
+        }).join("");
       } else if (gameMode === "pairs") {
         // MODE 4: DUOLINGO TAP PAIRS (5 English tiles x 5 Meaning tiles; every English tap speaks!)
         qCard.classList.add("hidden");
@@ -590,40 +608,41 @@
         el.classList.remove("hidden");
       });
       if (highlightCorrect) {
-        document.querySelectorAll('#blitz-area button[data-correct="true"]').forEach(btn => {
-          btn.classList.add("is-correct-hint");
+        document.querySelectorAll('#blitz-area .choice-tile[data-correct="true"]').forEach(tile => {
+          tile.classList.add("is-correct-hint");
         });
       }
     }
 
     function answerBlitz(btn, isRight) {
       if (session.answered) return;
+      const tile = btn.closest(".choice-tile") || btn;
       const w = session.words[session.index];
-      const tappedEn = btn.getAttribute("data-opt-en");
+      const tappedEn = tile.getAttribute("data-opt-en") || btn.getAttribute("data-opt-en");
       if (isRight) {
-        btn.classList.add("is-correct");
+        tile.classList.add("is-correct");
         revealAllChoiceEnglishChips(false);
-        Sound.speak(w.en, { triggerEl: btn });
-        onCorrect(w, btn);
+        Sound.speak(w.en, { triggerEl: tile });
+        onCorrect(w, tile);
       } else {
-        btn.classList.add("is-wrong");
+        tile.classList.add("is-wrong");
         revealAllChoiceEnglishChips(true);
-        if (tappedEn) Sound.speak(tappedEn, { triggerEl: btn });
+        if (tappedEn) Sound.speak(tappedEn, { triggerEl: tile });
         onWrong();
       }
     }
 
     function answerEnPick(btn, isRight, optEn) {
-      // Always speak the tapped English option immediately like Duolingo!
-      Sound.speak(optEn, { triggerEl: btn, trackQuest: true });
+      const tile = btn.closest(".choice-tile") || btn;
+      Sound.speak(optEn, { triggerEl: tile, trackQuest: true });
       if (session.answered) return;
       const w = session.words[session.index];
       if (isRight) {
-        btn.classList.add("is-correct");
+        tile.classList.add("is-correct");
         revealAllChoiceEnglishChips(false);
-        onCorrect(w, btn, { skipAutoSpeak: true });
+        onCorrect(w, tile, { skipAutoSpeak: true });
       } else {
-        btn.classList.add("is-wrong");
+        tile.classList.add("is-wrong");
         revealAllChoiceEnglishChips(true);
         onWrong({ skipOofTone: false });
       }

@@ -335,7 +335,7 @@
       const keyLower = e.key.toLowerCase();
       if (currentView === "game") {
         if (["blitz", "enpick", "listen", "speedrun", "boss"].includes(gameMode) && ["1","2","3","4"].includes(e.key)) {
-          const btns = document.querySelectorAll("#blitz-area button");
+          const btns = document.querySelectorAll("#blitz-area .choice-answer-btn");
           const b = btns[Number(e.key) - 1];
           if (b) b.click();
         } else if (e.key === "Enter" && session && session.answered) {

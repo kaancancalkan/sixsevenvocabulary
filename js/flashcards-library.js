@@ -84,19 +84,25 @@
       html += `<div class="mt-2 p-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-200">${renderSpeakableWords(sent.en, "duo-word-sm text-sky-200")}</div>`;
       document.getElementById("fc-translations").innerHTML = html;
 
-      // Duolingo-style 4-tile interactive meaning quiz directly below the 3D Roblox card
+      // Duolingo-style 4-tile interactive meaning quiz directly below the 3D Roblox card (sibling controls, zero nested buttons)
       const quizArea = document.getElementById("fc-quiz-area");
       if (quizArea && typeof pickUniqueDistractors === "function") {
         const distractors = pickUniqueDistractors(w, getActivePool(), 3);
         const options = [w, ...distractors].toSorted(() => Math.random() - 0.5);
-        quizArea.innerHTML = options.map((opt, idx) => `
-          <button type="button" data-fc-correct="${opt.en === w.en}" onclick="answerFlashcardQuiz(this, ${opt.en === w.en})" class="choice-tile justify-between">
-            <span class="flex items-center gap-2.5 min-w-0">
+        quizArea.innerHTML = options.map((opt, idx) => {
+          const safeEn = escapeHtmlAttr(opt.en);
+          const isRight = opt.en === w.en;
+          return `
+          <div class="choice-tile" data-fc-correct="${isRight}">
+            <button type="button" class="choice-answer-btn" data-fc-correct="${isRight}" data-choice-index="${idx}" onclick="answerFlashcardQuiz(this, ${isRight})">
               <span class="choice-keycap">${idx + 1}</span>
               <span class="leading-snug truncate-2">${escapeHtmlAttr(formatMeaning(opt))}</span>
-            </span>
-          </button>
-        `).join("");
+            </button>
+            <button type="button" class="choice-speak-btn" data-speak="${safeEn}" aria-label="Pronounce ${safeEn}">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+            </button>
+          </div>`;
+        }).join("");
       }
 
       if (document.getElementById("fc-autospeak").checked) Sound.speak(w.en);
@@ -106,10 +112,11 @@
       if (!fcDeck.length || fcQuizAnswered) return;
       fcQuizAnswered = true;
       const w = fcDeck[0];
+      const tile = btn?.closest(".choice-tile") || btn;
       const streakEl = document.getElementById("fc-streak-pill");
 
       if (isRight) {
-        if (btn) btn.classList.add("is-correct");
+        if (tile) tile.classList.add("is-correct");
         fcStreak++;
         if (streakEl) streakEl.textContent = `🔥 ${fcStreak}`;
         state.bux += 15;
@@ -130,8 +137,8 @@
           }
         }, 1050);
       } else {
-        if (btn) btn.classList.add("is-wrong");
-        document.querySelectorAll('#fc-quiz-area button[data-fc-correct="true"]').forEach(el => {
+        if (tile) tile.classList.add("is-wrong");
+        document.querySelectorAll('#fc-quiz-area .choice-tile[data-fc-correct="true"]').forEach(el => {
           el.classList.add("is-correct-hint");
         });
         fcStreak = 0;

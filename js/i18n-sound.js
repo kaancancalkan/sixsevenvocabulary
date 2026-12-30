@@ -852,17 +852,17 @@
       const parts = raw.split(/\s+/);
       if (parts.length === 1) {
         const safe = escapeHtmlAttr(raw);
-        return `<span role="button" tabindex="0" data-speak="${safe}"${stopAttr} class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safe}&quot;">
+        return `<button type="button" data-speak="${safe}"${stopAttr} class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safe}&quot;">
           <span class="duo-word-text">${safe}</span>
           <span class="duo-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-        </span>`;
+        </button>`;
       }
-      // Multi-word phrase: each word token is clickable individually + whole-phrase audio chip
+      // Multi-word phrase: each word token is a native sibling button + whole-phrase speaker button
       const tokensHtml = parts.map(tok => {
         const cleanTok = tok.replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, "") || tok;
         const safeTok = escapeHtmlAttr(cleanTok);
         const safeDisp = escapeHtmlAttr(tok);
-        return `<span role="button" tabindex="0" data-speak="${safeTok}"${stopAttr} class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safeTok}&quot;"><span class="duo-word-text">${safeDisp}</span></span>`;
+        return `<button type="button" data-speak="${safeTok}"${stopAttr} class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safeTok}&quot;"><span class="duo-word-text">${safeDisp}</span></button>`;
       }).join(" ");
       const safeFull = escapeHtmlAttr(raw);
       return `<span class="inline-flex flex-wrap items-center justify-center gap-1.5">${tokensHtml}<button type="button" data-speak="${safeFull}"${stopAttr} class="duo-phrase-speaker" title="Pronounce full phrase &quot;${safeFull}&quot;" aria-label="Pronounce ${safeFull}"><svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg></button></span>`;

@@ -608,9 +608,10 @@
 
         <div class="fc-deck-stack">
           <div class="fc-scene" id="fc-tilt-zone">
-            <div id="fc-card" class="fc-card" onclick="if(!event.target.closest('[data-stop-flip]')) flipFlashcard()">
+            <div id="fc-card" class="fc-card">
               <!-- Front Face -->
               <div class="fc-face fc-front">
+                <button type="button" class="fc-flip-overlay" onclick="flipFlashcard()" aria-label="Flip flashcard"></button>
                 <div class="fc-stud top-3.5 left-3.5"></div>
                 <div class="fc-stud top-3.5 right-3.5"></div>
                 <div class="fc-stud bottom-3.5 left-3.5"></div>
@@ -632,6 +633,7 @@
               </div>
               <!-- Back Face -->
               <div class="fc-face fc-back">
+                <button type="button" class="fc-flip-overlay" onclick="flipFlashcard()" aria-label="Flip flashcard back"></button>
                 <div class="fc-stud fc-stud-dark top-3.5 left-3.5"></div>
                 <div class="fc-stud fc-stud-dark top-3.5 right-3.5"></div>
                 <div class="fc-stud fc-stud-dark bottom-3.5 left-3.5"></div>

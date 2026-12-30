@@ -97,6 +97,11 @@
   box-sizing: border-box;
 }
 
+[hidden],
+.hidden {
+  display: none !important;
+}
+
 html, body {
   max-width: 100vw;
   overflow-x: hidden;
@@ -1550,37 +1555,100 @@ body.ambient-paused .r6-eye {
   animation: stageCardIn 0.22s var(--ease-spring);
 }
 
-/* Tactile 4-Choice Answer Cards */
+/* Tactile 4-Choice Answer Cards (Non-Interactive Wrapper + Sibling Answer & Speaker Buttons) */
+#blitz-area,
+#fc-quiz-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  #blitz-area,
+  #fc-quiz-area {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .choice-tile {
   background: var(--rblx-surface);
   border: 2.5px solid light-dark(#0f172a, #334155);
   border-radius: 15px;
-  padding: 13px 15px;
-  text-align: left;
+  padding: 6px;
   display: flex;
-  align-items: center;
-  gap: 11px;
-  font-family: 'Nunito', sans-serif;
-  font-weight: 800;
-  font-size: 14.5px;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
   color: var(--rblx-text);
   box-shadow: 0 4px 0 var(--rblx-ink);
-  cursor: pointer;
-  touch-action: manipulation;
   transition:
     transform 0.14s var(--ease-spring),
     box-shadow 0.14s var(--ease-spring),
     background-color 0.15s ease,
     border-color 0.15s ease;
 }
-.choice-tile:hover:not(:disabled) {
+.choice-tile:has(.choice-answer-btn:hover:not(:disabled)) {
   transform: translateY(-2px);
   box-shadow: 0 6px 0 var(--rblx-ink);
   background: var(--rblx-surface-muted);
 }
-.choice-tile:active:not(:disabled) {
+.choice-tile:has(.choice-answer-btn:active:not(:disabled)) {
   transform: translateY(2px);
   box-shadow: 0 2px 0 var(--rblx-ink);
+}
+.choice-answer-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 14.5px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.choice-answer-btn:focus-visible,
+.choice-speak-btn:focus-visible {
+  outline: 2.5px solid #0ea5e9;
+  outline-offset: 2px;
+}
+.choice-speak-btn {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1.5px solid light-dark(#bae6fd, rgba(56, 189, 248, 0.35));
+  background: light-dark(#f0f9ff, rgba(14, 165, 233, 0.14));
+  color: light-dark(#0284c7, #7dd3fc);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.14s ease, transform 0.12s var(--ease-spring);
+}
+.choice-speak-btn:hover {
+  background: light-dark(#e0f2fe, rgba(14, 165, 233, 0.26));
+  transform: scale(1.04);
+}
+.choice-speak-word {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .choice-keycap {
   width: 27px;
@@ -1598,7 +1666,7 @@ body.ambient-paused .r6-eye {
   flex-shrink: 0;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.choice-tile:hover .choice-keycap {
+.choice-tile:has(.choice-answer-btn:hover) .choice-keycap {
   background: #0f172a;
   border-color: #0f172a;
   color: #fde047;
@@ -1946,6 +2014,30 @@ body.ambient-paused .r6-eye {
   align-items: center;
   justify-content: center;
   padding: 1.75rem;
+}
+.fc-flip-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  z-index: 0;
+}
+.fc-flip-overlay:focus-visible {
+  outline: 3px solid #0ea5e9;
+  outline-offset: 2px;
+}
+.fc-face > :not(.fc-flip-overlay):not(.fc-stud) {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.fc-face button:not(.fc-flip-overlay),
+.fc-face [data-speak] {
+  pointer-events: auto;
 }
 .fc-front {
   background: linear-gradient(180deg, var(--rblx-surface) 0%, var(--rblx-surface-muted) 100%);
