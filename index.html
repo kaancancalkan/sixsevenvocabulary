@@ -199,65 +199,54 @@
             </svg>
           </div>
           <div class="stack-sm" style="gap:4px; min-width:0; flex:1;">
-            <div class="flex-row-wrap">
-              <span id="xp-rank-badge" class="tag-pill">Cấp 1</span>
-              <span id="xp-progress-text" class="font-mono text-muted" style="font-size:12px;">0 / 100 XP</span>
+            <div class="flex-row-wrap" style="gap:8px;">
+              <span id="xp-rank-badge" class="font-display" style="font-size:14px; font-weight:600;">Cấp 1</span>
+              <span id="xp-progress-text" class="font-mono text-muted tabular-nums" style="font-size:12px;">0 / 100 XP</span>
+              <span class="font-mono text-muted tabular-nums" style="font-size:12px;">· <span id="total-pool-badge">1052</span> <span data-i18n="wordsUnit">từ</span></span>
             </div>
-            <div class="progress-rail" style="max-width:280px;">
+            <div class="progress-rail" style="max-width:220px; height:8px;">
               <div id="xp-progress-fill" class="progress-fill" style="width:0%"></div>
             </div>
-            <p id="mascot-speech" class="text-muted" style="font-size:12.5px;"></p>
+            <p id="mascot-speech" class="sr-only"></p>
           </div>
         </div>
 
-        <!-- Filter & Total Verified Words -->
-        <div class="flex-row-wrap">
+        <!-- Compact Controls: CEFR Filter + Weak Review Action -->
+        <div class="flex-row-wrap" style="gap:8px;">
           <select id="cefr-filter" onchange="renderStages()" aria-label="CEFR" class="studio-select">
             <option value="ALL" data-i18n="cefrAll">Tất cả cấp độ (A1–B1)</option>
             <option value="A1" data-i18n="cefrA1">A1 Cơ bản</option>
             <option value="A2" data-i18n="cefrA2">A2 Sơ trung</option>
             <option value="B1" data-i18n="cefrB1">B1 Trung cấp</option>
           </select>
-          <span class="tag-pill"><span id="total-pool-badge" class="tabular-nums">1052</span> <span data-i18n="wordsUnit">từ</span></span>
+          <button type="button" id="weak-review-btn" onclick="startWeakWordsLesson()" class="toy-btn btn-rblx-white" style="gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>
+            </svg>
+            <span data-i18n="weakReviewBtn">Ôn tập</span>
+            <span id="weak-review-count" class="weak-count-dot tabular-nums">0</span>
+          </button>
+          <span id="weak-review-desc" class="sr-only"></span>
         </div>
       </div>
 
-      <!-- Mid-Lesson Resume Banner (Shown only when LevelCache has an unfinished checkpoint) -->
-      <div id="resume-level-banner" class="hidden surface-card weak-toolbar-bar">
-        <div class="flex-row-wrap" style="flex:1; min-width:0;">
-          <span id="resume-mode-pill" class="cefr-badge cefr-A1">LỘ TRÌNH</span>
-          <strong id="resume-stage-title" class="font-display" style="font-size:15.5px;">Bài 1</strong>
-          <span id="resume-stage-progress" class="tag-pill tabular-nums">1 / 11</span>
-          <div class="world-mastery-track" style="max-width:160px;">
+      <!-- Mid-Lesson Resume Strip (Shown only when LevelCache has an unfinished checkpoint) -->
+      <div id="resume-level-banner" class="hidden surface-card resume-strip">
+        <div class="flex-row-wrap" style="flex:1; min-width:0; gap:8px;">
+          <span id="resume-mode-pill" class="cefr-badge cefr-A1">Lộ trình</span>
+          <strong id="resume-stage-title" class="font-display" style="font-size:15px; font-weight:600;">Bài 1</strong>
+          <span id="resume-stage-progress" class="font-mono text-muted tabular-nums" style="font-size:12px;">1 / 11</span>
+          <div class="world-mastery-track" style="max-width:120px;">
             <div id="resume-progress-fill" class="world-mastery-fill" style="width:10%"></div>
           </div>
         </div>
-        <div class="flex-row-wrap">
-          <button type="button" onclick="resumeLastLevel()" id="resume-lesson-btn" class="toy-btn btn-green" data-i18n="resumeBtn">Tiếp tục ngay</button>
-          <button type="button" onclick="discardLastLevelCache()" class="toy-btn btn-rblx-white" data-i18n="resetProgressBtn">Chơi lại</button>
+        <div class="flex-row-wrap" style="gap:8px;">
+          <button type="button" onclick="resumeLastLevel()" id="resume-lesson-btn" class="toy-btn btn-green" data-i18n="resumeBtn">Tiếp tục</button>
+          <button type="button" onclick="discardLastLevelCache()" class="toy-btn btn-rblx-white" data-i18n="resetProgressBtn">Học lại</button>
         </div>
       </div>
 
-      <!-- Weak Words & Due SRS Review Card -->
-      <div class="surface-card weak-toolbar-bar">
-        <div id="weak-review-card" class="flex-row-wrap" style="flex:1; min-width:0; gap:12px;">
-          <span class="lesson-step-block" style="background:var(--accent-amber-soft); color:var(--accent-amber-ink); border-color:currentColor;" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>
-            </svg>
-          </span>
-          <div style="min-width:0; flex:1;">
-            <div class="flex-row-wrap">
-              <h2 class="font-display" style="font-size:16px;" data-i18n="weakReviewTitle">Ôn tập từ yếu &amp; đến hạn</h2>
-              <span id="weak-review-count" class="tag-pill tabular-nums">0</span>
-            </div>
-            <p id="weak-review-desc" class="text-muted" style="font-size:12.5px;"></p>
-          </div>
-        </div>
-        <button type="button" id="weak-review-btn" onclick="startWeakWordsLesson()" class="toy-btn btn-yellow" data-i18n="weakReviewBtn">Ôn tập ngay</button>
-      </div>
-
-      <!-- Winding Curriculum Units & Serpentine Lesson Stepping-Stones (No Boxes Inside Boxes!) -->
+      <!-- Winding Duolingo-Style Stepping-Stone Path -->
       <div id="stages-grid" class="path-units-stack"></div>
     </section>
 
@@ -402,12 +391,13 @@
           <span id="exercise-miss-badge" class="hidden tag-pill"></span>
         </div>
 
-        <!-- Prompt Zone (Directly on Canvas — Zero Nested Boxes!) -->
+        <!-- Prompt Zone (Calm, Focused Space) -->
         <div id="question-card" class="lesson-prompt-zone">
-          <div class="flex-row-wrap" style="justify-content:center;">
-            <span id="q-cefr" class="cefr-badge cefr-A1">A1</span>
-            <span id="q-pos" class="tag-pill">danh từ</span>
-            <span id="q-group" class="tag-pill">Chặng 1</span>
+          <div class="prompt-meta-line font-mono text-muted">
+            <span id="q-cefr">A1</span>
+            <span aria-hidden="true">·</span>
+            <span id="q-pos">danh từ</span>
+            <span id="q-group" class="sr-only"></span>
           </div>
 
           <div id="q-emoji" class="hidden prompt-noun-emoji"></div>
@@ -417,14 +407,14 @@
           <!-- Audio Pill Pair (Normal + 0.68x Slow) -->
           <div id="prompt-audio-bar" class="prompt-audio-controls">
             <button type="button" onclick="speakCurrentWord(false, this)" class="duo-audio-pill">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
                 <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
               </svg>
-              <span data-i18n="speakBtn">Phát âm (R)</span>
+              <span data-i18n="speakBtn">Nghe (R)</span>
             </button>
             <button type="button" id="turtle-slow-btn" onclick="speakCurrentWord(true, this)" class="duo-audio-pill">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="9"/>
                 <path d="M12 7v5l3 2"/>
               </svg>
@@ -435,11 +425,11 @@
 
           <!-- Non-blocking Listening Fallback -->
           <div id="listening-fallback-wrap" class="hidden stack-sm" style="align-items:center;">
-            <button type="button" id="listening-fallback-btn" onclick="toggleListeningFallbackHint()" class="toy-btn btn-rblx-white" style="min-height:38px; padding:6px 12px; font-size:12px;" data-i18n="cantListenBtn">Không nghe được? Xem gợi ý phiên âm</button>
+            <button type="button" id="listening-fallback-btn" onclick="toggleListeningFallbackHint()" class="toy-btn btn-rblx-white" style="min-height:38px; padding:6px 12px; font-size:12px;" data-i18n="cantListenBtn">Xem gợi ý phiên âm</button>
             <div id="listening-fallback-hint" class="hidden tag-pill"></div>
           </div>
 
-          <p id="q-hint" class="text-muted" style="font-size:13px;"></p>
+          <p id="q-hint" class="text-muted hidden" style="font-size:13px;"></p>
         </div>
 
         <!-- 2x2 Tactile Choice Grid -->

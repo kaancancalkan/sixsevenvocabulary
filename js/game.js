@@ -306,14 +306,13 @@ function renderStages() {
 
   const frontierId = getFrontierLessonId();
   const visibleUnits = UNITS.filter(u => cefrVal === "ALL" || u.cefr === cefrVal);
-  const serpentineOffsets = [0, -36, 0, 36, 0, -24];
+  const serpentineOffsets = [0, -52, -24, 52, 24, 0];
 
   const unitsHtml = visibleUnits.map(u => {
     const unitWords = VOCAB_ALL.filter(w => w.unitId === u.id);
     const learnedWords = unitWords.filter(w => isWordLearned(w)).length;
     const completedLessons = u.lessons.filter(l => state.lessonProgress?.[l.id]?.completed).length;
     const pct = unitWords.length ? Math.round((learnedWords / unitWords.length) * 100) : 0;
-    const tierCls = u.cefr === "B1" ? "cefr-B1" : u.cefr === "A2" ? "cefr-A2" : "cefr-A1";
 
     const lessonsHtml = u.lessons.map((les, lIdx) => {
       const prog = state.lessonProgress?.[les.id];
@@ -324,60 +323,49 @@ function renderStages() {
       const hasCached = hasMeaningfulSessionProgress(cachedLesson);
       const offsetPx = serpentineOffsets[lIdx % serpentineOffsets.length];
 
-      const statusBadge = hasCached
-        ? `<span class="lesson-status-tag is-saved">${escapeHtmlAttr(t("savedBadge"))} ${cachedLesson.exerciseIndex + 1}/${cachedLesson.exercises.length}</span>`
+      const pointerHtml = hasCached
+        ? `<span class="stone-pointer is-saved">${escapeHtmlAttr(t("savedBadge"))} ${cachedLesson.exerciseIndex + 1}/${cachedLesson.exercises.length}</span>`
         : isCurrent
-          ? `<span class="lesson-status-tag is-next">${escapeHtmlAttr(t("lessonCurrentBadge"))}</span>`
-          : isCompleted
-            ? `<span class="lesson-status-tag is-done">${escapeHtmlAttr(t("lessonDoneBadge"))}</span>`
-            : "";
+          ? `<span class="stone-pointer">${escapeHtmlAttr(t("lessonCurrentBadge"))}</span>`
+          : "";
 
       const stateCls = isCurrent ? "is-current" : isCompleted ? "is-completed" : "";
+      const iconHtml = isCompleted
+        ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>`
+        : isCurrent
+          ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18a1 1 0 0 0 0-1.69L9.54 5.98A.998.998 0 0 0 8 6.82Z"/></svg>`
+          : `<span class="font-mono" style="font-size:15px; font-weight:600;">${lIdx + 1}</span>`;
 
       return `
-      <div class="trail-step-wrap" style="--step-offset:${offsetPx}px; --unit-accent:${u.color};">
+      <div class="stone-step" style="--step-offset:${offsetPx}px;">
         ${lIdx > 0 ? `<div class="trail-connector ${isCompleted ? "is-done" : ""}"></div>` : ""}
-        <button type="button" data-lesson-id="${les.id}" onclick="startLesson('${les.id}')" class="lesson-node-btn ${stateCls}">
-          <div class="flex-row-wrap" style="flex:1; min-width:0; gap:12px;">
-            <span class="lesson-step-block">
-              ${isCompleted
-                ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>`
-                : `${u.order}.${lIdx + 1}`}
-            </span>
-            <div style="min-width:0; flex:1;">
-              <div class="flex-row-wrap" style="gap:6px;">
-                <span class="font-mono text-muted" style="font-size:11px;">${escapeHtmlAttr(t("lessonLabel"))} ${lIdx + 1}</span>
-                ${statusBadge}
-              </div>
-              <div class="lesson-node-title">${escapeHtmlAttr(getLessonTitle(les))}</div>
-              <div class="text-muted" style="font-size:12px;">${les.wordIds.length} ${escapeHtmlAttr(t("wordsUnit"))}</div>
-            </div>
-          </div>
-          <div class="stack-sm" style="align-items:flex-end; gap:4px; flex-shrink:0;">
-            <div class="flex-row-wrap" style="gap:2px;">${renderStarTrioSVG(stars)}</div>
-            <span class="font-display" style="font-size:12.5px; color:${u.color};">${escapeHtmlAttr(isCompleted ? t("lessonPracticeBtn") : t("lessonStartBtn"))}</span>
-          </div>
-        </button>
+        <div class="stone-anchor">
+          ${pointerHtml}
+          <button type="button" data-lesson-id="${les.id}" onclick="startLesson('${les.id}')" class="stone-btn lesson-node-btn ${stateCls}" aria-label="${escapeHtmlAttr(getLessonTitle(les))}">
+            ${iconHtml}
+          </button>
+        </div>
+        <div class="stone-caption">
+          <div class="stone-title">${escapeHtmlAttr(getLessonTitle(les))}</div>
+          ${isCompleted ? `<div class="stone-stars">${renderStarTrioSVG(stars)}</div>` : `<div class="stone-meta font-mono text-muted">${les.wordIds.length} ${escapeHtmlAttr(t("wordsUnit"))}</div>`}
+        </div>
       </div>`;
     }).join("");
 
     return `
-    <section class="unit-section" data-unit-id="${u.id}" style="--unit-accent:${u.color};">
-      <div class="unit-banner">
-        <div class="stack-sm" style="gap:4px;">
-          <div class="flex-row-wrap">
-            <span class="cefr-badge ${tierCls}">${u.cefr}</span>
-            <span class="unit-banner-meta">${escapeHtmlAttr(t("unitLabel"))} ${u.order}</span>
-          </div>
+    <section class="unit-section" data-unit-id="${u.id}">
+      <header class="unit-header unit-banner">
+        <div>
+          <div class="unit-kicker font-mono">${escapeHtmlAttr(t("unitLabel"))} ${u.order} · ${u.cefr}</div>
           <h3 class="unit-banner-title">${escapeHtmlAttr(getUnitTitle(u))}</h3>
         </div>
-        <div class="stack-sm" style="gap:6px; min-width:160px;">
-          <div class="unit-banner-meta tabular-nums">${completedLessons}/${u.lessons.length} ${escapeHtmlAttr(t("lessonLabel"))} • ${learnedWords}/${unitWords.length} ${escapeHtmlAttr(t("learnedUnit"))}</div>
-          <div class="world-mastery-track">
-            <div class="world-mastery-fill" style="width:${pct}%; background:${u.color};"></div>
+        <div class="unit-progress-col">
+          <span class="unit-banner-meta tabular-nums">${completedLessons}/${u.lessons.length}</span>
+          <div class="world-mastery-track" style="width:96px;">
+            <div class="world-mastery-fill" style="width:${pct}%;"></div>
           </div>
         </div>
-      </div>
+      </header>
       <div class="unit-trail">
         ${lessonsHtml}
       </div>
@@ -885,7 +873,6 @@ function renderQuestion() {
     const cefrEl = document.getElementById("q-cefr");
     if (cefrEl) {
       cefrEl.textContent = w.cefr;
-      cefrEl.className = `cefr-badge ${w.cefr === "B1" ? "cefr-B1" : w.cefr === "A2" ? "cefr-A2" : "cefr-A1"}`;
     }
     const posEl = document.getElementById("q-pos");
     if (posEl) {
@@ -922,11 +909,13 @@ function renderQuestion() {
       ipaEl.classList.toggle("hidden", !w.ipa);
     }
     if (hintEl) {
-      hintEl.textContent = gameMode === "speedrun" && session.kind === "arcade"
+      const h = (gameMode === "speedrun" && session.kind === "arcade")
         ? t("hintSpeedrun")
-        : gameMode === "boss" && session.kind === "arcade"
+        : (gameMode === "boss" && session.kind === "arcade")
           ? t("hintBoss")
-          : t("hintBlitz");
+          : "";
+      hintEl.textContent = h;
+      hintEl.classList.toggle("hidden", !h);
     }
     document.getElementById("blitz-area")?.classList.remove("hidden");
     Sound.speak(w.en);
@@ -953,7 +942,10 @@ function renderQuestion() {
     document.getElementById("prompt-audio-bar")?.classList.add("hidden");
     if (ipaEl) ipaEl.classList.add("hidden");
     promptEl.textContent = formatMeaning(w);
-    if (hintEl) hintEl.textContent = t("hintEnpick");
+    if (hintEl) {
+      hintEl.textContent = "";
+      hintEl.classList.add("hidden");
+    }
     document.getElementById("blitz-area")?.classList.remove("hidden");
 
     const distractors = pickStrictDistractors(w, VOCAB_ALL, 3);
@@ -990,7 +982,10 @@ function renderQuestion() {
         </button>
       </div>
     `;
-    if (hintEl) hintEl.textContent = t("hintListen");
+    if (hintEl) {
+      hintEl.textContent = "";
+      hintEl.classList.add("hidden");
+    }
     document.getElementById("blitz-area")?.classList.remove("hidden");
     if (Sound.listenChime) Sound.listenChime();
     Sound.speak(w.en);
@@ -1022,7 +1017,10 @@ function renderQuestion() {
     if (ipaEl) ipaEl.classList.add("hidden");
     const sent = getWordExample(w);
     promptEl.textContent = formatSentenceMeaning(sent);
-    if (hintEl) hintEl.textContent = t("hintSentence");
+    if (hintEl) {
+      hintEl.textContent = "";
+      hintEl.classList.add("hidden");
+    }
     document.getElementById("sentence-area")?.classList.remove("hidden");
     initSentenceBuilder(w, sent);
   } else if (ex.type === "typing") {
@@ -1036,7 +1034,8 @@ function renderQuestion() {
     if (hintEl) {
       const posKey = `pos_${w.pos}`;
       const posLabel = t(posKey) !== posKey ? t(posKey) : (w.pos || "");
-      hintEl.textContent = `${posLabel ? posLabel + " • " : ""}${w.en.length} ${t("charsUnit")}`;
+      hintEl.textContent = `${posLabel ? posLabel + " · " : ""}${w.en.length} ${t("charsUnit")}`;
+      hintEl.classList.remove("hidden");
     }
     const typingArea = document.getElementById("typing-area");
     typingArea?.classList.remove("hidden");
