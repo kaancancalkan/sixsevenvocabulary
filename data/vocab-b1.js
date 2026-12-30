@@ -1,4 +1,4 @@
-/* Verified CEFR B1 Vocabulary (200 entries) — see data/SOURCES.md */
+/* Verified CEFR B1 Vocabulary (250 entries) — see data/SOURCES.md */
 window.VOCAB_B1 = [
   {
     "id": "b1_u29_interview_noun",
@@ -3229,6 +3229,811 @@ window.VOCAB_B1 = [
       "en": "Travelers praised the islanders for their warm and welcoming spirit.",
       "vi": "Du khách ca ngợi người dân đảo vì tinh thần niềm nở hiếu khách.",
       "tr": "Gezginler ada halkını sıcak ve misafirperver ruhları nedeniyle övdü."
+    }
+  },
+  {
+    "id": "b1_u37_article_noun",
+    "en": "article",
+    "pos": "noun",
+    "ipa": "/ˈɑɹtəkəɫ/",
+    "vi": "bài báo, bài viết",
+    "tr": "makale, gazete yazısı",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l1",
+    "emoji": "📰",
+    "example": {
+      "en": "Sunday's lead article examined why coastal trains rarely run late.",
+      "vi": "Bài báo chính Chủ Nhật tìm hiểu vì sao tàu ven biển hiếm trễ.",
+      "tr": "Pazar günkü baş makale kıyı trenlerinin neden nadiren geciktiğini inceledi."
+    }
+  },
+  {
+    "id": "b1_u37_headline_noun",
+    "en": "headline",
+    "pos": "noun",
+    "ipa": "/ˈhɛdˌɫaɪn/",
+    "vi": "tiêu đề tin tức, tít báo",
+    "tr": "manşet, haber başlığı",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l1",
+    "example": {
+      "en": "Bold front-page headlines announced the reopening of the harbor bridge.",
+      "vi": "Dòng tít lớn trang nhất thông báo cầu cảng mở cửa trở lại.",
+      "tr": "Kalın birinci sayfa manşetleri liman köprüsünün yeniden açıldığını duyurdu."
+    }
+  },
+  {
+    "id": "b1_u37_journalist_noun",
+    "en": "journalist",
+    "pos": "noun",
+    "ipa": "/ˈdʒɝnəɫəst/",
+    "vi": "nhà báo, phóng viên",
+    "tr": "gazeteci, muhabir",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l1",
+    "example": {
+      "en": "An investigative journalist verified three independent records before filing her story.",
+      "vi": "Nhà báo điều tra đối chiếu ba hồ sơ độc lập trước khi nộp bài.",
+      "tr": "Araştırmacı bir gazeteci haberini teslim etmeden önce üç bağımsız kaydı doğruladı."
+    }
+  },
+  {
+    "id": "b1_u37_editor_noun",
+    "en": "editor",
+    "pos": "noun",
+    "ipa": "/ˈɛdətɝ/",
+    "vi": "biên tập viên",
+    "tr": "editör, yayın yönetmeni",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l1",
+    "example": {
+      "en": "Our copy editor trimmed two unclear paragraphs from the draft.",
+      "vi": "Biên tập viên bản thảo đã cắt hai đoạn tối nghĩa khỏi bài nháp.",
+      "tr": "Metin editörümüz taslaktan belirsiz iki paragrafı çıkardı."
+    }
+  },
+  {
+    "id": "b1_u37_broadcast_verb",
+    "en": "broadcast",
+    "pos": "verb",
+    "ipa": "/ˈbɹɔdˌkæst/",
+    "vi": "phát sóng",
+    "tr": "yayınlamak (radyo/TV)",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l1",
+    "example": {
+      "en": "Regional stations broadcast the symphony live from the outdoor theater.",
+      "vi": "Các đài khu vực phát sóng trực tiếp buổi giao hưởng ngoài trời.",
+      "tr": "Bölgesel kanallar senfoniyi açık hava tiyatrosundan canlı yayınladı."
+    }
+  },
+  {
+    "id": "b1_u37_press_noun",
+    "en": "press",
+    "pos": "noun",
+    "ipa": "/ˈpɹɛs/",
+    "vi": "báo chí, giới truyền thông",
+    "tr": "basın",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l2",
+    "example": {
+      "en": "Coach Demir answered questions from the sports press after overtime.",
+      "vi": "Huấn luyện viên Demir trả lời báo chí thể thao sau hiệp phụ.",
+      "tr": "Antrenör Demir uzatmalardan sonra spor basınının sorularını yanıtladı."
+    }
+  },
+  {
+    "id": "b1_u37_publish_verb",
+    "en": "publish",
+    "pos": "verb",
+    "ipa": "/ˈpəbɫɪʃ/",
+    "vi": "xuất bản, đăng tải",
+    "tr": "yayımlamak, basmak",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l2",
+    "example": {
+      "en": "A university journal will publish their findings on urban bees.",
+      "vi": "Tạp chí đại học sẽ đăng kết quả nghiên cứu ong đô thị.",
+      "tr": "Bir üniversite dergisi şehir arıları hakkındaki bulgularını yayımlayacak."
+    }
+  },
+  {
+    "id": "b1_u37_report_verb",
+    "en": "report",
+    "pos": "verb",
+    "ipa": "/ɹiˈpɔɹt/",
+    "vi": "đưa tin, báo cáo",
+    "tr": "bildirmek, haber yapmak",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l2",
+    "example": {
+      "en": "Coast guards reported calm seas along the entire northern strait.",
+      "vi": "Tuần duyên báo cáo biển êm dọc suốt eo biển phía bắc.",
+      "tr": "Sahil güvenlik kuzey boğazının tamamında denizin sakin olduğunu bildirdi."
+    }
+  },
+  {
+    "id": "b1_u37_comment_noun",
+    "en": "comment",
+    "pos": "noun",
+    "ipa": "/ˈkɑmɛnt/",
+    "vi": "lời bình luận, nhận xét",
+    "tr": "yorum, görüş",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l2",
+    "example": {
+      "en": "Readers left thoughtful comments underneath the architect's essay.",
+      "vi": "Độc giả để lại nhiều bình luận sâu sắc dưới bài luận kiến trúc.",
+      "tr": "Okurlar mimarın yazısının altına özenli yorumlar bıraktı."
+    }
+  },
+  {
+    "id": "b1_u37_debate_noun",
+    "en": "debate",
+    "pos": "noun",
+    "ipa": "/dəˈbeɪt/",
+    "vi": "cuộc tranh luận",
+    "tr": "tartışma, münazara",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l2",
+    "synGroup": "debate_argument",
+    "example": {
+      "en": "Friday's televised debate focused on affordable tram passes for students.",
+      "vi": "Cuộc tranh luận truyền hình thứ Sáu bàn về vé tàu điện sinh viên.",
+      "tr": "Cuma günkü televizyon tartışması öğrenciler için uygun fiyatlı tramvay kartlarına odaklandı."
+    }
+  },
+  {
+    "id": "b1_u37_opinion_noun",
+    "en": "opinion",
+    "pos": "noun",
+    "ipa": "/əˈpɪnjən/",
+    "vi": "ý kiến, quan điểm",
+    "tr": "fikir, görüş, kanaat",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l3",
+    "example": {
+      "en": "Ask a second mechanic's opinion before replacing the gearbox.",
+      "vi": "Hãy hỏi thêm ý kiến thợ máy thứ hai trước khi thay hộp số.",
+      "tr": "Şanzımanı değiştirmeden önce ikinci bir tamircinin görüşünü alın."
+    }
+  },
+  {
+    "id": "b1_u37_argument_noun",
+    "en": "argument",
+    "pos": "noun",
+    "ipa": "/ˈɑɹɡjəmənt/",
+    "vi": "lập luận, cuộc cãi vã",
+    "tr": "argüman, gerekçe, tartışma",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l3",
+    "synGroup": "debate_argument",
+    "example": {
+      "en": "Her strongest argument rested on ten years of rainfall measurements.",
+      "vi": "Lập luận vững nhất của cô dựa trên số liệu mưa mười năm.",
+      "tr": "En güçlü argümanı on yıllık yağış ölçümlerine dayanıyordu."
+    }
+  },
+  {
+    "id": "b1_u37_claim_verb",
+    "en": "claim",
+    "pos": "verb",
+    "ipa": "/ˈkɫeɪm/",
+    "vi": "tuyên bố, khẳng định",
+    "tr": "iddia etmek, ileri sürmek",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l3",
+    "example": {
+      "en": "Manufacturers claim the new solar kettle boils water in four minutes.",
+      "vi": "Nhà sản xuất khẳng định ấm năng lượng mặt trời đun sôi bốn phút.",
+      "tr": "Üreticiler yeni güneş enerjili su ısıtıcısının dört dakikada kaynattığını iddia ediyor."
+    }
+  },
+  {
+    "id": "b1_u37_announce_verb",
+    "en": "announce",
+    "pos": "verb",
+    "ipa": "/əˈnaʊns/",
+    "vi": "công bố, thông báo",
+    "tr": "duyurmak, ilan etmek",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l3",
+    "synGroup": "announce_inform",
+    "example": {
+      "en": "Organizers will announce the winning short film at nine tonight.",
+      "vi": "Ban tổ chức sẽ công bố phim ngắn đoạt giải lúc chín giờ tối.",
+      "tr": "Organizatörler kazanan kısa filmi bu akşam saat dokuzda duyuracak."
+    }
+  },
+  {
+    "id": "b1_u37_inform_verb",
+    "en": "inform",
+    "pos": "verb",
+    "ipa": "/ˌɪnˈfɔɹm/",
+    "vi": "báo tin, thông tin cho",
+    "tr": "bilgilendirmek, haber vermek",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l3",
+    "synGroup": "announce_inform",
+    "example": {
+      "en": "Please inform the front desk if your flight arrives after midnight.",
+      "vi": "Vui lòng báo quầy lễ tân nếu chuyến bay đến sau nửa đêm.",
+      "tr": "Uçuşunuz gece yarısından sonra varırsa lütfen resepsiyonu bilgilendirin."
+    }
+  },
+  {
+    "id": "b1_u37_rumor_noun",
+    "en": "rumor",
+    "pos": "noun",
+    "ipa": "/ˈɹumɝ/",
+    "vi": "tin đồn",
+    "tr": "söylenti, dedikodu",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l4",
+    "example": {
+      "en": "Check official timetables rather than trusting corridor rumors.",
+      "vi": "Hãy kiểm tra lịch trình chính thức thay vì tin lời đồn hành lang.",
+      "tr": "Koridor söylentilerine güvenmek yerine resmi tarifeleri kontrol edin."
+    }
+  },
+  {
+    "id": "b1_u37_source_noun",
+    "en": "source",
+    "pos": "noun",
+    "ipa": "/ˈsɔɹs/",
+    "vi": "nguồn tin, nguồn gốc",
+    "tr": "kaynak",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l4",
+    "example": {
+      "en": "Every historical quote in the book cites its original archival source.",
+      "vi": "Mọi trích dẫn lịch sử trong sách đều dẫn nguồn lưu trữ gốc.",
+      "tr": "Kitaptaki her tarihsel alıntı özgün arşiv kaynağını belirtiyor."
+    }
+  },
+  {
+    "id": "b1_u37_audience_noun",
+    "en": "audience",
+    "pos": "noun",
+    "ipa": "/ˈɑdiəns/",
+    "vi": "khán giả, thính giả",
+    "tr": "izleyici, dinleyici kitlesi",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l4",
+    "example": {
+      "en": "A hushed audience listened while the cellist tuned her strings.",
+      "vi": "Khán giả im phăng phắc lắng nghe khi nghệ sĩ chỉnh dây đàn.",
+      "tr": "Çellist tellerini akort ederken sessiz bir dinleyici kitlesi kulak kesildi."
+    }
+  },
+  {
+    "id": "b1_u37_media_noun",
+    "en": "media",
+    "pos": "noun",
+    "ipa": "/ˈmidiə/",
+    "vi": "phương tiện truyền thông",
+    "tr": "medya, basın-yayın",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l4",
+    "example": {
+      "en": "Social media spread photos of the whale rescue within minutes.",
+      "vi": "Mạng xã hội lan truyền ảnh cứu hộ cá voi chỉ vài phút.",
+      "tr": "Sosyal medya balina kurtarma fotoğraflarını dakikalar içinde yaydı."
+    }
+  },
+  {
+    "id": "b1_u37_advertising_noun",
+    "en": "advertising",
+    "pos": "noun",
+    "ipa": "/ˈædvɝˌtaɪzɪŋ/",
+    "vi": "ngành quảng cáo, sự quảng cáo",
+    "tr": "reklamcılık, tanıtım",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l4",
+    "example": {
+      "en": "Honest word of mouth beats expensive billboard advertising every time.",
+      "vi": "Lời giới thiệu chân thực luôn hiệu quả hơn quảng cáo biển bảng đắt đỏ.",
+      "tr": "Dürüst kulaktan kulağa tavsiye pahalı pano reklamcılığını her seferinde geçer."
+    }
+  },
+  {
+    "id": "b1_u37_commercial_noun",
+    "en": "commercial",
+    "pos": "noun",
+    "ipa": "/kəˈmɝʃəɫ/",
+    "vi": "quảng cáo (trên TV, đài)",
+    "tr": "reklam filmi",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l5",
+    "example": {
+      "en": "Mute the television commercial while we finish setting the dinner plates.",
+      "vi": "Hãy tắt tiếng quảng cáo tivi trong lúc dọn đĩa ăn tối.",
+      "tr": "Akşam yemeği tabaklarını dizerken televizyon reklamının sesini kısın."
+    }
+  },
+  {
+    "id": "b1_u37_survey_noun",
+    "en": "survey",
+    "pos": "noun",
+    "ipa": "/ˈsɝˌveɪ/",
+    "vi": "cuộc khảo sát",
+    "tr": "anket, araştırma",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l5",
+    "example": {
+      "en": "Eight hundred commuters completed a brief survey about night buses.",
+      "vi": "Tám trăm người đi làm đã điền khảo sát ngắn về xe buýt đêm.",
+      "tr": "Sekiz yüz yolcu gece otobüsleri hakkındaki kısa bir anketi doldurdu."
+    }
+  },
+  {
+    "id": "b1_u37_issue_noun",
+    "en": "issue",
+    "pos": "noun",
+    "ipa": "/ˈɪʃu/",
+    "vi": "vấn đề, số báo",
+    "tr": "konu, sorun, mesele",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l5",
+    "example": {
+      "en": "Noise near the cargo dock became a key neighborhood issue.",
+      "vi": "Tiếng ồn gần bến hàng trở thành vấn đề chính của khu phố.",
+      "tr": "Yük iskelesi yakınındaki gürültü mahallenin temel bir sorunu haline geldi."
+    }
+  },
+  {
+    "id": "b1_u37_statement_noun",
+    "en": "statement",
+    "pos": "noun",
+    "ipa": "/ˈsteɪtmənt/",
+    "vi": "bản tuyên bố, lời phát biểu",
+    "tr": "açıklama, beyan",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l5",
+    "example": {
+      "en": "Hospital directors released a short written statement reassuring patients.",
+      "vi": "Ban giám đốc bệnh viện ra thông cáo ngắn trấn an bệnh nhân.",
+      "tr": "Hastane yöneticileri hastaları rahatlatan kısa yazılı bir açıklama yayımladı."
+    }
+  },
+  {
+    "id": "b1_u37_summary_noun",
+    "en": "summary",
+    "pos": "noun",
+    "ipa": "/ˈsəmɝi/",
+    "vi": "bản tóm tắt",
+    "tr": "özet",
+    "cefr": "B1",
+    "unitId": "u37",
+    "lessonId": "u37_l5",
+    "example": {
+      "en": "Read the one-page executive summary before diving into full tables.",
+      "vi": "Hãy đọc bản tóm tắt một trang trước khi xem bảng chi tiết.",
+      "tr": "Ayrıntılı tablolara geçmeden önce tek sayfalık yönetici özetini okuyun."
+    }
+  },
+  {
+    "id": "b1_u38_confident_adj",
+    "en": "confident",
+    "pos": "adj",
+    "ipa": "/ˈkɑnfədənt/",
+    "vi": "tự tin",
+    "tr": "kendine güvenen, emin",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l1",
+    "example": {
+      "en": "Daily speaking drills made Minh far more confident during interviews.",
+      "vi": "Luyện nói hàng ngày giúp Minh tự tin hơn hẳn khi phỏng vấn.",
+      "tr": "Günlük konuşma alıştırmaları Minh'i mülakatlarda çok daha özgüvenli kıldı."
+    }
+  },
+  {
+    "id": "b1_u38_anxious_adj",
+    "en": "anxious",
+    "pos": "adj",
+    "ipa": "/ˈæŋkʃəs/",
+    "vi": "lo âu, bồn chồn",
+    "tr": "endişeli, kaygılı",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l1",
+    "example": {
+      "en": "Slow breathing calms an anxious mind before stepping onto stage.",
+      "vi": "Thở chậm làm dịu tâm trí bồn chồn trước khi bước lên sân khấu.",
+      "tr": "Yavaş nefes almak sahneye çıkmadan önce kaygılı bir zihni yatıştırır."
+    }
+  },
+  {
+    "id": "b1_u38_disappointed_adj",
+    "en": "disappointed",
+    "pos": "adj",
+    "ipa": "/ˌdɪsəˈpɔɪnɪd/",
+    "vi": "thất vọng",
+    "tr": "hayal kırıklığına uğramış",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l1",
+    "example": {
+      "en": "Fans left disappointed after heavy fog postponed the rowing final.",
+      "vi": "Người hâm mộ ra về thất vọng khi sương mù hoãn chung kết chèo thuyền.",
+      "tr": "Yoğun sis kürek finalini erteleyince taraftarlar hayal kırıklığıyla ayrıldı."
+    }
+  },
+  {
+    "id": "b1_u38_grateful_adj",
+    "en": "grateful",
+    "pos": "adj",
+    "ipa": "/ˈɡɹeɪtfəɫ/",
+    "vi": "biết ơn",
+    "tr": "minnettar, müteşekkir",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l1",
+    "example": {
+      "en": "Stranded motorists felt deeply grateful for the farmer's hot tea.",
+      "vi": "Tài xế mắc kẹt vô cùng biết ơn ấm trà nóng của bác nông dân.",
+      "tr": "Yolda kalan sürücüler çiftçinin ikram ettiği sıcak çay için minnettar kaldı."
+    }
+  },
+  {
+    "id": "b1_u38_curious_adj",
+    "en": "curious",
+    "pos": "adj",
+    "ipa": "/ˈkjʊɹiəs/",
+    "vi": "tò mò, ham học hỏi",
+    "tr": "meraklı",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l1",
+    "example": {
+      "en": "Curious toddlers ask how shadows stretch across the bedroom wall.",
+      "vi": "Trẻ nhỏ tò mò hay hỏi vì sao bóng trải dài trên tường.",
+      "tr": "Meraklı minikler gölgelerin yatak odası duvarında nasıl uzadığını sorar."
+    }
+  },
+  {
+    "id": "b1_u38_jealous_adj",
+    "en": "jealous",
+    "pos": "adj",
+    "ipa": "/ˈdʒɛɫəs/",
+    "vi": "ghen tị, đố kỵ",
+    "tr": "kıskanç",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l2",
+    "example": {
+      "en": "Celebrate a friend's promotion instead of feeling secretly jealous.",
+      "vi": "Hãy mừng bạn thăng chức thay vì âm thầm cảm thấy ghen tị.",
+      "tr": "İçten içe kıskanmak yerine arkadaşınızın terfisini kutlayın."
+    }
+  },
+  {
+    "id": "b1_u38_relieved_adj",
+    "en": "relieved",
+    "pos": "adj",
+    "ipa": "/ɹiˈɫivd/",
+    "vi": "nhẹ nhõm",
+    "tr": "rahatlamış, içi ferahlamış",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l2",
+    "example": {
+      "en": "Parents sighed, visibly relieved, once the lost hiker telephoned home.",
+      "vi": "Cha mẹ thở phào nhẹ nhõm ngay khi người leo núi gọi về.",
+      "tr": "Kaybolan yürüyüşçü eve telefon açtığında aile gözle görülür biçimde rahatladı."
+    }
+  },
+  {
+    "id": "b1_u38_embarrassed_adj",
+    "en": "embarrassed",
+    "pos": "adj",
+    "ipa": "/ɪmˈbɛɹəst/",
+    "vi": "ngượng ngùng, xấu hổ",
+    "tr": "utanmış, mahcup",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l2",
+    "example": {
+      "en": "He grinned, slightly embarrassed, after waving at a complete stranger.",
+      "vi": "Anh cười hơi ngượng sau khi vẫy tay chào nhầm người lạ.",
+      "tr": "Hiç tanımadığı birine el salladıktan sonra hafifçe mahcup gülümsedi."
+    }
+  },
+  {
+    "id": "b1_u38_determined_adj",
+    "en": "determined",
+    "pos": "adj",
+    "ipa": "/dɪˈtɝmənd/",
+    "vi": "quyết tâm, kiên định",
+    "tr": "kararlı, azimli",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l2",
+    "example": {
+      "en": "Injured in April, she stayed determined to finish autumn's marathon.",
+      "vi": "Chấn thương tháng Tư nhưng cô vẫn quyết tâm hoàn thành marathon thu.",
+      "tr": "Nisanda sakatlanmasına rağmen sonbahar maratonunu bitirmeye kararlı kaldı."
+    }
+  },
+  {
+    "id": "b1_u38_enthusiastic_adj",
+    "en": "enthusiastic",
+    "pos": "adj",
+    "ipa": "/ɪnˌθuziˈæstɪk/",
+    "vi": "nhiệt tình, hào hứng",
+    "tr": "hevesli, coşkulu",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l2",
+    "example": {
+      "en": "An enthusiastic crowd clapped along to every chorus in the square.",
+      "vi": "Đám đông hào hứng vỗ tay theo từng điệp khúc ở quảng trường.",
+      "tr": "Coşkulu kalabalık meydandaki her nakarata alkışlarla eşlik etti."
+    }
+  },
+  {
+    "id": "b1_u38_frustrated_adj",
+    "en": "frustrated",
+    "pos": "adj",
+    "ipa": "/ˈfɹəsˌtɹeɪtəd/",
+    "vi": "bực bội, nản lòng",
+    "tr": "bunalmış, hüsrana uğramış",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l3",
+    "example": {
+      "en": "Commuters grew frustrated when ticket machines froze during rush hour.",
+      "vi": "Người đi làm đâm bực bội khi máy bán vé treo giờ cao điểm.",
+      "tr": "Yoğun saatte bilet makineleri donunca yolcular iyice bunaldı."
+    }
+  },
+  {
+    "id": "b1_u38_generous_adj",
+    "en": "generous",
+    "pos": "adj",
+    "ipa": "/ˈdʒɛnɝəs/",
+    "vi": "hào phóng, rộng lượng",
+    "tr": "cömert, eli açık",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l3",
+    "example": {
+      "en": "A generous retired teacher donated three hundred atlases to our school.",
+      "vi": "Một giáo viên nghỉ hưu hào phóng tặng trường ba trăm tập bản đồ.",
+      "tr": "Cömert bir emekli öğretmen okulumuza üç yüz atlas bağışladı."
+    }
+  },
+  {
+    "id": "b1_u38_ambitious_adj",
+    "en": "ambitious",
+    "pos": "adj",
+    "ipa": "/æmˈbɪʃəs/",
+    "vi": "tham vọng, nhiều hoài bão",
+    "tr": "hırslı, iddialı",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l3",
+    "example": {
+      "en": "Planting ten thousand oaks in one winter sounded bold and ambitious.",
+      "vi": "Trồng mười nghìn cây sồi trong một mùa đông nghe đầy hoài bão.",
+      "tr": "Tek bir kışta on bin meşe dikmek cesur ve iddialı görünüyordu."
+    }
+  },
+  {
+    "id": "b1_u38_sincere_adj",
+    "en": "sincere",
+    "pos": "adj",
+    "ipa": "/sɪnˈsɪɹ/",
+    "vi": "chân thành",
+    "tr": "samimi, içten",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l3",
+    "example": {
+      "en": "A brief, sincere apology heals tension faster than long excuses.",
+      "vi": "Một lời xin lỗi ngắn gọn chân thành xoa dịu nhanh hơn viện cớ.",
+      "tr": "Kısa ve içten bir özür gerginliği uzun bahanelerden daha çabuk onarır."
+    }
+  },
+  {
+    "id": "b1_u38_reliable_adj",
+    "en": "reliable",
+    "pos": "adj",
+    "ipa": "/ɹiˈɫaɪəbəɫ/",
+    "vi": "đáng tin cậy",
+    "tr": "güvenilir",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l3",
+    "example": {
+      "en": "Old mechanical watches remain surprisingly reliable in subzero weather.",
+      "vi": "Đồng hồ cơ cũ vẫn đáng tin cậy lạ thường dưới độ âm.",
+      "tr": "Eski mekanik saatler sıfırın altındaki havalarda şaşırtıcı derecede güvenilir kalır."
+    }
+  },
+  {
+    "id": "b1_u38_selfish_adj",
+    "en": "selfish",
+    "pos": "adj",
+    "ipa": "/ˈsɛɫfɪʃ/",
+    "vi": "ích kỷ",
+    "tr": "bencil",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l4",
+    "example": {
+      "en": "Taking two seats for backpacks on a full train seems selfish.",
+      "vi": "Chiếm hai ghế để ba lô trên tàu đông trông thật ích kỷ.",
+      "tr": "Dolu bir trende sırt çantaları için iki koltuk kaplamak bencilce görünür."
+    }
+  },
+  {
+    "id": "b1_u38_mature_adj",
+    "en": "mature",
+    "pos": "adj",
+    "ipa": "/məˈtʃʊɹ/",
+    "vi": "trưởng thành, chín chắn",
+    "tr": "olgun",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l4",
+    "example": {
+      "en": "Listening calmly to criticism shows a mature professional mindset.",
+      "vi": "Bình tĩnh lắng nghe góp ý thể hiện tư duy làm việc chín chắn.",
+      "tr": "Eleştiriyi sakince dinlemek olgun bir mesleki yaklaşım gösterir."
+    }
+  },
+  {
+    "id": "b1_u38_mood_noun",
+    "en": "mood",
+    "pos": "noun",
+    "ipa": "/ˈmud/",
+    "vi": "tâm trạng",
+    "tr": "ruh hali, keyif",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l4",
+    "example": {
+      "en": "Brisk morning sunshine lifted everyone's mood after a gray week.",
+      "vi": "Nắng sớm trong lành nâng tâm trạng mọi người sau tuần âm u.",
+      "tr": "Canlandırıcı sabah güneşi gri bir haftanın ardından herkesin keyfini yerine getirdi."
+    }
+  },
+  {
+    "id": "b1_u38_attitude_noun",
+    "en": "attitude",
+    "pos": "noun",
+    "ipa": "/ˈætəˌtud/",
+    "vi": "thái độ",
+    "tr": "tutum, tavır",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l4",
+    "example": {
+      "en": "A cooperative attitude turns complex group projects into smooth teamwork.",
+      "vi": "Thái độ hợp tác biến dự án nhóm phức tạp thành phối hợp nhịp nhàng.",
+      "tr": "İşbirlikçi bir tutum karmaşık grup projelerini uyumlu bir ekip çalışmasına dönüştürür."
+    }
+  },
+  {
+    "id": "b1_u38_behavior_noun",
+    "en": "behavior",
+    "pos": "noun",
+    "ipa": "/bɪˈheɪvjɝ/",
+    "vi": "hành vi, cách cư xử",
+    "tr": "davranış, tutum",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l4",
+    "example": {
+      "en": "Biologists recorded nocturnal owl behavior using silent infrared cameras.",
+      "vi": "Nhà sinh học ghi lại hành vi cú đêm bằng máy quay hồng ngoại.",
+      "tr": "Biyologlar sessiz kızılötesi kameralarla gece baykuş davranışlarını kaydetti."
+    }
+  },
+  {
+    "id": "b1_u38_character_noun",
+    "en": "character",
+    "pos": "noun",
+    "ipa": "/ˈkɛɹɪktɝ/",
+    "vi": "tính cách, nhân vật",
+    "tr": "karakter, kişilik",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l5",
+    "example": {
+      "en": "Hard seasons reveal a captain's true character far better than calm seas.",
+      "vi": "Mùa gian khó bộc lộ bản lĩnh thật của thuyền trưởng hơn biển êm.",
+      "tr": "Zorlu mevsimler bir kaptanın gerçek karakterini durgun denizlerden iyi gösterir."
+    }
+  },
+  {
+    "id": "b1_u38_pressure_noun",
+    "en": "pressure",
+    "pos": "noun",
+    "ipa": "/ˈpɹɛʃɝ/",
+    "vi": "áp lực, sức ép",
+    "tr": "baskı, basınç",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l5",
+    "example": {
+      "en": "Experienced air traffic controllers stay composed under intense time pressure.",
+      "vi": "Kiểm soát viên không lưu dày dạn giữ bình tĩnh dưới áp lực cao.",
+      "tr": "Deneyimli hava trafik kontrolörleri yoğun zaman baskısı altında soğukkanlı kalır."
+    }
+  },
+  {
+    "id": "b1_u38_personal_adj",
+    "en": "personal",
+    "pos": "adj",
+    "ipa": "/ˈpɝsɪnəɫ/",
+    "vi": "cá nhân, riêng tư",
+    "tr": "kişisel, özel",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l5",
+    "example": {
+      "en": "Never enter personal banking codes on a shared library computer.",
+      "vi": "Đừng bao giờ nhập mã ngân hàng cá nhân trên máy tính thư viện.",
+      "tr": "Ortak kütüphane bilgisayarlarında kişisel bankacılık şifrelerinizi asla girmeyin."
+    }
+  },
+  {
+    "id": "b1_u38_positive_adj",
+    "en": "positive",
+    "pos": "adj",
+    "ipa": "/ˈpɑzətɪv/",
+    "vi": "tích cực, lạc quan",
+    "tr": "olumlu, pozitif",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l5",
+    "example": {
+      "en": "Early feedback from Pilot schools showed a strong positive effect.",
+      "vi": "Phản hồi ban đầu từ các trường thí điểm cho thấy tác động tích cực.",
+      "tr": "Pilot okullardan gelen ilk geri bildirimler güçlü bir olumlu etki gösterdi."
+    }
+  },
+  {
+    "id": "b1_u38_secret_noun",
+    "en": "secret",
+    "pos": "noun",
+    "ipa": "/ˈsikɹət/",
+    "vi": "bí mật, bí quyết",
+    "tr": "sır, giz",
+    "cefr": "B1",
+    "unitId": "u38",
+    "lessonId": "u38_l5",
+    "example": {
+      "en": "Crispy crust is the baker's open secret: steam inside the oven.",
+      "vi": "Vỏ bánh giòn là bí quyết của thợ bánh: hơi nước trong lò.",
+      "tr": "Çıtır kabuk fırıncının açık sırrıdır: fırının içindeki buhar."
     }
   }
 ];

@@ -28,6 +28,9 @@
   "advertise": [
     "/ˈædvɝˌtaɪz/"
   ],
+  "advertising": [
+    "/ˈædvɝˌtaɪzɪŋ/"
+  ],
   "afford": [
     "/əˈfɔɹd/"
   ],
@@ -53,6 +56,9 @@
     "/ˈɔɫˌweɪz/",
     "/ˈɔɫwiz/"
   ],
+  "ambitious": [
+    "/æmˈbɪʃəs/"
+  ],
   "ambulance": [
     "/ˈæmbjəɫəns/"
   ],
@@ -63,8 +69,15 @@
   "angry": [
     "/ˈæŋɡɹi/"
   ],
+  "announce": [
+    "/əˈnaʊns/"
+  ],
   "answer": [
     "/ˈænsɝ/"
+  ],
+  "anxious": [
+    "/ˈæŋkʃəs/",
+    "/ˈæŋʃəs/"
   ],
   "apple": [
     "/ˈæpəɫ/"
@@ -78,6 +91,9 @@
   "architecture": [
     "/ˈɑɹkəˌtɛktʃɝ/"
   ],
+  "argument": [
+    "/ˈɑɹɡjəmənt/"
+  ],
   "arm": [
     "/ˈɑɹm/"
   ],
@@ -86,6 +102,10 @@
   ],
   "art": [
     "/ˈɑɹt/"
+  ],
+  "article": [
+    "/ˈɑɹtəkəɫ/",
+    "/ˈɑɹtɪkəɫ/"
   ],
   "artist": [
     "/ˈɑɹtəst/",
@@ -105,6 +125,13 @@
   ],
   "attention": [
     "/əˈtɛnʃən/"
+  ],
+  "attitude": [
+    "/ˈætəˌtud/"
+  ],
+  "audience": [
+    "/ˈɑdiəns/",
+    "/ˈɔdiəns/"
   ],
   "aunt": [
     "/ˈænt/",
@@ -184,6 +211,9 @@
   ],
   "bee": [
     "/ˈbi/"
+  ],
+  "behavior": [
+    "/bɪˈheɪvjɝ/"
   ],
   "belief": [
     "/bɪˈɫif/"
@@ -284,6 +314,9 @@
   ],
   "bring": [
     "/ˈbɹɪŋ/"
+  ],
+  "broadcast": [
+    "/ˈbɹɔdˌkæst/"
   ],
   "brother": [
     "/ˈbɹəðɝ/"
@@ -403,6 +436,9 @@
   "chapter": [
     "/ˈtʃæptɝ/"
   ],
+  "character": [
+    "/ˈkɛɹɪktɝ/"
+  ],
   "charge": [
     "/ˈtʃɑɹdʒ/"
   ],
@@ -446,6 +482,9 @@
   ],
   "city": [
     "/ˈsɪti/"
+  ],
+  "claim": [
+    "/ˈkɫeɪm/"
   ],
   "class": [
     "/ˈkɫæs/"
@@ -516,6 +555,12 @@
   "comic": [
     "/ˈkɑmɪk/"
   ],
+  "comment": [
+    "/ˈkɑmɛnt/"
+  ],
+  "commercial": [
+    "/kəˈmɝʃəɫ/"
+  ],
   "community": [
     "/kəmˈjunəti/",
     "/kəmˈjunɪti/"
@@ -538,6 +583,9 @@
   "concert": [
     "/ˈkɑnsɝt/",
     "/kənˈsɝt/"
+  ],
+  "confident": [
+    "/ˈkɑnfədənt/"
   ],
   "contract": [
     "/ˈkɑnˌtɹækt/",
@@ -606,6 +654,9 @@
   "culture": [
     "/ˈkəɫtʃɝ/"
   ],
+  "curious": [
+    "/ˈkjʊɹiəs/"
+  ],
   "curtain": [
     "/ˈkɝtən/"
   ],
@@ -640,6 +691,9 @@
   ],
   "deadline": [
     "/ˈdɛdˌɫaɪn/"
+  ],
+  "debate": [
+    "/dəˈbeɪt/"
   ],
   "debt": [
     "/ˈdɛt/"
@@ -677,6 +731,9 @@
   "destroy": [
     "/dɪˈstɹɔɪ/"
   ],
+  "determined": [
+    "/dɪˈtɝmənd/"
+  ],
   "develop": [
     "/dɪˈvɛɫəp/"
   ],
@@ -691,6 +748,10 @@
   ],
   "dirty": [
     "/ˈdɝti/"
+  ],
+  "disappointed": [
+    "/ˌdɪsəˈpɔɪnɪd/",
+    "/ˌdɪsəˈpɔɪntɪd/"
   ],
   "discount": [
     "/ˈdɪskaʊnt/",
@@ -782,6 +843,10 @@
     "/iˈkɑnəmi/",
     "/ɪˈkɑnəmi/"
   ],
+  "editor": [
+    "/ˈɛdətɝ/",
+    "/ˈɛdɪtɝ/"
+  ],
   "effort": [
     "/ˈɛfɝt/"
   ],
@@ -806,6 +871,9 @@
   "email": [
     "/iˈmeɪɫ/"
   ],
+  "embarrassed": [
+    "/ɪmˈbɛɹəst/"
+  ],
   "emergency": [
     "/ˈimɝdʒənsi/",
     "/ɪˈmɝdʒənsi/"
@@ -823,6 +891,9 @@
   "enjoy": [
     "/ˌɛnˈdʒɔɪ/",
     "/ɪnˈdʒɔɪ/"
+  ],
+  "enthusiastic": [
+    "/ɪnˌθuziˈæstɪk/"
   ],
   "environment": [
     "/ɪnˈvaɪɹənmənt/"
@@ -1029,6 +1100,9 @@
   "front": [
     "/ˈfɹənt/"
   ],
+  "frustrated": [
+    "/ˈfɹəsˌtɹeɪtəd/"
+  ],
   "fry": [
     "/ˈfɹaɪ/"
   ],
@@ -1053,6 +1127,9 @@
   ],
   "generation": [
     "/ˌdʒɛnɝˈeɪʃən/"
+  ],
+  "generous": [
+    "/ˈdʒɛnɝəs/"
   ],
   "geography": [
     "/dʒiˈɑɡɹəfi/"
@@ -1116,6 +1193,9 @@
   "grass": [
     "/ˈɡɹæs/"
   ],
+  "grateful": [
+    "/ˈɡɹeɪtfəɫ/"
+  ],
   "gravity": [
     "/ˈɡɹævəti/",
     "/ˈɡɹævɪti/"
@@ -1176,6 +1256,9 @@
   ],
   "headache": [
     "/ˈhɛˌdeɪk/"
+  ],
+  "headline": [
+    "/ˈhɛdˌɫaɪn/"
   ],
   "heal": [
     "/ˈhiɫ/"
@@ -1292,6 +1375,9 @@
   "industry": [
     "/ˈɪndəstɹi/"
   ],
+  "inform": [
+    "/ˌɪnˈfɔɹm/"
+  ],
   "injury": [
     "/ˈɪndʒɝi/"
   ],
@@ -1318,12 +1404,22 @@
   "island": [
     "/ˈaɪɫənd/"
   ],
+  "issue": [
+    "/ˈɪʃu/"
+  ],
   "jacket": [
     "/ˈdʒækət/",
     "/ˈdʒækɪt/"
   ],
+  "jealous": [
+    "/ˈdʒɛɫəs/"
+  ],
   "join": [
     "/ˈdʒɔɪn/"
+  ],
+  "journalist": [
+    "/ˈdʒɝnəɫəst/",
+    "/ˈdʒɝnəɫɪst/"
   ],
   "judge": [
     "/ˈdʒədʒ/"
@@ -1523,6 +1619,10 @@
   "math": [
     "/ˈmæθ/"
   ],
+  "mature": [
+    "/məˈtʃʊɹ/",
+    "/mətˈjʊɹ/"
+  ],
   "measure": [
     "/ˈmɛʒɝ/"
   ],
@@ -1531,6 +1631,9 @@
   ],
   "medal": [
     "/ˈmɛdəɫ/"
+  ],
+  "media": [
+    "/ˈmidiə/"
   ],
   "medicine": [
     "/ˈmɛdəsən/"
@@ -1586,6 +1689,9 @@
   ],
   "month": [
     "/ˈmənθ/"
+  ],
+  "mood": [
+    "/ˈmud/"
   ],
   "moon": [
     "/ˈmun/"
@@ -1723,6 +1829,9 @@
   "open": [
     "/ˈoʊpən/"
   ],
+  "opinion": [
+    "/əˈpɪnjən/"
+  ],
   "opportunity": [
     "/ˌɑpɝˈtunəti/"
   ],
@@ -1816,6 +1925,9 @@
   "person": [
     "/ˈpɝsən/"
   ],
+  "personal": [
+    "/ˈpɝsɪnəɫ/"
+  ],
   "pet": [
     "/ˈpɛt/"
   ],
@@ -1889,6 +2001,9 @@
   "population": [
     "/ˌpɑpjəˈɫeɪʃən/"
   ],
+  "positive": [
+    "/ˈpɑzətɪv/"
+  ],
   "potato": [
     "/pəˈteɪˌtoʊ/"
   ],
@@ -1910,6 +2025,12 @@
     "/pɹəˈzɝv/",
     "/pɹiˈzɝv/",
     "/pɹɪˈzɝv/"
+  ],
+  "press": [
+    "/ˈpɹɛs/"
+  ],
+  "pressure": [
+    "/ˈpɹɛʃɝ/"
   ],
   "prevent": [
     "/pɹiˈvɛnt/",
@@ -1965,6 +2086,9 @@
   ],
   "public": [
     "/ˈpəbɫɪk/"
+  ],
+  "publish": [
+    "/ˈpəbɫɪʃ/"
   ],
   "purple": [
     "/ˈpɝpəɫ/"
@@ -2037,6 +2161,14 @@
     "/ɹiˈɫæks/",
     "/ɹɪˈɫæks/"
   ],
+  "reliable": [
+    "/ɹiˈɫaɪəbəɫ/",
+    "/ɹɪˈɫaɪəbəɫ/"
+  ],
+  "relieved": [
+    "/ɹiˈɫivd/",
+    "/ɹɪˈɫivd/"
+  ],
   "remember": [
     "/ɹiˈmɛmbɝ/",
     "/ɹɪˈmɛmbɝ/"
@@ -2050,6 +2182,10 @@
   "repeat": [
     "/ɹiˈpit/",
     "/ɹɪˈpit/"
+  ],
+  "report": [
+    "/ɹiˈpɔɹt/",
+    "/ɹɪˈpɔɹt/"
   ],
   "research": [
     "/ˈɹisɝtʃ/",
@@ -2127,6 +2263,9 @@
   "ruler": [
     "/ˈɹuɫɝ/"
   ],
+  "rumor": [
+    "/ˈɹumɝ/"
+  ],
   "run": [
     "/ˈɹən/"
   ],
@@ -2182,8 +2321,15 @@
   "second": [
     "/ˈsɛkənd/"
   ],
+  "secret": [
+    "/ˈsikɹət/",
+    "/ˈsikɹɪt/"
+  ],
   "see": [
     "/ˈsi/"
+  ],
+  "selfish": [
+    "/ˈsɛɫfɪʃ/"
   ],
   "sell": [
     "/ˈsɛɫ/"
@@ -2236,6 +2382,9 @@
   ],
   "silver": [
     "/ˈsɪɫvɝ/"
+  ],
+  "sincere": [
+    "/sɪnˈsɪɹ/"
   ],
   "sing": [
     "/ˈsɪŋ/"
@@ -2337,6 +2486,9 @@
   "soup": [
     "/ˈsup/"
   ],
+  "source": [
+    "/ˈsɔɹs/"
+  ],
   "south": [
     "/ˈsaʊθ/"
   ],
@@ -2379,6 +2531,9 @@
   ],
   "star": [
     "/ˈstɑɹ/"
+  ],
+  "statement": [
+    "/ˈsteɪtmənt/"
   ],
   "station": [
     "/ˈsteɪʃən/"
@@ -2431,6 +2586,9 @@
   "suitcase": [
     "/ˈsutˌkeɪs/"
   ],
+  "summary": [
+    "/ˈsəmɝi/"
+  ],
   "summer": [
     "/ˈsəmɝ/"
   ],
@@ -2463,6 +2621,10 @@
   "surprised": [
     "/səˈpɹaɪzd/",
     "/sɝˈpɹaɪzd/"
+  ],
+  "survey": [
+    "/ˈsɝˌveɪ/",
+    "/sɝˈveɪ/"
   ],
   "sustainable": [
     "/səˈsteɪnəbəɫ/"

@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (36 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (38 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -2676,6 +2676,156 @@ window.CURRICULUM_UNITS = [
           "b1_u36_adapt_verb",
           "b1_u36_exchange_noun",
           "b1_u36_welcoming_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u37",
+    "cefr": "B1",
+    "order": 37,
+    "icon": "newspaper",
+    "color": "#0284c7",
+    "legacyWorlds": [
+      "media_b1",
+      "society_b1"
+    ],
+    "titleVi": "Truyền thông, Báo chí & Tranh luận",
+    "titleTr": "Medya, Gazetecilik ve Tartışma",
+    "lessons": [
+      {
+        "id": "u37_l1",
+        "titleVi": "Tin tức & Tòa soạn",
+        "titleTr": "Haber ve Yayın Mutfağı",
+        "wordIds": [
+          "b1_u37_article_noun",
+          "b1_u37_headline_noun",
+          "b1_u37_journalist_noun",
+          "b1_u37_editor_noun",
+          "b1_u37_broadcast_verb"
+        ]
+      },
+      {
+        "id": "u37_l2",
+        "titleVi": "Xuất bản & Phản hồi công chúng",
+        "titleTr": "Basın, Yorum ve Tartışma",
+        "wordIds": [
+          "b1_u37_press_noun",
+          "b1_u37_publish_verb",
+          "b1_u37_report_verb",
+          "b1_u37_comment_noun",
+          "b1_u37_debate_noun"
+        ]
+      },
+      {
+        "id": "u37_l3",
+        "titleVi": "Quan điểm & Thông báo",
+        "titleTr": "Görüş, İddia ve Duyuru",
+        "wordIds": [
+          "b1_u37_opinion_noun",
+          "b1_u37_argument_noun",
+          "b1_u37_claim_verb",
+          "b1_u37_announce_verb",
+          "b1_u37_inform_verb"
+        ]
+      },
+      {
+        "id": "u37_l4",
+        "titleVi": "Nguồn tin & Khán giả",
+        "titleTr": "Kaynak, İzleyici ve Reklam",
+        "wordIds": [
+          "b1_u37_rumor_noun",
+          "b1_u37_source_noun",
+          "b1_u37_audience_noun",
+          "b1_u37_media_noun",
+          "b1_u37_advertising_noun"
+        ]
+      },
+      {
+        "id": "u37_l5",
+        "titleVi": "Khảo sát, Vấn đề & Tóm tắt",
+        "titleTr": "Anket, Gündem ve Özet",
+        "wordIds": [
+          "b1_u37_commercial_noun",
+          "b1_u37_survey_noun",
+          "b1_u37_issue_noun",
+          "b1_u37_statement_noun",
+          "b1_u37_summary_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u38",
+    "cefr": "B1",
+    "order": 38,
+    "icon": "heart",
+    "color": "#db2777",
+    "legacyWorlds": [
+      "emotions_b1",
+      "feelings"
+    ],
+    "titleVi": "Tâm lý, Cảm xúc sâu & Tính cách",
+    "titleTr": "Psikoloji, Duygular ve Karakter",
+    "lessons": [
+      {
+        "id": "u38_l1",
+        "titleVi": "Sự tự tin, Lo âu & Biết ơn",
+        "titleTr": "Özgüven, Kaygı ve Minnettarlık",
+        "wordIds": [
+          "b1_u38_confident_adj",
+          "b1_u38_anxious_adj",
+          "b1_u38_disappointed_adj",
+          "b1_u38_grateful_adj",
+          "b1_u38_curious_adj"
+        ]
+      },
+      {
+        "id": "u38_l2",
+        "titleVi": "Ghen tị, Nhẹ nhõm & Quyết tâm",
+        "titleTr": "Kıskançlık, Rahatlama ve Kararlılık",
+        "wordIds": [
+          "b1_u38_jealous_adj",
+          "b1_u38_relieved_adj",
+          "b1_u38_embarrassed_adj",
+          "b1_u38_determined_adj",
+          "b1_u38_enthusiastic_adj"
+        ]
+      },
+      {
+        "id": "u38_l3",
+        "titleVi": "Nản lòng, Hào phóng & Đáng tin",
+        "titleTr": "Hayal Kırıklığı, Cömertlik ve Güven",
+        "wordIds": [
+          "b1_u38_frustrated_adj",
+          "b1_u38_generous_adj",
+          "b1_u38_ambitious_adj",
+          "b1_u38_sincere_adj",
+          "b1_u38_reliable_adj"
+        ]
+      },
+      {
+        "id": "u38_l4",
+        "titleVi": "Trưởng thành, Tâm trạng & Hành vi",
+        "titleTr": "Olgunluk, Ruh Hali ve Tutum",
+        "wordIds": [
+          "b1_u38_selfish_adj",
+          "b1_u38_mature_adj",
+          "b1_u38_mood_noun",
+          "b1_u38_attitude_noun",
+          "b1_u38_behavior_noun"
+        ]
+      },
+      {
+        "id": "u38_l5",
+        "titleVi": "Bản lĩnh, Áp lực & Bí mật",
+        "titleTr": "Karakter, Baskı ve Özel Yaşam",
+        "wordIds": [
+          "b1_u38_character_noun",
+          "b1_u38_pressure_noun",
+          "b1_u38_personal_adj",
+          "b1_u38_positive_adj",
+          "b1_u38_secret_noun"
         ]
       }
     ]
