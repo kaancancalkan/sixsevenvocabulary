@@ -1,4 +1,4 @@
-/* Verified CEFR A2 Vocabulary (100 entries) — see data/SOURCES.md */
+/* Verified CEFR A2 Vocabulary (150 entries) — see data/SOURCES.md */
 window.VOCAB_A2 = [
   {
     "id": "a2_u15_butter_noun",
@@ -1644,6 +1644,826 @@ window.VOCAB_A2 = [
       "en": "A bright double rainbow appeared right after the shower ended.",
       "vi": "Một cầu vồng đôi rực rỡ hiện ra ngay sau cơn mưa rào.",
       "tr": "Sağanak biter bitmez parlak bir çifte gökkuşağı belirdi."
+    }
+  },
+  {
+    "id": "a2_u19_neck_noun",
+    "en": "neck",
+    "pos": "noun",
+    "ipa": "/ˈnɛk/",
+    "vi": "cái cổ",
+    "tr": "boyun",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l1",
+    "example": {
+      "en": "Wrap a soft wool scarf around your neck outdoors.",
+      "vi": "Hãy quấn chiếc khăn len mềm quanh cổ khi ra ngoài.",
+      "tr": "Dışarıda boynunun etrafına yumuşak yün bir atkı sar."
+    }
+  },
+  {
+    "id": "a2_u19_shoulder_noun",
+    "en": "shoulder",
+    "pos": "noun",
+    "ipa": "/ˈʃoʊɫdɝ/",
+    "vi": "bờ vai",
+    "tr": "omuz",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l1",
+    "example": {
+      "en": "Carrying that heavy laptop bag made my left shoulder ache.",
+      "vi": "Đeo chiếc túi máy tính nặng làm vai trái tôi bị mỏi.",
+      "tr": "O ağır bilgisayar çantasını taşımak sol omzumu ağrıttı."
+    }
+  },
+  {
+    "id": "a2_u19_knee_noun",
+    "en": "knee",
+    "pos": "noun",
+    "ipa": "/ˈni/",
+    "vi": "đầu gối",
+    "tr": "diz",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l1",
+    "emoji": "🦵",
+    "example": {
+      "en": "Bend your knees slightly before lifting a heavy crate.",
+      "vi": "Hãy hơi khuỵu đầu gối xuống trước khi nâng thùng nặng.",
+      "tr": "Ağır bir kasayı kaldırmadan önce dizlerinizi hafifçe bükün."
+    }
+  },
+  {
+    "id": "a2_u19_stomach_noun",
+    "en": "stomach",
+    "pos": "noun",
+    "ipa": "/ˈstəmək/",
+    "vi": "dạ dày, cái bụng",
+    "tr": "mide, karın",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l1",
+    "example": {
+      "en": "Never drink strong black coffee on an empty stomach.",
+      "vi": "Đừng bao giờ uống cà phê đen đặc khi bụng đang đói.",
+      "tr": "Asla aç karnına sert sade kahve içmeyin."
+    }
+  },
+  {
+    "id": "a2_u19_brain_noun",
+    "en": "brain",
+    "pos": "noun",
+    "ipa": "/ˈbɹeɪn/",
+    "vi": "bộ não",
+    "tr": "beyin",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l1",
+    "emoji": "🧠",
+    "example": {
+      "en": "Solving daily word puzzles keeps your brain active and sharp.",
+      "vi": "Giải đố chữ mỗi ngày giữ cho bộ não linh hoạt nhạy bén.",
+      "tr": "Her gün kelime bulmacası çözmek beyninizi zinde ve keskin tutar."
+    }
+  },
+  {
+    "id": "a2_u19_fever_noun",
+    "en": "fever",
+    "pos": "noun",
+    "ipa": "/ˈfivɝ/",
+    "vi": "cơn sốt",
+    "tr": "ateş (hastalık)",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l2",
+    "example": {
+      "en": "Stay home in bed until your high fever goes down.",
+      "vi": "Hãy nằm nghỉ ở nhà cho đến khi cơn sốt cao hạ xuống.",
+      "tr": "Yüksek ateşiniz düşene kadar evde yatakta dinlenin."
+    }
+  },
+  {
+    "id": "a2_u19_cough_noun",
+    "en": "cough",
+    "pos": "noun",
+    "ipa": "/ˈkɑf/",
+    "vi": "cơn ho",
+    "tr": "öksürük",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l2",
+    "example": {
+      "en": "Warm honey lemon water helped calm his dry night cough.",
+      "vi": "Nước chanh mật ong ấm giúp dịu cơn ho khan ban đêm.",
+      "tr": "Ilık ballı limonlu su geceki kuru öksürüğünü yatıştırdı."
+    }
+  },
+  {
+    "id": "a2_u19_headache_noun",
+    "en": "headache",
+    "pos": "noun",
+    "ipa": "/ˈhɛˌdeɪk/",
+    "vi": "cơn đau đầu",
+    "tr": "baş ağrısı",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l2",
+    "example": {
+      "en": "Staring at a bright screen gave her a mild headache.",
+      "vi": "Nhìn chằm chằm vào màn hình sáng làm cô ấy hơi đau đầu.",
+      "tr": "Parlak ekrana uzun süre bakmak onda hafif bir baş ağrısı yaptı."
+    }
+  },
+  {
+    "id": "a2_u19_pain_noun",
+    "en": "pain",
+    "pos": "noun",
+    "ipa": "/ˈpeɪn/",
+    "vi": "cơn đau, sự đau nhức",
+    "tr": "ağrı, acı",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l2",
+    "example": {
+      "en": "Tell the physical coach immediately if you feel sharp pain.",
+      "vi": "Hãy báo ngay cho huấn luyện viên nếu bạn thấy đau nhói.",
+      "tr": "Keskin bir ağrı hissederseniz hemen antrenöre söyleyin."
+    }
+  },
+  {
+    "id": "a2_u19_sick_adj",
+    "en": "sick",
+    "pos": "adj",
+    "ipa": "/ˈsɪk/",
+    "vi": "ốm, bị bệnh",
+    "tr": "hasta",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l2",
+    "synGroup": "sick_ill",
+    "example": {
+      "en": "Three classmates stayed home sick during last week's flu wave.",
+      "vi": "Ba bạn cùng lớp nghỉ ốm ở nhà đợt cúm tuần trước.",
+      "tr": "Geçen haftaki grip salgınında üç sınıf arkadaşımız evde hasta yattı."
+    }
+  },
+  {
+    "id": "a2_u19_pharmacy_noun",
+    "en": "pharmacy",
+    "pos": "noun",
+    "ipa": "/ˈfɑɹməsi/",
+    "vi": "hiệu thuốc, nhà thuốc",
+    "tr": "eczane",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l3",
+    "emoji": "💊",
+    "example": {
+      "en": "The night pharmacy across from the clinic stays open late.",
+      "vi": "Hiệu thuốc trực đêm đối diện phòng khám mở cửa tới khuya.",
+      "tr": "Kliniğin karşısındaki nöbetçi eczane geç saate kadar açık kalır."
+    }
+  },
+  {
+    "id": "a2_u19_dentist_noun",
+    "en": "dentist",
+    "pos": "noun",
+    "ipa": "/ˈdɛnɪst/",
+    "vi": "nha sĩ",
+    "tr": "diş hekimi, dişçi",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l3",
+    "emoji": "🦷",
+    "example": {
+      "en": "Visit your dentist twice a year for a dental check.",
+      "vi": "Hãy đến khám nha sĩ hai lần mỗi năm để kiểm tra răng.",
+      "tr": "Diş kontrolü için yılda iki kez diş hekiminizi ziyaret edin."
+    }
+  },
+  {
+    "id": "a2_u19_pill_noun",
+    "en": "pill",
+    "pos": "noun",
+    "ipa": "/ˈpɪɫ/",
+    "vi": "viên thuốc",
+    "tr": "hap",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l3",
+    "emoji": "💊",
+    "example": {
+      "en": "Swallow one vitamin pill with water right after breakfast.",
+      "vi": "Hãy uống một viên vitamin cùng với nước ngay sau bữa sáng.",
+      "tr": "Kahvaltıdan hemen sonra suyla bir vitamin hapı yutun."
+    }
+  },
+  {
+    "id": "a2_u19_rest_verb",
+    "en": "rest",
+    "pos": "verb",
+    "ipa": "/ˈɹɛst/",
+    "vi": "nghỉ ngơi",
+    "tr": "dinlenmek",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l3",
+    "example": {
+      "en": "Rest under the shady tree for fifteen minutes before continuing.",
+      "vi": "Hãy nghỉ ngơi dưới bóng cây mười lăm phút trước khi đi tiếp.",
+      "tr": "Devam etmeden önce gölgeli ağacın altında on beş dakika dinlenin."
+    }
+  },
+  {
+    "id": "a2_u19_hurt_verb",
+    "en": "hurt",
+    "pos": "verb",
+    "ipa": "/ˈhɝt/",
+    "vi": "làm đau, bị đau",
+    "tr": "acımak, incitmek",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l3",
+    "example": {
+      "en": "My right ankle still hurts after twisting it on stairs.",
+      "vi": "Cổ chân phải của tôi vẫn còn đau sau cú trẹo cầu thang.",
+      "tr": "Merdivende burkulduktan sonra sağ ayak bileğim hala acıyor."
+    }
+  },
+  {
+    "id": "a2_u19_healthy_adj",
+    "en": "healthy",
+    "pos": "adj",
+    "ipa": "/ˈhɛɫθi/",
+    "vi": "khỏe mạnh, lành mạnh",
+    "tr": "sağlıklı",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l4",
+    "example": {
+      "en": "Home-cooked meals with vegetables keep the whole family healthy.",
+      "vi": "Cơm nhà nấu nhiều rau giữ cho cả gia đình khỏe mạnh.",
+      "tr": "Sebzeli ev yemekleri bütün aileyi sağlıklı tutar."
+    }
+  },
+  {
+    "id": "a2_u19_strong_adj",
+    "en": "strong",
+    "pos": "adj",
+    "ipa": "/ˈstɹɔŋ/",
+    "vi": "khỏe, mạnh mẽ, bền",
+    "tr": "güçlü, kuvvetli",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l4",
+    "example": {
+      "en": "Swimming three mornings weekly made her back muscles strong.",
+      "vi": "Bơi ba buổi sáng mỗi tuần giúp cơ lưng cô ấy khỏe.",
+      "tr": "Haftada üç sabah yüzmek sırt kaslarını güçlü hale getirdi."
+    }
+  },
+  {
+    "id": "a2_u19_weak_adj",
+    "en": "weak",
+    "pos": "adj",
+    "ipa": "/ˈwik/",
+    "vi": "yếu, mệt lả",
+    "tr": "zayıf, güçsüz",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l4",
+    "example": {
+      "en": "His legs felt shaky and weak after three days in bed.",
+      "vi": "Chân anh ấy run và yếu sau ba ngày nằm liệt giường.",
+      "tr": "Üç gün yatakta yattıktan sonra bacakları titrek ve güçsüzdü."
+    }
+  },
+  {
+    "id": "a2_u19_blood_noun",
+    "en": "blood",
+    "pos": "noun",
+    "ipa": "/ˈbɫəd/",
+    "vi": "máu",
+    "tr": "kan",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l4",
+    "emoji": "🩸",
+    "example": {
+      "en": "The clinic nurse took a tiny blood sample this morning.",
+      "vi": "Y tá phòng khám lấy một mẫu máu nhỏ sáng nay.",
+      "tr": "Klinik hemşiresi bu sabah küçücük bir kan örneği aldı."
+    }
+  },
+  {
+    "id": "a2_u19_skin_noun",
+    "en": "skin",
+    "pos": "noun",
+    "ipa": "/ˈskɪn/",
+    "vi": "làn da, da",
+    "tr": "cilt, deri",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l4",
+    "example": {
+      "en": "Sunscreen protects sensitive skin during midday beach walks.",
+      "vi": "Kem chống nắng bảo vệ làn da nhạy cảm khi đi biển trưa.",
+      "tr": "Güneş kremi öğle vakti sahil yürüyüşlerinde hassas cildi korur."
+    }
+  },
+  {
+    "id": "a2_u19_soap_noun",
+    "en": "soap",
+    "pos": "noun",
+    "ipa": "/ˈsoʊp/",
+    "vi": "xà phòng, xà bông",
+    "tr": "sabun",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l5",
+    "emoji": "🧼",
+    "example": {
+      "en": "Rub your hands with soap for twenty full seconds.",
+      "vi": "Hãy xoa tay với xà phòng đủ hai mươi giây đồng hồ.",
+      "tr": "Ellerinizi yirmi tam saniye boyunca sabunla ovuşturun."
+    }
+  },
+  {
+    "id": "a2_u19_towel_noun",
+    "en": "towel",
+    "pos": "noun",
+    "ipa": "/ˈtaʊəɫ/",
+    "vi": "khăn tắm, khăn lau",
+    "tr": "havlu",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l5",
+    "example": {
+      "en": "Hang your wet bath towel outside so it dries fast.",
+      "vi": "Hãy phơi chiếc khăn tắm ướt ra ngoài cho mau khô.",
+      "tr": "Hızlı kuruması için ıslak banyo havlunu dışarıya as."
+    }
+  },
+  {
+    "id": "a2_u19_brush_verb",
+    "en": "brush",
+    "pos": "verb",
+    "ipa": "/ˈbɹəʃ/",
+    "vi": "chải (răng, tóc)",
+    "tr": "fırçalamak, taramak",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l5",
+    "example": {
+      "en": "She brushed her long hair gently in front of the mirror.",
+      "vi": "Cô ấy chải mái tóc dài nhẹ nhàng trước tấm gương.",
+      "tr": "Aynanın karşısında uzun saçlarını nazikçe taradı."
+    }
+  },
+  {
+    "id": "a2_u19_relax_verb",
+    "en": "relax",
+    "pos": "verb",
+    "ipa": "/ɹiˈɫæks/",
+    "vi": "thư giãn",
+    "tr": "rahatlamak, gevşemek",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l5",
+    "example": {
+      "en": "Listening to rain on the roof helps me relax quickly.",
+      "vi": "Nghe tiếng mưa rơi trên mái nhà giúp tôi nhanh thư giãn.",
+      "tr": "Çatıdaki yağmur sesini dinlemek hızla rahatlamama yardımcı olur."
+    }
+  },
+  {
+    "id": "a2_u19_take_a_break_phrase",
+    "en": "take a break",
+    "pos": "phrase",
+    "ipa": "/ˈteɪk ə ˈbɹeɪk/",
+    "vi": "nghỉ giải lao",
+    "tr": "mola vermek",
+    "cefr": "A2",
+    "unitId": "u19",
+    "lessonId": "u19_l5",
+    "example": {
+      "en": "Let's take a break after finishing this grammar chapter.",
+      "vi": "Chúng mình hãy nghỉ giải lao sau khi xong chương ngữ pháp này.",
+      "tr": "Bu dil bilgisi bölümünü bitirdikten sonra kısa bir mola verelim."
+    }
+  },
+  {
+    "id": "a2_u20_soccer_noun",
+    "en": "soccer",
+    "pos": "noun",
+    "ipa": "/ˈsɑkɝ/",
+    "vi": "môn bóng đá",
+    "tr": "futbol",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l1",
+    "emoji": "⚽",
+    "example": {
+      "en": "Neighborhood kids play soccer barefoot on the sandy field.",
+      "vi": "Lũ trẻ trong xóm đá bóng chân trần trên sân cát.",
+      "tr": "Mahalle çocukları kumlu sahada yalınayak futbol oynuyor."
+    }
+  },
+  {
+    "id": "a2_u20_basketball_noun",
+    "en": "basketball",
+    "pos": "noun",
+    "ipa": "/ˈbæskətˌbɔɫ/",
+    "vi": "môn bóng rổ",
+    "tr": "basketbol",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l1",
+    "emoji": "🏀",
+    "example": {
+      "en": "She practiced shooting the basketball for an hour after class.",
+      "vi": "Cô ấy tập ném bóng rổ suốt một tiếng sau giờ học.",
+      "tr": "Dersten sonra bir saat boyunca basketbol şut çalışması yaptı."
+    }
+  },
+  {
+    "id": "a2_u20_tennis_noun",
+    "en": "tennis",
+    "pos": "noun",
+    "ipa": "/ˈtɛnəs/",
+    "vi": "môn quần vợt",
+    "tr": "tenis",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l1",
+    "emoji": "🎾",
+    "example": {
+      "en": "Two players booked the outdoor tennis court for eight o'clock.",
+      "vi": "Hai người chơi đã đặt sân quần vợt ngoài trời lúc tám giờ.",
+      "tr": "İki oyuncu saat sekiz için açık tenis kortunu ayırttı."
+    }
+  },
+  {
+    "id": "a2_u20_volleyball_noun",
+    "en": "volleyball",
+    "pos": "noun",
+    "ipa": "/ˈvɑɫiˌbɔɫ/",
+    "vi": "môn bóng chuyền",
+    "tr": "voleybol",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l1",
+    "emoji": "🏐",
+    "example": {
+      "en": "Six teenagers set up a beach volleyball net near the waves.",
+      "vi": "Sáu thiếu niên căng lưới bóng chuyền bãi biển gần mép sóng.",
+      "tr": "Altı genç dalgaların yakınına plaj voleybolu filesi kurdu."
+    }
+  },
+  {
+    "id": "a2_u20_baseball_noun",
+    "en": "baseball",
+    "pos": "noun",
+    "ipa": "/ˈbeɪsˈbɔɫ/",
+    "vi": "môn bóng chày",
+    "tr": "beyzbol",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l1",
+    "emoji": "⚾",
+    "example": {
+      "en": "He caught the flying baseball cleanly inside his leather glove.",
+      "vi": "Cậu ấy bắt gọn quả bóng chày bay trong chiếc găng da.",
+      "tr": "Havadan gelen beyzbol topunu deri eldiveninin içinde net yakaladı."
+    }
+  },
+  {
+    "id": "a2_u20_team_noun",
+    "en": "team",
+    "pos": "noun",
+    "ipa": "/ˈtim/",
+    "vi": "đội, nhóm",
+    "tr": "takım, ekip",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l2",
+    "example": {
+      "en": "Every member of our rowing team trained through the rain.",
+      "vi": "Mọi thành viên đội đua thuyền đều tập luyện xuyên mưa.",
+      "tr": "Kürek takımımızın her üyesi yağmur altında antrenman yaptı."
+    }
+  },
+  {
+    "id": "a2_u20_coach_noun",
+    "en": "coach",
+    "pos": "noun",
+    "ipa": "/ˈkoʊtʃ/",
+    "vi": "huấn luyện viên",
+    "tr": "antrenör, koç",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l2",
+    "example": {
+      "en": "Our swimming coach praised everyone for arriving ten minutes early.",
+      "vi": "Huấn luyện viên bơi khen cả đội vì đến sớm mười phút.",
+      "tr": "Yüzme antrenörümüz on dakika erken geldiği için herkesi övdü."
+    }
+  },
+  {
+    "id": "a2_u20_player_noun",
+    "en": "player",
+    "pos": "noun",
+    "ipa": "/ˈpɫeɪɝ/",
+    "vi": "cầu thủ, người chơi",
+    "tr": "oyuncu, sporcu",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l2",
+    "example": {
+      "en": "Each chess player gets thirty minutes on the game clock.",
+      "vi": "Mỗi kỳ thủ cờ vua có ba mươi phút trên đồng hồ thi đấu.",
+      "tr": "Her satranç oyuncusuna oyun saatinde otuz dakika verilir."
+    }
+  },
+  {
+    "id": "a2_u20_gym_noun",
+    "en": "gym",
+    "pos": "noun",
+    "ipa": "/ˈdʒɪm/",
+    "vi": "phòng tập thể hình, nhà thi đấu",
+    "tr": "spor salonu",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l2",
+    "emoji": "🏋️",
+    "example": {
+      "en": "Wipe down the weights before leaving the community gym.",
+      "vi": "Hãy lau sạch tạ tập trước khi rời phòng tập cộng đồng.",
+      "tr": "Mahalle spor salonundan ayrılmadan önce ağırlıkları silin."
+    }
+  },
+  {
+    "id": "a2_u20_stadium_noun",
+    "en": "stadium",
+    "pos": "noun",
+    "ipa": "/ˈsteɪdiəm/",
+    "vi": "sân vận động",
+    "tr": "stadyum",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l2",
+    "emoji": "🏟️",
+    "example": {
+      "en": "Bright floodlights lit the entire stadium during Friday's cup match.",
+      "vi": "Đèn cao áp rực sáng cả sân vận động trận cúp thứ Sáu.",
+      "tr": "Cuma günkü kupa maçında parlak projektörler tüm stadyumu aydınlattı."
+    }
+  },
+  {
+    "id": "a2_u20_goal_noun",
+    "en": "goal",
+    "pos": "noun",
+    "ipa": "/ˈɡoʊɫ/",
+    "vi": "bàn thắng, khung thành",
+    "tr": "gol, kale",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l3",
+    "emoji": "🥅",
+    "example": {
+      "en": "Our captain scored the winning goal in the final minute.",
+      "vi": "Đội trưởng của chúng tôi ghi bàn quyết định ở phút cuối.",
+      "tr": "Kaptanımız son dakikada galibiyet golünü attı."
+    }
+  },
+  {
+    "id": "a2_u20_score_noun",
+    "en": "score",
+    "pos": "noun",
+    "ipa": "/ˈskɔɹ/",
+    "vi": "tỷ số, điểm số",
+    "tr": "skor, puan",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l3",
+    "example": {
+      "en": "What was the final score of last night's match?",
+      "vi": "Tỷ số chung cuộc của trận đấu tối qua là bao nhiêu?",
+      "tr": "Dün geceki maçın maç sonu skoru kaçtı?"
+    }
+  },
+  {
+    "id": "a2_u20_win_verb",
+    "en": "win",
+    "pos": "verb",
+    "ipa": "/ˈwɪn/",
+    "vi": "chiến thắng, thắng",
+    "tr": "kazanmak",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l3",
+    "example": {
+      "en": "Hard practice helped the underdog school team win gold.",
+      "vi": "Tập luyện chăm chỉ giúp đội trường yếu thế giành huy chương vàng.",
+      "tr": "Sıkı çalışma favori olmayan okul takımının altın kazanmasını sağladı."
+    }
+  },
+  {
+    "id": "a2_u20_lose_verb",
+    "en": "lose",
+    "pos": "verb",
+    "ipa": "/ˈɫuz/",
+    "vi": "thua, đánh mất",
+    "tr": "kaybetmek",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l3",
+    "example": {
+      "en": "Even when we lose a match, we shake hands politely.",
+      "vi": "Ngay cả khi thua một trận đấu, chúng tôi vẫn bắt tay lịch sự.",
+      "tr": "Bir maçı kaybettiğimizde bile kibarca el sıkışırız."
+    }
+  },
+  {
+    "id": "a2_u20_medal_noun",
+    "en": "medal",
+    "pos": "noun",
+    "ipa": "/ˈmɛdəɫ/",
+    "vi": "huy chương",
+    "tr": "madalya",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l3",
+    "emoji": "🏅",
+    "example": {
+      "en": "She hung her silver running medal beside her study desk.",
+      "vi": "Cô ấy treo tấm huy chương bạc môn chạy cạnh bàn học.",
+      "tr": "Gümüş koşu madalyasını çalışma masasının yanına astı."
+    }
+  },
+  {
+    "id": "a2_u20_race_noun",
+    "en": "race",
+    "pos": "noun",
+    "ipa": "/ˈɹeɪs/",
+    "vi": "cuộc đua",
+    "tr": "yarış",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l4",
+    "emoji": "🏁",
+    "example": {
+      "en": "Over two hundred cyclists entered the annual coastal road race.",
+      "vi": "Hơn hai trăm cua-rơ tham gia giải đua xe đường biển hàng năm.",
+      "tr": "Yıllık sahil yol yarışına iki yüzden fazla bisikletçi katıldı."
+    }
+  },
+  {
+    "id": "a2_u20_skate_verb",
+    "en": "skate",
+    "pos": "verb",
+    "ipa": "/ˈskeɪt/",
+    "vi": "trượt băng, trượt ván",
+    "tr": "paten kaymak",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l4",
+    "example": {
+      "en": "Children skated gracefully across the frozen park rink.",
+      "vi": "Lũ trẻ trượt băng uyển chuyển trên sân băng công viên.",
+      "tr": "Çocuklar parktaki donmuş pistte zarifçe paten kaydı."
+    }
+  },
+  {
+    "id": "a2_u20_climb_verb",
+    "en": "climb",
+    "pos": "verb",
+    "ipa": "/ˈkɫaɪm/",
+    "vi": "leo, trèo",
+    "tr": "tırmanmak",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l4",
+    "example": {
+      "en": "Wear sturdy shoes if you plan to climb that cliff.",
+      "vi": "Hãy mang giày chắc chắn nếu bạn định leo vách đá đó.",
+      "tr": "O yamaca tırmanmayı planlıyorsan sağlam ayakkabılar giy."
+    }
+  },
+  {
+    "id": "a2_u20_throw_verb",
+    "en": "throw",
+    "pos": "verb",
+    "ipa": "/ˈθɹoʊ/",
+    "vi": "ném, quăng",
+    "tr": "atmak, fırlatmak",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l4",
+    "example": {
+      "en": "Throw the frisbee high so our dog can catch it.",
+      "vi": "Hãy ném đĩa bay lên cao để chú chó bắt lấy.",
+      "tr": "Köpeğimizin yakalayabilmesi için frizbiyi yükseğe fırlat."
+    }
+  },
+  {
+    "id": "a2_u20_catch_verb",
+    "en": "catch",
+    "pos": "verb",
+    "ipa": "/ˈkætʃ/",
+    "vi": "bắt lấy, chụp lấy",
+    "tr": "yakalamak, tutmak",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l4",
+    "example": {
+      "en": "Keep both hands ready to catch the heavy pass.",
+      "vi": "Hãy để sẵn hai tay để bắt đường bóng chuyền mạnh.",
+      "tr": "Sert pası tutmak için iki elini de hazır beklet."
+    }
+  },
+  {
+    "id": "a2_u20_kick_verb",
+    "en": "kick",
+    "pos": "verb",
+    "ipa": "/ˈkɪk/",
+    "vi": "đá, sút",
+    "tr": "tekmelemek, şut çekmek",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l5",
+    "example": {
+      "en": "Never kick a hard ball inside the living room.",
+      "vi": "Đừng bao giờ sút bóng cứng ở trong phòng khách.",
+      "tr": "Oturma odasının içinde asla sert bir topa vurmayın."
+    }
+  },
+  {
+    "id": "a2_u20_chess_noun",
+    "en": "chess",
+    "pos": "noun",
+    "ipa": "/ˈtʃɛs/",
+    "vi": "cờ vua",
+    "tr": "satranç",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l5",
+    "emoji": "♟️",
+    "example": {
+      "en": "Grandfather taught me chess using a carved wooden board.",
+      "vi": "Ông dạy tôi chơi cờ vua trên bàn cờ gỗ chạm khắc.",
+      "tr": "Dedem oyma ahşap bir tahta kullanarak bana satranç öğretti."
+    }
+  },
+  {
+    "id": "a2_u20_practice_verb",
+    "en": "practice",
+    "pos": "verb",
+    "ipa": "/ˈpɹæktəs/",
+    "vi": "luyện tập, thực hành",
+    "tr": "pratik yapmak, çalışmak",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l5",
+    "example": {
+      "en": "Violinists practice scales daily to keep their fingers nimble.",
+      "vi": "Nghệ sĩ vĩ cầm tập gam mỗi ngày để ngón tay linh hoạt.",
+      "tr": "Kemancılar parmaklarını çevik tutmak için her gün gam çalışır."
+    }
+  },
+  {
+    "id": "a2_u20_match_noun",
+    "en": "match",
+    "pos": "noun",
+    "ipa": "/ˈmætʃ/",
+    "vi": "trận đấu",
+    "tr": "maç, karşılaşma",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l5",
+    "example": {
+      "en": "Rain forced officials to postpone Sunday's final tennis match.",
+      "vi": "Mưa buộc ban tổ chức hoãn trận chung kết quần vợt Chủ Nhật.",
+      "tr": "Yağmur yetkilileri pazar günkü final tenis maçını ertelemeye zorladı."
+    }
+  },
+  {
+    "id": "a2_u20_champion_noun",
+    "en": "champion",
+    "pos": "noun",
+    "ipa": "/ˈtʃæmpiən/",
+    "vi": "nhà vô địch",
+    "tr": "şampiyon",
+    "cefr": "A2",
+    "unitId": "u20",
+    "lessonId": "u20_l5",
+    "emoji": "🏆",
+    "example": {
+      "en": "The young chess champion thanked her parents and first teacher.",
+      "vi": "Nhà vô địch cờ vua trẻ cảm ơn cha mẹ và thầy đầu tiên.",
+      "tr": "Genç satranç şampiyonu ailesine ve ilk öğretmenine teşekkür etti."
     }
   }
 ];

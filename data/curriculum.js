@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (18 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (20 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -1337,6 +1337,154 @@ window.CURRICULUM_UNITS = [
           "a2_u18_thunder_noun",
           "a2_u18_ice_noun",
           "a2_u18_rainbow_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u19",
+    "cefr": "A2",
+    "order": 19,
+    "icon": "heart-pulse",
+    "color": "#dc2626",
+    "legacyWorlds": [
+      "body"
+    ],
+    "titleVi": "Sức khỏe & Chăm sóc cơ thể",
+    "titleTr": "Sağlık ve Vücut Bakımı",
+    "lessons": [
+      {
+        "id": "u19_l1",
+        "titleVi": "Các bộ phận bên trong",
+        "titleTr": "Vücut Bölümleri",
+        "wordIds": [
+          "a2_u19_neck_noun",
+          "a2_u19_shoulder_noun",
+          "a2_u19_knee_noun",
+          "a2_u19_stomach_noun",
+          "a2_u19_brain_noun"
+        ]
+      },
+      {
+        "id": "u19_l2",
+        "titleVi": "Triệu chứng cảm cúm",
+        "titleTr": "Soğuk Algınlığı ve Ağrılar",
+        "wordIds": [
+          "a2_u19_fever_noun",
+          "a2_u19_cough_noun",
+          "a2_u19_headache_noun",
+          "a2_u19_pain_noun",
+          "a2_u19_sick_adj"
+        ]
+      },
+      {
+        "id": "u19_l3",
+        "titleVi": "Thuốc men & Hiệu thuốc",
+        "titleTr": "Eczane ve Tedavi",
+        "wordIds": [
+          "a2_u19_pharmacy_noun",
+          "a2_u19_dentist_noun",
+          "a2_u19_pill_noun",
+          "a2_u19_rest_verb",
+          "a2_u19_hurt_verb"
+        ]
+      },
+      {
+        "id": "u19_l4",
+        "titleVi": "Thói quen lành mạnh",
+        "titleTr": "Sağlıklı Yaşam",
+        "wordIds": [
+          "a2_u19_healthy_adj",
+          "a2_u19_strong_adj",
+          "a2_u19_weak_adj",
+          "a2_u19_blood_noun",
+          "a2_u19_skin_noun"
+        ]
+      },
+      {
+        "id": "u19_l5",
+        "titleVi": "Chăm sóc & Hồi phục",
+        "titleTr": "Bakım ve Dinlenme",
+        "wordIds": [
+          "a2_u19_soap_noun",
+          "a2_u19_towel_noun",
+          "a2_u19_brush_verb",
+          "a2_u19_relax_verb",
+          "a2_u19_take_a_break_phrase"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u20",
+    "cefr": "A2",
+    "order": 20,
+    "icon": "trophy",
+    "color": "#16a34a",
+    "legacyWorlds": [
+      "sports"
+    ],
+    "titleVi": "Thể thao & Thi đấu",
+    "titleTr": "Spor ve Yarışma",
+    "lessons": [
+      {
+        "id": "u20_l1",
+        "titleVi": "Các môn bóng",
+        "titleTr": "Top Sporları",
+        "wordIds": [
+          "a2_u20_soccer_noun",
+          "a2_u20_basketball_noun",
+          "a2_u20_tennis_noun",
+          "a2_u20_volleyball_noun",
+          "a2_u20_baseball_noun"
+        ]
+      },
+      {
+        "id": "u20_l2",
+        "titleVi": "Đội nhóm & Sân đấu",
+        "titleTr": "Takım, Antrenör ve Salon",
+        "wordIds": [
+          "a2_u20_team_noun",
+          "a2_u20_coach_noun",
+          "a2_u20_player_noun",
+          "a2_u20_gym_noun",
+          "a2_u20_stadium_noun"
+        ]
+      },
+      {
+        "id": "u20_l3",
+        "titleVi": "Điểm số & Chiến thắng",
+        "titleTr": "Skor, Kazanmak ve Madalya",
+        "wordIds": [
+          "a2_u20_goal_noun",
+          "a2_u20_score_noun",
+          "a2_u20_win_verb",
+          "a2_u20_lose_verb",
+          "a2_u20_medal_noun"
+        ]
+      },
+      {
+        "id": "u20_l4",
+        "titleVi": "Đua tài & Động tác",
+        "titleTr": "Yarış ve Hareketler",
+        "wordIds": [
+          "a2_u20_race_noun",
+          "a2_u20_skate_verb",
+          "a2_u20_climb_verb",
+          "a2_u20_throw_verb",
+          "a2_u20_catch_verb"
+        ]
+      },
+      {
+        "id": "u20_l5",
+        "titleVi": "Trí tuệ & Luyện tập",
+        "titleTr": "Satranç, Antrenman ve Şampiyon",
+        "wordIds": [
+          "a2_u20_kick_verb",
+          "a2_u20_chess_noun",
+          "a2_u20_practice_verb",
+          "a2_u20_match_noun",
+          "a2_u20_champion_noun"
         ]
       }
     ]
