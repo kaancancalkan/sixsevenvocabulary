@@ -1879,9 +1879,8 @@ function buildSingleCenterR6(opts) {
 }
 
 function showCenterDuoOverlay(mode = "dance", streak = 0) {
-  const drawer = document.getElementById("example-banner");
-  const fallbackLayer = document.getElementById("answer-fx-layer");
-  const host = (drawer && !drawer.classList.contains("hidden")) ? drawer : fallbackLayer;
+  if (state.animationsEnabled === false) return;
+  const host = document.getElementById("answer-fx-layer");
   if (!host) return;
 
   const prev = document.getElementById("duo-center-overlay");

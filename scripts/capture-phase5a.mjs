@@ -133,30 +133,27 @@ for (const c of combos) {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(180);
 
-    // Assert zero overlap between R6 overlay and feedback drawer text / continue button / lesson topbar
+    // Assert huge R6 overlay is dead-center in viewport on all devices and never blocks pointer events
     const layoutAudit = await page.evaluate(() => {
-      const rectOf = sel => {
-        const el = document.querySelector(sel);
-        if (!el) return null;
-        const r = el.getBoundingClientRect();
-        return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) };
-      };
-      const overlaps = (a, b) => a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-      const duo = rectOf("#duo-center-overlay");
-      const drawer = rectOf("#example-banner");
-      const topbar = rectOf(".lesson-topbar");
+      const card = document.querySelector("#duo-center-overlay .duo-center-card");
+      const stage = document.getElementById("duo-center-overlay");
+      const topbar = document.querySelector(".lesson-topbar")?.getBoundingClientRect();
+      const cr = card ? card.getBoundingClientRect() : null;
+      const cx = cr ? (cr.left + cr.right) / 2 : 0;
+      const cy = cr ? (cr.top + cr.bottom) / 2 : 0;
       return {
-        duo,
-        drawer,
-        topbar,
         topbarVisibleAtTop: Boolean(topbar && topbar.top >= 0 && topbar.bottom <= window.innerHeight),
-        duoOverlapsDrawer: overlaps(duo, drawer),
-        duoOverlapsTopbar: overlaps(duo, topbar)
+        duoCenteredX: Boolean(cr && Math.abs(cx - window.innerWidth / 2) <= 6),
+        duoCenteredY: Boolean(cr && Math.abs(cy - window.innerHeight / 2) <= 6),
+        duoBigEnough: Boolean(cr && cr.width >= 280),
+        pointerEventsNone: Boolean(stage && getComputedStyle(stage).pointerEvents === "none")
       };
     });
-    assert.equal(layoutAudit.topbarVisibleAtTop, true, `Lesson topbar must stay visible in viewport (${c.tag}_${c.lang}_${c.scheme}): ${JSON.stringify(layoutAudit)}`);
-    assert.equal(layoutAudit.duoOverlapsDrawer, false, `R6 duo overlay must never overlap feedback drawer (${c.tag}_${c.lang}_${c.scheme}): ${JSON.stringify(layoutAudit)}`);
-    assert.equal(layoutAudit.duoOverlapsTopbar, false, `R6 duo overlay must never overlap lesson topbar (${c.tag}_${c.lang}_${c.scheme}): ${JSON.stringify(layoutAudit)}`);
+    assert.equal(layoutAudit.topbarVisibleAtTop, true, `Lesson topbar must stay visible (${c.tag}_${c.lang}_${c.scheme})`);
+    assert.equal(layoutAudit.duoCenteredX, true, `R6 duo overlay must be horizontally centered (${c.tag}_${c.lang}_${c.scheme})`);
+    assert.equal(layoutAudit.duoCenteredY, true, `R6 duo overlay must be vertically centered (${c.tag}_${c.lang}_${c.scheme})`);
+    assert.equal(layoutAudit.duoBigEnough, true, `R6 duo overlay must be huge (>=280px wide) (${c.tag}_${c.lang}_${c.scheme})`);
+    assert.equal(layoutAudit.pointerEventsNone, true, `R6 duo overlay must stay pointer-events: none (${c.tag}_${c.lang}_${c.scheme})`);
   } else {
     await page.evaluate(() => window.scrollTo(0, 0));
   }

@@ -1001,51 +1001,61 @@ body.in-lesson .chrome-nav-wrap { display: none; }
 .is-correct .feedback-badge-icon { background: var(--accent); color: var(--accent-on); }
 .is-wrong .feedback-badge-icon { background: var(--accent-rose); color: #ffffff; }
 
-/* ==================== DUAL R6 DANCE & CRY OVERLAY ==================== */
-.duo-center-stage {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  right: 16px;
-  z-index: 44;
+/* ==================== HUGE CENTERED DUAL R6 DANCE & CRY OVERLAY (ALL DEVICES) ==================== */
+.duo-center-stage,
+#answer-fx-layer > .duo-center-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: grid;
+  place-items: center;
+  padding: 16px;
   pointer-events: none !important;
 }
-#answer-fx-layer > .duo-center-stage { position: fixed; bottom: 148px; right: 16px; }
 
 .duo-center-card {
-  padding: 8px 12px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--border-strong);
+  width: min(88vw, 440px);
+  padding: 16px 20px 14px;
+  border-radius: var(--radius-lg);
+  border: 2.5px solid var(--border-strong);
   background: var(--bg-surface);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
   text-align: center;
   pointer-events: none !important;
+  animation: duoPopIn 220ms var(--ease) both;
 }
 .duo-card-dance { border-color: var(--accent); }
 .duo-card-cry { border-color: var(--accent-rose); }
 .duo-center-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 8px;
-  margin-bottom: 4px;
-  border-radius: var(--radius-xs);
+  gap: 8px;
+  padding: 4px 14px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
   background: var(--bg-raised);
   color: var(--text-main);
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 600;
 }
-.duo-rig-svg { width: 144px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.duo-rig-svg { width: min(76vw, 350px); height: auto; display: block; margin: 0 auto; overflow: visible; }
+
+.topbar-icon-btn.is-anim-off { opacity: 0.55; border-style: dashed; }
+
+@keyframes duoPopIn {
+  from { opacity: 0; transform: scale(0.86) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
 
 @media (max-width: 639px) {
   .lesson-stage-wrap { gap: 10px; }
   .lesson-prompt-zone { gap: 4px; padding: 4px 0; }
   .prompt-noun-emoji { font-size: 34px; }
   .prompt-target-word { font-size: 1.65rem; }
-  .duo-center-stage { bottom: calc(100% + 6px); right: 10px; }
-  .duo-center-card { padding: 5px 8px; }
-  .duo-rig-svg { width: 92px; }
-  .duo-center-badge { font-size: 10.5px; }
+  .duo-center-card { width: min(90vw, 340px); padding: 14px 14px 10px; }
+  .duo-rig-svg { width: min(80vw, 290px); }
+  .duo-center-badge { font-size: 14px; }
 }
 
 @keyframes r6DanceHop {

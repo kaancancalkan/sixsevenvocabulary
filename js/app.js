@@ -173,6 +173,41 @@
       saveState();
     }
 
+    function syncAnimIcon() {
+      const enabled = state.animationsEnabled !== false;
+      const label = t("animBtnLabel");
+      for (const [btnId, onId, offId] of [
+        ["anim-btn", "anim-icon-on", "anim-icon-off"],
+        ["lesson-anim-btn", "lesson-anim-icon-on", "lesson-anim-icon-off"]
+      ]) {
+        const btn = document.getElementById(btnId);
+        const onEl = document.getElementById(onId);
+        const offEl = document.getElementById(offId);
+        if (onEl && offEl) {
+          onEl.classList.toggle("hidden", !enabled);
+          offEl.classList.toggle("hidden", enabled);
+        }
+        if (btn) {
+          btn.setAttribute("aria-pressed", String(enabled));
+          btn.setAttribute("aria-label", label);
+          btn.title = label;
+          btn.classList.toggle("is-anim-off", !enabled);
+        }
+      }
+      document.body?.classList.toggle("animations-disabled", !enabled);
+    }
+
+    function toggleAnimations() {
+      state.animationsEnabled = state.animationsEnabled === false;
+      syncAnimIcon();
+      if (!state.animationsEnabled) {
+        if (typeof clearCenterDuoOverlay === "function") clearCenterDuoOverlay();
+        particles = [];
+      }
+      saveState();
+      showToast(state.animationsEnabled ? t("animOnToast") : t("animOffToast"));
+    }
+
     function exportProgressBackup() {
       const payload = {
         schemaVersion: 4,
@@ -292,6 +327,7 @@
     }
 
     function floatPopup(text, color, x, y) {
+      if (state.animationsEnabled === false) return;
       const el = document.createElement("div");
       el.className = "float-popup";
       el.style.color = color;
@@ -310,7 +346,7 @@
     window.addEventListener("resize", resizeCanvas);
 
     function spawnCubes(x, y, count = 20, symbols = null) {
-      if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+      if (state.animationsEnabled === false || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
       const colors = ["#fde047", "#22c55e", "#38bdf8", "#a855f7", "#fb923c"];
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
@@ -440,6 +476,7 @@
       resizeCanvas();
       animateFX();
       syncMuteIcon();
+      syncAnimIcon();
       syncThemeIcon();
       renderMascotGear();
       updateHUD();

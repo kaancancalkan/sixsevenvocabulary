@@ -235,10 +235,16 @@ assert.equal(gridMobile.stacked, true, "Mobile <640px stacks into 1 column");
 assert.equal(gridMobile.noOverflow, true, "No horizontal overflow at 390px");
 await page.setViewportSize({ width: 1280, height: 800 });
 
-// Double-submission guard test on Question 1
+// Double-submission guard test on Question 1 + Animation Toggle Off/On test
+await page.click("#lesson-anim-btn");
+await page.waitForTimeout(80);
+assert.equal(await page.locator("#lesson-anim-btn").getAttribute("aria-pressed"), "false", "Lesson animation toggle turns animations off");
 const beforeDouble = await page.evaluate(() => JSON.parse(localStorage.getItem("roblox_67_vocab_obby_v5") || "{}"));
 await page.locator('#blitz-area .choice-tile[data-correct="true"] .choice-answer-btn').first().click();
 await page.waitForTimeout(80);
+assert.equal(await page.locator("#duo-center-overlay").count(), 0, "Disabled animations suppress R6 overlay completely");
+await page.click("#lesson-anim-btn");
+assert.equal(await page.locator("#lesson-anim-btn").getAttribute("aria-pressed"), "true", "Lesson animation toggle turns animations back on");
 const afterFirstClick = await page.evaluate(() => JSON.parse(localStorage.getItem("roblox_67_vocab_obby_v5") || "{}"));
 await page.locator('#blitz-area .choice-tile .choice-answer-btn').first().click({ force: true });
 await page.waitForTimeout(80);
@@ -291,6 +297,26 @@ for (let guard = 0; guard < 20; guard++) {
 
   if (active.blitzOpen) {
     await page.locator('#blitz-area .choice-tile[data-correct="true"] .choice-answer-btn').first().click();
+    if (guard === 0) {
+      await page.waitForTimeout(100);
+      const animBox = await page.evaluate(() => {
+        const card = document.querySelector("#duo-center-overlay .duo-center-card");
+        if (!card) return null;
+        const r = card.getBoundingClientRect();
+        return {
+          width: Math.round(r.width),
+          cxDiff: Math.abs(Math.round((r.left + r.right) / 2 - window.innerWidth / 2)),
+          cyDiff: Math.abs(Math.round((r.top + r.bottom) / 2 - window.innerHeight / 2))
+        };
+      });
+      assert.ok(animBox && animBox.width >= 300, `Desktop center animation must be huge: ${JSON.stringify(animBox)}`);
+      assert.ok(animBox.cxDiff <= 8 && animBox.cyDiff <= 8, `Desktop animation must be centered: ${JSON.stringify(animBox)}`);
+      await page.screenshot({ path: path.join(SHOT_DIR, "center_anim_1280.png"), fullPage: false });
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForTimeout(80);
+      await page.screenshot({ path: path.join(SHOT_DIR, "center_anim_390.png"), fullPage: false });
+      await page.setViewportSize({ width: 1280, height: 800 });
+    }
   } else if (active.pairsOpen) {
     const enList = await page.evaluate(() => [...document.querySelectorAll("#pairs-col-en button")].map(b => b.getAttribute("data-pair-en")));
     for (const en of enList) {
