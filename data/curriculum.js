@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (24 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (26 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -1781,6 +1781,156 @@ window.CURRICULUM_UNITS = [
           "a2_u24_radio_noun",
           "a2_u24_boring_adj",
           "a2_u24_exciting_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u25",
+    "cefr": "A2",
+    "order": 25,
+    "icon": "graduation-cap",
+    "color": "#1d4ed8",
+    "legacyWorlds": [
+      "school",
+      "jobs"
+    ],
+    "titleVi": "Môn học & Phương pháp học",
+    "titleTr": "Okul Dersleri ve Çalışma Alışkanlıkları",
+    "lessons": [
+      {
+        "id": "u25_l1",
+        "titleVi": "Các môn học ở trường",
+        "titleTr": "Temel Dersler",
+        "wordIds": [
+          "a2_u25_math_noun",
+          "a2_u25_science_noun",
+          "a2_u25_history_noun",
+          "a2_u25_art_noun",
+          "a2_u25_geography_noun"
+        ]
+      },
+      {
+        "id": "u25_l2",
+        "titleVi": "Ngôn ngữ & Từ điển",
+        "titleTr": "Dil, Sözlük ve Sınav",
+        "wordIds": [
+          "a2_u25_language_noun",
+          "a2_u25_dictionary_noun",
+          "a2_u25_lesson_noun",
+          "a2_u25_exam_noun",
+          "a2_u25_grade_noun"
+        ]
+      },
+      {
+        "id": "u25_l3",
+        "titleVi": "Sai sót, Sửa lỗi & Ghi nhớ",
+        "titleTr": "Hata, Tekrar ve Hafıza",
+        "wordIds": [
+          "a2_u25_mistake_noun",
+          "a2_u25_correct_adj",
+          "a2_u25_remember_verb",
+          "a2_u25_forget_verb",
+          "a2_u25_understand_verb"
+        ]
+      },
+      {
+        "id": "u25_l4",
+        "titleVi": "Giải thích, Ôn tập & Nghề mới",
+        "titleTr": "Açıklama, Tekrar ve Meslekler",
+        "wordIds": [
+          "a2_u25_explain_verb",
+          "a2_u25_repeat_verb",
+          "a2_u25_review_verb",
+          "a2_u25_engineer_noun",
+          "a2_u25_pilot_noun"
+        ]
+      },
+      {
+        "id": "u25_l5",
+        "titleVi": "Những người thợ lành nghề",
+        "titleTr": "Ustalar ve Yazarlar",
+        "wordIds": [
+          "a2_u25_chef_noun",
+          "a2_u25_baker_noun",
+          "a2_u25_firefighter_noun",
+          "a2_u25_builder_noun",
+          "a2_u25_writer_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u26",
+    "cefr": "A2",
+    "order": 26,
+    "icon": "calendar",
+    "color": "#db2777",
+    "legacyWorlds": [
+      "family",
+      "time"
+    ],
+    "titleVi": "Giao tiếp xã hội, Lễ hội & Kế hoạch",
+    "titleTr": "Sosyal Yaşam, Kutlamalar ve Planlar",
+    "lessons": [
+      {
+        "id": "u26_l1",
+        "titleVi": "Lời mời & Tiệc tùng",
+        "titleTr": "Davet ve Kutlama",
+        "wordIds": [
+          "a2_u26_party_noun",
+          "a2_u26_wedding_noun",
+          "a2_u26_festival_noun",
+          "a2_u26_invite_verb",
+          "a2_u26_celebrate_verb"
+        ]
+      },
+      {
+        "id": "u26_l2",
+        "titleVi": "Gặp gỡ & Lên lịch hẹn",
+        "titleTr": "Buluşma ve Planlama",
+        "wordIds": [
+          "a2_u26_meet_verb",
+          "a2_u26_join_verb",
+          "a2_u26_plan_verb",
+          "a2_u26_promise_verb",
+          "a2_u26_agree_verb"
+        ]
+      },
+      {
+        "id": "u26_l3",
+        "titleVi": "Cuộc hẹn & Ý tưởng",
+        "titleTr": "Tarih, Haber ve Fikir",
+        "wordIds": [
+          "a2_u26_hope_verb",
+          "a2_u26_wish_verb",
+          "a2_u26_date_noun",
+          "a2_u26_calendar_noun",
+          "a2_u26_news_noun"
+        ]
+      },
+      {
+        "id": "u26_l4",
+        "titleVi": "Chào hỏi & Trò chuyện",
+        "titleTr": "Sohbet ve Sürpriz",
+        "wordIds": [
+          "a2_u26_idea_noun",
+          "a2_u26_surprise_noun",
+          "a2_u26_conversation_noun",
+          "a2_u26_introduce_verb",
+          "a2_u26_greet_verb"
+        ]
+      },
+      {
+        "id": "u26_l5",
+        "titleVi": "Tần suất trong tuần",
+        "titleTr": "Sıklık Zarfları",
+        "wordIds": [
+          "a2_u26_always_adv",
+          "a2_u26_usually_adv",
+          "a2_u26_often_adv",
+          "a2_u26_sometimes_adv",
+          "a2_u26_never_adv"
         ]
       }
     ]

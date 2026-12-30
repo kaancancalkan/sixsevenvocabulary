@@ -1,4 +1,4 @@
-/* Verified CEFR A2 Vocabulary (250 entries) — see data/SOURCES.md */
+/* Verified CEFR A2 Vocabulary (300 entries) — see data/SOURCES.md */
 window.VOCAB_A2 = [
   {
     "id": "a2_u15_butter_noun",
@@ -4104,6 +4104,814 @@ window.VOCAB_A2 = [
       "en": "The last five minutes of the cup final were exciting.",
       "vi": "Năm phút cuối cùng của trận chung kết cúp thật kịch tính.",
       "tr": "Kupa finalinin son beş dakikası çok heyecan vericiydi."
+    }
+  },
+  {
+    "id": "a2_u25_math_noun",
+    "en": "math",
+    "pos": "noun",
+    "ipa": "/ˈmæθ/",
+    "vi": "môn toán",
+    "tr": "matematik",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l1",
+    "example": {
+      "en": "Practice mental math when adding grocery prices at the store.",
+      "vi": "Hãy luyện tính nhẩm môn toán khi cộng giá hàng ở tiệm.",
+      "tr": "Markette ürün fiyatlarını toplarken zihinden matematik pratiği yapın."
+    }
+  },
+  {
+    "id": "a2_u25_science_noun",
+    "en": "science",
+    "pos": "noun",
+    "ipa": "/ˈsaɪəns/",
+    "vi": "môn khoa học",
+    "tr": "fen bilimleri, bilim",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l1",
+    "example": {
+      "en": "Today's science lesson explained how plants turn sunlight into food.",
+      "vi": "Bài khoa học hôm nay giải thích cách cây biến nắng thành thức ăn.",
+      "tr": "Bugünkü fen dersi bitkilerin güneş ışığını besine nasıl dönüştürdüğünü açıkladı."
+    }
+  },
+  {
+    "id": "a2_u25_history_noun",
+    "en": "history",
+    "pos": "noun",
+    "ipa": "/ˈhɪstɝi/",
+    "vi": "môn lịch sử",
+    "tr": "tarih",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l1",
+    "example": {
+      "en": "Reading local letters makes ancient history feel alive and personal.",
+      "vi": "Đọc những bức thư địa phương làm lịch sử cổ sống động hơn.",
+      "tr": "Yerel mektupları okumak eski tarihi canlı ve yakın hissettirir."
+    }
+  },
+  {
+    "id": "a2_u25_art_noun",
+    "en": "art",
+    "pos": "noun",
+    "ipa": "/ˈɑɹt/",
+    "vi": "nghệ thuật, mỹ thuật",
+    "tr": "sanat, resim dersi",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l1",
+    "example": {
+      "en": "Student watercolor paintings hang along the main art hallway.",
+      "vi": "Tranh màu nước của học sinh treo dọc hành lang mỹ thuật chính.",
+      "tr": "Öğrencilerin suluboya resimleri ana sanat koridoru boyunca asılı duruyor."
+    }
+  },
+  {
+    "id": "a2_u25_geography_noun",
+    "en": "geography",
+    "pos": "noun",
+    "ipa": "/dʒiˈɑɡɹəfi/",
+    "vi": "môn địa lý",
+    "tr": "coğrafya",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l1",
+    "example": {
+      "en": "Our geography teacher hung a relief map beside the chalkboard.",
+      "vi": "Thầy dạy địa lý treo tấm bản đồ địa hình cạnh bảng.",
+      "tr": "Coğrafya öğretmenimiz yazı tahtasının yanına kabartma bir harita astı."
+    }
+  },
+  {
+    "id": "a2_u25_language_noun",
+    "en": "language",
+    "pos": "noun",
+    "ipa": "/ˈɫæŋɡwədʒ/",
+    "vi": "ngôn ngữ, tiếng nói",
+    "tr": "dil, lisan",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l2",
+    "example": {
+      "en": "Speaking someone's native language builds trust right away.",
+      "vi": "Nói được tiếng mẹ đẻ của ai đó tạo sự tin cậy ngay.",
+      "tr": "Birinin ana dilini konuşmak hemen güven oluşturur."
+    }
+  },
+  {
+    "id": "a2_u25_dictionary_noun",
+    "en": "dictionary",
+    "pos": "noun",
+    "ipa": "/ˈdɪkʃəˌnɛɹi/",
+    "vi": "từ điển",
+    "tr": "sözlük",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l2",
+    "emoji": "📕",
+    "example": {
+      "en": "Look up unfamiliar verbs in an illustrated learner's dictionary.",
+      "vi": "Hãy tra các động từ lạ trong cuốn từ điển học viên có minh họa.",
+      "tr": "Tanımadığınız fiillere resimli bir öğrenci sözlüğünden bakın."
+    }
+  },
+  {
+    "id": "a2_u25_lesson_noun",
+    "en": "lesson",
+    "pos": "noun",
+    "ipa": "/ˈɫɛsən/",
+    "vi": "bài học, tiết học",
+    "tr": "ders",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l2",
+    "example": {
+      "en": "Each short lesson introduces five practical words in context.",
+      "vi": "Mỗi bài học ngắn giới thiệu năm từ thiết thực trong ngữ cảnh.",
+      "tr": "Her kısa ders bağlam içinde beş kullanışlı kelime tanıtır."
+    }
+  },
+  {
+    "id": "a2_u25_exam_noun",
+    "en": "exam",
+    "pos": "noun",
+    "ipa": "/ɪɡˈzæm/",
+    "vi": "kỳ thi",
+    "tr": "sınav",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l2",
+    "example": {
+      "en": "Get full sleep the night before your final driving exam.",
+      "vi": "Hãy ngủ đủ giấc vào đêm trước kỳ thi sát hạch lái xe.",
+      "tr": "Son direksiyon sınavınızdan önceki gece uykunuzu tam alın."
+    }
+  },
+  {
+    "id": "a2_u25_grade_noun",
+    "en": "grade",
+    "pos": "noun",
+    "ipa": "/ˈɡɹeɪd/",
+    "vi": "điểm số, khối lớp",
+    "tr": "not, sınıf düzeyi",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l2",
+    "example": {
+      "en": "Steady weekly review improved her chemistry grade significantly.",
+      "vi": "Ôn bài đều đặn hàng tuần giúp điểm hóa của cô tăng rõ.",
+      "tr": "Düzenli haftalık tekrar kimya notunu önemli ölçüde yükseltti."
+    }
+  },
+  {
+    "id": "a2_u25_mistake_noun",
+    "en": "mistake",
+    "pos": "noun",
+    "ipa": "/mɪˈsteɪk/",
+    "vi": "lỗi sai, sai lầm",
+    "tr": "hata, yanlış",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l3",
+    "synGroup": "mistake_error",
+    "example": {
+      "en": "Making mistakes aloud is a natural step toward fluency.",
+      "vi": "Mắc lỗi khi nói to là bước tự nhiên để tiến tới lưu loát.",
+      "tr": "Konuşurken hata yapmak akıcılığa giden doğal bir adımdır."
+    }
+  },
+  {
+    "id": "a2_u25_correct_adj",
+    "en": "correct",
+    "pos": "adj",
+    "ipa": "/kɝˈɛkt/",
+    "vi": "đúng, chính xác",
+    "tr": "doğru",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l3",
+    "synGroup": "correct_right",
+    "example": {
+      "en": "Select the correct Turkish translation from the four tiles.",
+      "vi": "Hãy chọn bản dịch tiếng Thổ đúng từ bốn ô bên dưới.",
+      "tr": "Dört kutucuk arasından doğru Türkçe çeviriyi seçin."
+    }
+  },
+  {
+    "id": "a2_u25_remember_verb",
+    "en": "remember",
+    "pos": "verb",
+    "ipa": "/ɹiˈmɛmbɝ/",
+    "vi": "nhớ, ghi nhớ",
+    "tr": "hatırlamak",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l3",
+    "example": {
+      "en": "Do you remember where we parked the blue van?",
+      "vi": "Bạn có nhớ chúng mình đỗ chiếc xe tải nhỏ màu xanh ở đâu không?",
+      "tr": "Mavi minibüsü nereye park ettiğimizi hatırlıyor musun?"
+    }
+  },
+  {
+    "id": "a2_u25_forget_verb",
+    "en": "forget",
+    "pos": "verb",
+    "ipa": "/fɝˈɡɛt/",
+    "vi": "quên",
+    "tr": "unutmak",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l3",
+    "example": {
+      "en": "Set a calendar reminder so you never forget an appointment.",
+      "vi": "Hãy đặt lịch nhắc để bạn không bao giờ quên cuộc hẹn.",
+      "tr": "Randevunuzu asla unutmamak için takvim hatırlatıcısı kurun."
+    }
+  },
+  {
+    "id": "a2_u25_understand_verb",
+    "en": "understand",
+    "pos": "verb",
+    "ipa": "/ˌəndɝˈstænd/",
+    "vi": "hiểu, nắm được",
+    "tr": "anlamak",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l3",
+    "example": {
+      "en": "Play the slow recording if you did not understand everything.",
+      "vi": "Hãy bật bản thu chậm nếu bạn chưa hiểu hết câu.",
+      "tr": "Her şeyi anlamadıysanız yavaş ses kaydını oynatın."
+    }
+  },
+  {
+    "id": "a2_u25_explain_verb",
+    "en": "explain",
+    "pos": "verb",
+    "ipa": "/ɪksˈpɫeɪn/",
+    "vi": "giải thích",
+    "tr": "açıklamak, anlatmak",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l4",
+    "example": {
+      "en": "Can you explain this math rule with a simpler example?",
+      "vi": "Bạn giải thích quy tắc toán này bằng ví dụ đơn giản hơn nhé?",
+      "tr": "Bu matematik kuralını daha basit bir örnekle açıklayabilir misin?"
+    }
+  },
+  {
+    "id": "a2_u25_repeat_verb",
+    "en": "repeat",
+    "pos": "verb",
+    "ipa": "/ɹiˈpit/",
+    "vi": "lặp lại, nhắc lại",
+    "tr": "tekrarlamak",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l4",
+    "example": {
+      "en": "Could you repeat the street number a little more slowly?",
+      "vi": "Phiền bạn nhắc lại số nhà chậm hơn một chút được không?",
+      "tr": "Kapı numarasını biraz daha yavaş tekrarlayabilir misiniz?"
+    }
+  },
+  {
+    "id": "a2_u25_review_verb",
+    "en": "review",
+    "pos": "verb",
+    "ipa": "/ˌɹivˈju/",
+    "vi": "ôn tập, xem lại",
+    "tr": "gözden geçirmek, tekrar etmek",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l4",
+    "example": {
+      "en": "Spend five quiet minutes reviewing weak words every morning.",
+      "vi": "Hãy dành năm phút yên tĩnh ôn lại từ yếu mỗi sáng.",
+      "tr": "Her sabah zayıf kelimeleri tekrar etmeye beş sakin dakika ayırın."
+    }
+  },
+  {
+    "id": "a2_u25_engineer_noun",
+    "en": "engineer",
+    "pos": "noun",
+    "ipa": "/ˈɛndʒəˈnɪɹ/",
+    "vi": "kỹ sư",
+    "tr": "mühendis",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l4",
+    "emoji": "👷",
+    "example": {
+      "en": "A civil engineer inspected every steel cable on the bridge.",
+      "vi": "Một kỹ sư xây dựng đã kiểm tra từng dây cáp thép trên cầu.",
+      "tr": "Bir inşaat mühendisi köprüdeki her çelik kabloyu inceledi."
+    }
+  },
+  {
+    "id": "a2_u25_pilot_noun",
+    "en": "pilot",
+    "pos": "noun",
+    "ipa": "/ˈpaɪɫət/",
+    "vi": "phi công",
+    "tr": "pilot, uçak pilotu",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l4",
+    "emoji": "👨‍✈️",
+    "example": {
+      "en": "The captain pilot welcomed passengers aboard the flight to Istanbul.",
+      "vi": "Cơ trưởng phi công chào đón hành khách lên chuyến bay đi Istanbul.",
+      "tr": "Kaptan pilot İstanbul uçuşuna binen yolcuları karşıladı."
+    }
+  },
+  {
+    "id": "a2_u25_chef_noun",
+    "en": "chef",
+    "pos": "noun",
+    "ipa": "/ˈʃɛf/",
+    "vi": "bếp trưởng, đầu bếp",
+    "tr": "şef, usta aşçı",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l5",
+    "emoji": "👨‍🍳",
+    "example": {
+      "en": "The head chef tastes every pot of broth before service.",
+      "vi": "Bếp trưởng nếm thử từng nồi nước dùng trước giờ phục vụ.",
+      "tr": "Baş şef servisten önce her et suyu tenceresinin tadına bakar."
+    }
+  },
+  {
+    "id": "a2_u25_baker_noun",
+    "en": "baker",
+    "pos": "noun",
+    "ipa": "/ˈbeɪkɝ/",
+    "vi": "thợ làm bánh",
+    "tr": "fırıncı",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l5",
+    "example": {
+      "en": "Our village baker kneads bread dough at four every morning.",
+      "vi": "Thợ làm bánh làng tôi nhào bột từ bốn giờ mỗi sáng.",
+      "tr": "Köyümüzün fırıncısı her sabah saat dörtte ekmek hamuru yoğurur."
+    }
+  },
+  {
+    "id": "a2_u25_firefighter_noun",
+    "en": "firefighter",
+    "pos": "noun",
+    "ipa": "/ˈfaɪɹˌfaɪtɝ/",
+    "vi": "lính cứu hỏa",
+    "tr": "itfaiyeci",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l5",
+    "emoji": "🧑‍🚒",
+    "example": {
+      "en": "Brave firefighters rescued a trapped kitten from the attic.",
+      "vi": "Những người lính cứu hỏa dũng cảm cứu chú mèo trên gác mái.",
+      "tr": "Cesur itfaiyeciler çatı katında mahsur kalan yavru kediyi kurtardı."
+    }
+  },
+  {
+    "id": "a2_u25_builder_noun",
+    "en": "builder",
+    "pos": "noun",
+    "ipa": "/ˈbɪɫdɝ/",
+    "vi": "thợ xây",
+    "tr": "inşaat ustası",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l5",
+    "example": {
+      "en": "Skilled builders laid red bricks evenly along the garden wall.",
+      "vi": "Những người thợ xây lành nghề đặt gạch đỏ đều dọc tường vườn.",
+      "tr": "Usta inşaatçılar bahçe duvarı boyunca kırmızı tuğlaları düzgünce ördü."
+    }
+  },
+  {
+    "id": "a2_u25_writer_noun",
+    "en": "writer",
+    "pos": "noun",
+    "ipa": "/ˈɹaɪtɝ/",
+    "vi": "nhà văn, tác giả",
+    "tr": "yazar",
+    "cefr": "A2",
+    "unitId": "u25",
+    "lessonId": "u25_l5",
+    "example": {
+      "en": "That children's writer visits rural libraries every spring.",
+      "vi": "Nhà văn thiếu nhi ấy ghé thăm các thư viện nông thôn mỗi xuân.",
+      "tr": "O çocuk kitabı yazarı her ilkbaharda köy kütüphanelerini ziyaret eder."
+    }
+  },
+  {
+    "id": "a2_u26_party_noun",
+    "en": "party",
+    "pos": "noun",
+    "ipa": "/ˈpɑɹti/",
+    "vi": "bữa tiệc",
+    "tr": "parti, kutlama",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l1",
+    "example": {
+      "en": "Neighbors brought homemade dishes to the rooftop welcome party.",
+      "vi": "Hàng xóm mang món nhà làm tới bữa tiệc chào mừng sân thượng.",
+      "tr": "Komşular çatıdaki hoş geldin partisine ev yapımı yemekler getirdi."
+    }
+  },
+  {
+    "id": "a2_u26_wedding_noun",
+    "en": "wedding",
+    "pos": "noun",
+    "ipa": "/ˈwɛdɪŋ/",
+    "vi": "đám cưới, lễ cưới",
+    "tr": "düğün",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l1",
+    "example": {
+      "en": "Relatives traveled from three cities to attend my cousin's wedding.",
+      "vi": "Họ hàng từ ba thành phố về dự đám cưới anh họ tôi.",
+      "tr": "Akrabalar kuzenimin düğününe katılmak için üç ayrı şehirden geldi."
+    }
+  },
+  {
+    "id": "a2_u26_festival_noun",
+    "en": "festival",
+    "pos": "noun",
+    "ipa": "/ˈfɛstəvəɫ/",
+    "vi": "lễ hội",
+    "tr": "festival, şenlik",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l1",
+    "example": {
+      "en": "Colorful paper lanterns hang across streets during the autumn festival.",
+      "vi": "Đèn lồng giấy rực rỡ treo khắp phố trong dịp lễ hội thu.",
+      "tr": "Sonbahar şenliği sırasında sokaklar boyunca renkli kağıt fenerler asılır."
+    }
+  },
+  {
+    "id": "a2_u26_invite_verb",
+    "en": "invite",
+    "pos": "verb",
+    "ipa": "/ˌɪnˈvaɪt/",
+    "vi": "mời",
+    "tr": "davet etmek",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l1",
+    "example": {
+      "en": "Did you invite our new classmate to Sunday's picnic?",
+      "vi": "Bạn đã mời người bạn mới cùng lớp đi dã ngoại Chủ Nhật chưa?",
+      "tr": "Yeni sınıf arkadaşımızı pazar günkü pikniğe davet ettin mi?"
+    }
+  },
+  {
+    "id": "a2_u26_celebrate_verb",
+    "en": "celebrate",
+    "pos": "verb",
+    "ipa": "/ˈsɛɫəˌbɹeɪt/",
+    "vi": "ăn mừng, kỷ niệm",
+    "tr": "kutlamak",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l1",
+    "example": {
+      "en": "We went out for seafood to celebrate Dad's promotion.",
+      "vi": "Chúng tôi đi ăn hải sản để mừng bố được thăng chức.",
+      "tr": "Babamın terfisini kutlamak için dışarıya deniz ürünleri yemeye gittik."
+    }
+  },
+  {
+    "id": "a2_u26_meet_verb",
+    "en": "meet",
+    "pos": "verb",
+    "ipa": "/ˈmit/",
+    "vi": "gặp gỡ, hẹn gặp",
+    "tr": "buluşmak, tanışmak",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l2",
+    "example": {
+      "en": "Let's meet outside the north library entrance at noon.",
+      "vi": "Chúng mình hẹn gặp ngoài cổng bắc thư viện lúc giữa trưa nhé.",
+      "tr": "Öğle vakti kütüphanenin kuzey girişinin önünde buluşalım."
+    }
+  },
+  {
+    "id": "a2_u26_join_verb",
+    "en": "join",
+    "pos": "verb",
+    "ipa": "/ˈdʒɔɪn/",
+    "vi": "tham gia, nhập hội",
+    "tr": "katılmak",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l2",
+    "example": {
+      "en": "Anyone who enjoys hiking may join our Saturday trail club.",
+      "vi": "Bất cứ ai thích đi bộ núi đều có thể tham gia câu lạc bộ thứ Bảy.",
+      "tr": "Doğa yürüyüşünden hoşlanan herkes cumartesi yürüyüş kulübümüze katılabilir."
+    }
+  },
+  {
+    "id": "a2_u26_plan_verb",
+    "en": "plan",
+    "pos": "verb",
+    "ipa": "/ˈpɫæn/",
+    "vi": "lên kế hoạch, dự định",
+    "tr": "planlamak",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l2",
+    "example": {
+      "en": "Plan your route carefully before cycling across unfamiliar hills.",
+      "vi": "Hãy lên lộ trình cẩn thận trước khi đạp xe qua vùng đồi lạ.",
+      "tr": "Bilmediğiniz tepelerde bisiklet sürmeden önce rotanızı dikkatlice planlayın."
+    }
+  },
+  {
+    "id": "a2_u26_promise_verb",
+    "en": "promise",
+    "pos": "verb",
+    "ipa": "/ˈpɹɑməs/",
+    "vi": "hứa",
+    "tr": "söz vermek",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l2",
+    "example": {
+      "en": "Promise me that you will text once you arrive home.",
+      "vi": "Hãy hứa với tôi rằng bạn sẽ nhắn tin ngay khi về nhà.",
+      "tr": "Eve varır varmaz mesaj atacağına dair bana söz ver."
+    }
+  },
+  {
+    "id": "a2_u26_agree_verb",
+    "en": "agree",
+    "pos": "verb",
+    "ipa": "/əˈɡɹi/",
+    "vi": "đồng ý",
+    "tr": "katılmak, hemfikir olmak",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l2",
+    "example": {
+      "en": "Both sisters agreed to split the cleaning chores fairly.",
+      "vi": "Hai chị em gái đồng ý chia đều việc dọn nhà công bằng.",
+      "tr": "İki kız kardeş temizlik işlerini adil biçimde paylaşmakta anlaştı."
+    }
+  },
+  {
+    "id": "a2_u26_hope_verb",
+    "en": "hope",
+    "pos": "verb",
+    "ipa": "/ˈhoʊp/",
+    "vi": "hy vọng",
+    "tr": "ummak, ümit etmek",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l3",
+    "example": {
+      "en": "Farmers hope gentle rain falls across the dry wheat fields.",
+      "vi": "Nông dân hy vọng mưa nhẹ rơi xuống cánh đồng lúa mì khô.",
+      "tr": "Çiftçiler kuru buğday tarlalarına hafif yağmur yağmasını umuyor."
+    }
+  },
+  {
+    "id": "a2_u26_wish_verb",
+    "en": "wish",
+    "pos": "verb",
+    "ipa": "/ˈwɪʃ/",
+    "vi": "ước, chúc",
+    "tr": "dilemek",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l3",
+    "example": {
+      "en": "Call your grandfather tonight to wish him good health.",
+      "vi": "Tối nay hãy gọi điện chúc ông luôn dồi dào sức khỏe.",
+      "tr": "Ona sağlıklı günler dilemek için bu akşam dedeni ara."
+    }
+  },
+  {
+    "id": "a2_u26_date_noun",
+    "en": "date",
+    "pos": "noun",
+    "ipa": "/ˈdeɪt/",
+    "vi": "ngày tháng",
+    "tr": "tarih (gün)",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l3",
+    "example": {
+      "en": "Write today's date in the top corner of your page.",
+      "vi": "Hãy ghi ngày tháng hôm nay ở góc trên trang giấy.",
+      "tr": "Sayfanızın üst köşesine bugünün tarihini yazın."
+    }
+  },
+  {
+    "id": "a2_u26_calendar_noun",
+    "en": "calendar",
+    "pos": "noun",
+    "ipa": "/ˈkæɫəndɝ/",
+    "vi": "tờ lịch, cuốn lịch",
+    "tr": "takvim",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l3",
+    "emoji": "📅",
+    "example": {
+      "en": "Circle the dentist appointment in red on the wall calendar.",
+      "vi": "Hãy khoanh đỏ lịch khám răng trên cuốn lịch treo tường.",
+      "tr": "Duvar takviminde dişçi randevusunu kırmızıyla daire içine alın."
+    }
+  },
+  {
+    "id": "a2_u26_news_noun",
+    "en": "news",
+    "pos": "noun",
+    "ipa": "/ˈnjuz/",
+    "vi": "tin tức",
+    "tr": "haber, haberler",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l3",
+    "example": {
+      "en": "Have you heard the good news about Maria's scholarship?",
+      "vi": "Bạn đã nghe tin vui về học bổng của Maria chưa?",
+      "tr": "Maria'nın bursu hakkındaki güzel haberi duydun mu?"
+    }
+  },
+  {
+    "id": "a2_u26_idea_noun",
+    "en": "idea",
+    "pos": "noun",
+    "ipa": "/aɪˈdiə/",
+    "vi": "ý tưởng, sáng kiến",
+    "tr": "fikir",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l4",
+    "example": {
+      "en": "Packing extra dry socks turned out to be a great idea.",
+      "vi": "Việc mang dư tất khô hóa ra lại là ý kiến tuyệt hay.",
+      "tr": "Fazladan kuru çorap almak harika bir fikir çıktı."
+    }
+  },
+  {
+    "id": "a2_u26_surprise_noun",
+    "en": "surprise",
+    "pos": "noun",
+    "ipa": "/səˈpɹaɪz/",
+    "vi": "điều bất ngờ",
+    "tr": "sürpriz",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l4",
+    "example": {
+      "en": "Keep the cake hidden so the party stays a surprise!",
+      "vi": "Hãy giấu chiếc bánh đi để bữa tiệc vẫn là bất ngờ!",
+      "tr": "Partinin sürpriz kalması için pastayı gizli tutun!"
+    }
+  },
+  {
+    "id": "a2_u26_conversation_noun",
+    "en": "conversation",
+    "pos": "noun",
+    "ipa": "/ˌkɑnvɝˈseɪʃən/",
+    "vi": "cuộc trò chuyện",
+    "tr": "sohbet, konuşma",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l4",
+    "example": {
+      "en": "We had an interesting conversation with a retired train driver.",
+      "vi": "Chúng tôi có cuộc trò chuyện thú vị với bác lái tàu nghỉ hưu.",
+      "tr": "Emekli bir makinistle ilginç bir sohbet ettik."
+    }
+  },
+  {
+    "id": "a2_u26_introduce_verb",
+    "en": "introduce",
+    "pos": "verb",
+    "ipa": "/ˌɪntɹəˈdus/",
+    "vi": "giới thiệu",
+    "tr": "tanıştırmak, tanıtmak",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l4",
+    "example": {
+      "en": "Allow me to introduce our visiting colleague from Ho Chi Minh City.",
+      "vi": "Xin phép tôi giới thiệu đồng nghiệp ghé thăm từ Thành phố Hồ Chí Minh.",
+      "tr": "Ho Chi Minh şehrinden gelen konuk meslektaşımızı tanıştırmama izin verin."
+    }
+  },
+  {
+    "id": "a2_u26_greet_verb",
+    "en": "greet",
+    "pos": "verb",
+    "ipa": "/ˈɡɹit/",
+    "vi": "chào đón, chào hỏi",
+    "tr": "selamlamak, karşılamak",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l4",
+    "example": {
+      "en": "Shopkeepers along this lane greet early walkers warmly.",
+      "vi": "Các chủ tiệm dọc ngõ này chào đón người đi bộ sớm rất nồng hậu.",
+      "tr": "Bu sokaktaki esnaflar sabah yürüyüşçülerini içtenlikle selamlar."
+    }
+  },
+  {
+    "id": "a2_u26_always_adv",
+    "en": "always",
+    "pos": "adv",
+    "ipa": "/ˈɔɫˌweɪz/",
+    "vi": "luôn luôn",
+    "tr": "her zaman, daima",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l5",
+    "example": {
+      "en": "She always checks her keys twice before shutting the door.",
+      "vi": "Cô ấy luôn kiểm tra chìa khóa hai lần trước khi khép cửa.",
+      "tr": "Kapıyı kapatmadan önce anahtarlarını her zaman iki kez kontrol eder."
+    }
+  },
+  {
+    "id": "a2_u26_usually_adv",
+    "en": "usually",
+    "pos": "adv",
+    "ipa": "/ˈjuʒəɫi/",
+    "vi": "thường xuyên, thông thường",
+    "tr": "genellikle",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l5",
+    "example": {
+      "en": "Buses on route seven usually run every twelve minutes.",
+      "vi": "Xe buýt tuyến số bảy thông thường chạy mười hai phút một chuyến.",
+      "tr": "Yedi numaralı hattaki otobüsler genellikle on iki dakikada bir çalışır."
+    }
+  },
+  {
+    "id": "a2_u26_often_adv",
+    "en": "often",
+    "pos": "adv",
+    "ipa": "/ˈɔfən/",
+    "vi": "hay, thường",
+    "tr": "sık sık",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l5",
+    "example": {
+      "en": "How often do you water those indoor fern plants?",
+      "vi": "Bao lâu một lần bạn tưới mấy chậu dương xỉ trong nhà?",
+      "tr": "İçerideki o eğrelti otu saksılarını ne sıklıkla suluyorsun?"
+    }
+  },
+  {
+    "id": "a2_u26_sometimes_adv",
+    "en": "sometimes",
+    "pos": "adv",
+    "ipa": "/ˈsəmˌtaɪmz/",
+    "vi": "thỉnh thoảng, đôi khi",
+    "tr": "bazen, ara sıra",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l5",
+    "example": {
+      "en": "Sea turtles sometimes rest near the shallow coral reef.",
+      "vi": "Rùa biển thỉnh thoảng nghỉ ngơi gần rạn san hô nông.",
+      "tr": "Deniz kaplumbağaları bazen sığ mercan resifinin yakınında dinlenir."
+    }
+  },
+  {
+    "id": "a2_u26_never_adv",
+    "en": "never",
+    "pos": "adv",
+    "ipa": "/ˈnɛvɝ/",
+    "vi": "không bao giờ",
+    "tr": "asla, hiçbir zaman",
+    "cefr": "A2",
+    "unitId": "u26",
+    "lessonId": "u26_l5",
+    "example": {
+      "en": "Never leave a burning candle unattended near bedroom curtains.",
+      "vi": "Đừng bao giờ để nến đang cháy không ai trông gần rèm.",
+      "tr": "Yatak odası perdelerinin yakınında yanan bir mumu asla başıboş bırakmayın."
     }
   }
 ];
