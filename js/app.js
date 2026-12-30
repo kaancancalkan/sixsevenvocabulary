@@ -26,8 +26,11 @@
       if (currentView === "game" && name !== "game") {
         if (typeof stopSpeedrunTimer === "function") stopSpeedrunTimer();
         if (typeof persistCurrentSession === "function") persistCurrentSession();
+        if (typeof clearCenterDuoOverlay === "function") clearCenterDuoOverlay();
+        particles = [];
       }
       currentView = name;
+      document.body?.classList.toggle("in-lesson", name === "game");
       if (typeof LevelCache !== "undefined") LevelCache.setPrefs({ lastView: name });
       ["path", "arcade", "game", "flashcards", "library", "shop"].forEach(v => {
         document.getElementById(`view-${v}`)?.classList.toggle("hidden", v !== name);
@@ -70,6 +73,7 @@
     function setLang(l) {
       const safeLang = l === "tr" ? "tr" : "vi";
       state.lang = safeLang;
+      if (document.documentElement) document.documentElement.lang = safeLang;
       ["vi", "tr"].forEach(k => {
         const b = document.getElementById(`lang-${k}`);
         if (b) b.classList.toggle("is-active", k === safeLang);
@@ -80,6 +84,8 @@
       const typingInput = document.getElementById("typing-input");
       if (typingInput) typingInput.placeholder = t("typingPlaceholder");
       setSpeech(t("welcome"));
+      syncThemeIcon();
+      updateHUD();
       saveState();
       if (window.CloudSync) window.CloudSync.updateUI();
       if (typeof renderStages === "function") renderStages();
@@ -93,6 +99,7 @@
         renderQuestsDialogBody();
       }
       if (currentView === "game" && session) {
+        if (typeof updateActiveStageTitle === "function") updateActiveStageTitle();
         if (!session.answered) {
           renderQuestion();
         } else if (typeof refreshFeedbackDrawerLanguage === "function") {
@@ -102,15 +109,12 @@
     }
 
     /* =========================================================================
-       MODERN TWO-STATE COLOR SCHEME TOGGLE (SYSTEM-REVERTIBLE, ZERO FOUC)
+       LIGHT-BY-DEFAULT / WARM CHARCOAL DARK COLOR SCHEME TOGGLE (ZERO FOUC)
        ========================================================================= */
-    const darkMediaQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
-
     function getRenderedScheme() {
       let stored = null;
       try { stored = localStorage.getItem("color-scheme"); } catch {}
-      if (stored === "dark" || stored === "light") return stored;
-      return darkMediaQuery?.matches ? "dark" : "light";
+      return stored === "dark" ? "dark" : "light";
     }
 
     function syncThemeIcon() {
@@ -118,40 +122,37 @@
       const moonEl = document.getElementById("theme-icon-moon");
       const sunEl = document.getElementById("theme-icon-sun");
       const btn = document.getElementById("theme-btn");
+      if (document.documentElement) {
+        if (isDark) document.documentElement.dataset.theme = "dark";
+        else delete document.documentElement.dataset.theme;
+      }
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.content = isDark ? "#1b1917" : "#f6f4ee";
       if (moonEl) moonEl.classList.toggle("hidden", isDark);
       if (sunEl) sunEl.classList.toggle("hidden", !isDark);
       if (btn) {
-        const label = isDark ? "Switch to light theme" : "Switch to dark theme";
-        btn.title = label;
+        const label = isDark
+          ? (state.lang === "tr" ? "Açık tema" : "Giao diện sáng")
+          : (state.lang === "tr" ? "Koyu tema" : "Giao diện tối");
         btn.setAttribute("aria-label", label);
       }
     }
 
     function toggleColorScheme() {
-      const currentRendered = getRenderedScheme();
-      const target = currentRendered === "dark" ? "light" : "dark";
-      const systemScheme = darkMediaQuery?.matches ? "dark" : "light";
+      const target = getRenderedScheme() === "dark" ? "light" : "dark";
       const meta = document.querySelector('meta[name="color-scheme"]');
-
       try {
-        if (target === systemScheme) {
-          localStorage.removeItem("color-scheme");
-          if (meta) meta.content = "light dark";
-        } else {
-          localStorage.setItem("color-scheme", target);
-          if (meta) meta.content = target;
-        }
-      } catch {
-        if (meta) meta.content = target === systemScheme ? "light dark" : target;
-      }
+        if (target === "light") localStorage.removeItem("color-scheme");
+        else localStorage.setItem("color-scheme", "dark");
+      } catch {}
+      if (meta) meta.content = target;
       syncThemeIcon();
     }
 
-    darkMediaQuery?.addEventListener?.("change", syncThemeIcon);
     window.addEventListener("storage", e => {
       if (e.key === "color-scheme") {
         const meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta) meta.content = e.newValue ?? "light dark";
+        if (meta) meta.content = e.newValue === "dark" ? "dark" : "light";
         syncThemeIcon();
       }
     });
@@ -223,7 +224,7 @@
       const xpEl = document.getElementById("hud-xp");
       const streakEl = document.getElementById("hud-streak");
       const lvEl = document.getElementById("hud-level");
-      const curStreak = session ? session.streak : 0;
+      const curStreak = Number(state.daily?.streak) || 1;
 
       if (buxEl) {
         buxEl.textContent = state.bux.toLocaleString();
@@ -240,23 +241,15 @@
 
       prevHudValues = { bux: state.bux, xp: state.xp, streak: curStreak, level: info.level };
 
-      const iconEl = document.getElementById("hud-rank-icon");
       const badgeEl = document.getElementById("xp-rank-badge");
-      const billboardEl = document.getElementById("r6-billboard-rank");
       const fillEl = document.getElementById("xp-progress-fill");
       const textEl = document.getElementById("xp-progress-text");
-      const textDesktopEl = document.getElementById("xp-progress-text-desktop");
 
       if (lvEl) lvEl.textContent = info.level;
-      if (iconEl) iconEl.textContent = info.rank.icon;
-      if (badgeEl) badgeEl.textContent = `${info.rank.icon} Lv.${info.level} • ${info.rank.title}`;
-      if (billboardEl) billboardEl.textContent = `${info.rank.icon} ${info.rank.title} • Lv.${info.level}`;
+      if (badgeEl) badgeEl.textContent = `${t("levelLabel")} ${info.level}`;
       if (fillEl) fillEl.style.width = `${info.progressPct}%`;
-      const xpLabel = `${info.xpInLevel.toLocaleString()} / ${info.xpNeeded.toLocaleString()} XP (${info.progressPct}%)`;
+      const xpLabel = `${info.xpInLevel.toLocaleString()} / ${info.xpNeeded.toLocaleString()} XP`;
       if (textEl) textEl.textContent = xpLabel;
-      if (textDesktopEl) textDesktopEl.textContent = xpLabel;
-
-      renderRobloxLeaderboard();
     }
 
     function setSpeech(msg) {

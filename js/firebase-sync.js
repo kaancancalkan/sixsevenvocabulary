@@ -558,16 +558,16 @@
       };
 
       const dotColors = {
-        unconfigured: "bg-slate-400",
-        connecting: "bg-amber-400 animate-pulse",
-        syncing: "bg-sky-400 animate-pulse",
-        synced: "bg-emerald-400",
-        offline: "bg-amber-500",
-        error: "bg-rose-500"
+        unconfigured: "",
+        connecting: "is-connecting",
+        syncing: "is-syncing",
+        synced: "is-synced",
+        offline: "is-offline",
+        error: "is-error"
       };
 
       if (dot) {
-        dot.className = `w-2 h-2 rounded-full shrink-0 ${dotColors[this.status] || "bg-slate-400"}`;
+        dot.className = `status-dot ${dotColors[this.status] || ""}`.trim();
       }
       if (label) {
         label.textContent = statusTextMap[this.status] || "Local";

@@ -13,11 +13,11 @@ let speedrunSeconds = 45;
 let bossState = null;
 let centerDuoTimer = null;
 
-function renderStarTrioSVG(stars = 0, sizeCls = "w-3.5 h-3.5") {
+function renderStarTrioSVG(stars = 0) {
   return Array.from({ length: 3 }, (_, i) => {
     const filled = i < stars;
-    return `<svg class="${sizeCls} ${filled ? "text-amber-400" : "text-slate-300 dark:text-slate-600"}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-      <path d="m10 1.8 2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.6l-5 2.7 1-5.6-4.1-4 5.6-.8L10 1.8Z"/>
+    return `<svg width="15" height="15" viewBox="0 0 24 24" fill="${filled ? "#facc15" : "none"}" stroke="${filled ? "#ca8a04" : "currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/>
     </svg>`;
   }).join("");
 }
@@ -119,8 +119,38 @@ function setGameMode(m, autoLaunch = false) {
   if (autoLaunch) startArcadeMode(m);
 }
 
+function getSessionDisplayTitle(s) {
+  if (!s) return "";
+  if (s.kind === "lesson" || s.lessonId) {
+    if (s.lessonId === "weak_review") return t("weakReviewTitle");
+    const les = LESSONS_BY_ID.get(s.lessonId);
+    if (les) {
+      const unit = UNITS_BY_ID.get(les.unitId);
+      return `${unit ? unit.cefr + " • " : ""}${getLessonTitle(les)}`;
+    }
+  }
+  return s.title || s.lessonId || s.groupId || "";
+}
+
+function updateActiveStageTitle() {
+  if (!session) return;
+  session.title = getSessionDisplayTitle(session);
+  const el = document.getElementById("stage-title");
+  if (el) el.textContent = session.title;
+}
+
+function clearCenterDuoOverlay() {
+  const prev = document.getElementById("duo-center-overlay");
+  if (prev) prev.remove();
+  if (centerDuoTimer) {
+    clearTimeout(centerDuoTimer);
+    centerDuoTimer = null;
+  }
+}
+
 function closeActiveStage() {
   stopSpeedrunTimer();
+  clearCenterDuoOverlay();
   persistCurrentSession();
   const targetView = session && session.kind === "arcade" ? "arcade" : "path";
   openView(targetView);
@@ -161,13 +191,13 @@ function renderResumeBanner() {
   if (saved.kind === "lesson" || Array.isArray(saved.exercises)) {
     total = Math.max(1, saved.exercises.length);
     doneCount = Math.min(total, saved.exerciseIndex);
-    modeLabel = saved.lessonId === "weak_review" ? "SRS" : "PATH";
+    modeLabel = saved.lessonId === "weak_review" ? t("resumeModeSrs") : t("resumeModePath");
   } else {
     total = Math.max(1, saved.words.length);
     doneCount = saved.gameMode === "pairs"
       ? Math.min(total, (saved.pairsBatchStart || 0) + (saved.pairsMatched?.length || 0))
       : Math.min(total, saved.index);
-    modeLabel = String(saved.gameMode || "ARCADE").toUpperCase();
+    modeLabel = t("resumeModeArcade");
   }
 
   const pct = Math.max(8, Math.round((doneCount / total) * 100));
@@ -175,7 +205,7 @@ function renderResumeBanner() {
   const progEl = document.getElementById("resume-stage-progress");
   const modeEl = document.getElementById("resume-mode-pill");
   const fillEl = document.getElementById("resume-progress-fill");
-  if (titleEl) titleEl.textContent = saved.title || saved.lessonId || saved.groupId;
+  if (titleEl) titleEl.textContent = getSessionDisplayTitle(saved);
   if (progEl) progEl.textContent = `${Math.min(doneCount + 1, total)} / ${total}`;
   if (modeEl) modeEl.textContent = modeLabel;
   if (fillEl) fillEl.style.width = `${pct}%`;
@@ -276,7 +306,7 @@ function renderStages() {
 
   const frontierId = getFrontierLessonId();
   const visibleUnits = UNITS.filter(u => cefrVal === "ALL" || u.cefr === cefrVal);
-  const serpentineOffsets = [0, -34, 0, 34, 0, -24];
+  const serpentineOffsets = [0, -36, 0, 36, 0, -24];
 
   const unitsHtml = visibleUnits.map(u => {
     const unitWords = VOCAB_ALL.filter(w => w.unitId === u.id);
@@ -295,78 +325,74 @@ function renderStages() {
       const offsetPx = serpentineOffsets[lIdx % serpentineOffsets.length];
 
       const statusBadge = hasCached
-        ? `<span class="px-2 py-0.5 rounded-md bg-amber-300 text-slate-900 font-mono font-bold text-[10px]">▶ ${escapeHtmlAttr(t("savedBadge"))} ${cachedLesson.exerciseIndex + 1}/${cachedLesson.exercises.length}</span>`
+        ? `<span class="lesson-status-tag is-saved">${escapeHtmlAttr(t("savedBadge"))} ${cachedLesson.exerciseIndex + 1}/${cachedLesson.exercises.length}</span>`
         : isCurrent
-          ? `<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-mono font-bold text-[10px]">${escapeHtmlAttr(t("lessonCurrentBadge"))}</span>`
+          ? `<span class="lesson-status-tag is-next">${escapeHtmlAttr(t("lessonCurrentBadge"))}</span>`
           : isCompleted
-            ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono font-bold text-[10px]">${escapeHtmlAttr(t("lessonDoneBadge"))}</span>`
+            ? `<span class="lesson-status-tag is-done">${escapeHtmlAttr(t("lessonDoneBadge"))}</span>`
             : "";
 
-      const nodeRingStyle = isCurrent
-        ? `border-color:${u.color}; box-shadow: 0 4px 0 ${u.color};`
-        : isCompleted
-          ? `border-color:#16a34a;`
-          : "";
+      const stateCls = isCurrent ? "is-current" : isCompleted ? "is-completed" : "";
 
       return `
-      <div class="flex flex-col items-center w-full" style="transform: translateX(${offsetPx}px);">
-        ${lIdx > 0 ? `<div class="w-1 h-4 rounded-full ${isCompleted ? "bg-emerald-500" : "bg-slate-400/40"}"></div>` : ""}
-        <button type="button" data-lesson-id="${les.id}" onclick="startLesson('${les.id}')" class="lesson-node-btn rblx-card w-full max-w-md p-3.5 flex items-center justify-between gap-3 text-left transition-transform hover:-translate-y-0.5" style="${nodeRingStyle}">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-11 h-11 rounded-2xl border-2 border-slate-900 flex items-center justify-center font-mono font-bold text-sm shrink-0 ${isCompleted ? "bg-emerald-500 text-white" : isCurrent ? "bg-amber-300 text-slate-900" : "bg-black/5"}" style="${!isCompleted && !isCurrent ? `background:${u.color}18` : ""}">
+      <div class="trail-step-wrap" style="--step-offset:${offsetPx}px; --unit-accent:${u.color};">
+        ${lIdx > 0 ? `<div class="trail-connector ${isCompleted ? "is-done" : ""}"></div>` : ""}
+        <button type="button" data-lesson-id="${les.id}" onclick="startLesson('${les.id}')" class="lesson-node-btn ${stateCls}">
+          <div class="flex-row-wrap" style="flex:1; min-width:0; gap:12px;">
+            <span class="lesson-step-block">
               ${isCompleted
-                ? `<svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 10.5 3.5 3.5 7.5-7.5"/></svg>`
+                ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>`
                 : `${u.order}.${lIdx + 1}`}
             </span>
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-mono font-bold text-[11px] xp-meta-text uppercase">${escapeHtmlAttr(t("lessonLabel"))} ${lIdx + 1}</span>
+            <div style="min-width:0; flex:1;">
+              <div class="flex-row-wrap" style="gap:6px;">
+                <span class="font-mono text-muted" style="font-size:11px;">${escapeHtmlAttr(t("lessonLabel"))} ${lIdx + 1}</span>
                 ${statusBadge}
               </div>
-              <div class="font-display font-bold text-sm sm:text-base truncate">${escapeHtmlAttr(getLessonTitle(les))}</div>
-              <div class="text-[11px] font-bold xp-meta-text">${les.wordIds.length} ${escapeHtmlAttr(t("wordsUnit"))}</div>
+              <div class="lesson-node-title">${escapeHtmlAttr(getLessonTitle(les))}</div>
+              <div class="text-muted" style="font-size:12px;">${les.wordIds.length} ${escapeHtmlAttr(t("wordsUnit"))}</div>
             </div>
           </div>
-          <div class="flex flex-col items-end gap-1 shrink-0">
-            <div class="flex items-center gap-0.5">${renderStarTrioSVG(stars)}</div>
-            <span class="text-xs font-display font-bold" style="color:${u.color}">${escapeHtmlAttr(isCompleted ? t("lessonPracticeBtn") : t("lessonStartBtn"))} →</span>
+          <div class="stack-sm" style="align-items:flex-end; gap:4px; flex-shrink:0;">
+            <div class="flex-row-wrap" style="gap:2px;">${renderStarTrioSVG(stars)}</div>
+            <span class="font-display" style="font-size:12.5px; color:${u.color};">${escapeHtmlAttr(isCompleted ? t("lessonPracticeBtn") : t("lessonStartBtn"))}</span>
           </div>
         </button>
       </div>`;
     }).join("");
 
     return `
-    <article class="rblx-card p-4 sm:p-5 space-y-4" data-unit-id="${u.id}">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 surface-divider-bottom">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md ${tierCls} font-mono font-bold text-xs border">${u.cefr}</span>
-            <span class="font-mono font-bold text-xs xp-meta-text uppercase">${escapeHtmlAttr(t("unitLabel"))} ${u.order}</span>
+    <section class="unit-section" data-unit-id="${u.id}" style="--unit-accent:${u.color};">
+      <div class="unit-banner">
+        <div class="stack-sm" style="gap:4px;">
+          <div class="flex-row-wrap">
+            <span class="cefr-badge ${tierCls}">${u.cefr}</span>
+            <span class="unit-banner-meta">${escapeHtmlAttr(t("unitLabel"))} ${u.order}</span>
           </div>
-          <h3 class="font-display font-bold text-lg sm:text-xl">${escapeHtmlAttr(getUnitTitle(u))}</h3>
+          <h3 class="unit-banner-title">${escapeHtmlAttr(getUnitTitle(u))}</h3>
         </div>
-        <div class="sm:text-right space-y-1 shrink-0">
-          <div class="text-xs font-mono font-bold xp-meta-text tabular-nums">${completedLessons}/${u.lessons.length} ${escapeHtmlAttr(t("lessonLabel"))} • ${learnedWords}/${unitWords.length} ${escapeHtmlAttr(t("learnedUnit"))}</div>
-          <div class="world-mastery-track sm:w-44">
-            <div class="world-mastery-fill" style="width:${pct}%"></div>
+        <div class="stack-sm" style="gap:6px; min-width:160px;">
+          <div class="unit-banner-meta tabular-nums">${completedLessons}/${u.lessons.length} ${escapeHtmlAttr(t("lessonLabel"))} • ${learnedWords}/${unitWords.length} ${escapeHtmlAttr(t("learnedUnit"))}</div>
+          <div class="world-mastery-track">
+            <div class="world-mastery-fill" style="width:${pct}%; background:${u.color};"></div>
           </div>
         </div>
       </div>
-      <div class="flex flex-col items-center py-1">
+      <div class="unit-trail">
         ${lessonsHtml}
       </div>
-    </article>`;
+    </section>`;
   }).join("");
 
   const customHtml = CUSTOM_GROUPS.map(g => `
-    <article class="rblx-card p-4 flex items-center justify-between gap-3">
+    <div class="surface-card card-pad flex-between">
       <div>
-        <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-mono font-bold text-[10px]">CSV</span>
-        <h3 class="font-display font-bold text-base mt-1">${escapeHtmlAttr(g.name)}</h3>
-        <p class="text-xs font-bold xp-meta-text">${g.items.length} ${escapeHtmlAttr(t("wordsUnit"))}</p>
+        <span class="tag-pill">CSV</span>
+        <h3 class="font-display" style="font-size:17px; margin-top:4px;">${escapeHtmlAttr(g.name)}</h3>
+        <p class="text-muted" style="font-size:12px;">${g.items.length} ${escapeHtmlAttr(t("wordsUnit"))}</p>
       </div>
-      <button type="button" onclick="startStage('${g.id}', { arcade: true })" class="rblx-btn btn-rblx-green px-4 py-2 text-xs sm:text-sm">${escapeHtmlAttr(t("lessonStartBtn"))}</button>
-    </article>
+      <button type="button" onclick="startStage('${g.id}', { arcade: true })" class="toy-btn btn-green">${escapeHtmlAttr(t("lessonStartBtn"))}</button>
+    </div>
   `).join("");
 
   gridEl.innerHTML = unitsHtml + customHtml;
@@ -785,7 +811,7 @@ function updateStageTopProgress() {
     fill.style.width = `${pct}%`;
   }
   const heartsEl = document.getElementById("lesson-hearts-pill");
-  if (heartsEl) heartsEl.textContent = `♥ ${typeof session.hearts === "number" ? session.hearts : 5}`;
+  if (heartsEl) heartsEl.textContent = `${typeof session.hearts === "number" ? session.hearts : 5}`;
   const comboEl = document.getElementById("lesson-combo-pill");
   if (comboEl) comboEl.textContent = `x${session.streak || 0}`;
 }
@@ -859,11 +885,12 @@ function renderQuestion() {
     const cefrEl = document.getElementById("q-cefr");
     if (cefrEl) {
       cefrEl.textContent = w.cefr;
-      cefrEl.className = `px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold tracking-wider ${w.cefr === "B1" ? "bg-purple-600 text-white" : w.cefr === "A2" ? "bg-sky-600 text-white" : "bg-emerald-600 text-white"}`;
+      cefrEl.className = `cefr-badge ${w.cefr === "B1" ? "cefr-B1" : w.cefr === "A2" ? "cefr-A2" : "cefr-A1"}`;
     }
     const posEl = document.getElementById("q-pos");
     if (posEl) {
-      posEl.textContent = w.pos || "word";
+      const posKey = `pos_${w.pos}`;
+      posEl.textContent = t(posKey) !== posKey ? t(posKey) : (w.pos || "");
       posEl.classList.toggle("hidden", !w.pos);
     }
     const grpEl = document.getElementById("q-group");
@@ -913,11 +940,11 @@ function renderQuestion() {
       <div class="choice-tile" data-correct="${isRight}" data-opt-en="${safeEn}" data-opt-pos="${escapeHtmlAttr(opt.pos || "")}" data-opt-cefr="${escapeHtmlAttr(opt.cefr || "")}">
         <button type="button" class="choice-answer-btn" data-correct="${isRight}" data-opt-en="${safeEn}" data-choice-index="${idx}" onclick="answerChoice(${idx})">
           <span class="choice-keycap">${idx + 1}</span>
-          <span class="leading-snug truncate-2">${escapeHtmlAttr(formatMeaning(opt))}</span>
+          <span>${escapeHtmlAttr(formatMeaning(opt))}</span>
         </button>
         <button type="button" class="choice-speak-btn choice-en-reveal hidden" data-speak="${safeEn}" aria-label="Pronounce ${safeEn}">
           <span class="choice-speak-word">${safeEn}</span>
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
         </button>
       </div>`;
     }).join("");
@@ -942,7 +969,7 @@ function renderQuestion() {
           <span class="choice-en-reveal hidden text-xs font-bold opacity-75 ml-auto">${escapeHtmlAttr(formatMeaning(opt))}</span>
         </button>
         <button type="button" class="choice-speak-btn" data-speak="${safeEn}" aria-label="Pronounce ${safeEn}">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
         </button>
       </div>`;
     }).join("");
@@ -952,13 +979,13 @@ function renderQuestion() {
     document.getElementById("listening-fallback-wrap")?.classList.remove("hidden");
     if (ipaEl) ipaEl.classList.add("hidden");
     promptEl.innerHTML = `
-      <div class="flex flex-wrap items-center justify-center gap-3 py-2">
+      <div class="prompt-audio-controls" style="padding:6px 0;">
         <button type="button" id="listen-main-btn" onclick="speakCurrentWord(false, this)" class="listen-orb-btn" aria-label="Play normal speed">
-          <svg class="w-7 h-7" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
         </button>
-        <button type="button" id="listen-turtle-btn" onclick="speakCurrentWord(true, this)" class="duo-audio-pill duo-audio-pill-slow" aria-label="Play slow 0.68x speed">
-          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path stroke-linecap="round" d="M10 6v4l2.5 1.5"/></svg>
-          <span class="font-mono font-bold text-xs">0.68x</span>
+        <button type="button" id="listen-turtle-btn" onclick="speakCurrentWord(true, this)" class="duo-audio-pill" aria-label="Play slow 0.68x speed">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="font-mono" style="font-size:12px;">0.68x</span>
           <span>${escapeHtmlAttr(t("slowTurtleBtn"))}</span>
         </button>
       </div>
@@ -981,7 +1008,7 @@ function renderQuestion() {
           <span class="choice-en-reveal hidden text-xs font-bold opacity-75 ml-auto">${escapeHtmlAttr(formatMeaning(opt))}</span>
         </button>
         <button type="button" class="choice-speak-btn" data-speak="${safeEn}" aria-label="Pronounce ${safeEn}">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
         </button>
       </div>`;
     }).join("");
@@ -1006,7 +1033,11 @@ function renderQuestion() {
       ipaEl.textContent = w.ipa || "";
       ipaEl.classList.toggle("hidden", !w.ipa);
     }
-    if (hintEl) hintEl.textContent = `${w.pos ? w.pos.toUpperCase() + " • " : ""}${w.en.length} chars`;
+    if (hintEl) {
+      const posKey = `pos_${w.pos}`;
+      const posLabel = t(posKey) !== posKey ? t(posKey) : (w.pos || "");
+      hintEl.textContent = `${posLabel ? posLabel + " • " : ""}${w.en.length} ${t("charsUnit")}`;
+    }
     const typingArea = document.getElementById("typing-area");
     typingArea?.classList.remove("hidden");
     const input = document.getElementById("typing-input");
@@ -1381,19 +1412,18 @@ function renderFeedbackDrawer(outcome, w) {
   banner.classList.add(isCorrect ? "is-correct" : "is-wrong");
 
   if (iconEl) {
-    iconEl.className = `w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${isCorrect ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}`;
+    iconEl.className = "feedback-badge-icon";
     iconEl.innerHTML = isCorrect
-      ? `<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 10.5 3.5 3.5 7.5-7.5"/></svg>`
-      : `<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" d="m5.5 5.5 9 9m0-9-9 9"/></svg>`;
+      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>`
+      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
   }
 
   if (headingEl) {
     headingEl.textContent = isCorrect
       ? t("correctHeading")
       : outcome === "revealed_pass"
-        ? `${t("wrongHeading")} • 3/3`
+        ? `${t("wrongHeading")} (3/3)`
         : t("wrongHeading");
-    headingEl.className = `font-display font-bold text-base ${isCorrect ? "text-emerald-800 dark:text-emerald-200" : "text-rose-800 dark:text-rose-200"}`;
   }
 
   if (w) {
@@ -1416,7 +1446,10 @@ function renderFeedbackDrawer(outcome, w) {
   }
 
   if (continueBtn) {
-    continueBtn.className = `rblx-btn ${isCorrect ? "btn-rblx-green" : "btn-rblx-red"} px-6 py-3 text-base w-full`;
+    continueBtn.className = `toy-btn ${isCorrect ? "btn-green" : "btn-rose"}`;
+    continueBtn.style.width = "100%";
+    continueBtn.style.minHeight = "48px";
+    continueBtn.style.fontSize = "16px";
   }
   nextWrap?.classList.remove("hidden");
 }
@@ -1495,13 +1528,9 @@ function onCorrect(w, el = null, opts = {}) {
   Sound.sixSeven();
   Sound.combo(session.streak);
   animateMascots("67-happy");
+  renderFeedbackDrawer("correct", w);
   triggerCorrect67Burst(session.streak);
 
-  spawnCubes(px, py, isFever ? 24 : 14, ["6", "7"]);
-  floatPopup(`+${buxGain} BUX`, "#fde047", px - 24, py);
-  floatPopup(`+${xpGain} XP`, "#4ade80", px + 38, py - 18);
-
-  renderFeedbackDrawer("correct", w);
   updateStageTopProgress();
   addXP(xpGain);
   saveState();
@@ -1548,7 +1577,6 @@ function onWrong(explicitWord = null) {
 
   Sound.cry();
   animateMascots("67-cry");
-  triggerWrongOofBurst(null);
 
   if (session.kind === "arcade" && gameMode === "speedrun") {
     speedrunSeconds = Math.max(0, speedrunSeconds - 4);
@@ -1568,6 +1596,7 @@ function onWrong(explicitWord = null) {
   }
 
   renderFeedbackDrawer(outcome, wrongWord);
+  triggerWrongOofBurst(null);
   updateStageTopProgress();
   saveState();
   persistCurrentSession();
@@ -1658,6 +1687,7 @@ function finishStageCheckpoint() {
 
 function nextQuestion() {
   if (!session) return;
+  clearCenterDuoOverlay();
   if (session.kind === "lesson") {
     if (session.exerciseIndex + 1 >= session.exercises.length) {
       finishStageCheckpoint();
@@ -1849,8 +1879,10 @@ function buildSingleCenterR6(opts) {
 }
 
 function showCenterDuoOverlay(mode = "dance", streak = 0) {
-  const layer = document.getElementById("answer-fx-layer");
-  if (!layer) return;
+  const drawer = document.getElementById("example-banner");
+  const fallbackLayer = document.getElementById("answer-fx-layer");
+  const host = (drawer && !drawer.classList.contains("hidden")) ? drawer : fallbackLayer;
+  if (!host) return;
 
   const prev = document.getElementById("duo-center-overlay");
   if (prev) prev.remove();
@@ -1877,16 +1909,16 @@ function showCenterDuoOverlay(mode = "dance", streak = 0) {
   wrap.style.pointerEvents = "none";
   wrap.className = `duo-center-stage ${isDance ? "duo-mode-dance" : "duo-mode-cry"}`;
   wrap.innerHTML = `
-    <div class="duo-center-card ${isDance ? "duo-card-dance" : "duo-card-cry"}" style="pointer-events:none;">
+    <div class="duo-center-card ${isDance ? "duo-card-dance" : "duo-card-cry"}">
       <div class="duo-center-badge">${titleText}${comboHtml}</div>
-      <svg viewBox="0 0 340 190" class="w-56 sm:w-72 h-auto overflow-visible mx-auto">
-        <rect x="24" y="150" width="292" height="14" rx="6" fill="#64748b" stroke="#0f172a" stroke-width="3"/>
+      <svg viewBox="0 0 340 190" class="duo-rig-svg">
+        <rect x="24" y="150" width="292" height="14" rx="6" fill="#78716c" stroke="#1c1917" stroke-width="3"/>
         ${charLeft}
         ${charRight}
       </svg>
     </div>
   `;
-  layer.appendChild(wrap);
+  host.appendChild(wrap);
 
   const ttl = reducedMotion ? 900 : (isDance ? 1550 : 1650);
   centerDuoTimer = setTimeout(() => {
@@ -1897,7 +1929,6 @@ function showCenterDuoOverlay(mode = "dance", streak = 0) {
 
 function triggerCorrect67Burst(streak = 1) {
   showCenterDuoOverlay("dance", streak);
-  spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.5, 18, ["6", "7"]);
 }
 
 function triggerWrongOofBurst() {

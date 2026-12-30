@@ -123,14 +123,20 @@ await context.route(/https:\/\/(firestore|identitytoolkit|securetoken|firebasein
   blockedProdRequests++;
   return route.abort();
 });
+await context.route("https://api.dictionaryapi.dev/**", route =>
+  route.fulfill({ status: 200, contentType: "application/json", body: "[]" })
+);
 
 const page = await context.newPage();
 page.on("pageerror", err => pageErrors.push(String(err)));
 page.on("console", msg => {
-  if (msg.type() === "error") pageErrors.push(msg.text());
+  if (msg.type() === "error") {
+    pageErrors.push(msg.text());
+  }
 });
 
-await page.goto(BASE_URL, { waitUntil: "networkidle" });
+await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+await page.waitForTimeout(300);
 
 /* =========================================================================
    1. VERIFY CURRICULUM PATH, STRICT DISTRACTORS (ALL 1,052 WORDS),
@@ -381,7 +387,8 @@ const beforeReload = await runMainWorld(page, `() => ({
 assert.equal(beforeReload.exerciseIndex, 4, "Reached exercise index 4 (5 / 11) before reload");
 
 // Perform real browser page reload!
-await page.reload({ waitUntil: "networkidle" });
+await page.reload({ waitUntil: "domcontentloaded" });
+await page.waitForTimeout(250);
 
 const afterReload = await runMainWorld(page, `() => ({
   currentView,

@@ -3,7 +3,12 @@
        ========================================================================= */
     const I18N = {
       vi: {
-        navPath: "Lộ trình", navArcade: "Arcade", navMap: "Lộ trình", navCards: "Thẻ từ", navLib: "Từ điển", navShop: "Cửa hàng", navImport: "Nhập CSV",
+        brandTitle: "Từ vựng 6-7",
+        footerRights: "Bảo lưu mọi quyền.",
+        navPath: "Lộ trình", navArcade: "Đấu trường", navMap: "Lộ trình", navCards: "Thẻ từ", navLib: "Từ điển", navShop: "Cửa hàng", navImport: "Nhập CSV",
+        pos_noun: "danh từ", pos_verb: "động từ", pos_adj: "tính từ", pos_adv: "trạng từ", pos_phrase: "cụm từ",
+        charsUnit: "ký tự",
+        resumeModePath: "LỘ TRÌNH", resumeModeSrs: "ÔN TẬP", resumeModeArcade: "ĐẤU TRƯỜNG",
         weakReviewTitle: "Ôn tập từ yếu & đến hạn",
         weakReviewReadyDesc: "từ cần ôn tập ngay để giữ trí nhớ dài hạn",
         weakReviewEmptyDesc: "Chưa có từ yếu hay đến hạn — hãy học bài mới trên lộ trình!",
@@ -36,8 +41,8 @@
         modeMatchMadnessDesc: "Ghép nhanh 5 cặp từ liên hoàn • Chạm để nghe phát âm",
         questsBtn: "Nhiệm vụ", questsTitle: "Nhiệm vụ & Cây kỹ năng",
         questsTabDaily: "Hàng ngày", questsTabTree: "Cây nhiệm vụ",
-        topbarSub: "Roblox 6-7 Studio • EN / VN",
-        feverBanner: "6-7 FEVER ĐANG BẬT — X2 BLOXBUX & XP",
+        topbarSub: "Lộ trình tiếng Anh A1–B1",
+        feverBanner: "CHẾ ĐỘ 6-7 • X2 ĐIỂM THƯỞNG",
         modesBadge: "8 CHẾ ĐỘ",
         modesHeading: "8 Chế độ chơi Duolingo & Roblox 6-7 (Bấm để chơi ngay)",
         cefrAll: "Tất cả cấp độ (A1–B1)", cefrA1: "A1 Cơ bản", cefrA2: "A2 Sơ trung", cefrB1: "B1 Trung cấp",
@@ -77,7 +82,7 @@
         completedWordsPrefix: "Hoàn thành", earnedPrefix: "Nhận được",
         bossDefeatedToast: "🐉 Đã hạ gục Boss! +150 BloxBux Rương Boss!",
         levelLabel: "Cấp", levelUpBonusSuffix: "Thưởng BloxBux", levelUnlockedToast: "Đã mở khóa Cấp",
-        duoDanceTitle: "NHẢY 6-7 CỰC SUNG! 🎉", duoCryTitle: "HU HU! SAI MẤT RỒI 😭", comboSuffix: "COMBO",
+        duoDanceTitle: "NHẢY 6-7 CHÍNH XÁC!", duoCryTitle: "CHƯA ĐÚNG RỒI!", comboSuffix: "CHUỖI",
         fcMixedWorlds: "Tất cả thế giới", fcAllCefr: "A1 + A2 + B1", fcAutoSpeak: "Tự động đọc",
         fcDeckBadge: "BỘ THẺ 6-7",
         fcCardHint: "Chọn nghĩa đúng bên dưới như Duolingo • hoặc chạm thẻ để lật",
@@ -114,7 +119,7 @@
         questCompleteToastPrefix: "Hoàn thành nhiệm vụ:", questCompleteToastSuffix: "Bux sẵn sàng nhận",
         questTreeToastPrefix: "Cây nhiệm vụ:",
         answerLabel: "Đáp án",
-        welcome: "Chọn 1 chế độ bên dưới để chơi ngay — 2 nhân vật Roblox sẽ nhảy khi đúng và khóc khi sai!",
+        welcome: "Chọn bài học trên lộ trình bên dưới để bắt đầu — nhân vật 6-7 sẽ nhảy khi đúng!",
         feverMsg: "6-7 FEVER! Nhân đôi BloxBux & XP đang kích hoạt!",
         levelUpTitle: "LÊN CẤP ROBLOX!",
         resumeBannerLabel: "Tiếp tục màn chơi đang dở",
@@ -148,7 +153,12 @@
         oofMsg: ["Hu hu... sai mất rồi! Nhân vật đang khóc nhè, xem đáp án bên dưới nhé!", "Oa oa! Trượt câu này rồi, lau nước mắt thử lại nào!", "Hu hu! Đừng buồn, xem từ đúng rồi nhảy tiếp nhé!"]
       },
       tr: {
-        navPath: "Öğrenme Yolu", navArcade: "Arcade", navMap: "Öğrenme Yolu", navCards: "Kartlar", navLib: "Sözlük", navShop: "Mağaza", navImport: "CSV Yükle",
+        brandTitle: "6-7 Kelime",
+        footerRights: "Tüm hakları saklıdır.",
+        navPath: "Yol", navArcade: "Oyunlar", navMap: "Yol", navCards: "Kartlar", navLib: "Sözlük", navShop: "Mağaza", navImport: "CSV Yükle",
+        pos_noun: "isim", pos_verb: "fiil", pos_adj: "sıfat", pos_adv: "zarf", pos_phrase: "kalıp",
+        charsUnit: "harf",
+        resumeModePath: "YOL", resumeModeSrs: "TEKRAR", resumeModeArcade: "OYUN",
         weakReviewTitle: "Zayıf ve Tekrarı Gelen Kelimeler",
         weakReviewReadyDesc: "kelime uzun süreli hafıza için tekrar bekliyor",
         weakReviewEmptyDesc: "Şu an zayıf veya tekrarı gelen kelime yok — yoldan yeni derse başla!",
@@ -181,8 +191,8 @@
         modeMatchMadnessDesc: "5'li kelime-anlam çiftlerini hızla eşleştir • Tıkla ve dinle",
         questsBtn: "Görevler", questsTitle: "Görevler & Görev Ağacı",
         questsTabDaily: "Günlük Görevler", questsTabTree: "Görev Ağacı",
-        topbarSub: "Roblox 6-7 Stüdyo • EN / TR",
-        feverBanner: "6-7 FEVER AKTİF — 2X BLOXBUX & XP",
+        topbarSub: "A1–B1 İngilizce Öğrenme Yolu",
+        feverBanner: "6-7 MODU • 2X PUAN AKTİF",
         modesBadge: "8 MOD",
         modesHeading: "8 Duolingo & Roblox 6-7 Oyun Modu (Tıkla ve Hemen Oyna)",
         cefrAll: "Tüm Seviyeler (A1–B1)", cefrA1: "A1 Başlangıç", cefrA2: "A2 Temel", cefrB1: "B1 Orta",
@@ -222,7 +232,7 @@
         completedWordsPrefix: "Tamamlandı:", earnedPrefix: "Kazanılan:",
         bossDefeatedToast: "🐉 Boss Yenildi! +150 BloxBux Boss Sandığı!",
         levelLabel: "Seviye", levelUpBonusSuffix: "BloxBux Bonusu", levelUnlockedToast: "Yeni Seviye Açıldı:",
-        duoDanceTitle: "6-7 DANS ŞOV! 🎉", duoCryTitle: "ÜHÜÜ! YANLIŞ CEVAP 😭", comboSuffix: "KOMBO",
+        duoDanceTitle: "6-7 DOĞRU CEVAP!", duoCryTitle: "YANLIŞ CEVAP!", comboSuffix: "SERİ",
         fcMixedWorlds: "Tüm Dünyalar (Karışık)", fcAllCefr: "A1 + A2 + B1", fcAutoSpeak: "Otomatik Oku",
         fcDeckBadge: "6-7 DESTE",
         fcCardHint: "Duolingo gibi anlamı aşağıdan seç • veya kartı çevirmek için tıkla",
@@ -259,7 +269,7 @@
         questCompleteToastPrefix: "Görev Tamamlandı:", questCompleteToastSuffix: "Bux alınmaya hazır",
         questTreeToastPrefix: "Görev Ağacı:",
         answerLabel: "Doğru Cevap",
-        welcome: "Aşağıdan bir oyun modu seçip hemen başla — doğru yapınca 2 Roblox karakteri dans eder!",
+        welcome: "Aşağıdaki öğrenme yolundan bir ders seç — doğru yanıtlarda 6-7 karakterleri dans eder!",
         feverMsg: "6-7 FEVER AKTİF! 2x BloxBux ve 2x XP kazanıyorsun!",
         levelUpTitle: "SEVİYE ATLADIN!",
         resumeBannerLabel: "Kaldığın Yerden Devam Et",
@@ -984,7 +994,7 @@
         return `<button type="button" data-speak="${safeTok}"${stopAttr} class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safeTok}&quot;"><span class="duo-word-text">${safeDisp}</span></button>`;
       }).join(" ");
       const safeFull = escapeHtmlAttr(raw);
-      return `<span class="inline-flex flex-wrap items-center justify-center gap-1.5">${tokensHtml}<button type="button" data-speak="${safeFull}"${stopAttr} class="duo-phrase-speaker" title="Pronounce full phrase &quot;${safeFull}&quot;" aria-label="Pronounce ${safeFull}"><svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg></button></span>`;
+      return `<span style="display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px;">${tokensHtml}<button type="button" data-speak="${safeFull}"${stopAttr} class="duo-phrase-speaker" aria-label="Pronounce ${safeFull}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button></span>`;
     }
 
     // Global Event Delegation for Duolingo-style tap-to-speak anywhere in the DOM
