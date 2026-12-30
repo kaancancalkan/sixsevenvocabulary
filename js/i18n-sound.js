@@ -3,14 +3,48 @@
        ========================================================================= */
     const I18N = {
       vi: {
-        navMap: "Bản đồ Obby", navCards: "Thẻ 3D", navLib: "Thư viện", navShop: "Cửa hàng", navImport: "Nhập 5K+",
+        brandTitle: "Từ vựng 6-7",
+        footerRights: "Bảo lưu mọi quyền.",
+        navPath: "Lộ trình", navArcade: "Đấu trường", navMap: "Lộ trình", navCards: "Thẻ từ", navLib: "Từ điển", navShop: "Cửa hàng", navImport: "Nhập CSV",
+        pos_noun: "danh từ", pos_verb: "động từ", pos_adj: "tính từ", pos_adv: "trạng từ", pos_phrase: "cụm từ",
+        charsUnit: "ký tự",
+        resumeModePath: "Lộ trình", resumeModeSrs: "Ôn tập", resumeModeArcade: "Đấu trường",
+        weakReviewTitle: "Ôn tập từ yếu",
+        weakReviewReadyDesc: "từ đến hạn ôn tập",
+        weakReviewEmptyDesc: "Chưa có từ yếu cần ôn",
+        weakReviewBtn: "Ôn tập",
+        unitLabel: "Chặng",
+        lessonLabel: "Bài",
+        lessonStartBtn: "Bắt đầu",
+        lessonPracticeBtn: "Ôn lại",
+        lessonCurrentBadge: "Bắt đầu",
+        lessonDoneBadge: "Xong",
+        stepHearMeaning: "Chọn nghĩa đúng",
+        stepMeaningPickEn: "Chọn từ tiếng Anh",
+        stepListening: "Nghe và chọn từ",
+        stepMatchPairs: "Ghép cặp từ và nghĩa",
+        stepSentenceBuilder: "Ghép thành câu đúng",
+        stepTyping: "Gõ từ tiếng Anh",
+        requeueBadge: "Ôn lại câu sai",
+        threeMissRevealMsg: "Đã mở đáp án và lưu vào mục Ôn tập từ yếu",
+        cantListenBtn: "Xem gợi ý phiên âm",
+        typingPlaceholder: "Gõ từ tiếng Anh",
+        checkAnswerBtn: "Kiểm tra",
+        continueBtn: "Tiếp tục",
+        correctHeading: "Chính xác",
+        wrongHeading: "Chưa đúng",
+        arcadeTitle: "Đấu trường 6-7",
+        arcadeSubtitle: "Luyện phản xạ nhanh với bộ từ A1–B1",
+        arcadeDeckLabel: "Bộ từ",
+        arcadePlayBtn: "Chơi ngay",
+        modeMatchMadnessTitle: "Ghép cặp siêu tốc",
+        modeMatchMadnessDesc: "Ghép 5 cặp từ liên tiếp, chạm để nghe phát âm",
         questsBtn: "Nhiệm vụ", questsTitle: "Nhiệm vụ & Cây kỹ năng",
         questsTabDaily: "Hàng ngày", questsTabTree: "Cây nhiệm vụ",
-        topbarSub: "Roblox 6-7 Studio • EN / VN",
-        feverBanner: "6-7 FEVER ĐANG BẬT — X2 BLOXBUX & XP",
+        topbarSub: "Tiếng Anh A1–B1",
+        feverBanner: "6-7 Fever · x2 điểm thưởng",
         modesBadge: "8 CHẾ ĐỘ",
         modesHeading: "8 Chế độ chơi Duolingo & Roblox 6-7 (Bấm để chơi ngay)",
-        poolCore: "Cơ bản 520", poolMega: "7.000+ Mở rộng",
         cefrAll: "Tất cả cấp độ (A1–B1)", cefrA1: "A1 Cơ bản", cefrA2: "A2 Sơ trung", cefrB1: "B1 Trung cấp",
         quickPlay: "Chơi nhanh",
         modeBlitzTitle: "Obby Blitz", modeBlitzDesc: "Từ EN + câu mẫu → chọn nghĩa đúng",
@@ -25,74 +59,74 @@
         backMap: "Bản đồ", listenBtn: "Nghe",
         inmodeBlitz: "🏃 Blitz", inmodeEnpick: "🎯 Chọn EN", inmodeListen: "🔊 Nghe", inmodePairs: "🧩 Ghép cặp",
         inmodeSentence: "🧱 Ghép câu", inmodeSpeedrun: "⚡ Đua 45s", inmodeBoss: "🐉 Boss", inmodeSpell: "⌨️ Đánh vần",
-        speedrunBadge: "⚡ ĐUA THÁP 45S", speedrunRules: "Đúng +3s • Sai -4s • 2x Bux",
-        bossName: "TRÙM 6-7 MEGA NOOB", bossRules: "Đánh trúng -20 HP • Trùm phản đòn -25 HP",
-        bossHpLabel: "Máu Boss", bossRaidTag: "Săn Boss 6-7", bossSquadLabel: "Đội 6-7 của bạn",
-        speakBtn: "Phát âm (R)", slowBtn: "Chậm (S)", slowTurtleBtn: "Đọc chậm (S)",
-        hintBlitz: "Chạm bất kỳ từ tiếng Anh nào để nghe • Chọn nghĩa đúng (Phím 1–4)",
-        hintSpeedrun: "⚡ Đua Tháp 45s: Đúng +3s • Sai -4s • Nhân đôi BloxBux! (Phím 1–4)",
-        hintBoss: "🐉 Săn Boss 6-7: Đúng -20 máu Boss • Sai -25 máu Đội! (Phím 1–4)",
-        hintListen: "Nghe giọng đọc chuẩn và chọn từ tiếng Anh bạn nghe được! (Phím 1–4)",
-        hintEnpick: "Chạm từ tiếng Anh phù hợp — mỗi thẻ đều phát âm khi chạm! (Phím 1–4)",
-        hintSentence: "Chạm các khối từ tiếng Anh để ghép câu — mỗi từ đều phát âm!",
-        hintSpell: "Nghe & chạm các khối chữ để đánh vần từ tiếng Anh (chạm lại để bỏ)",
-        pairsHint: "Chạm thẻ tiếng Anh để nghe & ghép với nghĩa tiếng Việt tương ứng",
+        speedrunBadge: "Đua tháp 45s", speedrunRules: "Đúng +3s · Sai -4s · x2 xu",
+        bossName: "Trùm 6-7", bossRules: "Đúng -20 HP · Sai -25 HP",
+        bossHpLabel: "Máu trùm", bossRaidTag: "Đấu trùm 6-7", bossSquadLabel: "Đội của bạn",
+        speakBtn: "Nghe (R)", slowBtn: "Chậm (S)", slowTurtleBtn: "Chậm (S)",
+        hintBlitz: "",
+        hintSpeedrun: "Đúng +3s · Sai -4s · x2 xu",
+        hintBoss: "Đúng -20 HP trùm · Sai -25 HP đội",
+        hintListen: "",
+        hintEnpick: "",
+        hintSentence: "",
+        hintSpell: "",
+        pairsHint: "Chạm từ tiếng Anh để nghe và ghép nghĩa",
         pairsBoardPrefix: "Bảng",
-        sentencePlaceholder: "Chạm các từ tiếng Anh bên dưới để ghép thành câu...",
-        resetWordsBtn: "Xếp lại từ", checkSentenceBtn: "Kiểm tra câu",
-        resetTilesBtn: "Xếp lại chữ", submitWordBtn: "Gửi đáp án",
-        nextPlatformBtn: "Chặng tiếp theo",
-        checkpointCleared: "Hoàn thành màn chơi!",
-        tapRecapHint: "Chạm vào bất kỳ từ nào để nghe phát âm",
-        playAgainBtn: "Chơi lại", backToMapBtn: "Về bản đồ",
+        sentencePlaceholder: "Chạm các từ bên dưới để ghép câu",
+        resetWordsBtn: "Xếp lại", checkSentenceBtn: "Kiểm tra",
+        resetTilesBtn: "Xếp lại", submitWordBtn: "Kiểm tra",
+        nextPlatformBtn: "Tiếp tục",
+        checkpointCleared: "Hoàn thành bài học",
+        tapRecapHint: "Chạm từ để nghe phát âm",
+        playAgainBtn: "Học lại", backToMapBtn: "Về lộ trình",
         completedWordsPrefix: "Hoàn thành", earnedPrefix: "Nhận được",
-        bossDefeatedToast: "🐉 Đã hạ gục Boss! +150 BloxBux Rương Boss!",
-        levelLabel: "Cấp", levelUpBonusSuffix: "Thưởng BloxBux", levelUnlockedToast: "Đã mở khóa Cấp",
-        duoDanceTitle: "NHẢY 6-7 CỰC SUNG! 🎉", duoCryTitle: "HU HU! SAI MẤT RỒI 😭", comboSuffix: "COMBO",
-        fcMixedWorlds: "Tất cả thế giới", fcAllCefr: "A1 + A2 + B1", fcAutoSpeak: "Tự động đọc",
-        fcDeckBadge: "BỘ THẺ 6-7",
-        fcCardHint: "Chọn nghĩa đúng bên dưới như Duolingo • hoặc chạm thẻ để lật",
-        fcBackLabel: "Thẻ dịch nghĩa 6-7", fcBackLegend: "← Học lại • Đã thuộc →",
-        fcStudyAgain: "Học lại (←)", fcFlipCard: "Lật thẻ", fcGotIt: "Đã thuộc! (→)",
-        fcDeckComplete: "Hoàn thành bộ thẻ!", fcDeckBonus: "Thưởng +100 BloxBux & +100 XP", fcNewDeck: "Bộ 12 thẻ mới",
-        libTitle: "Từ điển từ vựng", libEntriesSuffix: "mục • Chạm từ tiếng Anh để nghe đọc chuẩn hoặc đọc chậm 🐢",
-        libSearchPlaceholder: "Tìm tiếng Anh hoặc Tiếng Việt...",
-        libAllWorlds: "Tất cả thế giới", libAllCefr: "Mọi cấp độ",
-        libThEn: "Tiếng Anh (Chạm để nghe)", libThLevel: "Cấp độ", libThAudio: "Âm thanh",
+        bossDefeatedToast: "Đã hạ trùm · +150 BloxBux",
+        levelLabel: "Cấp", levelUpBonusSuffix: "BloxBux", levelUnlockedToast: "Lên cấp",
+        duoDanceTitle: "6-7 Chính xác", duoCryTitle: "Thử lại nhé", comboSuffix: "chuỗi",
+        fcMixedWorlds: "Tất cả chủ đề", fcAllCefr: "A1–B1", fcAutoSpeak: "Tự động đọc",
+        fcDeckBadge: "Bộ thẻ",
+        fcCardHint: "Chọn nghĩa đúng bên dưới hoặc chạm thẻ để lật",
+        fcBackLabel: "Nghĩa & Ví dụ", fcBackLegend: "Học lại · Đã thuộc",
+        fcStudyAgain: "Học lại", fcFlipCard: "Lật thẻ", fcGotIt: "Đã thuộc",
+        fcDeckComplete: "Hoàn thành bộ thẻ", fcDeckBonus: "+100 BloxBux & +100 XP", fcNewDeck: "Bộ thẻ mới",
+        libTitle: "Từ điển", libEntriesSuffix: "mục · Chạm từ tiếng Anh để nghe",
+        libSearchPlaceholder: "Tìm kiếm",
+        libAllWorlds: "Tất cả chủ đề", libAllCefr: "Mọi cấp độ",
+        libThEn: "Tiếng Anh", libThLevel: "Cấp độ", libThAudio: "Âm thanh",
         libPrev: "Trước", libNext: "Sau", libPageLabel: "Trang",
-        shopKicker: "PHIÊN BẢN GIỚI HẠN • PHỤ KIỆN AVATAR",
-        shopCrateTitle: "Rương Bí Ẩn 6-7",
-        shopCrateDesc: "Mở ngẫu nhiên Mũ, Dominus, Cánh hoặc Thú cưng bay. Trùng đồ hoàn lại 60 Bux.",
-        shopUnboxBtn: "Mở Rương", shopHatsTitle: "Mũ & Cánh Avatar", shopPetsTitle: "Thú cưng đồng hành",
+        shopKicker: "Phụ kiện nhân vật",
+        shopCrateTitle: "Rương bí ẩn 6-7",
+        shopCrateDesc: "Mở ngẫu nhiên mũ, cánh hoặc thú cưng. Trùng vật phẩm hoàn lại 60 xu",
+        shopUnboxBtn: "Mở rương", shopHatsTitle: "Mũ & Cánh", shopPetsTitle: "Thú cưng",
         shopEquipped: "Đang dùng", shopEquip: "Trang bị",
-        shopNeedBuxToast: "Cần thêm BloxBux — hãy hoàn thành màn Obby hoặc thẻ 3D!",
-        shopCrateNeedBux: "Cần 100 BloxBux để mở Rương Bí Ẩn.",
-        shopCrateDupPrefix: "Trùng vật phẩm", shopCrateDupSuffix: "— hoàn lại +60 BloxBux",
-        shopCrateUnlockPrefix: "Đã mở khóa & trang bị:",
-        importTitle: "Trình nhập từ vựng 5.000+",
-        importDesc: "Nhập danh sách CSV (en,vi,tr,group,cefr,emoji) hoặc JSON vào bộ nhớ trình duyệt.",
-        importSampleBtn: "Tải CSV mẫu", importClearBtn: "Xóa từ đã nhập", importBuildBtn: "Tạo thế giới riêng",
-        importClearedMsg: "Đã xóa toàn bộ từ vựng tùy chỉnh.",
-        importNoRowsMsg: "Không tìm thấy dòng dữ liệu hợp lệ.",
-        importErrorMsg: "Lỗi định dạng: hãy kiểm tra lại CSV hoặc JSON.",
-        importSuccessPrefix: "Đã nhập", importSuccessMid: "từ (tổng cộng", importSuccessSuffix: "từ tùy chỉnh).",
-        questsStreakLabel: "Chuỗi ngày:", questsResetsIn: "Làm mới sau", questsDayUnit: "ngày",
-        questsGrandTitle: "Rương Hoàn Thành Hàng Ngày (5/5)",
-        questsGrandDesc: "+500 BloxBux, +150 XP & Rương Bí Ẩn 6-7 miễn phí",
-        questsTreeSubtitle: "3 Nhánh Kỹ Năng Roblox (Bậc I → II → III)",
-        questsClaimed: "Đã nhận", questsClaimedCheck: "Đã nhận ✓", questsLocked: "Đã khóa",
-        questsClaimBtn: "Nhận", questsClaim500: "Nhận 500 Bux", questsClaimedSuffix: "đã nhận",
-        questCompleteToastPrefix: "Hoàn thành nhiệm vụ:", questCompleteToastSuffix: "Bux sẵn sàng nhận",
+        shopNeedBuxToast: "Cần thêm BloxBux từ các bài học",
+        shopCrateNeedBux: "Cần 100 BloxBux để mở rương",
+        shopCrateDupPrefix: "Trùng vật phẩm", shopCrateDupSuffix: "· hoàn +60 BloxBux",
+        shopCrateUnlockPrefix: "Đã mở khóa:",
+        importTitle: "Nhập từ vựng tùy chỉnh",
+        importDesc: "Nhập danh sách CSV (en,vi,tr,group,cefr) hoặc JSON vào trình duyệt",
+        importSampleBtn: "CSV mẫu", importClearBtn: "Xóa từ đã nhập", importBuildBtn: "Lưu bộ từ",
+        importClearedMsg: "Đã xóa từ vựng tùy chỉnh",
+        importNoRowsMsg: "Không tìm thấy dòng hợp lệ",
+        importErrorMsg: "Lỗi định dạng CSV hoặc JSON",
+        importSuccessPrefix: "Đã nhập", importSuccessMid: "từ (tổng", importSuccessSuffix: "từ tùy chỉnh)",
+        questsStreakLabel: "Chuỗi", questsResetsIn: "Làm mới sau", questsDayUnit: "ngày",
+        questsGrandTitle: "Rương hoàn thành hàng ngày (5/5)",
+        questsGrandDesc: "+500 BloxBux, +150 XP & Rương miễn phí",
+        questsTreeSubtitle: "3 nhánh kỹ năng (Bậc I → III)",
+        questsClaimed: "Đã nhận", questsClaimedCheck: "Đã nhận", questsLocked: "Chưa mở",
+        questsClaimBtn: "Nhận", questsClaim500: "Nhận 500 xu", questsClaimedSuffix: "đã nhận",
+        questCompleteToastPrefix: "Hoàn thành:", questCompleteToastSuffix: "xu sẵn sàng nhận",
         questTreeToastPrefix: "Cây nhiệm vụ:",
         answerLabel: "Đáp án",
-        welcome: "Chọn 1 chế độ bên dưới để chơi ngay — 2 nhân vật Roblox sẽ nhảy khi đúng và khóc khi sai!",
-        feverMsg: "6-7 FEVER! Nhân đôi BloxBux & XP đang kích hoạt!",
-        levelUpTitle: "LÊN CẤP ROBLOX!",
-        resumeBannerLabel: "Tiếp tục màn chơi đang dở",
-        resumeBtn: "Tiếp tục ngay",
-        resetProgressBtn: "Chơi lại",
-        savedBadge: "Đang chơi",
-        resumedToast: "Đã tiếp tục từ câu",
+        welcome: "Chọn một bài trên lộ trình để bắt đầu",
+        feverMsg: "6-7 Fever · Nhân đôi điểm thưởng",
+        levelUpTitle: "Lên cấp",
+        resumeBannerLabel: "Tiếp tục bài đang học",
+        resumeBtn: "Tiếp tục",
+        resetProgressBtn: "Học lại",
+        savedBadge: "Đang học",
+        resumedToast: "Tiếp tục từ câu",
         cloudTitle: "Đồng bộ đám mây Firebase",
         cloudLocalOnly: "Cục bộ",
         cloudConnecting: "Đang kết nối...",
@@ -119,14 +153,48 @@
         oofMsg: ["Hu hu... sai mất rồi! Nhân vật đang khóc nhè, xem đáp án bên dưới nhé!", "Oa oa! Trượt câu này rồi, lau nước mắt thử lại nào!", "Hu hu! Đừng buồn, xem từ đúng rồi nhảy tiếp nhé!"]
       },
       tr: {
-        navMap: "Obby Haritası", navCards: "3D Kartlar", navLib: "Kütüphane", navShop: "Mağaza", navImport: "5K+ Yükle",
+        brandTitle: "6-7 Kelime",
+        footerRights: "Tüm hakları saklıdır.",
+        navPath: "Yol", navArcade: "Oyunlar", navMap: "Yol", navCards: "Kartlar", navLib: "Sözlük", navShop: "Mağaza", navImport: "CSV Yükle",
+        pos_noun: "isim", pos_verb: "fiil", pos_adj: "sıfat", pos_adv: "zarf", pos_phrase: "kalıp",
+        charsUnit: "harf",
+        resumeModePath: "Yol", resumeModeSrs: "Tekrar", resumeModeArcade: "Oyun",
+        weakReviewTitle: "Zayıf kelimeler",
+        weakReviewReadyDesc: "kelime tekrar bekliyor",
+        weakReviewEmptyDesc: "Tekrar bekleyen kelime yok",
+        weakReviewBtn: "Tekrar yap",
+        unitLabel: "Ünite",
+        lessonLabel: "Ders",
+        lessonStartBtn: "Başla",
+        lessonPracticeBtn: "Tekrar et",
+        lessonCurrentBadge: "Başla",
+        lessonDoneBadge: "Tamam",
+        stepHearMeaning: "Doğru anlamı seç",
+        stepMeaningPickEn: "İngilizce kelimeyi seç",
+        stepListening: "Dinle ve kelimeyi seç",
+        stepMatchPairs: "Çiftleri eşleştir",
+        stepSentenceBuilder: "Cümleyi kur",
+        stepTyping: "İngilizce kelimeyi yaz",
+        requeueBadge: "Hata tekrarı",
+        threeMissRevealMsg: "Doğru cevap açıldı ve kelime Zayıf kelimeler listesine eklendi",
+        cantListenBtn: "Telaffuz ipucunu göster",
+        typingPlaceholder: "İngilizce kelimeyi yaz",
+        checkAnswerBtn: "Kontrol et",
+        continueBtn: "Devam et",
+        correctHeading: "Doğru",
+        wrongHeading: "Yanlış",
+        arcadeTitle: "6-7 Oyunlar",
+        arcadeSubtitle: "A1–B1 kelimelerle hızlı refleks modları",
+        arcadeDeckLabel: "Kelime grubu",
+        arcadePlayBtn: "Oyna",
+        modeMatchMadnessTitle: "Eşleştirme fırtınası",
+        modeMatchMadnessDesc: "5 çifti hızla eşleştir, tıklayınca sesli dinle",
         questsBtn: "Görevler", questsTitle: "Görevler & Görev Ağacı",
-        questsTabDaily: "Günlük Görevler", questsTabTree: "Görev Ağacı",
-        topbarSub: "Roblox 6-7 Stüdyo • EN / TR",
-        feverBanner: "6-7 FEVER AKTİF — 2X BLOXBUX & XP",
+        questsTabDaily: "Günlük", questsTabTree: "Görev ağacı",
+        topbarSub: "İngilizce A1–B1",
+        feverBanner: "6-7 Fever · 2x puan",
         modesBadge: "8 MOD",
         modesHeading: "8 Duolingo & Roblox 6-7 Oyun Modu (Tıkla ve Hemen Oyna)",
-        poolCore: "Temel 520", poolMega: "7.000+ Mega",
         cefrAll: "Tüm Seviyeler (A1–B1)", cefrA1: "A1 Başlangıç", cefrA2: "A2 Temel", cefrB1: "B1 Orta",
         quickPlay: "Hızlı Oyna",
         modeBlitzTitle: "Obby Blitz", modeBlitzDesc: "EN kelime + cümle → doğru anlamı seç",
@@ -141,74 +209,74 @@
         backMap: "Harita", listenBtn: "Dinle",
         inmodeBlitz: "🏃 Blitz", inmodeEnpick: "🎯 EN Seç", inmodeListen: "🔊 Dinle", inmodePairs: "🧩 Eşleştir",
         inmodeSentence: "🧱 Cümle", inmodeSpeedrun: "⚡ 45sn Yarış", inmodeBoss: "🐉 Boss", inmodeSpell: "⌨️ Hecele",
-        speedrunBadge: "⚡ KULE YARIŞI", speedrunRules: "Doğru +3sn • Yanlış -4sn • 2x Bux",
-        bossName: "6-7 MEGA NOOB BOSS", bossRules: "Vuruş -20 HP • Boss Karşılığı -25 HP",
-        bossHpLabel: "Boss Canı", bossRaidTag: "6-7 Baskın", bossSquadLabel: "6-7 Takımın",
-        speakBtn: "Dinle (R)", slowBtn: "Yavaş (S)", slowTurtleBtn: "Yavaş Dinle (S)",
-        hintBlitz: "Telaffuzu duymak için İngilizce kelimeye tıkla • Anlamı seç (Tuş 1–4)",
-        hintSpeedrun: "⚡ Kule Yarışı: Doğru +3sn • Yanlış -4sn • 2x BloxBux! (Tuş 1–4)",
-        hintBoss: "🐉 6-7 Boss Savaşı: Doğru -20 Boss HP • Yanlış -25 Takım HP! (Tuş 1–4)",
-        hintListen: "Stüdyo sesini dinle ve duyduğun İngilizce kelimeyi seç! (Tuş 1–4)",
-        hintEnpick: "Doğru İngilizce kelimeye tıkla — her kart tıklanınca sesli okunur! (Tuş 1–4)",
-        hintSentence: "İngilizce kelime bloklarına tıklayarak cümleyi kur — her kelime sesli okunur!",
-        hintSpell: "Dinle ve harf bloklarına tıklayarak İngilizce kelimeyi yaz (geri almak için harfe tıkla)",
-        pairsHint: "İngilizce karta tıklayıp dinle ve Türkçe karşılığıyla eşleştir",
+        speedrunBadge: "Kule yarışı 45s", speedrunRules: "Doğru +3s · Yanlış -4s · 2x Bux",
+        bossName: "6-7 Patron", bossRules: "Doğru -20 HP · Yanlış -25 HP",
+        bossHpLabel: "Patron canı", bossRaidTag: "6-7 Baskın", bossSquadLabel: "Takımın",
+        speakBtn: "Dinle (R)", slowBtn: "Yavaş (S)", slowTurtleBtn: "Yavaş (S)",
+        hintBlitz: "",
+        hintSpeedrun: "Doğru +3s · Yanlış -4s · 2x BloxBux",
+        hintBoss: "Doğru -20 HP · Yanlış -25 HP",
+        hintListen: "",
+        hintEnpick: "",
+        hintSentence: "",
+        hintSpell: "",
+        pairsHint: "İngilizce karta tıklayıp dinle ve eşleştir",
         pairsBoardPrefix: "Tahta",
-        sentencePlaceholder: "Cümleyi kurmak için aşağıdaki İngilizce kelimelere tıkla...",
-        resetWordsBtn: "Kelimeleri Sıfırla", checkSentenceBtn: "Cümleyi Kontrol Et",
-        resetTilesBtn: "Harfleri Sıfırla", submitWordBtn: "Cevabı Gönder",
-        nextPlatformBtn: "Sonraki Platform",
-        checkpointCleared: "Bölüm Tamamlandı!",
-        tapRecapHint: "Telaffuzu dinlemek için herhangi bir kelimeye tıkla",
-        playAgainBtn: "Tekrar Oyna", backToMapBtn: "Haritaya Dön",
-        completedWordsPrefix: "Tamamlandı:", earnedPrefix: "Kazanılan:",
-        bossDefeatedToast: "🐉 Boss Yenildi! +150 BloxBux Boss Sandığı!",
-        levelLabel: "Seviye", levelUpBonusSuffix: "BloxBux Bonusu", levelUnlockedToast: "Yeni Seviye Açıldı:",
-        duoDanceTitle: "6-7 DANS ŞOV! 🎉", duoCryTitle: "ÜHÜÜ! YANLIŞ CEVAP 😭", comboSuffix: "KOMBO",
-        fcMixedWorlds: "Tüm Dünyalar (Karışık)", fcAllCefr: "A1 + A2 + B1", fcAutoSpeak: "Otomatik Oku",
-        fcDeckBadge: "6-7 DESTE",
-        fcCardHint: "Duolingo gibi anlamı aşağıdan seç • veya kartı çevirmek için tıkla",
-        fcBackLabel: "6-7 Çeviri Kartı", fcBackLegend: "← Tekrar Çalış • Bildim →",
-        fcStudyAgain: "Tekrar (←)", fcFlipCard: "Kartı Çevir", fcGotIt: "Bildim! (→)",
-        fcDeckComplete: "Deste Tamamlandı!", fcDeckBonus: "+100 BloxBux & +100 XP Bonus Kazandın", fcNewDeck: "Yeni 12 Kartlık Deste",
-        libTitle: "Kelime Kütüphanesi", libEntriesSuffix: "kayıt • Normal veya yavaş 🐢 telaffuz için İngilizce kelimeye tıkla",
-        libSearchPlaceholder: "İngilizce veya Türkçe ara...",
-        libAllWorlds: "Tüm Dünyalar", libAllCefr: "Tüm Seviyeler",
-        libThEn: "İngilizce (Tıkla & Dinle)", libThLevel: "Seviye", libThAudio: "Ses",
+        sentencePlaceholder: "Cümleyi kurmak için kelimelere tıkla",
+        resetWordsBtn: "Sıfırla", checkSentenceBtn: "Kontrol et",
+        resetTilesBtn: "Sıfırla", submitWordBtn: "Kontrol et",
+        nextPlatformBtn: "Devam et",
+        checkpointCleared: "Ders tamamlandı",
+        tapRecapHint: "Telaffuz için kelimeye tıkla",
+        playAgainBtn: "Tekrar oyna", backToMapBtn: "Yola dön",
+        completedWordsPrefix: "Tamamlandı", earnedPrefix: "Kazanılan",
+        bossDefeatedToast: "Patron yenildi · +150 BloxBux",
+        levelLabel: "Seviye", levelUpBonusSuffix: "BloxBux", levelUnlockedToast: "Yeni seviye",
+        duoDanceTitle: "6-7 Doğru", duoCryTitle: "Tekrar dene", comboSuffix: "seri",
+        fcMixedWorlds: "Tüm konular", fcAllCefr: "A1–B1", fcAutoSpeak: "Otomatik oku",
+        fcDeckBadge: "Deste",
+        fcCardHint: "Doğru anlamı seç veya kartı çevirmek için tıkla",
+        fcBackLabel: "Anlam & Örnek", fcBackLegend: "Tekrar · Bildim",
+        fcStudyAgain: "Tekrar", fcFlipCard: "Çevir", fcGotIt: "Bildim",
+        fcDeckComplete: "Deste tamamlandı", fcDeckBonus: "+100 BloxBux & +100 XP", fcNewDeck: "Yeni deste",
+        libTitle: "Sözlük", libEntriesSuffix: "kayıt · Dinlemek için İngilizce kelimeye tıkla",
+        libSearchPlaceholder: "Ara",
+        libAllWorlds: "Tüm konular", libAllCefr: "Tüm seviyeler",
+        libThEn: "İngilizce", libThLevel: "Seviye", libThAudio: "Ses",
         libPrev: "Önceki", libNext: "Sonraki", libPageLabel: "Sayfa",
-        shopKicker: "SINIRLI SERİ • AVATAR EKİPMANI",
-        shopCrateTitle: "Gizemli 6-7 Sandık",
-        shopCrateDesc: "Rastgele Şapka, Dominus, Kanat veya Evcil Hayvan çıkar. Aynı eşya çıkarsa 60 Bux iade edilir.",
-        shopUnboxBtn: "Sandık Aç", shopHatsTitle: "Avatar Şapka & Kanatlar", shopPetsTitle: "Uçan Yoldaşlar",
+        shopKicker: "Avatar ekipmanı",
+        shopCrateTitle: "Gizemli 6-7 sandık",
+        shopCrateDesc: "Rastgele şapka, kanat veya yoldaş çıkar. Aynı eşyada 60 Bux iade",
+        shopUnboxBtn: "Sandık aç", shopHatsTitle: "Şapka & Kanatlar", shopPetsTitle: "Yoldaşlar",
         shopEquipped: "Takılı", shopEquip: "Tak",
-        shopNeedBuxToast: "Yeterli BloxBux yok — Obby bölümleri veya 3D kartlarla kazan!",
-        shopCrateNeedBux: "Gizemli Sandık açmak için 100 BloxBux gerekiyor.",
-        shopCrateDupPrefix: "Aynı eşya çıktı:", shopCrateDupSuffix: "— +60 BloxBux iade edildi",
-        shopCrateUnlockPrefix: "Açıldı ve Takıldı:",
-        importTitle: "Toplu Kelime Yükleyici (5.000+)",
-        importDesc: "Özel CSV (en,vi,tr,group,cefr,emoji) veya JSON kelime listelerini tarayıcıya yükle.",
-        importSampleBtn: "Örnek CSV", importClearBtn: "Özel Listeyi Sil", importBuildBtn: "Özel Dünyaları Oluştur",
-        importClearedMsg: "Tüm özel yüklenen kelimeler temizlendi.",
-        importNoRowsMsg: "Geçerli kelime satırı bulunamadı.",
+        shopNeedBuxToast: "Ders tamamlayarak BloxBux kazan",
+        shopCrateNeedBux: "Sandık için 100 BloxBux gerekli",
+        shopCrateDupPrefix: "Aynı eşya:", shopCrateDupSuffix: "· +60 BloxBux iade",
+        shopCrateUnlockPrefix: "Açıldı:",
+        importTitle: "Özel kelime yükle",
+        importDesc: "CSV (en,vi,tr,group,cefr) veya JSON listesini tarayıcıya yükle",
+        importSampleBtn: "Örnek CSV", importClearBtn: "Özel listeyi sil", importBuildBtn: "Listeyi kaydet",
+        importClearedMsg: "Özel kelimeler silindi",
+        importNoRowsMsg: "Geçerli satır bulunamadı",
         importErrorMsg: "Biçim hatası: CSV veya JSON formatını kontrol edin.",
         importSuccessPrefix: "Toplam", importSuccessMid: "kelime eklendi (toplam", importSuccessSuffix: "özel kayıt).",
-        questsStreakLabel: "Seri:", questsResetsIn: "Yenilenmesine", questsDayUnit: "gün",
-        questsGrandTitle: "Günlük Tamamlama Sandığı (5/5)",
-        questsGrandDesc: "+500 BloxBux, +150 XP & Ücretsiz Gizemli 6-7 Sandık",
-        questsTreeSubtitle: "3 Roblox Ustalık Dalı (Kademe I → II → III)",
-        questsClaimed: "Alındı", questsClaimedCheck: "Alındı ✓", questsLocked: "Kilitli",
-        questsClaimBtn: "Al", questsClaim500: "500 Bux Al", questsClaimedSuffix: "alındı",
-        questCompleteToastPrefix: "Görev Tamamlandı:", questCompleteToastSuffix: "Bux alınmaya hazır",
-        questTreeToastPrefix: "Görev Ağacı:",
-        answerLabel: "Doğru Cevap",
-        welcome: "Aşağıdan bir oyun modu seçip hemen başla — doğru yapınca 2 Roblox karakteri dans eder!",
-        feverMsg: "6-7 FEVER AKTİF! 2x BloxBux ve 2x XP kazanıyorsun!",
-        levelUpTitle: "SEVİYE ATLADIN!",
-        resumeBannerLabel: "Kaldığın Yerden Devam Et",
-        resumeBtn: "Devam Et",
-        resetProgressBtn: "Baştan Başla",
+        questsStreakLabel: "Seri", questsResetsIn: "Yenilenmesine", questsDayUnit: "gün",
+        questsGrandTitle: "Günlük tamamlama sandığı (5/5)",
+        questsGrandDesc: "+500 BloxBux, +150 XP & Ücretsiz sandık",
+        questsTreeSubtitle: "3 beceri dalı (Kademe I → III)",
+        questsClaimed: "Alındı", questsClaimedCheck: "Alındı", questsLocked: "Kilitli",
+        questsClaimBtn: "Al", questsClaim500: "500 Bux al", questsClaimedSuffix: "alındı",
+        questCompleteToastPrefix: "Tamamlandı:", questCompleteToastSuffix: "Bux hazır",
+        questTreeToastPrefix: "Görev ağacı:",
+        answerLabel: "Doğru cevap",
+        welcome: "Başlamak için yoldan bir ders seç",
+        feverMsg: "6-7 Fever · 2x BloxBux ve 2x XP",
+        levelUpTitle: "Yeni seviye",
+        resumeBannerLabel: "Kaldığın yerden devam et",
+        resumeBtn: "Devam et",
+        resetProgressBtn: "Baştan başla",
         savedBadge: "Devam",
-        resumedToast: "Kaldığın yerden devam ediliyor:",
+        resumedToast: "Devam ediliyor:",
         cloudTitle: "Firebase Bulut Senkronizasyon",
         cloudLocalOnly: "Yerel",
         cloudConnecting: "Bağlanıyor...",
@@ -247,6 +315,8 @@
       equippedHat: "none",
       ownedPets: ["none"],
       equippedPet: "none",
+      wordProgress: {},
+      lessonProgress: {},
       mastered: {},
       stageStars: {},
       feverCount: 0,
@@ -329,15 +399,21 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = {
-            ...state,
-            ...parsed,
-            mastered: parsed.mastered || {},
-            stageStars: parsed.stageStars || {},
-            questTreeClaimed: parsed.questTreeClaimed || {},
-            audioCount: Number(parsed.audioCount) || 0,
-            daily: { ...state.daily, ...(parsed.daily || {}) }
-          };
+          if (typeof migrateSavedStateToV4 === "function") {
+            state = migrateSavedStateToV4(parsed);
+          } else {
+            state = {
+              ...state,
+              ...parsed,
+              wordProgress: parsed.wordProgress || {},
+              lessonProgress: parsed.lessonProgress || {},
+              mastered: parsed.mastered || {},
+              stageStars: parsed.stageStars || {},
+              questTreeClaimed: parsed.questTreeClaimed || {},
+              audioCount: Number(parsed.audioCount) || 0,
+              daily: { ...state.daily, ...(parsed.daily || {}) }
+            };
+          }
         }
         state.lang = state.lang === "tr" ? "tr" : "vi";
         state.level = getLevelInfo(state.xp).level;
@@ -360,7 +436,6 @@
         return {
           lastView: "map",
           gameMode: "blitz",
-          poolMode: "core",
           cefrFilter: "ALL",
           lastSessionKey: null,
           sessions: {}
@@ -371,11 +446,12 @@
           const raw = localStorage.getItem(LEVEL_CACHE_KEY);
           if (!raw) return this._default();
           const parsed = JSON.parse(raw);
-          return {
+          const merged = {
             ...this._default(),
             ...parsed,
             sessions: parsed && typeof parsed.sessions === "object" && parsed.sessions ? parsed.sessions : {}
           };
+          return typeof sanitizeLevelCacheToV4 === "function" ? sanitizeLevelCacheToV4(merged) : merged;
         } catch (e) {
           return this._default();
         }
@@ -388,17 +464,65 @@
         return `${groupId}::${mode}`;
       },
       _isValidSession(s) {
+        if (!s || typeof s !== "object") return false;
+        if (s.kind === "lesson" || Array.isArray(s.exercises)) {
+          return Boolean(
+            Array.isArray(s.exercises) && s.exercises.length > 0 &&
+            typeof s.exerciseIndex === "number" && s.exerciseIndex >= 0 && s.exerciseIndex < s.exercises.length
+          );
+        }
         return Boolean(
-          s && typeof s === "object" &&
           Array.isArray(s.words) && s.words.length > 0 &&
           typeof s.index === "number" && s.index >= 0 && s.index < s.words.length
         );
+      },
+      saveLessonSession(sess) {
+        if (!sess || !Array.isArray(sess.exercises) || !sess.exercises.length) return;
+        const data = this.load();
+        const key = this.makeKey(sess.lessonId || sess.groupId, "lesson");
+        const nextExIdx = sess.answered ? sess.exerciseIndex + 1 : sess.exerciseIndex;
+        if (nextExIdx >= sess.exercises.length) {
+          delete data.sessions[key];
+          if (data.lastSessionKey === key) data.lastSessionKey = null;
+          this.save(data);
+          return;
+        }
+        data.sessions[key] = {
+          kind: "lesson",
+          lessonId: sess.lessonId,
+          unitId: sess.unitId || null,
+          groupId: sess.lessonId,
+          gameMode: "lesson",
+          title: sess.title,
+          wordIds: Array.isArray(sess.wordIds) ? [...sess.wordIds] : [],
+          exercises: sess.exercises.map(ex => ({ ...ex })),
+          initialExerciseCount: Number(sess.initialExerciseCount) || sess.exercises.length,
+          exerciseIndex: nextExIdx,
+          correct: Number(sess.correct) || 0,
+          mistakes: Number(sess.mistakes) || 0,
+          streak: Number(sess.streak) || 0,
+          hearts: typeof sess.hearts === "number" ? sess.hearts : 5,
+          buxEarned: Number(sess.buxEarned) || 0,
+          xpEarned: Number(sess.xpEarned) || 0,
+          missedWordIds: Array.isArray(sess.missedWordIds) ? [...sess.missedWordIds] : [],
+          creditedWordIds: Array.isArray(sess.creditedWordIds) ? [...sess.creditedWordIds] : [],
+          pairsMatched: !sess.answered && Array.isArray(sess.pairsMatched) ? [...sess.pairsMatched] : [],
+          updatedAt: Date.now()
+        };
+        data.lastSessionKey = key;
+        const keys = Object.keys(data.sessions);
+        if (keys.length > 30) {
+          keys
+            .sort((a, b) => (data.sessions[a]?.updatedAt || 0) - (data.sessions[b]?.updatedAt || 0))
+            .slice(0, keys.length - 30)
+            .forEach(k => delete data.sessions[k]);
+        }
+        this.save(data);
       },
       setPrefs(prefs = {}) {
         const data = this.load();
         if (prefs.lastView) data.lastView = prefs.lastView;
         if (prefs.gameMode) data.gameMode = prefs.gameMode;
-        if (prefs.poolMode) data.poolMode = prefs.poolMode;
         if (prefs.cefrFilter) data.cefrFilter = prefs.cefrFilter;
         this.save(data);
       },
@@ -417,7 +541,6 @@
           groupId: sess.groupId,
           title: sess.title,
           gameMode: mode,
-          poolMode: extra.poolMode || data.poolMode || "core",
           words: sess.words,
           index: nextIdx,
           correct: Number(sess.correct) || 0,
@@ -433,7 +556,6 @@
         };
         data.lastSessionKey = key;
         data.gameMode = mode;
-        if (extra.poolMode) data.poolMode = extra.poolMode;
         // Keep cache bounded to 30 most recent stages
         const keys = Object.keys(data.sessions);
         if (keys.length > 30) {
@@ -734,6 +856,7 @@
       },
 
       async fetchHumanAudioUrl(word) {
+        if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
         const key = word.toLowerCase().trim();
         if (this.audioCache.has(key)) return this.audioCache.get(key);
 
@@ -772,55 +895,61 @@
       },
 
       async speak(text, opts = {}) {
-        const clean = String(text ?? "").trim();
-        if (!clean) return;
-        const slow = Boolean(opts && opts.slow);
-        const triggerEl = (opts && opts.triggerEl) || null;
+        try {
+          const clean = String(text ?? "").trim();
+          if (!clean) return false;
+          const slow = Boolean(opts && opts.slow);
+          const triggerEl = (opts && opts.triggerEl) || null;
 
-        if (opts && opts.trackQuest) {
-          state.audioCount = (state.audioCount || 0) + 1;
-          saveState();
-          if (typeof trackQuestProgress === "function") trackQuestProgress("audio_ear", 1);
-          else if (typeof updateQuestHUD === "function") updateQuestHUD();
-        }
+          if (opts && opts.trackQuest) {
+            state.audioCount = (state.audioCount || 0) + 1;
+            saveState();
+            if (typeof trackQuestProgress === "function") trackQuestProgress("audio_ear", 1);
+            else if (typeof updateQuestHUD === "function") updateQuestHUD();
+          }
 
-        if (state.muted) return;
+          if (state.muted) return false;
 
-        this.initVoices();
-        this.stopSpeech();
-        const seq = ++this._speakSeq;
+          this.initVoices();
+          this.stopSpeech();
+          const seq = ++this._speakSeq;
 
-        // Strip outer punctuation so sentence-edge words still match real human dictionary MP3s
-        const strippedWord = clean.replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, "");
-        const isSingleWord = /^[a-zA-Z'-]+$/.test(strippedWord);
-        if (isSingleWord) {
-          const url = await this.fetchHumanAudioUrl(strippedWord);
-          if (seq !== this._speakSeq || state.muted) return;
-          if (url) {
-            try {
-              const audio = new Audio(url);
-              audio.volume = 1.0;
-              if ("preservesPitch" in audio) audio.preservesPitch = true;
-              if ("webkitPreservesPitch" in audio) audio.webkitPreservesPitch = true;
-              audio.playbackRate = slow ? 0.68 : 1.0;
-              this.currentAudio = audio;
-              this._markSpeaking(strippedWord, triggerEl, true);
-              const clear = () => {
-                if (this.currentAudio === audio) this.currentAudio = null;
+          // Strip outer punctuation so sentence-edge words still match real human dictionary MP3s
+          const strippedWord = clean.replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, "");
+          const isSingleWord = /^[a-zA-Z'-]+$/.test(strippedWord);
+          if (isSingleWord && typeof Audio !== "undefined") {
+            const url = await this.fetchHumanAudioUrl(strippedWord);
+            if (seq !== this._speakSeq || state.muted) return false;
+            if (url) {
+              try {
+                const audio = new Audio(url);
+                audio.volume = 1.0;
+                if ("preservesPitch" in audio) audio.preservesPitch = true;
+                if ("webkitPreservesPitch" in audio) audio.webkitPreservesPitch = true;
+                audio.playbackRate = slow ? 0.68 : 1.0;
+                this.currentAudio = audio;
+                this._markSpeaking(strippedWord, triggerEl, true);
+                const clear = () => {
+                  if (this.currentAudio === audio) this.currentAudio = null;
+                  if (seq === this._speakSeq) this._markSpeaking("", null, false);
+                };
+                audio.addEventListener("ended", clear, { once: true });
+                audio.addEventListener("error", clear, { once: true });
+                await audio.play();
+                return true;
+              } catch (e) {
                 if (seq === this._speakSeq) this._markSpeaking("", null, false);
-              };
-              audio.addEventListener("ended", clear, { once: true });
-              audio.addEventListener("error", clear, { once: true });
-              await audio.play();
-              return;
-            } catch (e) {
-              if (seq === this._speakSeq) this._markSpeaking("", null, false);
+              }
             }
           }
-        }
 
-        if (seq !== this._speakSeq || state.muted) return;
-        this.speakNeuralFallback(clean, { slow, triggerEl });
+          if (seq !== this._speakSeq || state.muted) return false;
+          this.speakNeuralFallback(clean, { slow, triggerEl });
+          return true;
+        } catch (err) {
+          this._markSpeaking("", null, false);
+          return false;
+        }
       }
     };
 
@@ -852,20 +981,20 @@
       const parts = raw.split(/\s+/);
       if (parts.length === 1) {
         const safe = escapeHtmlAttr(raw);
-        return `<span role="button" tabindex="0" data-speak="${safe}"${stopAttr} class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safe}&quot;">
+        return `<button type="button" data-speak="${safe}"${stopAttr} class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safe}&quot;">
           <span class="duo-word-text">${safe}</span>
           <span class="duo-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-        </span>`;
+        </button>`;
       }
-      // Multi-word phrase: each word token is clickable individually + whole-phrase audio chip
+      // Multi-word phrase: each word token is a native sibling button + whole-phrase speaker button
       const tokensHtml = parts.map(tok => {
         const cleanTok = tok.replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, "") || tok;
         const safeTok = escapeHtmlAttr(cleanTok);
         const safeDisp = escapeHtmlAttr(tok);
-        return `<span role="button" tabindex="0" data-speak="${safeTok}"${stopAttr} class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safeTok}&quot;"><span class="duo-word-text">${safeDisp}</span></span>`;
+        return `<button type="button" data-speak="${safeTok}"${stopAttr} class="duo-word-chip ${extraCls}" title="Tap to pronounce &quot;${safeTok}&quot;"><span class="duo-word-text">${safeDisp}</span></button>`;
       }).join(" ");
       const safeFull = escapeHtmlAttr(raw);
-      return `<span class="inline-flex flex-wrap items-center justify-center gap-1.5">${tokensHtml}<button type="button" data-speak="${safeFull}"${stopAttr} class="duo-phrase-speaker" title="Pronounce full phrase &quot;${safeFull}&quot;" aria-label="Pronounce ${safeFull}"><svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg></button></span>`;
+      return `<span style="display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px;">${tokensHtml}<button type="button" data-speak="${safeFull}"${stopAttr} class="duo-phrase-speaker" aria-label="Pronounce ${safeFull}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button></span>`;
     }
 
     // Global Event Delegation for Duolingo-style tap-to-speak anywhere in the DOM

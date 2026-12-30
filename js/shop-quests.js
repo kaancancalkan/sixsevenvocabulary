@@ -248,21 +248,27 @@
             title: "Word Collector", titleVi: "Người sưu tầm từ", titleTr: "Kelime Toplayıcısı",
             desc: "Master 5 English words", descVi: "Thuộc 5 từ tiếng Anh", descTr: "5 İngilizce kelime öğren",
             target: 5, rewardBux: 100, rewardXP: 40,
-            getProgress: () => Object.keys(state.mastered || {}).length
+            getProgress: () => typeof getLearnedWordCount === "function" ? getLearnedWordCount() : Object.keys(state.mastered || {}).length
           },
           {
             id: "tree_vocab_2", tier: 2, req: "tree_vocab_1",
             title: "Polyglot Builder", titleVi: "Kỹ sư đa ngôn ngữ", titleTr: "Çok Dilli Usta",
             desc: "Master 20 English words", descVi: "Thuộc 20 từ tiếng Anh", descTr: "20 İngilizce kelime öğren",
             target: 20, rewardBux: 220, rewardXP: 90,
-            getProgress: () => Object.keys(state.mastered || {}).length
+            getProgress: () => typeof getLearnedWordCount === "function" ? getLearnedWordCount() : Object.keys(state.mastered || {}).length
           },
           {
             id: "tree_vocab_3", tier: 3, req: "tree_vocab_2",
             title: "B1 Island Explorer", titleVi: "Nhà thám hiểm đảo B1", titleTr: "B1 Adası Kaşifi",
             desc: "Clear any B1 Intermediate Island", descVi: "Hoàn thành 1 đảo trung cấp B1", descTr: "Herhangi bir B1 adasını tamamla",
             target: 1, rewardBux: 400, rewardXP: 180,
-            getProgress: () => B1_WORLD_IDS.filter(id => (state.stageStars || {})[id] > 0).length
+            getProgress: () => {
+              const legacyB1Cleared = B1_WORLD_IDS.filter(id => (state.stageStars || {})[id] > 0).length;
+              const unitB1Cleared = (typeof UNITS !== "undefined" ? UNITS : [])
+                .filter(u => u.cefr === "B1" && ((state.stageStars || {})[u.id] > 0 || (u.lessons || []).some(l => state.lessonProgress?.[l.id]?.completed)))
+                .length;
+              return Math.max(legacyB1Cleared, unitB1Cleared);
+            }
           }
         ]
       },

@@ -13,12 +13,11 @@
     }
 
     function initFlashcardDeck() {
-      const wid = document.getElementById("fc-world").value || "MIXED";
-      const pMode = document.getElementById("fc-pool").value || "core";
-      const cefr = document.getElementById("fc-cefr").value || "ALL";
-      let list = getActivePool(pMode, cefr);
+      const wid = document.getElementById("fc-world")?.value || "MIXED";
+      const cefr = document.getElementById("fc-cefr")?.value || "ALL";
+      let list = getActivePool(cefr);
       if (wid !== "MIXED") list = list.filter(w => w.groupId === wid);
-      if (!list.length) list = getActivePool(pMode, "ALL");
+      if (!list.length) list = getActivePool("ALL");
       fcDeck = list.toSorted(() => Math.random() - 0.5).slice(0, 12);
       fcTotal = fcDeck.length;
       fcStreak = 0;
@@ -74,7 +73,7 @@
       document.getElementById("fc-en").innerHTML = renderSpeakableWords(w.en, "duo-word-lg");
       document.getElementById("fc-back-en").innerHTML = renderSpeakableWords(w.en, "duo-word-inline text-amber-300");
 
-      const sent = buildWordSentence(w);
+      const sent = getWordExample(w);
       let html = "";
       if (state.lang === "tr") {
         html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2"><span class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] text-amber-300">TR</span><span>${escapeHtmlAttr(w.tr)}</span></div>`;
@@ -84,19 +83,27 @@
       html += `<div class="mt-2 p-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-200">${renderSpeakableWords(sent.en, "duo-word-sm text-sky-200")}</div>`;
       document.getElementById("fc-translations").innerHTML = html;
 
-      // Duolingo-style 4-tile interactive meaning quiz directly below the 3D Roblox card
+      // Duolingo-style 4-tile interactive meaning quiz directly below the 3D Roblox card (sibling controls, zero nested buttons)
       const quizArea = document.getElementById("fc-quiz-area");
-      if (quizArea && typeof pickUniqueDistractors === "function") {
-        const distractors = pickUniqueDistractors(w, getActivePool(), 3);
+      if (quizArea) {
+        const distractors = typeof pickStrictDistractors === "function"
+          ? pickStrictDistractors(w, getActivePool(), 3)
+          : (typeof pickUniqueDistractors === "function" ? pickUniqueDistractors(w, getActivePool(), 3) : []);
         const options = [w, ...distractors].toSorted(() => Math.random() - 0.5);
-        quizArea.innerHTML = options.map((opt, idx) => `
-          <button type="button" data-fc-correct="${opt.en === w.en}" onclick="answerFlashcardQuiz(this, ${opt.en === w.en})" class="choice-tile justify-between">
-            <span class="flex items-center gap-2.5 min-w-0">
+        quizArea.innerHTML = options.map((opt, idx) => {
+          const safeEn = escapeHtmlAttr(opt.en);
+          const isRight = opt.en === w.en;
+          return `
+          <div class="choice-tile" data-fc-correct="${isRight}">
+            <button type="button" class="choice-answer-btn" data-fc-correct="${isRight}" data-choice-index="${idx}" onclick="answerFlashcardQuiz(this, ${isRight})">
               <span class="choice-keycap">${idx + 1}</span>
               <span class="leading-snug truncate-2">${escapeHtmlAttr(formatMeaning(opt))}</span>
-            </span>
-          </button>
-        `).join("");
+            </button>
+            <button type="button" class="choice-speak-btn" data-speak="${safeEn}" aria-label="Pronounce ${safeEn}">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+            </button>
+          </div>`;
+        }).join("");
       }
 
       if (document.getElementById("fc-autospeak").checked) Sound.speak(w.en);
@@ -106,14 +113,16 @@
       if (!fcDeck.length || fcQuizAnswered) return;
       fcQuizAnswered = true;
       const w = fcDeck[0];
+      const tile = btn?.closest(".choice-tile") || btn;
       const streakEl = document.getElementById("fc-streak-pill");
 
       if (isRight) {
-        if (btn) btn.classList.add("is-correct");
+        if (tile) tile.classList.add("is-correct");
         fcStreak++;
         if (streakEl) streakEl.textContent = `🔥 ${fcStreak}`;
         state.bux += 15;
-        state.mastered[w.en] = (state.mastered[w.en] || 0) + 1;
+        if (typeof recordWordResult === "function") recordWordResult(w, true);
+        else state.mastered[w.en] = (state.mastered[w.en] || 0) + 1;
         Sound.sixSeven();
         Sound.speak(w.en);
         animateMascots("67-happy");
@@ -130,8 +139,8 @@
           }
         }, 1050);
       } else {
-        if (btn) btn.classList.add("is-wrong");
-        document.querySelectorAll('#fc-quiz-area button[data-fc-correct="true"]').forEach(el => {
+        if (tile) tile.classList.add("is-wrong");
+        document.querySelectorAll('#fc-quiz-area .choice-tile[data-fc-correct="true"]').forEach(el => {
           el.classList.add("is-correct-hint");
         });
         fcStreak = 0;
@@ -166,7 +175,8 @@
       } else {
         fcStreak++;
         state.bux += 15;
-        state.mastered[card.en] = (state.mastered[card.en] || 0) + 1;
+        if (typeof recordWordResult === "function") recordWordResult(card, true);
+        else state.mastered[card.en] = (state.mastered[card.en] || 0) + 1;
         Sound.sixSeven();
         animateMascots("67-happy");
         if (typeof triggerCorrect67Burst === "function") triggerCorrect67Burst(fcStreak);
@@ -222,16 +232,15 @@
 
     function renderLibrary() {
       const q = (document.getElementById("lib-search").value || "").trim().toLowerCase();
-      const gid = document.getElementById("lib-group").value || "ALL";
+      const gid = document.getElementById("lib-group")?.value || "ALL";
       const cefr = document.getElementById("lib-cefr")?.value || "ALL";
-      const pMode = document.getElementById("lib-pool").value || "core";
       const showVi = state.lang !== "tr";
       const showTr = state.lang === "tr";
 
       document.getElementById("lib-th-vi")?.classList.toggle("hidden", !showVi);
       document.getElementById("lib-th-tr")?.classList.toggle("hidden", !showTr);
 
-      let list = getActivePool(pMode, cefr);
+      let list = getActivePool(cefr);
       if (gid !== "ALL") list = list.filter(w => w.groupId === gid);
       if (q) {
         list = list.filter(w =>
@@ -248,16 +257,21 @@
 
       document.getElementById("lib-tbody").innerHTML = slice.map(w => {
         const safeEn = escapeHtmlAttr(w.en);
-        const sent = buildWordSentence(w);
+        const sent = getWordExample(w);
+        const emojiSpan = w.emoji
+          ? `<span class="select-none cursor-pointer" data-speak="${safeEn}" title="Tap to pronounce">${w.emoji}</span>`
+          : "";
         return `
         <tr class="lib-row transition-colors">
           <td class="p-3">
             <div class="flex flex-col gap-0.5">
-              <div class="inline-flex items-center gap-2">
-                <span class="select-none cursor-pointer" data-speak="${safeEn}" title="Tap to pronounce">${w.emoji}</span>
+              <div class="inline-flex items-center gap-2 flex-wrap">
+                ${emojiSpan}
                 ${renderSpeakableWords(w.en, "duo-word-inline font-extrabold")}
+                ${w.ipa ? `<span class="font-mono text-[11px] xp-meta-text">${escapeHtmlAttr(w.ipa)}</span>` : ""}
+                ${w.pos ? `<span class="px-1.5 py-0.5 rounded bg-black/5 font-mono text-[10px] uppercase xp-meta-text">${escapeHtmlAttr(w.pos)}</span>` : ""}
               </div>
-              <div class="text-[11px] xp-meta-text pl-6">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
+              <div class="text-[11px] xp-meta-text">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
             </div>
           </td>
           ${showVi ? `<td class="p-3 lib-cell-muted">${escapeHtmlAttr(w.vi)}</td>` : ""}

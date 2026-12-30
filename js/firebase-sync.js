@@ -60,14 +60,68 @@
     return hasValidConfig(extracted) ? extracted : null;
   }
 
-  function mergePlayerStates(localState, cloudState, localTs, cloudTs) {
-    if (!cloudState || typeof cloudState !== "object") return { ...localState };
+  function mergePlayerStates(localRaw, cloudRaw, localTs, cloudTs) {
+    const localState = typeof migrateSavedStateToV4 === "function" ? migrateSavedStateToV4(localRaw) : { ...localRaw };
+    if (!cloudRaw || typeof cloudRaw !== "object") return { ...localState };
+    const cloudState = typeof migrateSavedStateToV4 === "function" ? migrateSavedStateToV4(cloudRaw) : { ...cloudRaw };
     const cloudNewer = (cloudTs || 0) >= (localTs || 0);
 
     const ownedHats = Array.from(new Set([...(localState.ownedHats || ["none"]), ...(cloudState.ownedHats || ["none"])]));
     const ownedPets = Array.from(new Set([...(localState.ownedPets || ["none"]), ...(cloudState.ownedPets || ["none"])]));
-    const mastered = { ...(localState.mastered || {}), ...(cloudState.mastered || {}) };
     const questTreeClaimed = { ...(localState.questTreeClaimed || {}), ...(cloudState.questTreeClaimed || {}) };
+
+    const wordProgress = { ...(localState.wordProgress || {}) };
+    for (const [wid, cRec] of Object.entries(cloudState.wordProgress || {})) {
+      if (!cRec || typeof cRec !== "object") continue;
+      const lRec = wordProgress[wid];
+      if (!lRec) {
+        wordProgress[wid] = { ...cRec };
+      } else {
+        const cSeen = Number(cRec.lastSeenAt) || 0;
+        const lSeen = Number(lRec.lastSeenAt) || 0;
+        if (cSeen > lSeen) {
+          wordProgress[wid] = {
+            ...cRec,
+            mistakes: Math.max(Number(lRec.mistakes) || 0, Number(cRec.mistakes) || 0)
+          };
+        } else if (lSeen > cSeen) {
+          wordProgress[wid] = {
+            ...lRec,
+            mistakes: Math.max(Number(lRec.mistakes) || 0, Number(cRec.mistakes) || 0)
+          };
+        } else {
+          const bestScore = Math.max(Number(lRec.masteryScore) || 0, Number(cRec.masteryScore) || 0);
+          wordProgress[wid] = {
+            masteryScore: bestScore,
+            mistakes: Math.max(Number(lRec.mistakes) || 0, Number(cRec.mistakes) || 0),
+            nextReviewAt: Math.max(Number(lRec.nextReviewAt) || 0, Number(cRec.nextReviewAt) || 0),
+            weak: Boolean(lRec.weak || cRec.weak),
+            lastSeenAt: Math.max(lSeen, cSeen)
+          };
+        }
+      }
+    }
+
+    const lessonProgress = { ...(localState.lessonProgress || {}) };
+    for (const [lid, cLes] of Object.entries(cloudState.lessonProgress || {})) {
+      if (!cLes || typeof cLes !== "object") continue;
+      const lLes = lessonProgress[lid];
+      if (!lLes) {
+        lessonProgress[lid] = { ...cLes };
+      } else {
+        lessonProgress[lid] = {
+          completed: Boolean(lLes.completed || cLes.completed),
+          stars: Math.max(Number(lLes.stars) || 0, Number(cLes.stars) || 0),
+          bestScore: Math.max(Number(lLes.bestScore) || 0, Number(cLes.bestScore) || 0),
+          completedAt: Math.max(Number(lLes.completedAt) || 0, Number(cLes.completedAt) || 0)
+        };
+      }
+    }
+
+    const mastered = { ...(localState.mastered || {}) };
+    for (const [k, v] of Object.entries(cloudState.mastered || {})) {
+      mastered[k] = Math.max(Number(mastered[k]) || 0, Number(v) || 0);
+    }
 
     const stageStars = { ...(localState.stageStars || {}) };
     for (const [k, v] of Object.entries(cloudState.stageStars || {})) {
@@ -112,11 +166,14 @@
     const base = cloudNewer ? { ...localState, ...cloudState } : { ...cloudState, ...localState };
     const nextState = {
       ...base,
+      schemaVersion: 4,
       lang: base.lang === "tr" ? "tr" : "vi",
       xp: mergedXp,
       bux: mergedBux,
       ownedHats,
       ownedPets,
+      wordProgress,
+      lessonProgress,
       mastered,
       stageStars,
       questTreeClaimed,
@@ -131,11 +188,13 @@
   }
 
   function mergeLevelCaches(localCache, cloudCache, localTs, cloudTs) {
-    if (!cloudCache || typeof cloudCache !== "object") return localCache;
+    if (!cloudCache || typeof cloudCache !== "object") {
+      return typeof sanitizeLevelCacheToV4 === "function" ? sanitizeLevelCacheToV4(localCache) : localCache;
+    }
     const cloudNewer = (cloudTs || 0) >= (localTs || 0);
     const sessions = { ...(localCache.sessions || {}) };
     for (const [k, s] of Object.entries(cloudCache.sessions || {})) {
-      if (!s || !Array.isArray(s.words) || !s.words.length) continue;
+      if (!s || ((!Array.isArray(s.words) || !s.words.length) && (!Array.isArray(s.exercises) || !s.exercises.length))) continue;
       const cur = sessions[k];
       if (!cur || (Number(s.updatedAt) || 0) > (Number(cur.updatedAt) || 0)) {
         sessions[k] = s;
@@ -150,10 +209,11 @@
         .forEach(k => delete sessions[k]);
     }
     const base = cloudNewer ? { ...localCache, ...cloudCache } : { ...cloudCache, ...localCache };
-    return {
+    const merged = {
       ...base,
       sessions
     };
+    return typeof sanitizeLevelCacheToV4 === "function" ? sanitizeLevelCacheToV4(merged) : merged;
   }
 
   const CloudSync = {
@@ -498,16 +558,16 @@
       };
 
       const dotColors = {
-        unconfigured: "bg-slate-400",
-        connecting: "bg-amber-400 animate-pulse",
-        syncing: "bg-sky-400 animate-pulse",
-        synced: "bg-emerald-400",
-        offline: "bg-amber-500",
-        error: "bg-rose-500"
+        unconfigured: "",
+        connecting: "is-connecting",
+        syncing: "is-syncing",
+        synced: "is-synced",
+        offline: "is-offline",
+        error: "is-error"
       };
 
       if (dot) {
-        dot.className = `w-2 h-2 rounded-full shrink-0 ${dotColors[this.status] || "bg-slate-400"}`;
+        dot.className = `status-dot ${dotColors[this.status] || ""}`.trim();
       }
       if (label) {
         label.textContent = statusTextMap[this.status] || "Local";

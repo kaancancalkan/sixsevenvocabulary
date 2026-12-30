@@ -1,524 +1,690 @@
-    const RAW_WORLDS = [
-      { id: "animals", name: "Animals Obby", icon: "🦁", color: "#22c55e", words: [
-        "dog|con chó|köpek|A1|🐶","cat|con mèo|kedi|A1|🐱","bird|con chim|kuş|A1|🐦","fish|con cá|balık|A1|🐟",
-        "lion|sư tử|aslan|A1|🦁","tiger|con hổ|kaplan|A1|🐯","bear|con gấu|ayı|A1|🐻","rabbit|con thỏ|tavşan|A1|🐰",
-        "horse|con ngựa|at|A1|🐴","cow|con bò|inek|A1|🐮","pig|con lợn|domuz|A1|🐷","sheep|con cừu|koyun|A1|🐑",
-        "monkey|con khỉ|maymun|A1|🐵","elephant|con voi|fil|A1|🐘","duck|con vịt|ördek|A1|🦆","frog|con ếch|kurbağa|A1|🐸",
-        "shark|cá mập|köpekbalığı|A2|🦈","whale|cá voi|balina|A2|🐳","penguin|chim cánh cụt|penguen|A2|🐧","dolphin|cá heo|yunus|A2|🐬"
-      ]},
-      { id: "food", name: "Food & Drinks", icon: "🍕", color: "#f97316", words: [
-        "apple|quả táo|elma|A1|🍎","banana|quả chuối|muz|A1|🍌","bread|bánh mì|ekmek|A1|🍞","milk|sữa|süt|A1|🥛",
-        "water|nước|su|A1|💧","rice|cơm|pilav|A1|🍚","egg|trứng|yumurta|A1|🥚","cheese|phô mai|peynir|A1|🧀",
-        "cake|bánh ngọt|pasta|A1|🍰","pizza|bánh pizza|pizza|A1|🍕","chicken|thịt gà|tavuk|A1|🍗","soup|súp|çorba|A1|🍲",
-        "mango|quả xoài|mango|A1|🥭","grape|quả nho|üzüm|A1|🍇","tea|trà|çay|A1|🍵","coffee|cà phê|kahve|A1|☕",
-        "honey|mật ong|bal|A2|🍯","salad|rau trộn|salata|A2|🥗","butter|bơ|tereyağı|A2|🧈","noodle|mì|erişte|A2|🍜"
-      ]},
-      { id: "school", name: "School Tower", icon: "🎒", color: "#3b82f6", words: [
-        "book|quyển sách|kitap|A1|📘","pen|bút mực|kalem|A1|🖊️","pencil|bút chì|kurşun kalem|A1|✏️","desk|bàn học|sıra|A1|🪑",
-        "teacher|giáo viên|öğretmen|A1|👩‍🏫","student|học sinh|öğrenci|A1|🧑‍🎓","class|lớp học|sınıf|A1|🏫","backpack|ba lô|sırt çantası|A1|🎒",
-        "paper|giấy|kağıt|A1|📄","ruler|thước kẻ|cetvel|A1|📏","eraser|cục tẩy|silgi|A1|🧽","board|bảng|tahta|A1|📋",
-        "math|toán học|matematik|A1|➗","art|mỹ thuật|resim|A1|🎨","music|âm nhạc|müzik|A1|🎵","test|bài kiểm tra|sınav|A1|📝",
-        "library|thư viện|kütüphane|A2|📚","homework|bài tập về nhà|ödev|A2|📓","science|khoa học|fen|A2|🔬","history|lịch sử|tarih|A2|🏛️"
-      ]},
-      { id: "family", name: "Family Island", icon: "👨‍👩‍👧‍👦", color: "#ec4899", words: [
-        "mother|mẹ|anne|A1|👩","father|bố|baba|A1|👨","sister|chị/em gái|kız kardeş|A1|👧","brother|anh/em trai|erkek kardeş|A1|👦",
-        "baby|em bé|bebek|A1|👶","grandma|bà|büyükanne|A1|👵","grandpa|ông|büyükbaba|A1|👴","family|gia đình|aile|A1|👨‍👩‍👧",
-        "friend|bạn bè|arkadaş|A1|🤝","boy|bé trai|oğlan|A1|👦","girl|bé gái|kız|A1|👧","man|đàn ông|adam|A1|👨",
-        "woman|phụ nữ|kadın|A1|👩","child|trẻ em|çocuk|A1|🧒","uncle|chú/bác|amca|A2|🧔","aunt|cô/dì|teyze|A2|👩",
-        "cousin|anh em họ|kuzen|A2|🧑‍🤝‍🧑","parent|phụ huynh|ebeveyn|A2|👪","neighbor|hàng xóm|komşu|A2|🏘️","twin|sinh đôi|ikiz|A2|👯"
-      ]},
-      { id: "body", name: "Body Parkour", icon: "💪", color: "#ef4444", words: [
-        "head|cái đầu|baş|A1|🗣️","eye|mắt|göz|A1|👁️","ear|tai|kulak|A1|👂","nose|mũi|burun|A1|👃",
-        "mouth|miệng|ağız|A1|👄","hand|bàn tay|el|A1|✋","foot|bàn chân|ayak|A1|🦶","leg|chân|bacak|A1|🦵",
-        "arm|cánh tay|kol|A1|💪","hair|tóc|saç|A1|💇","face|khuôn mặt|yüz (surat)|A1|😊","tooth|răng|diş|A1|🦷",
-        "finger|ngón tay|parmak|A1|☝️","heart|trái tim|kalp|A1|❤️","neck|cổ|boyun|A2|🦒","shoulder|vai|omuz|A2|🤷",
-        "knee|đầu gối|diz|A2|🦵","back|lưng|sırt|A2|🔙","stomach|bụng|mide|A2|🤢","brain|bộ não|beyin|A2|🧠"
-      ]},
-      { id: "clothes", name: "Blox Fashion", icon: "👕", color: "#a855f7", words: [
-        "shirt|áo sơ mi|gömlek|A1|👕","hat|cái mũ|şapka|A1|🧢","shoe|chiếc giày|ayakkabı|A1|👟","sock|tất/vớ|çorap|A1|🧦",
-        "coat|áo khoác|palto|A1|🧥","dress|váy đầm|elbise|A1|👗","pants|quần dài|pantolon|A1|👖","skirt|chân váy|etek|A1|👗",
-        "jacket|áo khoác ngắn|ceket|A1|🧥","glasses|kính mắt|gözlük|A1|👓","watch|đồng hồ đeo tay|kol saati|A1|⌚","handbag|túi xách|el çantası|A1|👜",
-        "boot|ủng/giày bốt|bot|A1|🥾","scarf|khăn quàng|atkı|A2|🧣","glove|găng tay|eldiven|A2|🧤","sweater|áo len|kazak|A2|🧶",
-        "belt|thắt lưng|kemer|A2|🥋","pocket|túi áo|cep|A2|👖","uniform|đồng phục|üniforma|A2|👔","sneaker|giày thể thao|spor ayakkabı|A2|👟"
-      ]},
-      { id: "house", name: "Bloxburg House", icon: "🏠", color: "#eab308", words: [
-        "house|ngôi nhà|ev|A1|🏠","room|căn phòng|oda|A1|🚪","bed|cái giường|yatak|A1|🛏️","chair|cái ghế|sandalye|A1|🪑",
-        "table|cái bàn|masa|A1|🍽️","door|cửa ra vào|kapı|A1|🚪","window|cửa sổ|pencere|A1|🪟","kitchen|nhà bếp|mutfak|A1|🍳",
-        "lamp|cái đèn|lamba|A1|💡","clock|đồng hồ treo|duvar saati|A1|🕒","sofa|ghế sô pha|kanepe|A1|🛋️","mirror|cái gương|ayna|A1|🪞",
-        "garden|khu vườn|bahçe|A1|🌻","roof|mái nhà|çatı|A2|🏠","floor|sàn nhà|zemin|A2|🧱","wall|bức tường|duvar|A2|🧱",
-        "stairs|cầu thang|merdiven|A2|🪜","fridge|tủ lạnh|buzdolabı|A2|🧊","pillow|cái gối|yastık|A2|🛌","blanket|cái chăn|battaniye|A2|🛏️"
-      ]},
-      { id: "colors", name: "Rainbow Obby", icon: "🌈", color: "#ec4899", words: [
-        "red|màu đỏ|kırmızı|A1|🔴","blue|màu xanh dương|mavi|A1|🔵","green|màu xanh lá|yeşil|A1|🟢","yellow|màu vàng|sarı|A1|🟡",
-        "black|màu đen|siyah|A1|⚫","white|màu trắng|beyaz|A1|⚪","pink|màu hồng|pembe|A1|🩷","purple|màu tím|mor|A1|🟣",
-        "orange|màu cam|turuncu|A1|🟠","brown|màu nâu|kahverengi|A1|🟤","gray|màu xám|gri|A1|🩶","gold|màu vàng kim|altın|A2|🥇",
-        "silver|màu bạc|gümüş|A2|🥈","six|số sáu|altı|A1|6️⃣","seven|số bảy|yedi|A1|7️⃣","ten|số mười|on|A1|🔟",
-        "twenty|hai mươi|yirmi|A1|🔢","hundred|một trăm|yüz (100)|A1|💯","first|hạng nhất|birinci|A2|🥇","second|hạng nhì|ikinci|A2|🥈"
-      ]},
-      { id: "nature", name: "Nature Obby", icon: "🌲", color: "#16a34a", words: [
-        "sun|mặt trời|güneş|A1|☀️","moon|mặt trăng|ay (gökyüzü)|A1|🌙","star|ngôi sao|yıldız|A1|⭐","tree|cái cây|ağaç|A1|🌳",
-        "flower|bông hoa|çiçek|A1|🌸","grass|cỏ|çimen|A1|🌿","river|dòng sông|nehir|A1|🏞️","sea|biển|deniz|A1|🌊",
-        "mountain|ngọn núi|dağ|A1|⛰️","sky|bầu trời|gökyüzü|A1|🌤️","stone|hòn đá|taş|A1|🪨","fire|ngọn lửa|ateş|A1|🔥",
-        "leaf|chiếc lá|yaprak|A1|🍃","forest|khu rừng|orman|A2|🌲","island|hòn đảo|ada|A2|🏝️","lake|cái hồ|göl|A2|🏞️",
-        "beach|bãi biển|plaj|A2|🏖️","desert|sa mạc|çöl|A2|🏜️","volcano|núi lửa|yanardağ|A2|🌋","rainbow|cầu vồng|gökkuşağı|A2|🌈"
-      ]},
-      { id: "weather", name: "Weather Sky", icon: "⛈️", color: "#0ea5e9", words: [
-        "rain|mưa|yağmur|A1|🌧️","snow|tuyết|kar|A1|❄️","wind|gió|rüzgar|A1|💨","cloud|đám mây|bulut|A1|☁️",
-        "hot|nóng|sıcak|A1|🥵","cold|lạnh|soğuk|A1|🥶","warm|ấm áp|ılık|A1|🌤️","cool|mát mẻ|serin|A1|🍃",
-        "sunny|có nắng|güneşli|A1|☀️","rainy|có mưa|yağmurlu|A1|☔","snowy|có tuyết|karlı|A1|⛄","windy|có gió|rüzgarlı|A1|🌬️",
-        "storm|cơn bão|fırtına|A2|⛈️","fog|sương mù|sis|A2|🌫️","ice|băng|buz|A2|🧊","thunder|sấm sét|gök gürültüsü|A2|⚡",
-        "spring|mùa xuân|ilkbahar|A1|🌷","summer|mùa hè|yaz|A1|🏖️","autumn|mùa thu|sonbahar|A1|🍂","winter|mùa đông|kış|A1|❄️"
-      ]},
-      { id: "vehicles", name: "Speed Race", icon: "🚗", color: "#f43f5e", words: [
-        "car|xe hơi|araba|A1|🚗","bus|xe buýt|otobüs|A1|🚌","bike|xe đạp|bisiklet|A1|🚲","train|tàu hỏa|tren|A1|🚆",
-        "plane|máy bay|uçak|A1|✈️","boat|con thuyền|tekne|A1|⛵","ship|con tàu|gemi|A1|🚢","taxi|xe taxi|taksi|A1|🚕",
-        "truck|xe tải|kamyon|A1|🚚","rocket|tên lửa|roket|A2|🚀","subway|tàu điện ngầm|metro|A2|🚇","scooter|xe trượt|scooter|A2|🛴",
-        "helicopter|trực thăng|helikopter|A2|🚁","road|con đường|yol|A1|🛣️","bridge|cây cầu|köprü|A2|🌉","wheel|bánh xe|tekerlek|A2|🛞",
-        "ticket|vé|bilet|A1|🎫","station|nhà ga|istasyon|A2|🚉","airport|sân bay|havalimanı|A2|🛫","traffic|giao thông|trafik|A2|🚦"
-      ]},
-      { id: "jobs", name: "Roleplay Jobs", icon: "🧑‍🚀", color: "#6366f1", words: [
-        "doctor|bác sĩ|doktor|A1|🩺","nurse|y tá|hemşire|A1|👩‍⚕️","police|cảnh sát|polis|A1|👮","chef|đầu bếp|aşçı|A1|👨‍🍳",
-        "farmer|nông dân|çiftçi|A1|👩‍🌾","driver|tài xế|şoför|A1|🚖","pilot|phi công|pilot|A1|👨‍✈️","singer|ca sĩ|şarkıcı|A1|🎤",
-        "artist|họa sĩ|sanatçı|A1|🎨","actor|diễn viên|oyuncu|A2|🎭","baker|thợ làm bánh|fırıncı|A2|🥖","dentist|nha sĩ|dişçi|A2|🦷",
-        "firefighter|lính cứu hỏa|itfaiyeci|A2|🧑‍🚒","engineer|kỹ sư|mühendis|A2|👷","scientist|nhà khoa học|bilim insanı|A2|👩‍🔬","astronaut|phi hành gia|astronot|A2|🧑‍🚀",
-        "vet|bác sĩ thú y|veteriner|A2|🐾","coach|huấn luyện viên|antrenör|A2|📣","builder|thợ xây|inşaatçı|A2|🧱","writer|nhà văn|yazar|A2|✍️"
-      ]},
-      { id: "sports", name: "Sports Arena", icon: "⚽", color: "#10b981", words: [
-        "soccer|bóng đá|futbol|A1|⚽","basketball|bóng rổ|basketbol|A1|🏀","tennis|quần vợt|tenis|A1|🎾","swim|bơi lội|yüzmek|A1|🏊",
-        "run|chạy|koşmak|A1|🏃","jump|nhảy|zıplamak|A1|🦘","ball|quả bóng|top|A1|🏐","team|đội|takım|A1|👥",
-        "goal|bàn thắng|gol|A1|🥅","win|chiến thắng|kazanmak|A1|🏆","lose|thua|kaybetmek|A1|😢","race|cuộc đua|yarış|A2|🏁",
-        "medal|huy chương|madalya|A2|🏅","gym|phòng tập|spor salonu|A2|🏋️","skate|trượt băng|paten|A2|⛸️","chess|cờ vua|satranç|A2|♟️",
-        "baseball|bóng chày|beyzbol|A2|⚾","volleyball|bóng chuyền|voleybol|A2|🏐","boxing|quyền anh|boks|A2|🥊","score|điểm số|skor|A2|💯"
-      ]},
-      { id: "hobbies", name: "Fun & Hobbies", icon: "🎮", color: "#8b5cf6", words: [
-        "game|trò chơi|oyun|A1|🎮","draw|vẽ|çizmek|A1|🖍️","paint|sơn/vẽ màu|boyamak|A1|🎨","sing|hát|şarkı söylemek|A1|🎤",
-        "dance|nhảy múa|dans etmek|A1|💃","read|đọc sách|okumak|A1|📖","cook|nấu ăn|yemek yapmak|A1|🍳","camp|cắm trại|kamp yapmak|A2|⛺",
-        "fishing|câu cá|balık tutmak|A2|🎣","photo|bức ảnh|fotoğraf|A1|📷","movie|bộ phim|film|A1|🎬","song|bài hát|şarkı|A1|🎶",
-        "guitar|đàn ghi-ta|gitar|A1|🎸","piano|đàn piano|piyano|A1|🎹","drum|cái trống|davul|A2|🥁","puzzle|trò xếp hình|bulmaca|A2|🧩",
-        "toy|đồ chơi|oyuncak|A1|🧸","kite|con diều|uçurtma|A2|🪁","magic|ảo thuật|sihir|A2|🪄","comic|truyện tranh|çizgi roman|A2|🗯️"
-      ]},
-      { id: "city", name: "City Brookhaven", icon: "🏙️", color: "#0284c7", words: [
-        "city|thành phố|şehir|A1|🏙️","park|công viên|park|A1|🏞️","school|trường học|okul|A1|🏫","shop|cửa hàng|dükkan|A1|🛍️",
-        "bank|ngân hàng|banka|A1|🏦","zoo|sở thú|hayvanat bahçesi|A1|🦒","hotel|khách sạn|otel|A1|🏨","hospital|bệnh viện|hastane|A1|🏥",
-        "cafe|quán cà phê|kafe|A1|☕","market|khu chợ|çarşı / pazar|A1|🛒","street|con phố|cadde|A1|🛣️","cinema|rạp chiếu phim|sinema|A2|🍿",
-        "museum|bảo tàng|müze|A2|🏛️","bakery|tiệm bánh|fırın|A2|🥐","pharmacy|hiệu thuốc|eczane|A2|💊","stadium|sân vận động|stadyum|A2|🏟️",
-        "castle|lâu đài|kale|A2|🏰","village|ngôi làng|köy|A2|🏡","farm|trang trại|çiftlik|A1|🚜","tower|tòa tháp|kule|A2|🗼"
-      ]},
-      { id: "verbs", name: "Action Verbs", icon: "⚡", color: "#f59e0b", words: [
-        "eat|ăn|yemek yemek|A1|🍽️","drink|uống|içmek|A1|🥤","sleep|ngủ|uyumak|A1|😴","walk|đi bộ|yürümek|A1|🚶",
-        "play|chơi|oynamak|A1|🎮","open|mở|açmak|A1|🔓","close|đóng|kapatmak|A1|🔒","look|nhìn|bakmak|A1|👀",
-        "listen|nghe|dinlemek|A1|🎧","speak|nói|konuşmak|A1|🗣️","write|viết|yazmak|A1|✍️","help|giúp đỡ|yardım etmek|A1|🤝",
-        "give|cho/tặng|vermek|A1|🎁","take|lấy|almak|A1|🤲","make|làm/tạo|yapmak|A1|🛠️","find|tìm thấy|bulmak|A1|🔍",
-        "build|xây dựng|inşa etmek|A2|🧱","climb|leo trèo|tırmanmak|A2|🧗","share|chia sẻ|paylaşmak|A2|💞","learn|học|öğrenmek|A2|🎓"
-      ]},
-      { id: "adjectives", name: "Super Adjectives", icon: "✨", color: "#d946ef", words: [
-        "big|to lớn|büyük|A1|🐘","small|nhỏ bé|küçük|A1|🐭","fast|nhanh|hızlı|A1|⚡","slow|chậm|yavaş|A1|🐢",
-        "happy|vui vẻ|mutlu|A1|😄","sad|buồn|üzgün|A1|😢","good|tốt|iyi|A1|👍","bad|xấu/tệ|kötü|A1|👎",
-        "new|mới|yeni|A1|✨","old|cũ/già|eski|A1|🕰️","tall|cao|uzun|A1|🦒","short|ngắn/thấp|kısa|A1|📏",
-        "funny|hài hước|komik|A1|🤡","kind|tốt bụng|kibar|A1|💖","strong|mạnh mẽ|güçlü|A2|💪","brave|dũng cảm|cesur|A2|🦁",
-        "smart|thông minh|zeki|A2|🧠","clean|sạch sẽ|temiz|A1|🧼","quiet|yên tĩnh|sessiz|A2|🤫","bright|sáng sủa|parlak|A2|🌟"
-      ]},
-      { id: "time", name: "Time & Calendar", icon: "⏰", color: "#14b8a6", words: [
-        "day|ngày|gün|A1|☀️","night|đêm|gece|A1|🌙","morning|buổi sáng|sabah|A1|🌅","evening|buổi tối|akşam|A1|🌆",
-        "today|hôm nay|bugün|A1|📅","tomorrow|ngày mai|yarın|A1|⏭️","yesterday|hôm qua|dün|A1|⏮️","week|tuần|hafta|A1|🗓️",
-        "month|tháng|ay (takvim)|A1|📆","year|năm|yıl|A1|🎆","hour|giờ đồng hồ|saat (süre)|A1|⏰","minute|phút|dakika|A1|⏱️",
-        "Monday|thứ Hai (tuần)|Pazartesi|A1|1️⃣","Friday|thứ Sáu|Cuma|A1|5️⃣","Sunday|Chủ Nhật|Pazar (gün)|A1|7️⃣","early|sớm|erken|A2|🐓",
-        "late|muộn|geç|A2|⌛","always|luôn luôn|her zaman|A2|♾️","never|không bao giờ|asla|A2|🚫","birthday|sinh nhật|doğum günü|A1|🎂"
-      ]},
-      { id: "tech", name: "Tech & Gaming", icon: "💻", color: "#06b6d4", words: [
-        "phone|điện thoại|telefon|A1|📱","computer|máy tính|bilgisayar|A1|💻","screen|màn hình|ekran|A1|🖥️","mouse|chuột máy tính|fare|A1|🖱️",
-        "keyboard|bàn phím|klavye|A2|⌨️","robot|người máy|robot|A1|🤖","internet|mạng internet|internet|A1|🌐","video|video|video|A1|📹",
-        "camera|máy ảnh|kamera|A1|📸","battery|pin|pil|A2|🔋","button|nút bấm|düğme|A2|🔘","click|nhấp chuột|tıklamak|A2|👆",
-        "code|mã lệnh|kod|A2|👨‍💻","app|ứng dụng|uygulama|A2|📲","level|cấp độ|seviye|A2|🆙","avatar|hình đại diện|avatar|A2|🧑",
-        "wifi|mạng wifi|wifi|A1|📶","sound|âm thanh|ses|A1|🔊","light|ánh sáng|ışık|A1|💡","power|nguồn sức mạnh|güç|A2|⚡"
-      ]},
-      { id: "travel", name: "World Travel", icon: "✈️", color: "#2563eb", words: [
-        "trip|chuyến đi|gezi|A1|🧳","map|bản đồ|harita|A1|🗺️","luggage|hành lý|bagaj|A2|🧳","passport|hộ chiếu|pasaport|A2|🛂",
-        "holiday|kỳ nghỉ|tatil|A1|🏖️","world|thế giới|dünya|A1|🌍","country|đất nước|ülke|A1|🏳️","flag|lá cờ|bayrak|A1|🚩",
-        "north|hướng Bắc|kuzey|A2|⬆️","south|hướng Nam|güney|A2|⬇️","east|hướng Đông|doğu|A2|➡️","west|hướng Tây|batı|A2|⬅️",
-        "tent|cái lều|çadır|A2|⛺","compass|la bàn|pusula|A2|🧭","suitcase|va li|bavul|A1|🧳","guide|hướng dẫn viên|rehber|A2|🗣️",
-        "harbor|bến cảng|liman|A2|⚓","path|con đường nhỏ|patika|A2|🥾","adventure|cuộc phiêu lưu|macera|A2|🧭","treasure|kho báu|hazine|A2|💎"
-      ]},
-      /* ==================== B1 INTERMEDIATE ROBLOX WORLDS (120 CURATED B1 WORDS) ==================== */
-      { id: "science_b1", name: "Science Lab (B1)", icon: "🔬", color: "#7c3aed", cefrTier: "B1", words: [
-        "experiment|thí nghiệm|deney|B1|🧪","gravity|trọng lực|yerçekimi|B1|🪐","oxygen|khí oxy|oksijen|B1|🫧","planet|hành tinh|gezegen|B1|🌍",
-        "energy|năng lượng|enerji|B1|⚡","discover|phát hiện ra|bulup keşfetmek|B1|🔭","solution|giải pháp|çözüm|B1|💡","environment|môi trường|çevre|B1|🌱",
-        "climate|khí hậu|iklim|B1|🌤️","recycle|tái chế|geri dönüştürmek|B1|♻️","pollution|ô nhiễm|kirlilik|B1|🏭","solar|năng lượng mặt trời|güneş enerjili|B1|☀️",
-        "telescope|kính thiên văn|teleskop|B1|🔭","chemical|hóa chất|kimyasal|B1|⚗️","electricity|điện năng|elektrik|B1|🔌","microscope|kính hiển vi|mikroskop|B1|🔬",
-        "universe|vũ trụ|evren|B1|🌌","temperature|nhiệt độ|sıcaklık|B1|🌡️","satellite|vệ tinh|uydu|B1|🛰️","research|nghiên cứu|araştırma|B1|📊"
-      ]},
-      { id: "emotions_b1", name: "Mind & Feelings (B1)", icon: "🧠", color: "#db2777", cefrTier: "B1", words: [
-        "confident|tự tin|özgüvenli|B1|😎","anxious|lo lắng|kaygılı|B1|😰","disappointed|thất vọng|hayal kırıklığına uğramış|B1|😞","grateful|biết ơn|minnettar|B1|🙏",
-        "curious|tò mò|meraklı|B1|🧐","jealous|ghen tị|kıskanç|B1|😒","relieved|nhẹ nhõm|rahatlamış|B1|😌","embarrassed|xấu hổ/ngại|utanmış|B1|😳",
-        "determined|quyết tâm|kararlı|B1|💪","enthusiastic|nhiệt huyết|hevesli|B1|🤩","frustrated|bực bội|bıkkın/sinirli|B1|😤","generous|hào phóng|cömert|B1|🎁",
-        "patient|kiên nhẫn|sabırlı|B1|🧘","creative|sáng tạo|yaratıcı|B1|🎨","independent|độc lập|bağımsız|B1|🦅","responsible|có trách nhiệm|sorumlu|B1|📋",
-        "honest|trung thực|dürüst|B1|🤝","polite|lịch sự|nazik|B1|🎩","ambitious|tham vọng|hırslı|B1|🚀","nervous|hồi hộp|gergin|B1|😬"
-      ]},
-      { id: "society_b1", name: "Society & World (B1)", icon: "🌍", color: "#0891b2", cefrTier: "B1", words: [
-        "culture|văn hóa|kültür|B1|🏮","tradition|truyền thống|gelenek|B1|🎎","government|chính phủ|hükümet|B1|🏛️","economy|nền kinh tế|ekonomi|B1|📈",
-        "citizen|công dân|vatandaş|B1|🪪","volunteer|tình nguyện viên|gönüllü|B1|🙋","charity|từ thiện|hayır kurumu|B1|❤️","community|cộng đồng|topluluk|B1|🏘️",
-        "freedom|tự do|özgürlük|B1|🕊️","equality|bình đẳng|eşitlik|B1|⚖️","law|luật pháp|kanun|B1|📜","election|cuộc bầu cử|seçim|B1|🗳️",
-        "newspaper|tờ báo|gazete|B1|📰","journalism|báo chí|gazetecilik|B1|🎙️","debate|tranh luận|tartışma|B1|🗣️","opinion|ý kiến|fikir|B1|💭",
-        "population|dân số|nüfus|B1|👥","global|toàn cầu|küresel|B1|🌐","international|quốc tế|uluslararası|B1|✈️","peaceful|hòa bình|barışçıl|B1|☮️"
-      ]},
-      { id: "work_b1", name: "Career & Business (B1)", icon: "💼", color: "#4f46e5", cefrTier: "B1", words: [
-        "interview|phỏng vấn|mülakat|B1|🤝","salary|tiền lương|maaş|B1|💵","experience|kinh nghiệm|deneyim|B1|🏅","colleague|đồng nghiệp|iş arkadaşı|B1|🧑‍💼",
-        "manager|người quản lý|yönetici|B1|👔","deadline|hạn chót|son teslim tarihi|B1|⏳","project|dự án|proje|B1|📁","presentation|bài thuyết trình|sunum|B1|📽️",
-        "customer|khách hàng|müşteri|B1|🛍️","company|công ty|şirket|B1|🏢","advertise|quảng cáo|reklam yapmak|B1|📢","budget|ngân sách|bütçe|B1|🧮",
-        "profit|lợi nhuận|kâr|B1|💹","contract|hợp đồng|sözleşme|B1|📑","skill|kỹ năng|beceri|B1|🛠️","promote|thăng chức/quảng bá|terfi ettirmek|B1|📈",
-        "apply|ứng tuyển|başvurmak|B1|📝","profession|nghề nghiệp|meslek|B1|💼","opportunity|cơ hội|fırsat|B1|🚪","success|thành công|başarı|B1|🏆"
-      ]},
-      { id: "health_b1", name: "Health & Fitness (B1)", icon: "🏥", color: "#059669", cefrTier: "B1", words: [
-        "nutrition|dinh dưỡng|beslenme|B1|🥗","vitamin|vi-ta-min|vitamin|B1|🍊","exercise|tập thể dục|egzersiz|B1|🏃","medicine|thuốc|ilaç|B1|💊",
-        "symptom|triệu chứng|belirti|B1|🤒","allergy|dị ứng|alerji|B1|🤧","recovery|sự hồi phục|iyileşme|B1|❤️‍🩹","appointment|cuộc hẹn|randevu|B1|📅",
-        "ambulance|xe cứu thương|ambulans|B1|🚑","surgery|phẫu thuật|ameliyat|B1|🏥","mental|tinh thần|zihinsel|B1|🧠","stress|căng thẳng|stres|B1|😫",
-        "habit|thói quen|alışkanlık|B1|🔁","balanced|cân bằng|dengeli|B1|⚖️","hydration|cấp nước|su dengesi|B1|💧","immune|miễn dịch|bağışıklık|B1|🛡️",
-        "injury|chấn thương|yaralanma|B1|🩹","bandage|băng gạc|bandaj|B1|🩹","clinic|phòng khám|klinik|B1|🩺","wellness|sức khỏe toàn diện|sağlıklı yaşam|B1|🌿"
-      ]},
-      { id: "verbs_b1", name: "B1 Power Verbs (B1)", icon: "🚀", color: "#9333ea", cefrTier: "B1", words: [
-        "achieve|đạt được|başarmak|B1|🎯","compare|so sánh|karşılaştırmak|B1|⚖️","complain|phàn nàn|şikayet etmek|B1|😤","confirm|xác nhận|onaylamak|B1|✅",
-        "convince|thuyết phục (làm tin)|inandırmak|B1|🗣️","create|tạo ra|oluşturmak|B1|✨","decide|quyết định|karar vermek|B1|🤔","describe|mô tả|tanımlamak|B1|📝",
-        "develop|phát triển|geliştirmek|B1|🌱","encourage|khuyến khích|cesaretlendirmek|B1|📣","explain|giải thích|açıklamak|B1|💬","explore|thám hiểm|araştırıp gezmek|B1|🧭",
-        "improve|cải thiện|iyileştirmek|B1|📈","include|bao gồm|içermek|B1|📦","influence|ảnh hưởng|etkilemek|B1|🌊","organize|tổ chức|düzenlemek|B1|🗂️",
-        "persuade|vận động thuyết phục|ikna etmek|B1|🤝","predict|dự đoán|tahmin etmek|B1|🔮","protect|bảo vệ|korumak|B1|🛡️","recommend|gợi ý/đề xuất|tavsiye etmek|B1|👍"
-      ]}
-    ];
+/* =========================================================================
+   3. VERIFIED A1–B1 VOCABULARY DATABASE, CURRICULUM INDEXES & V4 MIGRATION
+   Sources & licenses documented in data/SOURCES.md.
+   ========================================================================= */
 
-    let WORLDS = [];
-    let CORE_WORDS = [];
-    let MEGA_WORDS = [];
-    let CUSTOM_GROUPS = [];
+const SRS_INTERVAL_DAYS = [0, 1, 3, 7, 14, 30];
+const DAY_MS = 24 * 60 * 60 * 1000;
 
-    function buildVocabularyDatabase() {
-      WORLDS = RAW_WORLDS.map(w => {
-        const items = w.words.map(line => {
-          const [en, vi, tr, cefr, emoji] = line.split("|");
-          return { en, vi, tr, cefr: cefr || "A1", emoji: emoji || w.icon, groupId: w.id, groupName: w.name };
-        });
-        return { ...w, items };
-      });
-      CORE_WORDS = WORLDS.flatMap(w => w.items);
+// Exact concept synonyms from legacy v1-v5 RAW_WORLDS headwords
+const LEGACY_HEADWORD_ALIASES = {
+  grandma: "grandmother",
+  grandpa: "grandfather"
+};
 
-      // Generate 7,000+ Grammatically Accurate Mega Practice Pool (A1, A2 & B1)
-      const adjs = [
-        { en: "big", vi: "to", tr: "büyük", cefr: "A1" },
-        { en: "small", vi: "nhỏ", tr: "küçük", cefr: "A1" },
-        { en: "happy", vi: "vui vẻ", tr: "mutlu", cefr: "A1" },
-        { en: "fast", vi: "nhanh", tr: "hızlı", cefr: "A1" },
-        { en: "new", vi: "mới", tr: "yeni", cefr: "A1" },
-        { en: "good", vi: "tốt", tr: "iyi", cefr: "A1" },
-        { en: "bright", vi: "sáng", tr: "parlak", cefr: "A2" },
-        { en: "cool", vi: "ngầu", tr: "havalı", cefr: "A2" },
-        { en: "golden", vi: "vàng kim", tr: "altın", cefr: "A2" },
-        { en: "super", vi: "siêu", tr: "süper", cefr: "A1" },
-        { en: "lucky", vi: "may mắn", tr: "şanslı", cefr: "A2" },
-        { en: "magic", vi: "phép thuật", tr: "sihirli", cefr: "A2" }
-      ];
-      const verbs = [
-        { en: "see a", vi: "thấy", tr: "görmek", cefr: "A1" },
-        { en: "find a", vi: "tìm", tr: "bulmak", cefr: "A1" },
-        { en: "love a", vi: "yêu", tr: "sevmek", cefr: "A1" }
-      ];
+let VOCAB_ALL = [];
+let VOCAB_BY_ID = new Map();
+let VOCAB_BY_EN = new Map();
+let UNITS = [];
+let UNITS_BY_ID = new Map();
+let LESSONS_BY_ID = new Map();
+let LEGACY_WORLD_TO_UNITS = new Map();
+let WORLDS = [];
+let CORE_WORDS = [];
+let CUSTOM_GROUPS = [];
 
-      MEGA_WORDS = [...CORE_WORDS];
-      const nounGroups = new Set(["animals", "food", "school", "clothes", "house", "nature", "vehicles", "city", "tech", "travel"]);
-      CORE_WORDS.forEach(item => {
-        if (nounGroups.has(item.groupId)) {
-          adjs.forEach(a => {
-            MEGA_WORDS.push({
-              en: `${a.en} ${item.en}`,
-              vi: `${item.vi} ${a.vi}`,
-              tr: `${a.tr} ${item.tr}`,
-              cefr: (item.cefr === "A2" || a.cefr === "A2") ? "A2" : "A1",
-              emoji: item.emoji,
-              groupId: item.groupId,
-              groupName: item.groupName
-            });
-          });
-          verbs.forEach(v => {
-            MEGA_WORDS.push({
-              en: `${v.en} ${item.en}`,
-              vi: `${v.vi} ${item.vi}`,
-              tr: `${item.tr} ${v.tr}`,
-              cefr: item.cefr,
-              emoji: item.emoji,
-              groupId: item.groupId,
-              groupName: item.groupName
-            });
-          });
-        }
-      });
+function getUnitTitle(unit, lang = (typeof state === "object" && state.lang === "tr" ? "tr" : "vi")) {
+  if (!unit) return "";
+  if (lang === "tr") return unit.titleTr || unit.name || unit.id;
+  return unit.titleVi || unit.name || unit.id;
+}
 
-      const extraAdjs = [
-        { en: "blue", vi: "xanh dương", tr: "mavi", cefr: "A1" },
-        { en: "red", vi: "đỏ", tr: "kırmızı", cefr: "A1" },
-        { en: "green", vi: "xanh lá", tr: "yeşil", cefr: "A1" },
-        { en: "funny", vi: "vui nhộn", tr: "komik", cefr: "A1" },
-        { en: "brave", vi: "dũng cảm", tr: "cesur", cefr: "A2" },
-        { en: "giant", vi: "khổng lồ", tr: "dev", cefr: "A2" },
-        { en: "tiny", vi: "tí hon", tr: "minik", cefr: "A2" },
-        { en: "clean", vi: "sạch sẽ", tr: "temiz", cefr: "A1" },
-        { en: "warm", vi: "ấm áp", tr: "sıcak", cefr: "A1" },
-        { en: "secret", vi: "bí mật", tr: "gizli", cefr: "A2" }
-      ];
-      CORE_WORDS.forEach(item => {
-        if (nounGroups.has(item.groupId)) {
-          extraAdjs.forEach(a => {
-            MEGA_WORDS.push({
-              en: `${a.en} ${item.en}`,
-              vi: `${item.vi} ${a.vi}`,
-              tr: `${a.tr} ${item.tr}`,
-              cefr: (item.cefr === "A2" || a.cefr === "A2") ? "A2" : "A1",
-              emoji: item.emoji,
-              groupId: item.groupId,
-              groupName: item.groupName
-            });
-          });
-        }
-      });
+function getLessonTitle(lesson, lang = (typeof state === "object" && state.lang === "tr" ? "tr" : "vi")) {
+  if (!lesson) return "";
+  if (lang === "tr") return lesson.titleTr || lesson.titleVi || lesson.id;
+  return lesson.titleVi || lesson.titleTr || lesson.id;
+}
 
-      // B1 Mega Collocations for Science, Society, Work & Health
-      const b1Adjs = [
-        { en: "important", vi: "quan trọng", tr: "önemli" },
-        { en: "modern", vi: "hiện đại", tr: "modern" },
-        { en: "global", vi: "toàn cầu", tr: "küresel" },
-        { en: "special", vi: "đặc biệt", tr: "özel" },
-        { en: "effective", vi: "hiệu quả", tr: "etkili" },
-        { en: "creative", vi: "sáng tạo", tr: "yaratıcı" },
-        { en: "serious", vi: "nghiêm trọng", tr: "ciddi" },
-        { en: "positive", vi: "tích cực", tr: "olumlu" },
-        { en: "future", vi: "tương lai", tr: "gelecek" },
-        { en: "real", vi: "thực tế", tr: "gerçek" },
-        { en: "major", vi: "lớn/chính", tr: "büyük" },
-        { en: "public", vi: "công cộng", tr: "kamusal" },
-        { en: "digital", vi: "kỹ thuật số", tr: "dijital" },
-        { en: "personal", vi: "cá nhân", tr: "kişisel" },
-        { en: "daily", vi: "hàng ngày", tr: "günlük" }
-      ];
-      const b1NounGroups = new Set(["science_b1", "society_b1", "work_b1", "health_b1"]);
-      const skipB1NonNouns = new Set(["discover", "recycle", "solar", "global", "international", "peaceful", "advertise", "promote", "apply", "mental", "balanced", "immune"]);
-      CORE_WORDS.forEach(item => {
-        if (b1NounGroups.has(item.groupId) && !skipB1NonNouns.has(item.en)) {
-          b1Adjs.forEach(a => {
-            MEGA_WORDS.push({
-              en: `${a.en} ${item.en}`,
-              vi: `${item.vi} ${a.vi}`,
-              tr: `${a.tr} ${item.tr}`,
-              cefr: "B1",
-              emoji: item.emoji,
-              groupId: item.groupId,
-              groupName: item.groupName
-            });
-          });
-        }
-      });
+function buildVocabularyDatabase() {
+  const a1 = Array.isArray(window.VOCAB_A1) ? window.VOCAB_A1 : [];
+  const a2 = Array.isArray(window.VOCAB_A2) ? window.VOCAB_A2 : [];
+  const b1 = Array.isArray(window.VOCAB_B1) ? window.VOCAB_B1 : [];
+  const rawUnits = Array.isArray(window.CURRICULUM_UNITS) ? window.CURRICULUM_UNITS : [];
+
+  UNITS = rawUnits.map((u, idx) => ({
+    ...u,
+    order: u.order || idx + 1,
+    lessons: Array.isArray(u.lessons) ? u.lessons : []
+  }));
+  UNITS_BY_ID = new Map(UNITS.map(u => [u.id, u]));
+  LESSONS_BY_ID = new Map();
+  LEGACY_WORLD_TO_UNITS = new Map();
+
+  for (const u of UNITS) {
+    for (const lw of (u.legacyWorlds || [])) {
+      if (!LEGACY_WORLD_TO_UNITS.has(lw)) LEGACY_WORLD_TO_UNITS.set(lw, []);
+      LEGACY_WORLD_TO_UNITS.get(lw).push(u.id);
     }
-
-    function getActivePool(poolOverride = null, cefrOverride = null) {
-      const pMode = poolOverride || poolMode;
-      const cFilter = cefrOverride || document.getElementById("cefr-filter")?.value || "ALL";
-      const customFlat = CUSTOM_GROUPS.flatMap(g => g.items);
-      let list = pMode === "mega" ? [...MEGA_WORDS, ...customFlat] : [...CORE_WORDS, ...customFlat];
-      if (cFilter !== "ALL") list = list.filter(w => w.cefr === cFilter);
-      return list;
+    for (const les of u.lessons) {
+      LESSONS_BY_ID.set(les.id, { ...les, unitId: u.id, cefr: u.cefr });
     }
+  }
 
-    function formatMeaning(w) {
-      return state.lang === "tr" ? `🇹🇷 ${w.tr}` : `🇻🇳 ${w.vi}`;
-    }
+  VOCAB_BY_ID = new Map();
+  VOCAB_BY_EN = new Map();
+  VOCAB_ALL = [...a1, ...a2, ...b1].map(raw => {
+    const unit = UNITS_BY_ID.get(raw.unitId);
+    const entry = {
+      ...raw,
+      emoji: raw.emoji || "",
+      groupId: raw.unitId,
+      get groupName() {
+        return getUnitTitle(unit);
+      }
+    };
+    VOCAB_BY_ID.set(entry.id, entry);
+    const key = entry.en.trim().toLowerCase();
+    if (!VOCAB_BY_EN.has(key)) VOCAB_BY_EN.set(key, []);
+    VOCAB_BY_EN.get(key).push(entry);
+    return entry;
+  });
 
-    /**
-     * Generate a grammatically natural A1–B1 contextual sentence in EN, VN, and TR
-     * for Duolingo-style word-by-word tap-to-speak & Word Bank Sentence Builder.
-     */
-    const EXTRA_VERBS_SET = new Set(["discover", "recycle", "advertise", "promote", "apply", "swim", "run", "jump", "win", "lose", "skate", "draw", "paint", "sing", "dance", "read", "cook", "camp", "click"]);
-    const GERUND_WORDS_SET = new Set(["fishing", "boxing"]);
-    const EXTRA_ADJS_SET = new Set(["solar", "global", "international", "peaceful", "mental", "balanced", "immune"]);
-    const NUMBER_WORDS_SET = new Set(["six", "seven", "ten", "twenty", "hundred"]);
-    const ORDINAL_WORDS_SET = new Set(["first", "second"]);
-    const COMPASS_WORDS_SET = new Set(["north", "south", "east", "west"]);
-    const TIME_ADVERBS_SET = new Set(["today", "tomorrow", "yesterday", "early", "late"]);
-    const FREQ_ADVERBS_SET = new Set(["always", "never"]);
-    const PLURAL_NOUNS_SET = new Set(["pants", "glasses", "stairs"]);
-    const SEASON_WORDS_SET = new Set(["spring", "summer", "autumn", "winter"]);
-    const WEATHER_NOUNS_SET = new Set(["rain", "snow", "wind", "cloud", "storm", "fog", "ice", "thunder"]);
-    const SKY_OBJECTS_SET = new Set(["sun", "moon", "star", "sky", "rainbow"]);
+  CORE_WORDS = VOCAB_ALL;
 
-    function buildWordSentence(w) {
-      const en = String(w.en || "").trim();
-      const lower = en.toLowerCase();
-      const vi = String(w.vi || en).trim();
-      const tr = String(w.tr || en).trim();
-      const gid = w.groupId || "";
+  WORLDS = UNITS.map(u => {
+    const items = VOCAB_ALL.filter(w => w.unitId === u.id);
+    return {
+      id: u.id,
+      get name() {
+        return getUnitTitle(u);
+      },
+      titleVi: u.titleVi,
+      titleTr: u.titleTr,
+      icon: u.icon || "book",
+      color: u.color || "#2563eb",
+      cefrTier: u.cefr,
+      order: u.order,
+      lessons: u.lessons,
+      legacyWorlds: u.legacyWorlds || [],
+      items
+    };
+  });
 
-      if (/^(see|find|love)\s+a\s+/i.test(en)) {
-        return {
-          en: `We can ${en} right here`,
-          vi: `Chúng ta có thể ${vi} ngay tại đây`,
-          tr: `Tam burada ${tr} çok güzel`
-        };
+  // Ensure loaded state & LevelCache are migrated once the verified lexicon is available
+  if (typeof state === "object" && state) {
+    const migrated = migrateSavedStateToV4(state);
+    Object.assign(state, migrated);
+  }
+  if (typeof LevelCache !== "undefined" && typeof localStorage !== "undefined") {
+    try {
+      const raw = localStorage.getItem(LEVEL_CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const clean = sanitizeLevelCacheToV4(parsed);
+        localStorage.setItem(LEVEL_CACHE_KEY, JSON.stringify(clean));
       }
-      if (NUMBER_WORDS_SET.has(lower)) {
-        const numPhrase = lower === "hundred" ? "one hundred" : en;
-        return {
-          en: `I can count to ${numPhrase} easily`,
-          vi: `Tôi đếm đến ${vi} rất dễ dàng`,
-          tr: `Kolayca ${tr} sayısına kadar sayarım`
-        };
-      }
-      if (ORDINAL_WORDS_SET.has(lower)) {
-        return {
-          en: `You finished in ${en} place`,
-          vi: `Bạn đã về đích ở vị trí ${vi}`,
-          tr: `Yarışı ${tr} sırada bitirdin`
-        };
-      }
-      if (COMPASS_WORDS_SET.has(lower)) {
-        return {
-          en: `The island is in the ${en}`,
-          vi: `Hòn đảo nằm ở ${vi}`,
-          tr: `Ada ${tr} yönünde bulunuyor`
-        };
-      }
-      if (FREQ_ADVERBS_SET.has(lower)) {
-        return {
-          en: `We ${en} help our good friends`,
-          vi: `Chúng tôi ${vi} giúp đỡ bạn tốt`,
-          tr: `İyi arkadaşlarımıza ${tr} yardım ederiz`
-        };
-      }
-      if (TIME_ADVERBS_SET.has(lower)) {
-        const capTr = tr.charAt(0).toUpperCase() + tr.slice(1);
-        return {
-          en: `We play a fun game ${en}`,
-          vi: `Chúng tôi chơi trò vui vào ${vi}`,
-          tr: `${capTr} eğlenceli bir oyun oynuyoruz`
-        };
-      }
-      if (GERUND_WORDS_SET.has(lower)) {
-        return {
-          en: `I really enjoy ${en} with friends`,
-          vi: `Tôi rất thích ${vi} cùng bạn bè`,
-          tr: `Arkadaşlarla ${tr} çok keyifli`
-        };
-      }
-      if (SEASON_WORDS_SET.has(lower)) {
-        return {
-          en: `My favorite season is ${en}`,
-          vi: `Mùa yêu thích của tôi là ${vi}`,
-          tr: `En sevdiğim mevsim ${tr}`
-        };
-      }
-      if (WEATHER_NOUNS_SET.has(lower)) {
-        if (lower === "thunder") {
-          return {
-            en: "We can hear thunder outside today",
-            vi: `Hôm nay chúng ta nghe thấy ${vi} bên ngoài`,
-            tr: `Bugün dışarıda ${tr} duyuyoruz`
-          };
-        }
-        if (lower === "wind") {
-          return {
-            en: "We can feel strong wind today",
-            vi: `Hôm nay chúng ta cảm thấy ${vi} mạnh`,
-            tr: `Bugün güçlü ${tr} hissediyoruz`
-          };
-        }
-        return {
-          en: `We can see ${en} outside today`,
-          vi: `Hôm nay chúng ta thấy ${vi} bên ngoài`,
-          tr: `Bugün dışarıda ${tr} görüyoruz`
-        };
-      }
-      if (SKY_OBJECTS_SET.has(lower)) {
-        return {
-          en: `Look up at the ${en} now`,
-          vi: `Hãy nhìn lên ${vi} ngay bây giờ`,
-          tr: `Şimdi yukarıdaki ${tr} manzarasına bak`
-        };
-      }
-      if (PLURAL_NOUNS_SET.has(lower)) {
-        return {
-          en: `These ${en} are very useful`,
-          vi: `${vi} này rất hữu ích`,
-          tr: `Bu ${tr} çok kullanışlı`
-        };
-      }
-      if (gid === "verbs" || gid === "verbs_b1" || EXTRA_VERBS_SET.has(lower)) {
-        return {
-          en: `It is time to ${en} now`,
-          vi: `Đã đến lúc ${vi} ngay bây giờ`,
-          tr: `Şimdi ${tr} zamanı`
-        };
-      }
-      if (gid === "emotions_b1") {
-        return {
-          en: `I feel very ${en} today`,
-          vi: `Hôm nay tôi cảm thấy rất ${vi}`,
-          tr: `Bugün kendimi çok ${tr} hissediyorum`
-        };
-      }
-      if (gid === "weather") {
-        return {
-          en: `The weather is ${en} today`,
-          vi: `Hôm nay thời tiết thật ${vi}`,
-          tr: `Bugün hava çok ${tr}`
-        };
-      }
-      if (gid === "adjectives" || gid === "colors" || EXTRA_ADJS_SET.has(lower)) {
-        return {
-          en: `Everything looks ${en} today`,
-          vi: `Hôm nay mọi thứ trông thật ${vi}`,
-          tr: `Bugün her şey ${tr} görünüyor`
-        };
-      }
-      if (gid === "animals") {
-        const capVi = vi.charAt(0).toUpperCase() + vi.slice(1);
-        return {
-          en: `That ${en} over there is cute`,
-          vi: `${capVi} ở đằng kia rất dễ thương`,
-          tr: `Oradaki ${tr} çok sevimli`
-        };
-      }
-      if (gid === "food") {
-        return {
-          en: `I really like this ${en}`,
-          vi: `Tôi thực sự thích ${vi} này`,
-          tr: `Bu ${tr} gerçekten çok lezzetli`
-        };
-      }
-      if (gid === "city" || gid === "house" || gid === "travel" || gid === "nature") {
-        return {
-          en: `We are near the ${en} now`,
-          vi: `Bây giờ chúng tôi đang ở gần ${vi}`,
-          tr: `Şu anda ${tr} yakınındayız`
-        };
-      }
-      if (gid === "jobs" || gid === "family") {
-        return {
-          en: `That ${en} is very helpful`,
-          vi: `${vi} đó rất hay giúp đỡ`,
-          tr: `O ${tr} çok yardımsever`
-        };
-      }
-      if (gid === "time") {
-        return {
-          en: `Every ${en} brings new fun`,
-          vi: `Mỗi ${vi} đều mang lại niềm vui mới`,
-          tr: `Her ${tr} yeni bir eğlence getirir`
-        };
-      }
-      return {
-        en: `This ${en} is very useful`,
-        vi: `${vi} này rất hữu ích`,
-        tr: `Bu ${tr} çok faydalı`
+    } catch (e) {}
+  }
+}
+
+function resolveVerifiedWord(wordOrKey) {
+  if (!wordOrKey) return null;
+  if (typeof wordOrKey === "object") {
+    if (wordOrKey.id && VOCAB_BY_ID.has(wordOrKey.id)) return VOCAB_BY_ID.get(wordOrKey.id);
+    if (wordOrKey.en) return resolveVerifiedWord(wordOrKey.en);
+    return null;
+  }
+  const str = String(wordOrKey).trim();
+  if (!str) return null;
+  if (VOCAB_BY_ID.has(str)) return VOCAB_BY_ID.get(str);
+  const lower = str.toLowerCase();
+  const aliased = LEGACY_HEADWORD_ALIASES[lower] || lower;
+  const list = VOCAB_BY_EN.get(aliased);
+  if (!list || !list.length) return null;
+  // Prefer lower CEFR tier first so basic legacy progress maps to the introductory entry
+  const tierRank = { A1: 1, A2: 2, B1: 3 };
+  return list.slice().sort((a, b) => (tierRank[a.cefr] || 9) - (tierRank[b.cefr] || 9))[0];
+}
+
+function migrateSavedStateToV4(rawState, nowMs = Date.now()) {
+  const src = rawState && typeof rawState === "object" ? rawState : {};
+  const wordProgress = {};
+
+  // 1. Preserve existing v4 wordProgress entries pointing to real word IDs
+  if (src.wordProgress && typeof src.wordProgress === "object") {
+    for (const [wid, rec] of Object.entries(src.wordProgress)) {
+      if (VOCAB_BY_ID.size > 0 && !VOCAB_BY_ID.has(wid)) continue;
+      if (!rec || typeof rec !== "object") continue;
+      const score = Math.max(0, Math.min(5, Math.round(Number(rec.masteryScore) || 0)));
+      wordProgress[wid] = {
+        masteryScore: score,
+        mistakes: Math.max(0, Math.round(Number(rec.mistakes) || 0)),
+        nextReviewAt: typeof rec.nextReviewAt === "number"
+          ? rec.nextReviewAt
+          : nowMs + SRS_INTERVAL_DAYS[score] * DAY_MS,
+        weak: Boolean(rec.weak),
+        lastSeenAt: Number(rec.lastSeenAt) || nowMs
       };
     }
+  }
 
-    function formatSentenceMeaning(sent) {
-      return state.lang === "tr" ? `🇹🇷 ${sent.tr}` : `🇻🇳 ${sent.vi}`;
+  // 2. Migrate legacy state.mastered ({ [en]: count }) to stable word IDs, dropping deleted procedural entries
+  const cleanMastered = {};
+  if (src.mastered && typeof src.mastered === "object") {
+    for (const [legacyEn, rawCount] of Object.entries(src.mastered)) {
+      const count = Math.round(Number(rawCount) || 0);
+      if (count <= 0) continue;
+      if (VOCAB_BY_ID.size === 0) {
+        // Lexicon not built yet — keep raw mastered temporarily until buildVocabularyDatabase() runs
+        cleanMastered[legacyEn] = count;
+        continue;
+      }
+      const entry = resolveVerifiedWord(legacyEn);
+      if (!entry) {
+        // Deleted procedural fake word (e.g., "magic sofa", "see a dog") -> drop cleanly
+        continue;
+      }
+      const score = Math.max(1, Math.min(5, count));
+      const prev = wordProgress[entry.id];
+      if (!prev || score > prev.masteryScore) {
+        wordProgress[entry.id] = {
+          masteryScore: score,
+          mistakes: prev ? prev.mistakes : 0,
+          nextReviewAt: prev ? prev.nextReviewAt : nowMs + SRS_INTERVAL_DAYS[score] * DAY_MS,
+          weak: prev ? prev.weak : false,
+          lastSeenAt: prev ? prev.lastSeenAt : nowMs
+        };
+      }
+      cleanMastered[entry.en] = Math.max(cleanMastered[entry.en] || 0, count);
+    }
+  }
+
+  // Backfill cleanMastered from wordProgress so any legacy reader stays consistent
+  if (VOCAB_BY_ID.size > 0) {
+    for (const [wid, rec] of Object.entries(wordProgress)) {
+      const entry = VOCAB_BY_ID.get(wid);
+      if (entry && rec.masteryScore > 0) {
+        cleanMastered[entry.en] = Math.max(cleanMastered[entry.en] || 0, rec.masteryScore);
+      }
+    }
+  }
+
+  // 3. Preserve lessonProgress & stageStars (and project legacy world stars onto mapped units)
+  const stageStars = {};
+  if (src.stageStars && typeof src.stageStars === "object") {
+    for (const [gid, val] of Object.entries(src.stageStars)) {
+      const stars = Math.max(0, Math.min(3, Math.round(Number(val) || 0)));
+      if (stars <= 0) continue;
+      stageStars[gid] = Math.max(stageStars[gid] || 0, stars);
+      if (LEGACY_WORLD_TO_UNITS.has(gid)) {
+        for (const uid of LEGACY_WORLD_TO_UNITS.get(gid)) {
+          stageStars[uid] = Math.max(stageStars[uid] || 0, stars);
+        }
+      }
+    }
+  }
+
+  const lessonProgress = {};
+  if (src.lessonProgress && typeof src.lessonProgress === "object") {
+    for (const [lid, rec] of Object.entries(src.lessonProgress)) {
+      if (LESSONS_BY_ID.size > 0 && !LESSONS_BY_ID.has(lid) && lid !== "weak_review") continue;
+      if (!rec || typeof rec !== "object") continue;
+      lessonProgress[lid] = {
+        completed: Boolean(rec.completed),
+        stars: Math.max(0, Math.min(3, Math.round(Number(rec.stars) || 0))),
+        bestScore: Math.max(0, Math.round(Number(rec.bestScore) || 0)),
+        completedAt: Number(rec.completedAt) || nowMs
+      };
+    }
+  }
+
+  const ownedHats = Array.isArray(src.ownedHats) && src.ownedHats.length
+    ? Array.from(new Set(["none", ...src.ownedHats]))
+    : ["none"];
+  const ownedPets = Array.isArray(src.ownedPets) && src.ownedPets.length
+    ? Array.from(new Set(["none", ...src.ownedPets]))
+    : ["none"];
+
+  const xp = Math.max(0, Math.round(Number(src.xp) || 0));
+  const bux = typeof src.bux === "number" && Number.isFinite(src.bux) ? Math.max(0, Math.round(src.bux)) : 150;
+  const dailySrc = src.daily && typeof src.daily === "object" ? src.daily : {};
+
+  const out = {
+    ...src,
+    schemaVersion: 4,
+    lang: src.lang === "tr" ? "tr" : "vi",
+    bux,
+    xp,
+    level: typeof getLevelInfo === "function" ? getLevelInfo(xp).level : (Number(src.level) || 1),
+    muted: Boolean(src.muted),
+    ownedHats,
+    equippedHat: ownedHats.includes(src.equippedHat) ? src.equippedHat : "none",
+    ownedPets,
+    equippedPet: ownedPets.includes(src.equippedPet) ? src.equippedPet : "none",
+    wordProgress,
+    lessonProgress,
+    mastered: cleanMastered,
+    stageStars,
+    feverCount: Math.max(0, Math.round(Number(src.feverCount) || 0)),
+    audioCount: Math.max(0, Math.round(Number(src.audioCount) || 0)),
+    questTreeClaimed: src.questTreeClaimed && typeof src.questTreeClaimed === "object" ? { ...src.questTreeClaimed } : {},
+    daily: {
+      date: typeof dailySrc.date === "string" ? dailySrc.date : "",
+      streak: Math.max(1, Math.round(Number(dailySrc.streak) || 1)),
+      grandClaimed: Boolean(dailySrc.grandClaimed),
+      quests: Array.isArray(dailySrc.quests) ? dailySrc.quests.map(q => ({ ...q })) : []
+    }
+  };
+  return out;
+}
+
+function sanitizeLevelCacheToV4(rawCache) {
+  const base = rawCache && typeof rawCache === "object" ? { ...rawCache } : {};
+  delete base.poolMode;
+  const cleanSessions = {};
+  const rawSessions = base.sessions && typeof base.sessions === "object" ? base.sessions : {};
+
+  for (const [key, sess] of Object.entries(rawSessions)) {
+    if (!sess || typeof sess !== "object") continue;
+
+    // Preserve Phase 4 exercise-queue lesson sessions intact if their wordIds are valid
+    if (Array.isArray(sess.exercises) && sess.exercises.length > 0) {
+      const validLesson = !sess.lessonId || sess.lessonId === "weak_review" || LESSONS_BY_ID.size === 0 || LESSONS_BY_ID.has(sess.lessonId);
+      if (validLesson && typeof sess.exerciseIndex === "number" && sess.exerciseIndex < sess.exercises.length) {
+        const sCopy = { ...sess };
+        delete sCopy.poolMode;
+        cleanSessions[key] = sCopy;
+      }
+      continue;
     }
 
-    /* =========================================================================
-       4. SHOP CATALOG (HATS & BLOCKY PETS) + LIVE SVG RENDER
-       ========================================================================= */
+    if (!Array.isArray(sess.words) || !sess.words.length) continue;
+    const originalIndex = Math.max(0, Math.round(Number(sess.index) || 0));
+    let adjustedIndex = originalIndex;
+    const mappedWords = [];
+
+    sess.words.forEach((w, idx) => {
+      if (VOCAB_BY_ID.size === 0) {
+        mappedWords.push(w);
+        return;
+      }
+      const verified = resolveVerifiedWord(w);
+      if (verified) {
+        mappedWords.push(verified);
+      } else if (w && typeof w.groupId === "string" && w.groupId.startsWith("custom_")) {
+        mappedWords.push(w);
+      } else {
+        // Dropped fake procedural word
+        if (idx < originalIndex) adjustedIndex = Math.max(0, adjustedIndex - 1);
+      }
+    });
+
+    if (mappedWords.length >= 2 && adjustedIndex < mappedWords.length) {
+      let groupId = sess.groupId;
+      if (VOCAB_BY_ID.size > 0 && groupId && groupId !== "MIXED" && !UNITS_BY_ID.has(groupId) && !String(groupId).startsWith("custom_")) {
+        const mappedUnits = LEGACY_WORLD_TO_UNITS.get(groupId);
+        if (mappedUnits && mappedUnits.length) groupId = mappedUnits[0];
+      }
+      const sCopy = {
+        ...sess,
+        groupId,
+        words: mappedWords,
+        index: adjustedIndex
+      };
+      delete sCopy.poolMode;
+      cleanSessions[key] = sCopy;
+    }
+  }
+
+  base.sessions = cleanSessions;
+  if (base.lastSessionKey && !cleanSessions[base.lastSessionKey]) {
+    const remainingKeys = Object.keys(cleanSessions);
+    base.lastSessionKey = remainingKeys.length ? remainingKeys[0] : null;
+  }
+  return base;
+}
+
+function recordWordResult(wordOrId, isCorrect, opts = {}) {
+  const nowMs = typeof opts.nowMs === "number" ? opts.nowMs : Date.now();
+  const forceWeak = Boolean(opts.forceWeak);
+  const entry = resolveVerifiedWord(wordOrId);
+  if (!entry || typeof state !== "object" || !state) return null;
+
+  if (!state.wordProgress) state.wordProgress = {};
+  if (!state.mastered) state.mastered = {};
+
+  const prev = state.wordProgress[entry.id] || {
+    masteryScore: 0,
+    mistakes: 0,
+    nextReviewAt: nowMs,
+    weak: false,
+    lastSeenAt: 0
+  };
+
+  let nextScore = prev.masteryScore;
+  let nextMistakes = prev.mistakes;
+  let nextReviewAt = prev.nextReviewAt;
+  let weak = prev.weak;
+
+  if (isCorrect) {
+    nextScore = Math.min(5, prev.masteryScore + 1);
+    const days = SRS_INTERVAL_DAYS[nextScore] || 1;
+    nextReviewAt = nowMs + days * DAY_MS;
+    if (!forceWeak) weak = false;
+  } else {
+    nextScore = Math.max(0, prev.masteryScore - 2);
+    nextMistakes = prev.mistakes + 1;
+    nextReviewAt = nowMs; // Due immediately
+    if (forceWeak || prev.weak) weak = true;
+  }
+  if (forceWeak) weak = true;
+
+  const updated = {
+    masteryScore: nextScore,
+    mistakes: nextMistakes,
+    nextReviewAt,
+    weak,
+    lastSeenAt: nowMs
+  };
+  state.wordProgress[entry.id] = updated;
+  if (nextScore > 0) {
+    state.mastered[entry.en] = nextScore;
+  } else {
+    delete state.mastered[entry.en];
+  }
+  return updated;
+}
+
+function getWordMastery(wordOrId) {
+  const entry = resolveVerifiedWord(wordOrId);
+  if (!entry || typeof state !== "object" || !state || !state.wordProgress) {
+    return { masteryScore: 0, mistakes: 0, nextReviewAt: 0, weak: false, lastSeenAt: 0 };
+  }
+  return state.wordProgress[entry.id] || { masteryScore: 0, mistakes: 0, nextReviewAt: 0, weak: false, lastSeenAt: 0 };
+}
+
+function isWordLearned(wordOrId) {
+  if (wordOrId && typeof wordOrId === "object" && String(wordOrId.groupId || "").startsWith("custom_")) {
+    return Boolean(state?.mastered?.[wordOrId.en] > 0);
+  }
+  return getWordMastery(wordOrId).masteryScore > 0;
+}
+
+function getLearnedWordCount() {
+  if (typeof state !== "object" || !state) return 0;
+  if (state.wordProgress && Object.keys(state.wordProgress).length > 0) {
+    return Object.values(state.wordProgress).filter(r => r && r.masteryScore > 0).length;
+  }
+  return Object.values(state.mastered || {}).filter(v => Number(v) > 0).length;
+}
+
+function getDueAndWeakWords(nowMs = Date.now()) {
+  if (typeof state !== "object" || !state || !state.wordProgress) return [];
+  const results = [];
+  for (const [wid, rec] of Object.entries(state.wordProgress)) {
+    if (!rec) continue;
+    const entry = VOCAB_BY_ID.get(wid);
+    if (!entry) continue;
+    const isDue = typeof rec.nextReviewAt === "number" && rec.nextReviewAt <= nowMs;
+    const isWeak = Boolean(rec.weak) || (rec.mistakes > 0 && rec.masteryScore <= 2);
+    if (isDue || isWeak) {
+      results.push({ entry, rec });
+    }
+  }
+  // Prioritize flagged weak words, lowest masteryScore, highest mistakes, earliest nextReviewAt
+  results.sort((a, b) => {
+    if (Boolean(a.rec.weak) !== Boolean(b.rec.weak)) return a.rec.weak ? -1 : 1;
+    if (a.rec.masteryScore !== b.rec.masteryScore) return a.rec.masteryScore - b.rec.masteryScore;
+    if (b.rec.mistakes !== a.rec.mistakes) return b.rec.mistakes - a.rec.mistakes;
+    return (a.rec.nextReviewAt || 0) - (b.rec.nextReviewAt || 0);
+  });
+  return results.map(x => x.entry);
+}
+
+function getActivePool(cefrOverride = null) {
+  const cFilter = cefrOverride || document.getElementById("cefr-filter")?.value || "ALL";
+  const customFlat = CUSTOM_GROUPS.flatMap(g => g.items);
+  let list = [...VOCAB_ALL, ...customFlat];
+  if (cFilter && cFilter !== "ALL") list = list.filter(w => w.cefr === cFilter);
+  return list;
+}
+
+function formatMeaning(w) {
+  if (!w) return "";
+  return state.lang === "tr" ? w.tr : w.vi;
+}
+
+function getWordExample(w) {
+  if (w && w.example && typeof w.example === "object" && w.example.en) {
+    return w.example;
+  }
+  return {
+    en: String(w?.en || ""),
+    vi: String(w?.vi || w?.en || ""),
+    tr: String(w?.tr || w?.en || "")
+  };
+}
+
+function formatSentenceMeaning(sent) {
+  if (!sent) return "";
+  return state.lang === "tr" ? sent.tr : sent.vi;
+}
+
+/* =========================================================================
+   STRICT POS + CEFR NON-SYNONYM DISTRACTOR ENGINE & ANSWER VALIDATORS
+   ========================================================================= */
+function splitTranslationGlosses(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, " ")
+    .split(/[,;/]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+function areWordsSynonyms(a, b) {
+  if (!a || !b) return false;
+  if (a.id && b.id && a.id === b.id) return true;
+  if (String(a.en || "").trim().toLowerCase() === String(b.en || "").trim().toLowerCase()) return true;
+  if (a.synGroup && b.synGroup && a.synGroup === b.synGroup) return true;
+
+  const aVi = splitTranslationGlosses(a.vi);
+  const bVi = new Set(splitTranslationGlosses(b.vi));
+  if (aVi.some(g => bVi.has(g))) return true;
+
+  const aTr = splitTranslationGlosses(a.tr);
+  const bTr = new Set(splitTranslationGlosses(b.tr));
+  if (aTr.some(g => bTr.has(g))) return true;
+
+  return false;
+}
+
+function pickStrictDistractors(targetWord, pool = VOCAB_ALL, count = 3) {
+  const source = Array.isArray(pool) && pool.length >= 4 ? pool : VOCAB_ALL;
+  const targetPos = targetWord?.pos || "noun";
+  const targetCefr = targetWord?.cefr || "A1";
+
+  const picked = [];
+  const canAdd = cand => {
+    if (!cand || !cand.en) return false;
+    if (areWordsSynonyms(targetWord, cand)) return false;
+    for (const existing of picked) {
+      if (areWordsSynonyms(existing, cand)) return false;
+    }
+    return true;
+  };
+
+  // Primary strict pass: SAME part of speech AND SAME CEFR level, never a synonym
+  const strictMatches = source
+    .filter(c => c.pos === targetPos && c.cefr === targetCefr && canAdd(c))
+    .toSorted(() => Math.random() - 0.5);
+
+  for (const cand of strictMatches) {
+    if (picked.length >= count) break;
+    if (canAdd(cand)) picked.push(cand);
+  }
+
+  // Fallback only for small custom-imported user decks lacking pos metadata
+  if (picked.length < count && VOCAB_ALL.length > 0) {
+    const globalStrict = VOCAB_ALL
+      .filter(c => c.pos === targetPos && c.cefr === targetCefr && canAdd(c))
+      .toSorted(() => Math.random() - 0.5);
+    for (const cand of globalStrict) {
+      if (picked.length >= count) break;
+      if (canAdd(cand)) picked.push(cand);
+    }
+  }
+  if (picked.length < count) {
+    const samePosAnyCefr = VOCAB_ALL
+      .filter(c => c.pos === targetPos && canAdd(c))
+      .toSorted(() => Math.random() - 0.5);
+    for (const cand of samePosAnyCefr) {
+      if (picked.length >= count) break;
+      if (canAdd(cand)) picked.push(cand);
+    }
+  }
+  return picked;
+}
+
+function normalizeSentenceToken(tok) {
+  return String(tok || "")
+    .replace(/[’‘`]/g, "'")
+    .replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "")
+    .toLowerCase();
+}
+
+function tokenizeSentenceDisplay(sentenceEn) {
+  return String(sentenceEn || "")
+    .trim()
+    .replace(/[.?!]+$/, "")
+    .split(/\s+/)
+    .map(t => t.replace(/^[,;:"]+/, "").replace(/[,;:"]+$/, ""))
+    .filter(Boolean);
+}
+
+const MOVABLE_SINGLE_ADVERBS = new Set([
+  "today", "tomorrow", "yesterday", "tonight", "now", "daily", "weekly",
+  "monthly", "yearly", "indoors", "outdoors", "outside", "inside", "here",
+  "there", "abroad", "downtown", "upstairs", "downstairs", "early",
+  "everywhere", "immediately", "first", "together"
+]);
+
+const MOVABLE_EDGE_PHRASES = [
+  ["on", "average"],
+  ["in", "general"],
+  ["in", "fact"],
+  ["for", "instance"],
+  ["at", "dawn"],
+  ["at", "dusk"],
+  ["at", "noon"],
+  ["at", "night"],
+  ["at", "midnight"],
+  ["after", "dark"],
+  ["after", "overtime"],
+  ["before", "sunrise"],
+  ["before", "leaving"],
+  ["before", "baking"],
+  ["every", "morning"],
+  ["every", "evening"],
+  ["every", "day"],
+  ["every", "spring"],
+  ["every", "summer"],
+  ["every", "autumn"],
+  ["every", "winter"],
+  ["every", "time"],
+  ["on", "monday"],
+  ["on", "tuesday"],
+  ["on", "friday"],
+  ["on", "saturday"],
+  ["on", "sunday"],
+  ["in", "winter"],
+  ["in", "summer"],
+  ["in", "spring"],
+  ["in", "autumn"]
+];
+
+function getAcceptedSentenceOrders(sentenceEn, altExamples = []) {
+  const accepted = new Set();
+  const seeds = [sentenceEn, ...(Array.isArray(altExamples) ? altExamples : [])].filter(Boolean);
+
+  const addTokens = (toks) => {
+    const norm = toks.map(normalizeSentenceToken).filter(Boolean);
+    if (norm.length) accepted.add(norm.join(" "));
+    return norm;
+  };
+
+  const baseLists = [];
+  for (const s of seeds) {
+    const norm = addTokens(tokenizeSentenceDisplay(s));
+    if (norm.length) baseLists.push(norm);
+  }
+
+  // Generate grammatically valid permutations from each seed sentence
+  const queue = [...baseLists];
+  const visited = new Set(accepted);
+
+  const enqueue = (arr) => {
+    const key = arr.join(" ");
+    if (!visited.has(key) && visited.size < 64) {
+      visited.add(key);
+      accepted.add(key);
+      queue.push(arr);
+    }
+  };
+
+  while (queue.length > 0) {
+    const cur = queue.shift();
+    const len = cur.length;
+    if (len < 3) continue;
+
+    // 1. Coordinated noun/adjective pairs: "X and Y" <-> "Y and X", "X or Y" <-> "Y or X"
+    for (let i = 1; i < len - 1; i++) {
+      if (cur[i] === "and" || cur[i] === "or") {
+        const swapped = [...cur];
+        [swapped[i - 1], swapped[i + 1]] = [swapped[i + 1], swapped[i - 1]];
+        enqueue(swapped);
+      }
+    }
+
+    // 2. Trailing movable single-word time/place adverb -> fronted
+    if (MOVABLE_SINGLE_ADVERBS.has(cur[len - 1])) {
+      enqueue([cur[len - 1], ...cur.slice(0, len - 1)]);
+    }
+    // Leading movable single-word time/place adverb -> end
+    if (MOVABLE_SINGLE_ADVERBS.has(cur[0])) {
+      enqueue([...cur.slice(1), cur[0]]);
+    }
+
+    // 3. Movable 2-word edge adverbial / time prepositional phrases (front <-> end)
+    for (const [p0, p1] of MOVABLE_EDGE_PHRASES) {
+      if (len >= 4 && cur[len - 2] === p0 && cur[len - 1] === p1) {
+        enqueue([p0, p1, ...cur.slice(0, len - 2)]);
+      }
+      if (len >= 4 && cur[0] === p0 && cur[1] === p1) {
+        enqueue([...cur.slice(2), p0, p1]);
+      }
+    }
+  }
+
+  return accepted;
+}
+
+function isValidSentenceOrder(attemptTokensOrString, wordEntry) {
+  const sent = getWordExample(wordEntry);
+  const rawTokens = Array.isArray(attemptTokensOrString)
+    ? attemptTokensOrString
+    : String(attemptTokensOrString || "").trim().split(/\s+/);
+  const attemptNorm = rawTokens.map(normalizeSentenceToken).filter(Boolean).join(" ");
+  if (!attemptNorm) return false;
+  const accepted = getAcceptedSentenceOrders(sent.en, wordEntry?.altExamples);
+  return accepted.has(attemptNorm);
+}
+
+function normalizeTypingAnswer(str) {
+  return String(str ?? "")
+    .replace(/[’‘`]/g, "'")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
+function isValidTypingAnswer(rawInput, wordEntry) {
+  if (!wordEntry || !wordEntry.en) return false;
+  const attempt = normalizeTypingAnswer(rawInput);
+  const target = normalizeTypingAnswer(wordEntry.en);
+  if (!attempt || !target) return false;
+  if (attempt === target) return true;
+  // Also accept hyphen-vs-space equivalence on hyphenated words
+  if (attempt.replace(/-/g, " ") === target.replace(/-/g, " ")) return true;
+  return false;
+}
