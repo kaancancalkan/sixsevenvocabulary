@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (6 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (8 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -441,6 +441,154 @@ window.CURRICULUM_UNITS = [
           "a1_u06_hat_noun",
           "a1_u06_glasses_noun",
           "a1_u06_wear_verb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u07",
+    "cefr": "A1",
+    "order": 7,
+    "icon": "palette",
+    "color": "#db2777",
+    "legacyWorlds": [
+      "colors"
+    ],
+    "titleVi": "Màu sắc & Con số",
+    "titleTr": "Renkler ve Sayılar",
+    "lessons": [
+      {
+        "id": "u07_l1",
+        "titleVi": "Màu sắc cơ bản 1",
+        "titleTr": "Temel Renkler 1",
+        "wordIds": [
+          "a1_u07_red_adj",
+          "a1_u07_blue_adj",
+          "a1_u07_green_adj",
+          "a1_u07_yellow_adj",
+          "a1_u07_black_adj"
+        ]
+      },
+      {
+        "id": "u07_l2",
+        "titleVi": "Màu sắc cơ bản 2",
+        "titleTr": "Temel Renkler 2",
+        "wordIds": [
+          "a1_u07_white_adj",
+          "a1_u07_pink_adj",
+          "a1_u07_purple_adj",
+          "a1_u07_brown_adj",
+          "a1_u07_gray_adj"
+        ]
+      },
+      {
+        "id": "u07_l3",
+        "titleVi": "Đếm từ một đến năm",
+        "titleTr": "Birden Beşe Sayılar",
+        "wordIds": [
+          "a1_u07_one_adj",
+          "a1_u07_two_adj",
+          "a1_u07_three_adj",
+          "a1_u07_four_adj",
+          "a1_u07_five_adj"
+        ]
+      },
+      {
+        "id": "u07_l4",
+        "titleVi": "Đếm từ sáu đến mười",
+        "titleTr": "Altıdan Ona Sayılar",
+        "wordIds": [
+          "a1_u07_six_adj",
+          "a1_u07_seven_adj",
+          "a1_u07_eight_adj",
+          "a1_u07_nine_adj",
+          "a1_u07_ten_adj"
+        ]
+      },
+      {
+        "id": "u07_l5",
+        "titleVi": "Số lớn & Thứ tự",
+        "titleTr": "Büyük Sayılar ve Sıra",
+        "wordIds": [
+          "a1_u07_twenty_adj",
+          "a1_u07_hundred_noun",
+          "a1_u07_first_adj",
+          "a1_u07_second_adj",
+          "a1_u07_half_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u08",
+    "cefr": "A1",
+    "order": 8,
+    "icon": "clock",
+    "color": "#0d9488",
+    "legacyWorlds": [
+      "time"
+    ],
+    "titleVi": "Thời gian & Thói quen",
+    "titleTr": "Zaman ve Günlük Rutin",
+    "lessons": [
+      {
+        "id": "u08_l1",
+        "titleVi": "Các buổi trong ngày",
+        "titleTr": "Günün Bölümleri",
+        "wordIds": [
+          "a1_u08_day_noun",
+          "a1_u08_night_noun",
+          "a1_u08_morning_noun",
+          "a1_u08_afternoon_noun",
+          "a1_u08_evening_noun"
+        ]
+      },
+      {
+        "id": "u08_l2",
+        "titleVi": "Hôm qua, Hôm nay & Ngày mai",
+        "titleTr": "Dün, Bugün ve Yarın",
+        "wordIds": [
+          "a1_u08_today_adv",
+          "a1_u08_tomorrow_adv",
+          "a1_u08_yesterday_adv",
+          "a1_u08_week_noun",
+          "a1_u08_month_noun"
+        ]
+      },
+      {
+        "id": "u08_l3",
+        "titleVi": "Năm tháng & Giờ phút",
+        "titleTr": "Yıl, Saat ve Dakika",
+        "wordIds": [
+          "a1_u08_year_noun",
+          "a1_u08_hour_noun",
+          "a1_u08_minute_noun",
+          "a1_u08_birthday_noun",
+          "a1_u08_monday_noun"
+        ]
+      },
+      {
+        "id": "u08_l4",
+        "titleVi": "Ngày cuối tuần & Thói quen",
+        "titleTr": "Hafta Sonu ve Alışkanlıklar",
+        "wordIds": [
+          "a1_u08_friday_noun",
+          "a1_u08_sunday_noun",
+          "a1_u08_wake_up_phrase",
+          "a1_u08_get_up_phrase",
+          "a1_u08_go_home_phrase"
+        ]
+      },
+      {
+        "id": "u08_l5",
+        "titleVi": "Giấc ngủ & Đúng giờ",
+        "titleTr": "Uyku ve Zamanlama",
+        "wordIds": [
+          "a1_u08_sleep_verb",
+          "a1_u08_wash_verb",
+          "a1_u08_early_adv",
+          "a1_u08_late_adj",
+          "a1_u08_now_adv"
         ]
       }
     ]

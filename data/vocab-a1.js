@@ -1,4 +1,4 @@
-/* Verified CEFR A1 Vocabulary (150 entries) — see data/SOURCES.md */
+/* Verified CEFR A1 Vocabulary (200 entries) — see data/SOURCES.md */
 window.VOCAB_A1 = [
   {
     "id": "a1_u01_dog_noun",
@@ -2494,6 +2494,808 @@ window.VOCAB_A1 = [
       "en": "Players wear green jerseys during every home soccer match.",
       "vi": "Các cầu thủ mặc áo đấu xanh lá trong mọi trận sân nhà.",
       "tr": "Oyuncular ev sahibi oldukları her futbol maçında yeşil forma giyer."
+    }
+  },
+  {
+    "id": "a1_u07_red_adj",
+    "en": "red",
+    "pos": "adj",
+    "ipa": "/ˈɹɛd/",
+    "vi": "màu đỏ",
+    "tr": "kırmızı",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l1",
+    "example": {
+      "en": "Stop your bike whenever the traffic light turns red.",
+      "vi": "Hãy dừng xe đạp mỗi khi đèn giao thông chuyển màu đỏ.",
+      "tr": "Trafik ışığı kırmızıya döndüğünde bisikletini durdur."
+    }
+  },
+  {
+    "id": "a1_u07_blue_adj",
+    "en": "blue",
+    "pos": "adj",
+    "ipa": "/ˈbɫu/",
+    "vi": "màu xanh dương",
+    "tr": "mavi",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l1",
+    "example": {
+      "en": "Not a single cloud crossed the bright blue sky.",
+      "vi": "Không một gợn mây nào bay qua bầu trời xanh trong.",
+      "tr": "Parlak mavi gökyüzünden tek bir bulut bile geçmedi."
+    }
+  },
+  {
+    "id": "a1_u07_green_adj",
+    "en": "green",
+    "pos": "adj",
+    "ipa": "/ˈɡɹin/",
+    "vi": "màu xanh lá",
+    "tr": "yeşil",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l1",
+    "example": {
+      "en": "Spring rain quickly makes the dry hills green again.",
+      "vi": "Mưa xuân nhanh chóng làm những ngọn đồi khô xanh trở lại.",
+      "tr": "Bahar yağmuru kuru tepeleri hızla yeniden yeşile çevirir."
+    }
+  },
+  {
+    "id": "a1_u07_yellow_adj",
+    "en": "yellow",
+    "pos": "adj",
+    "ipa": "/ˈjɛɫoʊ/",
+    "vi": "màu vàng",
+    "tr": "sarı",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l1",
+    "example": {
+      "en": "Bright yellow sunflowers turned toward the morning sun.",
+      "vi": "Những bông hướng dương vàng rực hướng về phía nắng sớm.",
+      "tr": "Parlak sarı ayçiçekleri sabah güneşine doğru döndü."
+    }
+  },
+  {
+    "id": "a1_u07_black_adj",
+    "en": "black",
+    "pos": "adj",
+    "ipa": "/ˈbɫæk/",
+    "vi": "màu đen",
+    "tr": "siyah",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l1",
+    "example": {
+      "en": "He bought a black umbrella before the rainy season.",
+      "vi": "Anh ấy mua một chiếc ô màu đen trước mùa mưa.",
+      "tr": "Yağmur mevsiminden önce siyah bir şemsiye satın aldı."
+    }
+  },
+  {
+    "id": "a1_u07_white_adj",
+    "en": "white",
+    "pos": "adj",
+    "ipa": "/ˈhwaɪt/",
+    "vi": "màu trắng",
+    "tr": "beyaz",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l2",
+    "example": {
+      "en": "Clean white towels hang neatly beside the bathroom sink.",
+      "vi": "Những chiếc khăn trắng sạch treo gọn cạnh bồn rửa mặt.",
+      "tr": "Temiz beyaz havlular banyo lavabosunun yanında düzgünce asılı duruyor."
+    }
+  },
+  {
+    "id": "a1_u07_pink_adj",
+    "en": "pink",
+    "pos": "adj",
+    "ipa": "/ˈpɪŋk/",
+    "vi": "màu hồng",
+    "tr": "pembe",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l2",
+    "example": {
+      "en": "Cherry trees fill the park with soft pink blossoms.",
+      "vi": "Hàng cây anh đào phủ khắp công viên sắc hoa hồng dịu.",
+      "tr": "Kiraz ağaçları parkı yumuşak pembe çiçeklerle doldurur."
+    }
+  },
+  {
+    "id": "a1_u07_purple_adj",
+    "en": "purple",
+    "pos": "adj",
+    "ipa": "/ˈpɝpəɫ/",
+    "vi": "màu tím",
+    "tr": "mor",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l2",
+    "example": {
+      "en": "She chose a purple pencil case for the new term.",
+      "vi": "Cô bé chọn hộp bút màu tím cho học kỳ mới.",
+      "tr": "Yeni dönem için mor bir kalem kutusu seçti."
+    }
+  },
+  {
+    "id": "a1_u07_brown_adj",
+    "en": "brown",
+    "pos": "adj",
+    "ipa": "/ˈbɹaʊn/",
+    "vi": "màu nâu",
+    "tr": "kahverengi",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l2",
+    "example": {
+      "en": "Autumn covered the narrow park path with brown leaves.",
+      "vi": "Mùa thu phủ đầy lối nhỏ công viên bằng lá nâu.",
+      "tr": "Sonbahar dar park patikasını kahverengi yapraklarla kapladı."
+    }
+  },
+  {
+    "id": "a1_u07_gray_adj",
+    "en": "gray",
+    "pos": "adj",
+    "ipa": "/ˈɡɹeɪ/",
+    "vi": "màu xám",
+    "tr": "gri",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l2",
+    "example": {
+      "en": "Thick gray clouds usually bring rain by late afternoon.",
+      "vi": "Mây xám dày thường mang mưa tới vào cuối buổi chiều.",
+      "tr": "Kalın gri bulutlar genelde akşamüstüne doğru yağmur getirir."
+    }
+  },
+  {
+    "id": "a1_u07_one_adj",
+    "en": "one",
+    "pos": "adj",
+    "ipa": "/ˈwən/",
+    "vi": "một",
+    "tr": "bir",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l3",
+    "example": {
+      "en": "Only one seat remained empty on the morning train.",
+      "vi": "Chỉ còn đúng một ghế trống trên chuyến tàu buổi sáng.",
+      "tr": "Sabah treninde yalnızca bir koltuk boş kaldı."
+    }
+  },
+  {
+    "id": "a1_u07_two_adj",
+    "en": "two",
+    "pos": "adj",
+    "ipa": "/ˈtu/",
+    "vi": "hai",
+    "tr": "iki",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l3",
+    "example": {
+      "en": "Add two spoons of honey into the warm lemon water.",
+      "vi": "Cho hai thìa mật ong vào cốc nước chanh ấm.",
+      "tr": "Ilık limonlu suya iki kaşık bal ekleyin."
+    }
+  },
+  {
+    "id": "a1_u07_three_adj",
+    "en": "three",
+    "pos": "adj",
+    "ipa": "/ˈθɹi/",
+    "vi": "ba",
+    "tr": "üç",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l3",
+    "example": {
+      "en": "We waited three minutes for the green bus to arrive.",
+      "vi": "Chúng tôi đợi ba phút để xe buýt màu xanh tới.",
+      "tr": "Yeşil otobüsün gelmesi için üç dakika bekledik."
+    }
+  },
+  {
+    "id": "a1_u07_four_adj",
+    "en": "four",
+    "pos": "adj",
+    "ipa": "/ˈfɔɹ/",
+    "vi": "bốn",
+    "tr": "dört",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l3",
+    "example": {
+      "en": "A square table has four equal sides and corners.",
+      "vi": "Chiếc bàn vuông có bốn cạnh và bốn góc bằng nhau.",
+      "tr": "Kare bir masanın dört eşit kenarı ve köşesi vardır."
+    }
+  },
+  {
+    "id": "a1_u07_five_adj",
+    "en": "five",
+    "pos": "adj",
+    "ipa": "/ˈfaɪv/",
+    "vi": "năm",
+    "tr": "beş",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l3",
+    "example": {
+      "en": "Most people work five days from Monday to Friday.",
+      "vi": "Hầu hết mọi người làm việc năm ngày từ thứ Hai đến thứ Sáu.",
+      "tr": "Çoğu insan pazartesiden cumaya beş gün çalışır."
+    }
+  },
+  {
+    "id": "a1_u07_six_adj",
+    "en": "six",
+    "pos": "adj",
+    "ipa": "/ˈsɪks/",
+    "vi": "sáu",
+    "tr": "altı",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l4",
+    "example": {
+      "en": "My alarm rings at six o'clock every weekday morning.",
+      "vi": "Đồng hồ báo thức của tôi reo lúc sáu giờ sáng ngày thường.",
+      "tr": "Alarmım hafta içi her sabah saat altıda çalar."
+    }
+  },
+  {
+    "id": "a1_u07_seven_adj",
+    "en": "seven",
+    "pos": "adj",
+    "ipa": "/ˈsɛvən/",
+    "vi": "bảy",
+    "tr": "yedi",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l4",
+    "example": {
+      "en": "There are seven days in every calendar week.",
+      "vi": "Có tất cả bảy ngày trong mỗi tuần lễ.",
+      "tr": "Her takvim haftasında yedi gün vardır."
+    }
+  },
+  {
+    "id": "a1_u07_eight_adj",
+    "en": "eight",
+    "pos": "adj",
+    "ipa": "/ˈeɪt/",
+    "vi": "tám",
+    "tr": "sekiz",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l4",
+    "example": {
+      "en": "Doctors say growing kids need eight hours of sleep.",
+      "vi": "Bác sĩ nói trẻ đang lớn cần ngủ đủ tám tiếng.",
+      "tr": "Doktorlar büyüyen çocukların sekiz saat uykuya ihtiyacı olduğunu söylüyor."
+    }
+  },
+  {
+    "id": "a1_u07_nine_adj",
+    "en": "nine",
+    "pos": "adj",
+    "ipa": "/ˈnaɪn/",
+    "vi": "chín",
+    "tr": "dokuz",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l4",
+    "example": {
+      "en": "The bookshop opens at nine sharp on Saturday mornings.",
+      "vi": "Hiệu sách mở cửa đúng chín giờ vào sáng thứ Bảy.",
+      "tr": "Kitapçı cumartesi sabahları tam dokuzda açılır."
+    }
+  },
+  {
+    "id": "a1_u07_ten_adj",
+    "en": "ten",
+    "pos": "adj",
+    "ipa": "/ˈtɛn/",
+    "vi": "mười",
+    "tr": "on",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l4",
+    "example": {
+      "en": "Count your ten fingers before putting on winter gloves.",
+      "vi": "Hãy đếm mười ngón tay trước khi xỏ găng mùa đông.",
+      "tr": "Kış eldivenlerini takmadan önce on parmağını say."
+    }
+  },
+  {
+    "id": "a1_u07_twenty_adj",
+    "en": "twenty",
+    "pos": "adj",
+    "ipa": "/ˈtwɛni/",
+    "vi": "hai mươi",
+    "tr": "yirmi",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l5",
+    "example": {
+      "en": "Our classroom has twenty wooden desks in four neat rows.",
+      "vi": "Lớp học của chúng tôi có hai mươi bàn gỗ xếp bốn hàng.",
+      "tr": "Sınıfımızda dört düzgün sıra halinde yirmi ahşap sıra var."
+    }
+  },
+  {
+    "id": "a1_u07_hundred_noun",
+    "en": "hundred",
+    "pos": "noun",
+    "ipa": "/ˈhəndɝd/",
+    "vi": "một trăm",
+    "tr": "yüz (100)",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l5",
+    "example": {
+      "en": "Over a hundred guests danced at my sister's wedding.",
+      "vi": "Hơn một trăm vị khách đã nhảy múa trong đám cưới chị tôi.",
+      "tr": "Ablamın düğününde yüzden fazla davetli dans etti."
+    }
+  },
+  {
+    "id": "a1_u07_first_adj",
+    "en": "first",
+    "pos": "adj",
+    "ipa": "/ˈfɝst/",
+    "vi": "đầu tiên, thứ nhất",
+    "tr": "birinci, ilk",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l5",
+    "example": {
+      "en": "January is the first month of the new year.",
+      "vi": "Tháng Một là tháng đầu tiên của một năm mới.",
+      "tr": "Ocak yeni yılın ilk ayıdır."
+    }
+  },
+  {
+    "id": "a1_u07_second_adj",
+    "en": "second",
+    "pos": "adj",
+    "ipa": "/ˈsɛkənd/",
+    "vi": "thứ hai (thứ tự)",
+    "tr": "ikinci",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l5",
+    "example": {
+      "en": "Our classroom is on the second floor near the stairs.",
+      "vi": "Phòng học của chúng tôi nằm ở tầng hai gần cầu thang.",
+      "tr": "Sınıfımız merdivenlerin yanında ikinci kattadır."
+    }
+  },
+  {
+    "id": "a1_u07_half_noun",
+    "en": "half",
+    "pos": "noun",
+    "ipa": "/ˈhæf/",
+    "vi": "một nửa",
+    "tr": "yarım, yarı",
+    "cefr": "A1",
+    "unitId": "u07",
+    "lessonId": "u07_l5",
+    "example": {
+      "en": "Cut the sandwich in half and share it with your brother.",
+      "vi": "Hãy cắt đôi chiếc bánh kẹp và chia cho em trai bạn.",
+      "tr": "Sandviçi ikiye böl ve kardeşinle paylaş."
+    }
+  },
+  {
+    "id": "a1_u08_day_noun",
+    "en": "day",
+    "pos": "noun",
+    "ipa": "/ˈdeɪ/",
+    "vi": "ngày, ban ngày",
+    "tr": "gün, gündüz",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l1",
+    "example": {
+      "en": "Sunny days in April feel pleasant for cycling outdoors.",
+      "vi": "Những ngày nắng tháng Tư rất dễ chịu để đạp xe ngoài trời.",
+      "tr": "Nisan ayındaki güneşli günler dışarıda bisiklet sürmek için keyiflidir."
+    }
+  },
+  {
+    "id": "a1_u08_night_noun",
+    "en": "night",
+    "pos": "noun",
+    "ipa": "/ˈnaɪt/",
+    "vi": "ban đêm, đêm",
+    "tr": "gece",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l1",
+    "example": {
+      "en": "Bright stars filled the clear sky last night.",
+      "vi": "Những ngôi sao sáng lấp lánh khắp bầu trời đêm qua.",
+      "tr": "Dün gece berrak gökyüzünü parlak yıldızlar doldurdu."
+    }
+  },
+  {
+    "id": "a1_u08_morning_noun",
+    "en": "morning",
+    "pos": "noun",
+    "ipa": "/ˈmɔɹnɪŋ/",
+    "vi": "buổi sáng",
+    "tr": "sabah",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l1",
+    "example": {
+      "en": "Birds chirp loudly in the park every early morning.",
+      "vi": "Chim hót ríu rít trong công viên vào mỗi sáng sớm.",
+      "tr": "Her sabah erkenden parkta kuşlar neşeyle cıvıldar."
+    }
+  },
+  {
+    "id": "a1_u08_afternoon_noun",
+    "en": "afternoon",
+    "pos": "noun",
+    "ipa": "/ˌæftɝˈnun/",
+    "vi": "buổi chiều",
+    "tr": "öğleden sonra",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l1",
+    "example": {
+      "en": "We have art club on Wednesday afternoons after lunch.",
+      "vi": "Chúng tôi sinh hoạt câu lạc bộ vẽ chiều thứ Tư sau bữa trưa.",
+      "tr": "Çarşamba öğleden sonraları öğle yemeğinden sonra resim kulübümüz var."
+    }
+  },
+  {
+    "id": "a1_u08_evening_noun",
+    "en": "evening",
+    "pos": "noun",
+    "ipa": "/ˈivnɪŋ/",
+    "vi": "buổi tối",
+    "tr": "akşam",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l1",
+    "example": {
+      "en": "Cool wind blows from the sea in the evening.",
+      "vi": "Gió mát thổi vào từ phía biển mỗi khi chiều tối.",
+      "tr": "Akşamları denizden serin bir rüzgar eser."
+    }
+  },
+  {
+    "id": "a1_u08_today_adv",
+    "en": "today",
+    "pos": "adv",
+    "ipa": "/təˈdeɪ/",
+    "vi": "hôm nay",
+    "tr": "bugün",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l2",
+    "example": {
+      "en": "Bring an umbrella because rain is coming later today.",
+      "vi": "Hãy mang theo ô vì chiều tối hôm nay sẽ có mưa.",
+      "tr": "Bugün ilerleyen saatlerde yağmur yağacağı için şemsiye al."
+    }
+  },
+  {
+    "id": "a1_u08_tomorrow_adv",
+    "en": "tomorrow",
+    "pos": "adv",
+    "ipa": "/təˈmɑˌɹoʊ/",
+    "vi": "ngày mai",
+    "tr": "yarın",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l2",
+    "example": {
+      "en": "Our science class visits the city museum tomorrow.",
+      "vi": "Lớp khoa học của chúng tôi sẽ thăm bảo tàng thành phố ngày mai.",
+      "tr": "Fen sınıfımız yarın şehir müzesini ziyaret edecek."
+    }
+  },
+  {
+    "id": "a1_u08_yesterday_adv",
+    "en": "yesterday",
+    "pos": "adv",
+    "ipa": "/ˈjɛstɝˌdeɪ/",
+    "vi": "hôm qua",
+    "tr": "dün",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l2",
+    "example": {
+      "en": "I met my old primary teacher at the market yesterday.",
+      "vi": "Hôm qua tôi gặp lại cô giáo tiểu học ở ngoài chợ.",
+      "tr": "Dün pazarda eski ilkokul öğretmenimle karşılaştım."
+    }
+  },
+  {
+    "id": "a1_u08_week_noun",
+    "en": "week",
+    "pos": "noun",
+    "ipa": "/ˈwik/",
+    "vi": "tuần lễ",
+    "tr": "hafta",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l2",
+    "example": {
+      "en": "She swims at the town pool twice every week.",
+      "vi": "Cô ấy bơi ở hồ bơi thị trấn hai lần mỗi tuần.",
+      "tr": "Her hafta iki kez kasaba havuzunda yüzer."
+    }
+  },
+  {
+    "id": "a1_u08_month_noun",
+    "en": "month",
+    "pos": "noun",
+    "ipa": "/ˈmənθ/",
+    "vi": "tháng",
+    "tr": "ay (takvim)",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l2",
+    "example": {
+      "en": "December is the coldest month in our northern town.",
+      "vi": "Tháng Mười Hai là tháng lạnh nhất ở thị trấn phía bắc.",
+      "tr": "Aralık kuzeydeki kasabamızda en soğuk aydır."
+    }
+  },
+  {
+    "id": "a1_u08_year_noun",
+    "en": "year",
+    "pos": "noun",
+    "ipa": "/ˈjɪɹ/",
+    "vi": "năm",
+    "tr": "yıl, sene",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l3",
+    "example": {
+      "en": "My little cousin started primary school this year.",
+      "vi": "Em họ nhỏ của tôi bắt đầu vào tiểu học năm nay.",
+      "tr": "Küçük kuzenim bu yıl ilkokula başladı."
+    }
+  },
+  {
+    "id": "a1_u08_hour_noun",
+    "en": "hour",
+    "pos": "noun",
+    "ipa": "/ˈaʊɝ/",
+    "vi": "giờ đồng hồ, tiếng",
+    "tr": "saat (süre)",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l3",
+    "example": {
+      "en": "The fast train takes one hour to reach Hanoi.",
+      "vi": "Tàu nhanh mất một tiếng đồng hồ để tới Hà Nội.",
+      "tr": "Hızlı trenin Hanoi'ye ulaşması bir saat sürüyor."
+    }
+  },
+  {
+    "id": "a1_u08_minute_noun",
+    "en": "minute",
+    "pos": "noun",
+    "ipa": "/ˈmɪnət/",
+    "vi": "phút",
+    "tr": "dakika",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l3",
+    "example": {
+      "en": "Boil the noodles for four minutes in salted water.",
+      "vi": "Hãy luộc mì trong vòng bốn phút với nước pha muối.",
+      "tr": "Erişteyi tuzlu suda dört dakika boyunca haşlayın."
+    }
+  },
+  {
+    "id": "a1_u08_birthday_noun",
+    "en": "birthday",
+    "pos": "noun",
+    "ipa": "/ˈbɝθˌdeɪ/",
+    "vi": "sinh nhật",
+    "tr": "doğum günü",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l3",
+    "example": {
+      "en": "Everyone sang a cheerful song at Grandpa's birthday dinner.",
+      "vi": "Mọi người hát vang bài ca vui vẻ trong tiệc sinh nhật ông.",
+      "tr": "Dedemin doğum günü yemeğinde herkes neşeli bir şarkı söyledi."
+    }
+  },
+  {
+    "id": "a1_u08_monday_noun",
+    "en": "monday",
+    "pos": "noun",
+    "ipa": "/ˈmənˌdeɪ/",
+    "vi": "thứ Hai",
+    "tr": "pazartesi",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l3",
+    "example": {
+      "en": "Classes begin again on Monday after the spring holiday.",
+      "vi": "Các lớp học bắt đầu lại vào thứ Hai sau kỳ nghỉ xuân.",
+      "tr": "Bahar tatilinden sonra dersler pazartesi günü yeniden başlıyor."
+    }
+  },
+  {
+    "id": "a1_u08_friday_noun",
+    "en": "friday",
+    "pos": "noun",
+    "ipa": "/ˈfɹaɪˌdeɪ/",
+    "vi": "thứ Sáu",
+    "tr": "cuma",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l4",
+    "example": {
+      "en": "Our soccer team practices together every Friday after school.",
+      "vi": "Đội bóng của chúng tôi tập luyện cùng nhau chiều thứ Sáu.",
+      "tr": "Futbol takımımız her cuma okuldan sonra birlikte antrenman yapar."
+    }
+  },
+  {
+    "id": "a1_u08_sunday_noun",
+    "en": "sunday",
+    "pos": "noun",
+    "ipa": "/ˈsənˌdeɪ/",
+    "vi": "Chủ Nhật",
+    "tr": "pazar (gün)",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l4",
+    "example": {
+      "en": "Many shops on this quiet street close on Sunday.",
+      "vi": "Nhiều cửa hàng trên con phố yên tĩnh này đóng cửa Chủ Nhật.",
+      "tr": "Bu sakin sokaktaki pek çok dükkan pazar günü kapalıdır."
+    }
+  },
+  {
+    "id": "a1_u08_wake_up_phrase",
+    "en": "wake up",
+    "pos": "phrase",
+    "ipa": "/ˈweɪk ˈəp/",
+    "vi": "thức giấc",
+    "tr": "uyanmak",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l4",
+    "synGroup": "wake_get_up",
+    "example": {
+      "en": "I usually wake up before the sun rises.",
+      "vi": "Tôi thường thức giấc trước khi mặt trời mọc.",
+      "tr": "Genelde güneş doğmadan önce uyanırım."
+    }
+  },
+  {
+    "id": "a1_u08_get_up_phrase",
+    "en": "get up",
+    "pos": "phrase",
+    "ipa": "/ˈɡɛt ˈəp/",
+    "vi": "ra khỏi giường, dậy",
+    "tr": "yataktan kalkmak",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l4",
+    "synGroup": "wake_get_up",
+    "example": {
+      "en": "We get up late on cold Sunday mornings.",
+      "vi": "Chúng tôi dậy muộn vào những sáng Chủ Nhật trời lạnh.",
+      "tr": "Soğuk pazar sabahlarında yataktan geç kalkarız."
+    }
+  },
+  {
+    "id": "a1_u08_go_home_phrase",
+    "en": "go home",
+    "pos": "phrase",
+    "ipa": "/ˈɡoʊ ˈhoʊm/",
+    "vi": "đi về nhà",
+    "tr": "eve gitmek",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l4",
+    "example": {
+      "en": "Students pack their bags and go home at four.",
+      "vi": "Học sinh thu dọn cặp sách và về nhà lúc bốn giờ.",
+      "tr": "Öğrenciler çantalarını toplar ve saat dörtte eve gider."
+    }
+  },
+  {
+    "id": "a1_u08_sleep_verb",
+    "en": "sleep",
+    "pos": "verb",
+    "ipa": "/ˈsɫip/",
+    "vi": "ngủ",
+    "tr": "uyumak",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l5",
+    "example": {
+      "en": "Did you sleep well on the train last night?",
+      "vi": "Đêm qua bạn có ngủ ngon trên tàu hỏa không?",
+      "tr": "Dün gece trende iyi uyudun mu?"
+    }
+  },
+  {
+    "id": "a1_u08_wash_verb",
+    "en": "wash",
+    "pos": "verb",
+    "ipa": "/ˈwɑʃ/",
+    "vi": "rửa, giặt",
+    "tr": "yıkamak",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l5",
+    "example": {
+      "en": "Always wash fresh fruit before eating it raw.",
+      "vi": "Luôn rửa sạch trái cây tươi trước khi ăn sống.",
+      "tr": "Taze meyveleri çiğ yemeden önce her zaman yıkayın."
+    }
+  },
+  {
+    "id": "a1_u08_early_adv",
+    "en": "early",
+    "pos": "adv",
+    "ipa": "/ˈɝɫi/",
+    "vi": "sớm",
+    "tr": "erken",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l5",
+    "example": {
+      "en": "Arrive ten minutes early so we get good seats.",
+      "vi": "Hãy đến sớm mười phút để chúng ta có chỗ ngồi tốt.",
+      "tr": "İyi yer bulabilmemiz için on dakika erken gelin."
+    }
+  },
+  {
+    "id": "a1_u08_late_adj",
+    "en": "late",
+    "pos": "adj",
+    "ipa": "/ˈɫeɪt/",
+    "vi": "muộn, trễ",
+    "tr": "geç",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l5",
+    "example": {
+      "en": "Hurry up or you will be late for class!",
+      "vi": "Nhanh lên kẻo bạn sẽ bị muộn giờ vào lớp đấy!",
+      "tr": "Acele et yoksa derse geç kalacaksın!"
+    }
+  },
+  {
+    "id": "a1_u08_now_adv",
+    "en": "now",
+    "pos": "adv",
+    "ipa": "/ˈnaʊ/",
+    "vi": "bây giờ, ngay lúc này",
+    "tr": "şimdi",
+    "cefr": "A1",
+    "unitId": "u08",
+    "lessonId": "u08_l5",
+    "example": {
+      "en": "Dinner is ready on the table right now.",
+      "vi": "Bữa tối đã dọn sẵn trên bàn ngay lúc này.",
+      "tr": "Akşam yemeği şu anda masada hazır."
     }
   }
 ];
