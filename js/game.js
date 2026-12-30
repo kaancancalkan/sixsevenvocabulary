@@ -1,5 +1,4 @@
     let gameMode = "blitz";
-    let poolMode = "core";
     let isFever = false;
     let session = null;
     let spellInput = [];
@@ -82,7 +81,6 @@
       const stageCompleteEl = document.getElementById("stage-complete");
       if (stageCompleteEl && !stageCompleteEl.classList.contains("hidden")) return;
       LevelCache.saveSession(session, gameMode, {
-        poolMode,
         speedrunSeconds,
         bossState,
         pairsBatchStart: pairsState ? pairsState.batchStart : 0,
@@ -146,14 +144,6 @@
       } else if (autoLaunch) {
         startStage(session ? session.groupId : "MIXED");
       }
-    }
-
-    function setPoolMode(p) {
-      poolMode = p;
-      document.getElementById("pool-core").className = `rblx-btn ${p === "core" ? "btn-rblx-blue" : "btn-rblx-white"} px-3 py-1.5 text-xs`;
-      document.getElementById("pool-mega").className = `rblx-btn ${p === "mega" ? "btn-rblx-purple" : "btn-rblx-white"} px-3 py-1.5 text-xs`;
-      if (typeof LevelCache !== "undefined") LevelCache.setPrefs({ poolMode: p });
-      renderStages();
     }
 
     function filterToB1Worlds() {
@@ -230,7 +220,7 @@
       document.getElementById("stages-grid").innerHTML = visibleGroups.map((g, idx) => {
         const groupWords = pool.filter(w => w.groupId === g.id);
         const count = groupWords.length;
-        const masteredInGroup = groupWords.filter(w => (state.mastered && state.mastered[w.en] > 0)).length;
+        const masteredInGroup = groupWords.filter(w => typeof isWordLearned === "function" ? isWordLearned(w) : (state.mastered && state.mastered[w.en] > 0)).length;
         const masteryPct = count > 0 ? Math.min(100, Math.round((masteredInGroup / count) * 100)) : 0;
         const isB1 = g.cefrTier === "B1" || (g.items && g.items.every(w => w.cefr === "B1"));
         const tierLabel = isB1 ? "B1" : "A1–A2";
@@ -494,7 +484,7 @@
 
       if (gameMode === "blitz" || gameMode === "speedrun" || gameMode === "boss") {
         // MODES: OBBY BLITZ, TOWER SPEEDRUN (+3s/-4s, 2x BUX) & 6-7 BOSS RAID (100 HP BOSS)
-        const sent = buildWordSentence(w);
+        const sent = getWordExample(w);
         document.getElementById("q-prompt").innerHTML = `
           <div>${renderSpeakableWords(w.en, "duo-word-lg")}</div>
           <div class="mt-2 text-sm sm:text-base font-bold xp-meta-text">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
@@ -588,7 +578,7 @@
         initPairsBoard();
       } else if (gameMode === "sentence") {
         // MODE 5: DUOLINGO WORD BANK SENTENCE BUILDER (Every tapped word brick speaks aloud!)
-        const sent = buildWordSentence(w);
+        const sent = getWordExample(w);
         document.getElementById("q-prompt").textContent = formatSentenceMeaning(sent);
         document.getElementById("q-hint").textContent = t("hintSentence");
         document.getElementById("sentence-area").classList.remove("hidden");
@@ -733,7 +723,8 @@
         pairsState.matched.add(enPick);
         session.correct++;
         session.streak++;
-        state.mastered[wordObj.en] = (state.mastered[wordObj.en] || 0) + 1;
+        if (typeof recordWordResult === "function") recordWordResult(wordObj, true);
+        else state.mastered[wordObj.en] = (state.mastered[wordObj.en] || 0) + 1;
         trackQuestProgress("obby_runner", 1);
 
         if ((session.streak === 6 || session.streak === 7) && !isFever) {
@@ -971,7 +962,8 @@
       session.answered = true;
       session.correct++;
       session.streak++;
-      state.mastered[w.en] = (state.mastered[w.en] || 0) + 1;
+      if (typeof recordWordResult === "function") recordWordResult(w, true);
+      else state.mastered[w.en] = (state.mastered[w.en] || 0) + 1;
       trackQuestProgress("obby_runner", 1);
 
       if (session.streak === 6 || session.streak === 7) {
@@ -1137,7 +1129,7 @@
     function speakCurrentWord(slow = false, btnEl = null) {
       if (session && session.words[session.index]) {
         const w = session.words[session.index];
-        const textToSpeak = gameMode === "sentence" ? buildWordSentence(w).en : w.en;
+        const textToSpeak = gameMode === "sentence" ? getWordExample(w).en : w.en;
         Sound.speak(textToSpeak, { slow, triggerEl: btnEl, trackQuest: true });
       }
     }
@@ -1447,7 +1439,7 @@
 
       if (correctWord) {
         revealAllChoiceEnglishChips();
-        const sent = buildWordSentence(correctWord);
+        const sent = getWordExample(correctWord);
         const b = document.getElementById("example-banner");
         document.getElementById("example-text").innerHTML = `
           <div><span class="text-rose-600 font-black mr-1">${escapeHtmlAttr(t("answerLabel"))}:</span> ${renderSpeakableWords(correctWord.en, "duo-word-inline")} <span class="opacity-50 mx-1.5">—</span> ${formatRevealMeaning(correctWord)}</div>

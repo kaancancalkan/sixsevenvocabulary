@@ -10,7 +10,6 @@
         feverBanner: "6-7 FEVER ĐANG BẬT — X2 BLOXBUX & XP",
         modesBadge: "8 CHẾ ĐỘ",
         modesHeading: "8 Chế độ chơi Duolingo & Roblox 6-7 (Bấm để chơi ngay)",
-        poolCore: "Cơ bản 520", poolMega: "7.000+ Mở rộng",
         cefrAll: "Tất cả cấp độ (A1–B1)", cefrA1: "A1 Cơ bản", cefrA2: "A2 Sơ trung", cefrB1: "B1 Trung cấp",
         quickPlay: "Chơi nhanh",
         modeBlitzTitle: "Obby Blitz", modeBlitzDesc: "Từ EN + câu mẫu → chọn nghĩa đúng",
@@ -126,7 +125,6 @@
         feverBanner: "6-7 FEVER AKTİF — 2X BLOXBUX & XP",
         modesBadge: "8 MOD",
         modesHeading: "8 Duolingo & Roblox 6-7 Oyun Modu (Tıkla ve Hemen Oyna)",
-        poolCore: "Temel 520", poolMega: "7.000+ Mega",
         cefrAll: "Tüm Seviyeler (A1–B1)", cefrA1: "A1 Başlangıç", cefrA2: "A2 Temel", cefrB1: "B1 Orta",
         quickPlay: "Hızlı Oyna",
         modeBlitzTitle: "Obby Blitz", modeBlitzDesc: "EN kelime + cümle → doğru anlamı seç",
@@ -247,6 +245,8 @@
       equippedHat: "none",
       ownedPets: ["none"],
       equippedPet: "none",
+      wordProgress: {},
+      lessonProgress: {},
       mastered: {},
       stageStars: {},
       feverCount: 0,
@@ -329,15 +329,21 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = {
-            ...state,
-            ...parsed,
-            mastered: parsed.mastered || {},
-            stageStars: parsed.stageStars || {},
-            questTreeClaimed: parsed.questTreeClaimed || {},
-            audioCount: Number(parsed.audioCount) || 0,
-            daily: { ...state.daily, ...(parsed.daily || {}) }
-          };
+          if (typeof migrateSavedStateToV4 === "function") {
+            state = migrateSavedStateToV4(parsed);
+          } else {
+            state = {
+              ...state,
+              ...parsed,
+              wordProgress: parsed.wordProgress || {},
+              lessonProgress: parsed.lessonProgress || {},
+              mastered: parsed.mastered || {},
+              stageStars: parsed.stageStars || {},
+              questTreeClaimed: parsed.questTreeClaimed || {},
+              audioCount: Number(parsed.audioCount) || 0,
+              daily: { ...state.daily, ...(parsed.daily || {}) }
+            };
+          }
         }
         state.lang = state.lang === "tr" ? "tr" : "vi";
         state.level = getLevelInfo(state.xp).level;
@@ -360,7 +366,6 @@
         return {
           lastView: "map",
           gameMode: "blitz",
-          poolMode: "core",
           cefrFilter: "ALL",
           lastSessionKey: null,
           sessions: {}
@@ -371,11 +376,12 @@
           const raw = localStorage.getItem(LEVEL_CACHE_KEY);
           if (!raw) return this._default();
           const parsed = JSON.parse(raw);
-          return {
+          const merged = {
             ...this._default(),
             ...parsed,
             sessions: parsed && typeof parsed.sessions === "object" && parsed.sessions ? parsed.sessions : {}
           };
+          return typeof sanitizeLevelCacheToV4 === "function" ? sanitizeLevelCacheToV4(merged) : merged;
         } catch (e) {
           return this._default();
         }
@@ -398,7 +404,6 @@
         const data = this.load();
         if (prefs.lastView) data.lastView = prefs.lastView;
         if (prefs.gameMode) data.gameMode = prefs.gameMode;
-        if (prefs.poolMode) data.poolMode = prefs.poolMode;
         if (prefs.cefrFilter) data.cefrFilter = prefs.cefrFilter;
         this.save(data);
       },
@@ -417,7 +422,6 @@
           groupId: sess.groupId,
           title: sess.title,
           gameMode: mode,
-          poolMode: extra.poolMode || data.poolMode || "core",
           words: sess.words,
           index: nextIdx,
           correct: Number(sess.correct) || 0,
@@ -433,7 +437,6 @@
         };
         data.lastSessionKey = key;
         data.gameMode = mode;
-        if (extra.poolMode) data.poolMode = extra.poolMode;
         // Keep cache bounded to 30 most recent stages
         const keys = Object.keys(data.sessions);
         if (keys.length > 30) {

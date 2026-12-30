@@ -13,12 +13,11 @@
     }
 
     function initFlashcardDeck() {
-      const wid = document.getElementById("fc-world").value || "MIXED";
-      const pMode = document.getElementById("fc-pool").value || "core";
-      const cefr = document.getElementById("fc-cefr").value || "ALL";
-      let list = getActivePool(pMode, cefr);
+      const wid = document.getElementById("fc-world")?.value || "MIXED";
+      const cefr = document.getElementById("fc-cefr")?.value || "ALL";
+      let list = getActivePool(cefr);
       if (wid !== "MIXED") list = list.filter(w => w.groupId === wid);
-      if (!list.length) list = getActivePool(pMode, "ALL");
+      if (!list.length) list = getActivePool("ALL");
       fcDeck = list.toSorted(() => Math.random() - 0.5).slice(0, 12);
       fcTotal = fcDeck.length;
       fcStreak = 0;
@@ -74,7 +73,7 @@
       document.getElementById("fc-en").innerHTML = renderSpeakableWords(w.en, "duo-word-lg");
       document.getElementById("fc-back-en").innerHTML = renderSpeakableWords(w.en, "duo-word-inline text-amber-300");
 
-      const sent = buildWordSentence(w);
+      const sent = getWordExample(w);
       let html = "";
       if (state.lang === "tr") {
         html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2"><span class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] text-amber-300">TR</span><span>${escapeHtmlAttr(w.tr)}</span></div>`;
@@ -120,7 +119,8 @@
         fcStreak++;
         if (streakEl) streakEl.textContent = `🔥 ${fcStreak}`;
         state.bux += 15;
-        state.mastered[w.en] = (state.mastered[w.en] || 0) + 1;
+        if (typeof recordWordResult === "function") recordWordResult(w, true);
+        else state.mastered[w.en] = (state.mastered[w.en] || 0) + 1;
         Sound.sixSeven();
         Sound.speak(w.en);
         animateMascots("67-happy");
@@ -173,7 +173,8 @@
       } else {
         fcStreak++;
         state.bux += 15;
-        state.mastered[card.en] = (state.mastered[card.en] || 0) + 1;
+        if (typeof recordWordResult === "function") recordWordResult(card, true);
+        else state.mastered[card.en] = (state.mastered[card.en] || 0) + 1;
         Sound.sixSeven();
         animateMascots("67-happy");
         if (typeof triggerCorrect67Burst === "function") triggerCorrect67Burst(fcStreak);
@@ -229,16 +230,15 @@
 
     function renderLibrary() {
       const q = (document.getElementById("lib-search").value || "").trim().toLowerCase();
-      const gid = document.getElementById("lib-group").value || "ALL";
+      const gid = document.getElementById("lib-group")?.value || "ALL";
       const cefr = document.getElementById("lib-cefr")?.value || "ALL";
-      const pMode = document.getElementById("lib-pool").value || "core";
       const showVi = state.lang !== "tr";
       const showTr = state.lang === "tr";
 
       document.getElementById("lib-th-vi")?.classList.toggle("hidden", !showVi);
       document.getElementById("lib-th-tr")?.classList.toggle("hidden", !showTr);
 
-      let list = getActivePool(pMode, cefr);
+      let list = getActivePool(cefr);
       if (gid !== "ALL") list = list.filter(w => w.groupId === gid);
       if (q) {
         list = list.filter(w =>
@@ -255,7 +255,7 @@
 
       document.getElementById("lib-tbody").innerHTML = slice.map(w => {
         const safeEn = escapeHtmlAttr(w.en);
-        const sent = buildWordSentence(w);
+        const sent = getWordExample(w);
         return `
         <tr class="lib-row transition-colors">
           <td class="p-3">

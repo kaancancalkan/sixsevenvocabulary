@@ -65,7 +65,7 @@
           renderQuestion();
         } else if (session.words[session.index] && typeof formatRevealMeaning === "function") {
           const w = session.words[session.index];
-          const sent = buildWordSentence(w);
+          const sent = getWordExample(w);
           const ex = document.getElementById("example-text");
           if (ex) {
             ex.innerHTML = `
@@ -396,13 +396,6 @@
         if (cachedPrefs.gameMode) {
           gameMode = cachedPrefs.gameMode;
           if (typeof syncModeButtons === "function") syncModeButtons(gameMode);
-        }
-        if (cachedPrefs.poolMode && (cachedPrefs.poolMode === "core" || cachedPrefs.poolMode === "mega")) {
-          poolMode = cachedPrefs.poolMode;
-          const coreBtn = document.getElementById("pool-core");
-          const megaBtn = document.getElementById("pool-mega");
-          if (coreBtn) coreBtn.className = `rblx-btn ${poolMode === "core" ? "btn-rblx-blue" : "btn-rblx-white"} px-3 py-1.5 text-xs`;
-          if (megaBtn) megaBtn.className = `rblx-btn ${poolMode === "mega" ? "btn-rblx-purple" : "btn-rblx-white"} px-3 py-1.5 text-xs`;
         }
         const cefrSel = document.getElementById("cefr-filter");
         if (cefrSel && cachedPrefs.cefrFilter) cefrSel.value = cachedPrefs.cefrFilter;

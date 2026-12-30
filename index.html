@@ -300,10 +300,6 @@
             <h2 class="font-display font-bold text-base sm:text-lg" data-i18n="modesHeading">8 Chế độ chơi Duolingo &amp; Roblox 6-7 (Bấm để chơi ngay)</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <div class="workbench-seg">
-              <button type="button" onclick="setPoolMode('core')" id="pool-core" class="rblx-btn btn-rblx-blue px-3 py-1 text-xs" data-i18n="poolCore">Cơ bản 520</button>
-              <button type="button" onclick="setPoolMode('mega')" id="pool-mega" class="rblx-btn btn-rblx-white px-3 py-1 text-xs" data-i18n="poolMega">7.000+ Mở rộng</button>
-            </div>
             <select id="cefr-filter" onchange="renderStages()" aria-label="Filter by CEFR level" class="studio-select">
               <option value="ALL" data-i18n="cefrAll">Tất cả cấp độ (A1–B1)</option>
               <option value="A1" data-i18n="cefrA1">A1 Cơ bản</option>
@@ -575,10 +571,6 @@
       <div class="rblx-card workbench-bar p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
           <select id="fc-world" onchange="initFlashcardDeck()" aria-label="Flashcard world" class="studio-select max-w-full"></select>
-          <select id="fc-pool" onchange="initFlashcardDeck()" aria-label="Flashcard word pool" class="studio-select">
-            <option value="core" data-i18n="poolCore">Cơ bản 520</option>
-            <option value="mega" data-i18n="poolMega">7.000+ Mở rộng</option>
-          </select>
           <select id="fc-cefr" onchange="initFlashcardDeck()" aria-label="Flashcard CEFR level" class="studio-select">
             <option value="ALL" data-i18n="fcAllCefr">A1 + A2 + B1</option>
             <option value="A1">A1</option>
@@ -686,10 +678,6 @@
               <option value="A1">A1</option>
               <option value="A2">A2</option>
               <option value="B1">B1</option>
-            </select>
-            <select id="lib-pool" onchange="libPage=1; renderLibrary();" aria-label="Select pool" class="studio-select">
-              <option value="core" data-i18n="poolCore">Cơ bản 520</option>
-              <option value="mega" data-i18n="poolMega">7.000+ Mở rộng</option>
             </select>
           </div>
         </div>
@@ -887,6 +875,10 @@
 
   <!-- ==================== JAVASCRIPT ENGINE ==================== -->
   <script src="js/i18n-sound.js"></script>
+  <script src="data/vocab-a1.js"></script>
+  <script src="data/vocab-a2.js"></script>
+  <script src="data/vocab-b1.js"></script>
+  <script src="data/curriculum.js"></script>
   <script src="js/vocab-data.js"></script>
   <script src="js/shop-quests.js"></script>
   <script src="js/game.js"></script>

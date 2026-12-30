@@ -139,6 +139,10 @@ function createPersistenceHarness(initialStorage = {}) {
   const ctx = vm.createContext(sandbox);
   for (const rel of [
     "js/i18n-sound.js",
+    "data/vocab-a1.js",
+    "data/vocab-a2.js",
+    "data/vocab-b1.js",
+    "data/curriculum.js",
     "js/vocab-data.js",
     "js/shop-quests.js",
     "js/game.js",
@@ -243,6 +247,7 @@ function createPersistenceHarness(initialStorage = {}) {
 
   const loaded = vm.runInContext(`(() => {
     loadState();
+    buildVocabularyDatabase();
     return JSON.parse(JSON.stringify(state));
   })()`, ctx);
 
@@ -274,9 +279,9 @@ function createPersistenceHarness(initialStorage = {}) {
     loadState();
     buildVocabularyDatabase();
 
-    // Start animals stage in blitz mode and answer 3 questions
+    // Start u01 stage in blitz mode and answer 3 questions
     gameMode = "blitz";
-    startStage("animals", { forceFresh: true });
+    startStage("u01", { forceFresh: true });
     const initialWords = session.words.map(w => w.en);
     session.index = 2;
     session.correct = 2;
@@ -286,11 +291,11 @@ function createPersistenceHarness(initialStorage = {}) {
     session.answered = true; // Question index 2 answered -> checkpoint should store index 3
     persistCurrentSession();
 
-    const cachedMid = LevelCache.getSession("animals", "blitz");
+    const cachedMid = LevelCache.getSession("u01", "blitz");
 
     // Simulate reload: clear in-memory session and re-open stage
     session = null;
-    startStage("animals", { resumeAnyMode: false, silentResume: true });
+    startStage("u01", { resumeAnyMode: false, silentResume: true });
     const resumedSnapshot = {
       index: session.index,
       correct: session.correct,
@@ -302,7 +307,7 @@ function createPersistenceHarness(initialStorage = {}) {
     session.index = session.words.length - 1;
     session.answered = true;
     persistCurrentSession();
-    const afterFinish = LevelCache.getSession("animals", "blitz");
+    const afterFinish = LevelCache.getSession("u01", "blitz");
 
     // Verify 30-entry LRU bound
     for (let i = 0; i < 35; i++) {
