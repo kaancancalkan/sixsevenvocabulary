@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (40 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (42 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -2976,6 +2976,156 @@ window.CURRICULUM_UNITS = [
           "b1_u40_special_adj",
           "b1_u40_real_adj",
           "b1_u40_daily_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u41",
+    "cefr": "B1",
+    "order": 41,
+    "icon": "book-open",
+    "color": "#0f766e",
+    "legacyWorlds": [
+      "academic_b1",
+      "work_b1"
+    ],
+    "titleVi": "Tư duy phản biện, Thuyết phục & Lập luận",
+    "titleTr": "Akıl Yürütme, İkna ve Akademik Fiiller",
+    "lessons": [
+      {
+        "id": "u41_l1",
+        "titleVi": "Phàn nàn, Xác nhận & Thuyết phục",
+        "titleTr": "Doğrulama, Karar ve İkna",
+        "wordIds": [
+          "b1_u41_complain_verb",
+          "b1_u41_confirm_verb",
+          "b1_u41_convince_verb",
+          "b1_u41_decide_verb",
+          "b1_u41_influence_verb"
+        ]
+      },
+      {
+        "id": "u41_l2",
+        "titleVi": "Đánh giá, Đối chiếu & Phân tích",
+        "titleTr": "Değerlendirme, Karşıtlık ve Analiz",
+        "wordIds": [
+          "b1_u41_persuade_verb",
+          "b1_u41_evaluate_verb",
+          "b1_u41_contrast_verb",
+          "b1_u41_analyze_verb",
+          "b1_u41_examine_verb"
+        ]
+      },
+      {
+        "id": "u41_l3",
+        "titleVi": "Ước tính, Kết luận & Nghi ngờ",
+        "titleTr": "Tahmin, Varsayım ve Kuşku",
+        "wordIds": [
+          "b1_u41_estimate_verb",
+          "b1_u41_conclude_verb",
+          "b1_u41_assume_verb",
+          "b1_u41_doubt_verb",
+          "b1_u41_realize_verb"
+        ]
+      },
+      {
+        "id": "u41_l4",
+        "titleVi": "Nhận diện, Nhắc nhở & Đề xuất",
+        "titleTr": "Tanıma, Hatırlatma ve Öneri",
+        "wordIds": [
+          "b1_u41_recognize_verb",
+          "b1_u41_remind_verb",
+          "b1_u41_suggest_verb",
+          "b1_u41_propose_verb",
+          "b1_u41_require_verb"
+        ]
+      },
+      {
+        "id": "u41_l5",
+        "titleVi": "Cung cấp, Thừa nhận & Khẳng định",
+        "titleTr": "Sağlama, Kabul ve Israr",
+        "wordIds": [
+          "b1_u41_provide_verb",
+          "b1_u41_admit_verb",
+          "b1_u41_deny_verb",
+          "b1_u41_insist_verb",
+          "b1_u41_mention_verb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u42",
+    "cefr": "B1",
+    "order": 42,
+    "icon": "message-circle",
+    "color": "#7c3aed",
+    "legacyWorlds": [
+      "phrases_b1",
+      "greetings"
+    ],
+    "titleVi": "Cụm động từ & Thành ngữ tự nhiên B1",
+    "titleTr": "Doğal Deyimler ve Bağlaç Kalıpları",
+    "lessons": [
+      {
+        "id": "u42_l1",
+        "titleVi": "Cụm từ giao tiếp thông dụng",
+        "titleTr": "Günlük Doğal Kalıplar",
+        "wordIds": [
+          "b1_u42_make_sense_phrase",
+          "b1_u42_take_advantage_of_phrase",
+          "b1_u42_take_part_in_phrase",
+          "b1_u42_keep_in_touch_phrase",
+          "b1_u42_run_out_of_phrase"
+        ]
+      },
+      {
+        "id": "u42_l2",
+        "titleVi": "Cụm động từ công việc & Giải pháp",
+        "titleTr": "Çözüm ve Takip Deyimleri",
+        "wordIds": [
+          "b1_u42_look_forward_to_phrase",
+          "b1_u42_figure_out_phrase",
+          "b1_u42_keep_track_of_phrase",
+          "b1_u42_come_up_with_phrase",
+          "b1_u42_point_out_phrase"
+        ]
+      },
+      {
+        "id": "u42_l3",
+        "titleVi": "Triển khai, Từ chối & Phụ thuộc",
+        "titleTr": "Yürütme, Kurma ve Başa Çıkma",
+        "wordIds": [
+          "b1_u42_carry_out_phrase",
+          "b1_u42_set_up_phrase",
+          "b1_u42_turn_down_phrase",
+          "b1_u42_deal_with_phrase",
+          "b1_u42_depend_on_phrase"
+        ]
+      },
+      {
+        "id": "u42_l4",
+        "titleVi": "Cụm từ nối & Trạng huống",
+        "titleTr": "Niyet, Tesadüf ve Hazırlık",
+        "wordIds": [
+          "b1_u42_in_fact_phrase",
+          "b1_u42_on_purpose_phrase",
+          "b1_u42_by_accident_phrase",
+          "b1_u42_at_least_phrase",
+          "b1_u42_in_advance_phrase"
+        ]
+      },
+      {
+        "id": "u42_l5",
+        "titleVi": "Ví dụ, Trung bình & Cập nhật",
+        "titleTr": "Örnekleme, Genel Durum ve Güncellik",
+        "wordIds": [
+          "b1_u42_for_instance_phrase",
+          "b1_u42_on_average_phrase",
+          "b1_u42_in_general_phrase",
+          "b1_u42_out_of_date_phrase",
+          "b1_u42_up_to_date_phrase"
         ]
       }
     ]

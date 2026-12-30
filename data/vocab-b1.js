@@ -1,4 +1,4 @@
-/* Verified CEFR B1 Vocabulary (300 entries) — see data/SOURCES.md */
+/* Verified CEFR B1 Vocabulary (350 entries) — see data/SOURCES.md */
 window.VOCAB_B1 = [
   {
     "id": "b1_u29_interview_noun",
@@ -4849,6 +4849,810 @@ window.VOCAB_B1 = [
       "en": "Fifteen minutes of daily review beats cramming once on Sunday.",
       "vi": "Mười lăm phút ôn tập hàng ngày tốt hơn nhồi nhét Chủ Nhật.",
       "tr": "Günlük on beş dakikalık tekrar pazar günü tek seferde ezber yapmaktan iyidir."
+    }
+  },
+  {
+    "id": "b1_u41_complain_verb",
+    "en": "complain",
+    "pos": "verb",
+    "ipa": "/kəmˈpɫeɪn/",
+    "vi": "phàn nàn, khiếu nại",
+    "tr": "şikayet etmek, yakınmak",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l1",
+    "example": {
+      "en": "Tenants complained to management about the broken courtyard lamp.",
+      "vi": "Người thuê nhà phàn nàn với ban quản lý về đèn sân hỏng.",
+      "tr": "Kiracılar kırık avlu lambası hakkında yönetime şikayette bulundu."
+    }
+  },
+  {
+    "id": "b1_u41_confirm_verb",
+    "en": "confirm",
+    "pos": "verb",
+    "ipa": "/kənˈfɝm/",
+    "vi": "xác nhận",
+    "tr": "doğrulamak, teyit etmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l1",
+    "example": {
+      "en": "Please reply by noon to confirm your seat on Saturday's coach.",
+      "vi": "Vui lòng phản hồi trước trưa để xác nhận chỗ xe thứ Bảy.",
+      "tr": "Cumartesi otobüsündeki koltuğunuzu teyit etmek için lütfen öğlene kadar yanıt verin."
+    }
+  },
+  {
+    "id": "b1_u41_convince_verb",
+    "en": "convince",
+    "pos": "verb",
+    "ipa": "/kənˈvɪns/",
+    "vi": "thuyết phục (làm ai tin)",
+    "tr": "inandırmak, ikna etmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l1",
+    "synGroup": "convince_persuade",
+    "example": {
+      "en": "Clear lab photos convinced skeptics that the river was recovering.",
+      "vi": "Ảnh chụp phòng thí nghiệm rõ ràng thuyết phục người hoài nghi sông hồi phục.",
+      "tr": "Net laboratuvar fotoğrafları kuşkucuları nehrin iyileştiğine ikna etti."
+    }
+  },
+  {
+    "id": "b1_u41_decide_verb",
+    "en": "decide",
+    "pos": "verb",
+    "ipa": "/ˌdɪˈsaɪd/",
+    "vi": "quyết định",
+    "tr": "karar vermek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l1",
+    "example": {
+      "en": "Hikers decided to camp below the ridge before dusk fell.",
+      "vi": "Nhóm leo núi quyết định cắm trại dưới sống núi trước hoàng hôn.",
+      "tr": "Yürüyüşçüler alacakaranlık çökmeden sırtın altında kamp kurmaya karar verdi."
+    }
+  },
+  {
+    "id": "b1_u41_influence_verb",
+    "en": "influence",
+    "pos": "verb",
+    "ipa": "/ˈɪnfɫuəns/",
+    "vi": "ảnh hưởng, tác động",
+    "tr": "etkilemek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l1",
+    "example": {
+      "en": "Ocean currents strongly influence winter temperatures along western coasts.",
+      "vi": "Dòng hải lưu tác động mạnh tới nhiệt độ mùa đông bờ tây.",
+      "tr": "Okyanus akıntıları batı kıyılarındaki kış sıcaklıklarını güçlü biçimde etkiler."
+    }
+  },
+  {
+    "id": "b1_u41_persuade_verb",
+    "en": "persuade",
+    "pos": "verb",
+    "ipa": "/pɝˈsweɪd/",
+    "vi": "thuyết phục (ai làm gì)",
+    "tr": "razı etmek, ikna etmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l2",
+    "synGroup": "convince_persuade",
+    "example": {
+      "en": "Selin persuaded her grandfather to try video calls on his tablet.",
+      "vi": "Selin thuyết phục ông ngoại thử gọi video trên máy tính bảng.",
+      "tr": "Selin dedesini tabletinde görüntülü aramayı denemeye razı etti."
+    }
+  },
+  {
+    "id": "b1_u41_evaluate_verb",
+    "en": "evaluate",
+    "pos": "verb",
+    "ipa": "/iˈvæɫjuˌeɪt/",
+    "vi": "đánh giá, định giá",
+    "tr": "değerlendirmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l2",
+    "example": {
+      "en": "Independent testers evaluate bike brakes on wet cobblestone slopes.",
+      "vi": "Nhóm kiểm định độc lập đánh giá phanh xe đạp trên dốc đá ướt.",
+      "tr": "Bağımsız test uzmanları bisiklet frenlerini ıslak Arnavut kaldırımlı yokuşlarda değerlendirir."
+    }
+  },
+  {
+    "id": "b1_u41_contrast_verb",
+    "en": "contrast",
+    "pos": "verb",
+    "ipa": "/ˈkɑntɹæst/",
+    "vi": "đối chiếu, tương phản",
+    "tr": "karşılaştırmak, tezat oluşturmak",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l2",
+    "example": {
+      "en": "Chapter two contrasts coastal fishing towns with inland farming valleys.",
+      "vi": "Chương hai đối chiếu thị trấn chài ven biển với thung lũng nông nghiệp.",
+      "tr": "İkinci bölüm kıyı balıkçı kasabalarını iç kesimdeki tarım vadileriyle karşılaştırır."
+    }
+  },
+  {
+    "id": "b1_u41_analyze_verb",
+    "en": "analyze",
+    "pos": "verb",
+    "ipa": "/ˈænəˌɫaɪz/",
+    "vi": "phân tích",
+    "tr": "analiz etmek, çözümlemek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l2",
+    "example": {
+      "en": "Chemists analyzed spring water samples for calcium and iron levels.",
+      "vi": "Nhà hóa học phân tích mẫu nước suối tìm hàm lượng canxi, sắt.",
+      "tr": "Kimyagerler kaynak suyu örneklerini kalsiyum ve demir oranları açısından analiz etti."
+    }
+  },
+  {
+    "id": "b1_u41_examine_verb",
+    "en": "examine",
+    "pos": "verb",
+    "ipa": "/ɪɡˈzæmɪn/",
+    "vi": "kiểm tra kỹ, xem xét",
+    "tr": "incelemek, muayene etmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l2",
+    "example": {
+      "en": "A conservator examined the cracked oil painting under ultraviolet lamps.",
+      "vi": "Chuyên gia bảo tồn xem xét bức tranh sơn dầu nứt dưới đèn cực tím.",
+      "tr": "Bir konservatör çatlamış yağlıboya tabloyu morötesi lambalar altında inceledi."
+    }
+  },
+  {
+    "id": "b1_u41_estimate_verb",
+    "en": "estimate",
+    "pos": "verb",
+    "ipa": "/ˈɛstəˌmeɪt/",
+    "vi": "ước tính, ước lượng",
+    "tr": "tahmin etmek, hesaplamak",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l3",
+    "example": {
+      "en": "Foresters estimate that this cedar has stood for six centuries.",
+      "vi": "Kiểm lâm ước tính cây tuyết tùng này đã đứng sáu thế kỷ.",
+      "tr": "Ormancılar bu sedir ağacının altı yüzyıldır ayakta durduğunu tahmin ediyor."
+    }
+  },
+  {
+    "id": "b1_u41_conclude_verb",
+    "en": "conclude",
+    "pos": "verb",
+    "ipa": "/kənˈkɫud/",
+    "vi": "kết luận, khép lại",
+    "tr": "sonuca varmak, tamamlamak",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l3",
+    "example": {
+      "en": "Auditors concluded that leaking pipes wasted twenty percent of supply.",
+      "vi": "Kiểm toán viên kết luận đường ống rò làm thất thoát hai mươi phần trăm.",
+      "tr": "Denetçiler sızdıran boruların su kaynağının yüzde yirmisini boşa harcadığı sonucuna vardı."
+    }
+  },
+  {
+    "id": "b1_u41_assume_verb",
+    "en": "assume",
+    "pos": "verb",
+    "ipa": "/əˈsum/",
+    "vi": "cho rằng, giả định",
+    "tr": "varsaymak, farz etmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l3",
+    "example": {
+      "en": "Never assume a mountain trail stays dry just because town is sunny.",
+      "vi": "Đừng cho rằng đường núi khô ráo chỉ vì dưới phố đang nắng.",
+      "tr": "Kasaba güneşli diye dağ patikasının kuru kaldığını asla varsaymayın."
+    }
+  },
+  {
+    "id": "b1_u41_doubt_verb",
+    "en": "doubt",
+    "pos": "verb",
+    "ipa": "/ˈdaʊt/",
+    "vi": "nghi ngờ",
+    "tr": "şüphe duymak, kuşkulanmak",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l3",
+    "example": {
+      "en": "Nobody doubted her skill once she repaired the watch blindfolded.",
+      "vi": "Không ai còn nghi ngờ tay nghề khi cô sửa đồng hồ nhanh gọn.",
+      "tr": "Saati gözü kapalı onardıktan sonra kimse onun ustalığından şüphe duymadı."
+    }
+  },
+  {
+    "id": "b1_u41_realize_verb",
+    "en": "realize",
+    "pos": "verb",
+    "ipa": "/ˈɹiəˌɫaɪz/",
+    "vi": "nhận ra",
+    "tr": "fark etmek, idrak etmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l3",
+    "example": {
+      "en": "Halfway down the stairs, Leo realized his passport lay on the desk.",
+      "vi": "Đi nửa cầu thang, Leo chợt nhận ra hộ chiếu còn trên bàn.",
+      "tr": "Merdivenin yarısında Leo pasaportunun masada kaldığını fark etti."
+    }
+  },
+  {
+    "id": "b1_u41_recognize_verb",
+    "en": "recognize",
+    "pos": "verb",
+    "ipa": "/ˈɹɛkəɡˌnaɪz/",
+    "vi": "nhận ra (người, vật quen)",
+    "tr": "tanımak, ayırt etmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l4",
+    "example": {
+      "en": "Even after twelve years abroad, I recognized her laugh immediately.",
+      "vi": "Dù xa xứ mười hai năm, tôi vẫn nhận ra tiếng cười cô ngay.",
+      "tr": "Yurt dışında geçen on iki yıldan sonra bile gülüşünü hemen tanıdım."
+    }
+  },
+  {
+    "id": "b1_u41_remind_verb",
+    "en": "remind",
+    "pos": "verb",
+    "ipa": "/ɹiˈmaɪnd/",
+    "vi": "nhắc nhở, gợi nhớ",
+    "tr": "hatırlatmak",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l4",
+    "example": {
+      "en": "Pine smoke always reminds my father of winter cabins in Bolu.",
+      "vi": "Khói gỗ thông luôn gợi cha tôi nhớ căn nhà gỗ mùa đông.",
+      "tr": "Çam dumanı babama her zaman Bolu'daki kış kulübelerini hatırlatır."
+    }
+  },
+  {
+    "id": "b1_u41_suggest_verb",
+    "en": "suggest",
+    "pos": "verb",
+    "ipa": "/səˈdʒɛst/",
+    "vi": "gợi ý, đề nghị",
+    "tr": "önermek, tavsiye etmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l4",
+    "synGroup": "suggest_propose",
+    "example": {
+      "en": "May I suggest taking the coastal ferry instead of the tunnel?",
+      "vi": "Tôi xin gợi ý đi phà ven biển thay vì qua hầm nhé?",
+      "tr": "Tünel yerine kıyı feribotuna binmeyi önerebilir miyim?"
+    }
+  },
+  {
+    "id": "b1_u41_propose_verb",
+    "en": "propose",
+    "pos": "verb",
+    "ipa": "/pɹəˈpoʊz/",
+    "vi": "đề xuất (kế hoạch)",
+    "tr": "teklif etmek, sunmak",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l4",
+    "synGroup": "suggest_propose",
+    "example": {
+      "en": "Council architects proposed turning the old tram depot into studios.",
+      "vi": "Kiến trúc sư hội đồng đề xuất biến trạm tàu điện cũ thành xưởng vẽ.",
+      "tr": "Belediye mimarları eski tramvay deposunu atölyelere dönüştürmeyi teklif etti."
+    }
+  },
+  {
+    "id": "b1_u41_require_verb",
+    "en": "require",
+    "pos": "verb",
+    "ipa": "/ˌɹiˈkwaɪɝ/",
+    "vi": "đòi hỏi, yêu cầu",
+    "tr": "gerektirmek, zorunlu kılmak",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l4",
+    "example": {
+      "en": "Fragile orchid seedlings require filtered morning light and steady humidity.",
+      "vi": "Cây lan non mỏng manh đòi hỏi nắng sớm dịu và độ ẩm đều.",
+      "tr": "Hassas orkide fideleri süzülmüş sabah ışığı ve dengeli nem gerektirir."
+    }
+  },
+  {
+    "id": "b1_u41_provide_verb",
+    "en": "provide",
+    "pos": "verb",
+    "ipa": "/pɹəˈvaɪd/",
+    "vi": "cung cấp",
+    "tr": "sağlamak, temin etmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l5",
+    "example": {
+      "en": "Hostels provide clean linen and lockers at no extra charge.",
+      "vi": "Nhà trọ cung cấp ga trải sạch và tủ khóa không thu phụ phí.",
+      "tr": "Hosteller ek ücret almadan temiz çarşaf ve kilitli dolap sağlar."
+    }
+  },
+  {
+    "id": "b1_u41_admit_verb",
+    "en": "admit",
+    "pos": "verb",
+    "ipa": "/ədˈmɪt/",
+    "vi": "thừa nhận",
+    "tr": "kabul etmek, itiraf etmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l5",
+    "example": {
+      "en": "Even rival coaches admitted that Saturday's penalty kick was fair.",
+      "vi": "Ngay cả huấn luyện viên đối thủ cũng thừa nhận quả phạt đền đúng.",
+      "tr": "Rakip antrenörler bile cumartesi günkü penaltı vuruşunun adil olduğunu kabul etti."
+    }
+  },
+  {
+    "id": "b1_u41_deny_verb",
+    "en": "deny",
+    "pos": "verb",
+    "ipa": "/dɪˈnaɪ/",
+    "vi": "phủ nhận, từ chối",
+    "tr": "inkar etmek, reddetmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l5",
+    "example": {
+      "en": "Company spokespeople denied rumors that the regional plant would close.",
+      "vi": "Người phát ngôn công ty phủ nhận tin đồn nhà máy vùng đóng cửa.",
+      "tr": "Şirket sözcüleri bölge fabrikasının kapanacağı yönündeki söylentileri yalanladı."
+    }
+  },
+  {
+    "id": "b1_u41_insist_verb",
+    "en": "insist",
+    "pos": "verb",
+    "ipa": "/ˌɪnˈsɪst/",
+    "vi": "khăng khăng, nài nỉ",
+    "tr": "ısrar etmek, diretmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l5",
+    "example": {
+      "en": "Aunt Hoa insisted on packing warm sesame buns for our train ride.",
+      "vi": "Dì Hoa khăng khăng gói bánh mè nóng cho chuyến tàu chúng tôi.",
+      "tr": "Hoa Teyze tren yolculuğumuz için sıcak susamlı çörekler koymakta ısrar etti."
+    }
+  },
+  {
+    "id": "b1_u41_mention_verb",
+    "en": "mention",
+    "pos": "verb",
+    "ipa": "/ˈmɛnʃən/",
+    "vi": "đề cập, nhắc tới",
+    "tr": "bahsetmek, değinmek",
+    "cefr": "B1",
+    "unitId": "u41",
+    "lessonId": "u41_l5",
+    "example": {
+      "en": "Did the guide mention what time the castle gates lock?",
+      "vi": "Hướng dẫn viên có nhắc mấy giờ cổng lâu đài khóa không?",
+      "tr": "Rehber kale kapılarının saat kaçta kilitlendiğinden bahsetti mi?"
+    }
+  },
+  {
+    "id": "b1_u42_make_sense_phrase",
+    "en": "make sense",
+    "pos": "phrase",
+    "ipa": "/ˈmeɪk ˈsɛns/",
+    "vi": "hợp lý, có lý, dễ hiểu",
+    "tr": "mantıklı gelmek, anlamlı olmak",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l1",
+    "example": {
+      "en": "Splitting heavy gear between two packs makes sense on steep hikes.",
+      "vi": "Chia đồ nặng ra hai ba lô rất hợp lý khi leo dốc.",
+      "tr": "Dik yürüyüşlerde ağır malzemeyi iki çantaya bölmek mantıklı gelir."
+    }
+  },
+  {
+    "id": "b1_u42_take_advantage_of_phrase",
+    "en": "take advantage of",
+    "pos": "phrase",
+    "ipa": "/ˈteɪk ædˈvæntɪdʒ ˈəv/",
+    "vi": "tận dụng",
+    "tr": "faydalanmak, yararlanmak",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l1",
+    "example": {
+      "en": "Painters took advantage of clear morning light along the quay.",
+      "vi": "Các họa sĩ tận dụng ánh nắng sớm trong trẻo dọc bến cảng.",
+      "tr": "Ressamlar rıhtım boyunca berrak sabah ışığından yararlandı."
+    }
+  },
+  {
+    "id": "b1_u42_take_part_in_phrase",
+    "en": "take part in",
+    "pos": "phrase",
+    "ipa": "/ˈteɪk ˈpɑɹt ˈɪn/",
+    "vi": "tham gia vào",
+    "tr": "katılmak, yer almak",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l1",
+    "example": {
+      "en": "Over ninety Harbor residents took part in Sunday's beach cleanup.",
+      "vi": "Hơn chín mươi cư dân cảng đã tham gia dọn biển Chủ Nhật.",
+      "tr": "Doksandan fazla liman sakini pazar günkü sahil temizliğine katıldı."
+    }
+  },
+  {
+    "id": "b1_u42_keep_in_touch_phrase",
+    "en": "keep in touch",
+    "pos": "phrase",
+    "ipa": "/ˈkip ˈɪn ˈtətʃ/",
+    "vi": "giữ liên lạc",
+    "tr": "iletişimi koparmamak, haberleşmek",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l1",
+    "example": {
+      "en": "Former flatmates still keep in touch through monthly postcard swaps.",
+      "vi": "Bạn cùng phòng cũ vẫn giữ liên lạc qua bưu thiếp hàng tháng.",
+      "tr": "Eski ev arkadaşları aylık kartpostal değişimiyle hala iletişimi sürdürüyor."
+    }
+  },
+  {
+    "id": "b1_u42_run_out_of_phrase",
+    "en": "run out of",
+    "pos": "phrase",
+    "ipa": "/ˈɹən ˈaʊt ˈəv/",
+    "vi": "hết sạch, cạn kiệt",
+    "tr": "tüketmek, kalmamak",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l1",
+    "example": {
+      "en": "Buy printer paper today before our office runs out of sheets.",
+      "vi": "Hãy mua giấy in hôm nay trước khi văn phòng hết sạch giấy.",
+      "tr": "Ofisimizin kağıtları tükenmeden bugün yazıcı kağıdı alın."
+    }
+  },
+  {
+    "id": "b1_u42_look_forward_to_phrase",
+    "en": "look forward to",
+    "pos": "phrase",
+    "ipa": "/ˈɫʊk ˈfɔɹwɝd tə/",
+    "vi": "mong đợi, háo hức chờ",
+    "tr": "dört gözle beklemek",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l2",
+    "example": {
+      "en": "Children across town look forward to lantern night every autumn.",
+      "vi": "Trẻ em khắp phố háo hức mong đợi đêm đèn lồng mỗi mùa thu.",
+      "tr": "Kasabadaki çocuklar her sonbahar fener gecesini dört gözle bekler."
+    }
+  },
+  {
+    "id": "b1_u42_figure_out_phrase",
+    "en": "figure out",
+    "pos": "phrase",
+    "ipa": "/ˈfɪɡjɝ ˈaʊt/",
+    "vi": "tìm ra lời giải, hiểu ra",
+    "tr": "çözmek, anlamak",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l2",
+    "example": {
+      "en": "Give me ten quiet minutes to figure out this wiring diagram.",
+      "vi": "Cho tôi mười phút yên tĩnh để hiểu ra sơ đồ dây điện này.",
+      "tr": "Bu kablo şemasını çözmem için bana on sakin dakika verin."
+    }
+  },
+  {
+    "id": "b1_u42_keep_track_of_phrase",
+    "en": "keep track of",
+    "pos": "phrase",
+    "ipa": "/ˈkip ˈtɹæk ˈəv/",
+    "vi": "theo dõi, nắm bắt sát",
+    "tr": "takip etmek, kaydını tutmak",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l2",
+    "example": {
+      "en": "A pocket notebook helps gardeners keep track of planting dates.",
+      "vi": "Sổ tay bỏ túi giúp người làm vườn theo dõi ngày gieo hạt.",
+      "tr": "Cep defteri bahçıvanların ekim tarihlerini takip etmesine yardımcı olur."
+    }
+  },
+  {
+    "id": "b1_u42_come_up_with_phrase",
+    "en": "come up with",
+    "pos": "phrase",
+    "ipa": "/ˈkəm ˈəp ˈwɪð/",
+    "vi": "nghĩ ra, nảy ra (ý tưởng)",
+    "tr": "bulmak, ortaya atmak (fikir)",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l2",
+    "example": {
+      "en": "Students came up with a clever pulley for lifting stage curtains.",
+      "vi": "Học sinh nghĩ ra hệ ròng rọc khéo léo để kéo rèm sân khấu.",
+      "tr": "Öğrenciler sahne perdelerini kaldırmak için zekice bir makara sistemi buldu."
+    }
+  },
+  {
+    "id": "b1_u42_point_out_phrase",
+    "en": "point out",
+    "pos": "phrase",
+    "ipa": "/ˈpɔɪnt ˈaʊt/",
+    "vi": "chỉ ra, lưu ý",
+    "tr": "işaret etmek, dikkat çekmek",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l2",
+    "example": {
+      "en": "Our astronomy guide pointed out Orion above the pine ridge.",
+      "vi": "Hướng dẫn viên thiên văn chỉ ra chòm Lạp Hộ trên đồi thông.",
+      "tr": "Astronomi rehberimiz çam sırtının üzerindeki Avcı takımyıldızına işaret etti."
+    }
+  },
+  {
+    "id": "b1_u42_carry_out_phrase",
+    "en": "carry out",
+    "pos": "phrase",
+    "ipa": "/ˈkæɹi ˈaʊt/",
+    "vi": "tiến hành, thực hiện",
+    "tr": "yürütmek, gerçekleştirmek",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l3",
+    "example": {
+      "en": "Divers carried out safety checks along the underwater pipeline.",
+      "vi": "Thợ lặn tiến hành kiểm tra an toàn dọc đường ống ngầm.",
+      "tr": "Dalgıçlar su altı boru hattı boyunca güvenlik kontrolleri gerçekleştirdi."
+    }
+  },
+  {
+    "id": "b1_u42_set_up_phrase",
+    "en": "set up",
+    "pos": "phrase",
+    "ipa": "/ˈsɛt ˈəp/",
+    "vi": "thiết lập, dựng lên",
+    "tr": "kurmak, hazırlamak",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l3",
+    "example": {
+      "en": "Vendors set up canvas stalls before sunrise at the spice market.",
+      "vi": "Tiểu thương dựng sạp bạt trước bình minh tại chợ gia vị.",
+      "tr": "Satıcılar baharat pazarında gün doğumundan önce bez tezgahlar kurdu."
+    }
+  },
+  {
+    "id": "b1_u42_turn_down_phrase",
+    "en": "turn down",
+    "pos": "phrase",
+    "ipa": "/ˈtɝn ˈdaʊn/",
+    "vi": "từ chối; vặn nhỏ lại",
+    "tr": "geri çevirmek; sesini kısmak",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l3",
+    "example": {
+      "en": "She politely turned down the transfer so her kids stayed put.",
+      "vi": "Cô lịch sự từ chối đợt chuyển công tác để con không chuyển trường.",
+      "tr": "Çocukları yer değiştirmesin diye tayin teklifini nazikçe geri çevirdi."
+    }
+  },
+  {
+    "id": "b1_u42_deal_with_phrase",
+    "en": "deal with",
+    "pos": "phrase",
+    "ipa": "/ˈdiɫ ˈwɪð/",
+    "vi": "giải quyết, đối phó với",
+    "tr": "ilgilenmek, başa çıkmak",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l3",
+    "example": {
+      "en": "Harbor clerks deal with customs paperwork for forty vessels daily.",
+      "vi": "Nhân viên cảng giải quyết giấy tờ hải quan cho bốn mươi tàu ngày.",
+      "tr": "Liman memurları her gün kırk geminin gümrük evraklarıyla ilgilenir."
+    }
+  },
+  {
+    "id": "b1_u42_depend_on_phrase",
+    "en": "depend on",
+    "pos": "phrase",
+    "ipa": "/dɪˈpɛnd ˈɑn/",
+    "vi": "phụ thuộc vào, dựa vào",
+    "tr": "bağlı olmak, dayanmak",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l3",
+    "example": {
+      "en": "Mountain ferry schedules depend on wind speed across the lake.",
+      "vi": "Lịch phà vùng núi phụ thuộc vào tốc độ gió ngang mặt hồ.",
+      "tr": "Dağ feribotu seferleri göl üzerindeki rüzgar hızına bağlıdır."
+    }
+  },
+  {
+    "id": "b1_u42_in_fact_phrase",
+    "en": "in fact",
+    "pos": "phrase",
+    "ipa": "/ˈɪn ˈfækt/",
+    "vi": "thực tế là, thật ra",
+    "tr": "aslında, doğrusu",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l4",
+    "example": {
+      "en": "The trail looked steep; in fact, gentle switchbacks made climbing easy.",
+      "vi": "Đường mòn trông dốc; thực ra các khúc cua thoai thoải rất dễ leo.",
+      "tr": "Patika dik görünüyordu; aslında yumuşak virajlar tırmanışı kolaylaştırdı."
+    }
+  },
+  {
+    "id": "b1_u42_on_purpose_phrase",
+    "en": "on purpose",
+    "pos": "phrase",
+    "ipa": "/ˈɑn ˈpɝpəs/",
+    "vi": "cố ý, có chủ đích",
+    "tr": "bilerek, kasten",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l4",
+    "example": {
+      "en": "Designers left raw brick exposed on purpose for acoustic warmth.",
+      "vi": "Nhà thiết kế cố ý để lộ gạch thô nhằm tạo độ ấm âm.",
+      "tr": "Tasarımcılar akustik sıcaklık için ham tuğlayı bilerek açıkta bıraktı."
+    }
+  },
+  {
+    "id": "b1_u42_by_accident_phrase",
+    "en": "by accident",
+    "pos": "phrase",
+    "ipa": "/ˈbaɪ ˈæksədənt/",
+    "vi": "tình cờ, vô tình",
+    "tr": "kazara, tesadüfen",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l4",
+    "example": {
+      "en": "Fleming discovered penicillin partially by accident in a cluttered lab.",
+      "vi": "Fleming phát hiện ra penicillin một phần nhờ tình cờ trong phòng thí nghiệm.",
+      "tr": "Fleming penisilini dağınık bir laboratuvarda kısmen tesadüfen keşfetti."
+    }
+  },
+  {
+    "id": "b1_u42_at_least_phrase",
+    "en": "at least",
+    "pos": "phrase",
+    "ipa": "/ˈæt ˈɫist/",
+    "vi": "ít nhất là",
+    "tr": "en az, en azından",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l4",
+    "example": {
+      "en": "Carry at least two liters of water on summer canyon walks.",
+      "vi": "Hãy mang theo ít nhất hai lít nước khi đi hẻm núi mùa hè.",
+      "tr": "Yazın kanyon yürüyüşlerinde yanınızda en az iki litre su taşıyın."
+    }
+  },
+  {
+    "id": "b1_u42_in_advance_phrase",
+    "en": "in advance",
+    "pos": "phrase",
+    "ipa": "/ˈɪn ədˈvæns/",
+    "vi": "trước (thời hạn)",
+    "tr": "önceden, peşinen",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l4",
+    "example": {
+      "en": "Reserve sleeper berths two weeks in advance during festival season.",
+      "vi": "Hãy đặt giường tàu trước hai tuần vào mùa lễ hội.",
+      "tr": "Festival sezonunda yataklı vagon yerlerini iki hafta önceden ayırtın."
+    }
+  },
+  {
+    "id": "b1_u42_for_instance_phrase",
+    "en": "for instance",
+    "pos": "phrase",
+    "ipa": "/fɝ ˈɪnstəns/",
+    "vi": "chẳng hạn, ví dụ như",
+    "tr": "örneğin, mesela",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l5",
+    "example": {
+      "en": "Many herbs thrive indoors; basil, for instance, loves sunny windowsills.",
+      "vi": "Nhiều rau thơm mọc tốt trong nhà; húng quế chẳng hạn thích bệ cửa nắng.",
+      "tr": "Pek çok ot içeride iyi yetişir; örneğin fesleğen güneşli pencere önlerini sever."
+    }
+  },
+  {
+    "id": "b1_u42_on_average_phrase",
+    "en": "on average",
+    "pos": "phrase",
+    "ipa": "/ˈɑn ˈævɝɪdʒ/",
+    "vi": "trung bình",
+    "tr": "ortalama olarak",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l5",
+    "example": {
+      "en": "On average, coastal express trains depart every twelve minutes.",
+      "vi": "Trung bình, các chuyến tàu tốc hành ven biển chạy mỗi mười hai phút.",
+      "tr": "Kıyı ekspres trenleri ortalama olarak on iki dakikada bir kalkar."
+    }
+  },
+  {
+    "id": "b1_u42_in_general_phrase",
+    "en": "in general",
+    "pos": "phrase",
+    "ipa": "/ˈɪn ˈdʒɛnɝəɫ/",
+    "vi": "nhìn chung, nói chung",
+    "tr": "genel olarak, genelde",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l5",
+    "example": {
+      "en": "In general, highland summers stay cooler than humid river valleys.",
+      "vi": "Nhìn chung, mùa hè cao nguyên mát hơn các thung lũng sông ẩm.",
+      "tr": "Genel olarak yayla yazları nemli nehir vadilerinden daha serin geçer."
+    }
+  },
+  {
+    "id": "b1_u42_out_of_date_phrase",
+    "en": "out of date",
+    "pos": "phrase",
+    "ipa": "/ˈaʊt ˈəv ˈdeɪt/",
+    "vi": "lỗi thời, hết hạn",
+    "tr": "güncelliğini yitirmiş, süresi geçmiş",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l5",
+    "example": {
+      "en": "Printed bus maps from five years ago are badly out of date.",
+      "vi": "Bản đồ xe buýt in từ năm năm trước đã quá lỗi thời.",
+      "tr": "Beş yıl öncesine ait basılı otobüs haritaları fena halde güncelliğini yitirmiş."
+    }
+  },
+  {
+    "id": "b1_u42_up_to_date_phrase",
+    "en": "up to date",
+    "pos": "phrase",
+    "ipa": "/ˈəp tə ˈdeɪt/",
+    "vi": "cập nhật mới nhất",
+    "tr": "güncel",
+    "cefr": "B1",
+    "unitId": "u42",
+    "lessonId": "u42_l5",
+    "example": {
+      "en": "Harbor noticeboards keep sailors up to date on tide changes.",
+      "vi": "Bảng tin bến cảng giúp thủy thủ cập nhật sát lịch thủy triều.",
+      "tr": "Liman duyuru panoları denizcileri gelgit değişimleri konusunda güncel tutar."
     }
   }
 ];

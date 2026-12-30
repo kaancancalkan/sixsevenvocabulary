@@ -24,6 +24,15 @@
   "adapt": [
     "/əˈdæpt/"
   ],
+  "admit": [
+    "/ədˈmɪt/"
+  ],
+  "advance": [
+    "/ədˈvæns/"
+  ],
+  "advantage": [
+    "/ædˈvæntɪdʒ/"
+  ],
   "adventure": [
     "/ædˈvɛntʃɝ/",
     "/ədˈvɛntʃɝ/"
@@ -64,6 +73,9 @@
   ],
   "ambulance": [
     "/ˈæmbjəɫəns/"
+  ],
+  "analyze": [
+    "/ˈænəˌɫaɪz/"
   ],
   "ancient": [
     "/ˈeɪnʃənt/",
@@ -120,8 +132,14 @@
   "assignment": [
     "/əˈsaɪnmənt/"
   ],
+  "assume": [
+    "/əˈsum/"
+  ],
   "astronaut": [
     "/ˈæstɹəˌnɑt/"
+  ],
+  "at": [
+    "/ˈæt/"
   ],
   "atmosphere": [
     "/ˈætməsˌfɪɹ/"
@@ -146,6 +164,11 @@
   ],
   "autumn": [
     "/ˈɔtəm/"
+  ],
+  "average": [
+    "/ˈævɝɪdʒ/",
+    "/ˈævɹədʒ/",
+    "/ˈævɹɪdʒ/"
   ],
   "avoid": [
     "/əˈvɔɪd/"
@@ -359,6 +382,9 @@
     "/ˈbətən/"
   ],
   "buy": [
+    "/ˈbaɪ/"
+  ],
+  "by": [
     "/ˈbaɪ/"
   ],
   "cable": [
@@ -587,6 +613,9 @@
   "compass": [
     "/ˈkəmpəs/"
   ],
+  "complain": [
+    "/kəmˈpɫeɪn/"
+  ],
   "computer": [
     "/kəmˈpjutɝ/"
   ],
@@ -597,8 +626,14 @@
     "/ˈkɑnsɝt/",
     "/kənˈsɝt/"
   ],
+  "conclude": [
+    "/kənˈkɫud/"
+  ],
   "confident": [
     "/ˈkɑnfədənt/"
+  ],
+  "confirm": [
+    "/kənˈfɝm/"
   ],
   "connect": [
     "/kəˈnɛkt/"
@@ -610,8 +645,15 @@
     "/ˈkɑnˌtɹækt/",
     "/kənˈtɹækt/"
   ],
+  "contrast": [
+    "/ˈkɑntɹæst/",
+    "/kənˈtɹæst/"
+  ],
   "conversation": [
     "/ˌkɑnvɝˈseɪʃən/"
+  ],
+  "convince": [
+    "/kənˈvɪns/"
   ],
   "cook": [
     "/ˈkʊk/"
@@ -724,11 +766,17 @@
   "deadline": [
     "/ˈdɛdˌɫaɪn/"
   ],
+  "deal": [
+    "/ˈdiɫ/"
+  ],
   "debate": [
     "/dəˈbeɪt/"
   ],
   "debt": [
     "/ˈdɛt/"
+  ],
+  "decide": [
+    "/ˌdɪˈsaɪd/"
   ],
   "degree": [
     "/dɪˈɡɹi/"
@@ -749,6 +797,12 @@
     "/ˈdɛnɪst/",
     "/ˈdɛntəst/",
     "/ˈdɛntɪst/"
+  ],
+  "deny": [
+    "/dɪˈnaɪ/"
+  ],
+  "depend": [
+    "/dɪˈpɛnd/"
   ],
   "describe": [
     "/dɪsˈkɹaɪb/"
@@ -822,6 +876,9 @@
   ],
   "door": [
     "/ˈdɔɹ/"
+  ],
+  "doubt": [
+    "/ˈdaʊt/"
   ],
   "down": [
     "/ˈdaʊn/"
@@ -961,6 +1018,14 @@
   "escape": [
     "/ɪˈskeɪp/"
   ],
+  "estimate": [
+    "/ˈɛstəˌmeɪt/",
+    "/ˈɛstəmət/"
+  ],
+  "evaluate": [
+    "/iˈvæɫjuˌeɪt/",
+    "/ɪˈvæɫjuˌeɪt/"
+  ],
   "evening": [
     "/ˈivnɪŋ/"
   ],
@@ -969,6 +1034,9 @@
   ],
   "exam": [
     "/ɪɡˈzæm/"
+  ],
+  "examine": [
+    "/ɪɡˈzæmɪn/"
   ],
   "exchange": [
     "/ɪksˈtʃeɪndʒ/"
@@ -1006,6 +1074,9 @@
   ],
   "face": [
     "/ˈfeɪs/"
+  ],
+  "fact": [
+    "/ˈfækt/"
   ],
   "failure": [
     "/ˈfeɪɫjɝ/"
@@ -1047,6 +1118,9 @@
   ],
   "fever": [
     "/ˈfivɝ/"
+  ],
+  "figure": [
+    "/ˈfɪɡjɝ/"
   ],
   "file": [
     "/ˈfaɪɫ/"
@@ -1136,6 +1210,9 @@
   "fork": [
     "/ˈfɔɹk/"
   ],
+  "forward": [
+    "/ˈfɔɹwɝd/"
+  ],
   "four": [
     "/ˈfɔɹ/"
   ],
@@ -1195,6 +1272,10 @@
   ],
   "garlic": [
     "/ˈɡɑɹɫɪk/"
+  ],
+  "general": [
+    "/ˈdʒɛnɝəɫ/",
+    "/ˈdʒɛnɹəɫ/"
   ],
   "generation": [
     "/ˌdʒɛnɝˈeɪʃən/"
@@ -1452,11 +1533,20 @@
   "industry": [
     "/ˈɪndəstɹi/"
   ],
+  "influence": [
+    "/ˈɪnfɫuəns/"
+  ],
   "inform": [
     "/ˌɪnˈfɔɹm/"
   ],
   "injury": [
     "/ˈɪndʒɝi/"
+  ],
+  "insist": [
+    "/ˌɪnˈsɪst/"
+  ],
+  "instance": [
+    "/ˈɪnstəns/"
   ],
   "international": [
     "/ˌɪnɝˈnæʃənəɫ/",
@@ -1516,6 +1606,9 @@
   "justice": [
     "/ˈdʒəstəs/",
     "/ˈdʒəstɪs/"
+  ],
+  "keep": [
+    "/ˈkip/"
   ],
   "key": [
     "/ˈki/"
@@ -1586,6 +1679,9 @@
   ],
   "learn": [
     "/ˈɫɝn/"
+  ],
+  "least": [
+    "/ˈɫist/"
   ],
   "leather": [
     "/ˈɫɛðɝ/"
@@ -1736,6 +1832,9 @@
   ],
   "mental": [
     "/ˈmɛntəɫ/"
+  ],
+  "mention": [
+    "/ˈmɛnʃən/"
   ],
   "menu": [
     "/ˈmɛnju/"
@@ -1995,6 +2094,9 @@
   "park": [
     "/ˈpɑɹk/"
   ],
+  "part": [
+    "/ˈpɑɹt/"
+  ],
   "party": [
     "/ˈpɑɹti/"
   ],
@@ -2033,6 +2135,9 @@
   ],
   "personal": [
     "/ˈpɝsɪnəɫ/"
+  ],
+  "persuade": [
+    "/pɝˈsweɪd/"
   ],
   "pet": [
     "/ˈpɛt/"
@@ -2091,6 +2196,9 @@
   ],
   "pocket": [
     "/ˈpɑkət/"
+  ],
+  "point": [
+    "/ˈpɔɪnt/"
   ],
   "police": [
     "/pəˈɫis/"
@@ -2185,6 +2293,9 @@
   "promote": [
     "/pɹəˈmoʊt/"
   ],
+  "propose": [
+    "/pɹəˈpoʊz/"
+  ],
   "protect": [
     "/pɹəˈtɛkt/"
   ],
@@ -2194,6 +2305,9 @@
   "prove": [
     "/ˈpɹuv/"
   ],
+  "provide": [
+    "/pɹəˈvaɪd/"
+  ],
   "public": [
     "/ˈpəbɫɪk/"
   ],
@@ -2202,6 +2316,9 @@
   ],
   "purple": [
     "/ˈpɝpəɫ/"
+  ],
+  "purpose": [
+    "/ˈpɝpəs/"
   ],
   "put": [
     "/ˈpʊt/"
@@ -2248,9 +2365,15 @@
   "real": [
     "/ˈɹiɫ/"
   ],
+  "realize": [
+    "/ˈɹiəˌɫaɪz/"
+  ],
   "receipt": [
     "/ɹiˈsit/",
     "/ɹɪˈsit/"
+  ],
+  "recognize": [
+    "/ˈɹɛkəɡˌnaɪz/"
   ],
   "recommend": [
     "/ˌɹɛkəˈmɛnd/"
@@ -2286,6 +2409,9 @@
     "/ɹiˈmɛmbɝ/",
     "/ɹɪˈmɛmbɝ/"
   ],
+  "remind": [
+    "/ɹiˈmaɪnd/"
+  ],
   "renewable": [
     "/ɹiˈnuəbəɫ/"
   ],
@@ -2299,6 +2425,11 @@
   "report": [
     "/ɹiˈpɔɹt/",
     "/ɹɪˈpɔɹt/"
+  ],
+  "require": [
+    "/ˌɹiˈkwaɪɝ/",
+    "/ɹiˈkwaɪɹ/",
+    "/ɹɪˈkwaɪɝ/"
   ],
   "rescue": [
     "/ˈɹɛskju/"
@@ -2460,6 +2591,9 @@
   "send": [
     "/ˈsɛnd/"
   ],
+  "sense": [
+    "/ˈsɛns/"
+  ],
   "sensor": [
     "/ˈsɛnsɝ/"
   ],
@@ -2469,6 +2603,9 @@
   "service": [
     "/ˈsɝvəs/",
     "/ˈsɝvɪs/"
+  ],
+  "set": [
+    "/ˈsɛt/"
   ],
   "seven": [
     "/ˈsɛvən/"
@@ -2719,6 +2856,9 @@
   "sugar": [
     "/ˈʃʊɡɝ/"
   ],
+  "suggest": [
+    "/səˈdʒɛst/"
+  ],
   "suitcase": [
     "/ˈsutˌkeɪs/"
   ],
@@ -2911,6 +3051,9 @@
   "topic": [
     "/ˈtɑpɪk/"
   ],
+  "touch": [
+    "/ˈtətʃ/"
+  ],
   "towel": [
     "/ˈtaʊəɫ/",
     "/ˈtaʊɫ/"
@@ -2923,6 +3066,9 @@
   ],
   "toy": [
     "/ˈtɔɪ/"
+  ],
+  "track": [
+    "/ˈtɹæk/"
   ],
   "tradition": [
     "/tɹəˈdɪʃən/"
@@ -3126,6 +3272,12 @@
   ],
   "wish": [
     "/ˈwɪʃ/"
+  ],
+  "with": [
+    "/ˈwɪð/",
+    "/ˈwɪθ/",
+    "/wɪð/",
+    "/wɪθ/"
   ],
   "woman": [
     "/ˈwʊmən/"
