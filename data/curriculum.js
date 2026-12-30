@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (14 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (16 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -1038,6 +1038,154 @@ window.CURRICULUM_UNITS = [
           "a1_u14_light_noun",
           "a1_u14_sound_noun",
           "a1_u14_call_verb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u15",
+    "cefr": "A2",
+    "order": 15,
+    "icon": "chef-hat",
+    "color": "#f97316",
+    "legacyWorlds": [
+      "food"
+    ],
+    "titleVi": "Nấu nướng & Ăn hàng",
+    "titleTr": "Mutfak ve Dışarıda Yemek",
+    "lessons": [
+      {
+        "id": "u15_l1",
+        "titleVi": "Nguyên liệu nấu ăn",
+        "titleTr": "Yemek Malzemeleri",
+        "wordIds": [
+          "a2_u15_butter_noun",
+          "a2_u15_honey_noun",
+          "a2_u15_salad_noun",
+          "a2_u15_noodle_noun",
+          "a2_u15_pepper_noun"
+        ]
+      },
+      {
+        "id": "u15_l2",
+        "titleVi": "Rau củ & Gia vị",
+        "titleTr": "Sebzeler ve Tatlar",
+        "wordIds": [
+          "a2_u15_onion_noun",
+          "a2_u15_garlic_noun",
+          "a2_u15_potato_noun",
+          "a2_u15_tomato_noun",
+          "a2_u15_mango_noun"
+        ]
+      },
+      {
+        "id": "u15_l3",
+        "titleVi": "Dụng cụ bàn ăn",
+        "titleTr": "Sofra Eşyaları",
+        "wordIds": [
+          "a2_u15_plate_noun",
+          "a2_u15_bowl_noun",
+          "a2_u15_spoon_noun",
+          "a2_u15_fork_noun",
+          "a2_u15_knife_noun"
+        ]
+      },
+      {
+        "id": "u15_l4",
+        "titleVi": "Gọi món ở nhà hàng",
+        "titleTr": "Restoranda Sipariş",
+        "wordIds": [
+          "a2_u15_menu_noun",
+          "a2_u15_waiter_noun",
+          "a2_u15_order_verb",
+          "a2_u15_bill_noun",
+          "a2_u15_delicious_adj"
+        ]
+      },
+      {
+        "id": "u15_l5",
+        "titleVi": "Cách chế biến & Khẩu vị",
+        "titleTr": "Pişirme Yöntemleri ve Tat",
+        "wordIds": [
+          "a2_u15_boil_verb",
+          "a2_u15_fry_verb",
+          "a2_u15_bake_verb",
+          "a2_u15_sweet_adj",
+          "a2_u15_spicy_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u16",
+    "cefr": "A2",
+    "order": 16,
+    "icon": "shopping-bag",
+    "color": "#0ea5e9",
+    "legacyWorlds": [
+      "city"
+    ],
+    "titleVi": "Mua sắm & Tiền bạc",
+    "titleTr": "Alışveriş ve Para",
+    "lessons": [
+      {
+        "id": "u16_l1",
+        "titleVi": "Giá cả & Hóa đơn",
+        "titleTr": "Fiyat ve Fiş",
+        "wordIds": [
+          "a2_u16_price_noun",
+          "a2_u16_cheap_adj",
+          "a2_u16_expensive_adj",
+          "a2_u16_money_noun",
+          "a2_u16_cash_noun"
+        ]
+      },
+      {
+        "id": "u16_l2",
+        "titleVi": "Thanh toán & Thẻ ví",
+        "titleTr": "Ödeme ve Cüzdan",
+        "wordIds": [
+          "a2_u16_coin_noun",
+          "a2_u16_wallet_noun",
+          "a2_u16_card_noun",
+          "a2_u16_receipt_noun",
+          "a2_u16_discount_noun"
+        ]
+      },
+      {
+        "id": "u16_l3",
+        "titleVi": "Trao đổi & Mua bán",
+        "titleTr": "Satmak, Harcamak ve Tasarruf",
+        "wordIds": [
+          "a2_u16_sell_verb",
+          "a2_u16_cost_verb",
+          "a2_u16_spend_verb",
+          "a2_u16_save_verb",
+          "a2_u16_choose_verb"
+        ]
+      },
+      {
+        "id": "u16_l4",
+        "titleVi": "Thử đồ & Kích cỡ",
+        "titleTr": "Beden ve Deneme",
+        "wordIds": [
+          "a2_u16_size_noun",
+          "a2_u16_fit_verb",
+          "a2_u16_try_on_phrase",
+          "a2_u16_return_verb",
+          "a2_u16_change_noun"
+        ]
+      },
+      {
+        "id": "u16_l5",
+        "titleVi": "Khách hàng & Quà tặng",
+        "titleTr": "Müşteri, Paket ve Hediye",
+        "wordIds": [
+          "a2_u16_customer_noun",
+          "a2_u16_bakery_noun",
+          "a2_u16_gift_noun",
+          "a2_u16_bottle_noun",
+          "a2_u16_box_noun"
         ]
       }
     ]
