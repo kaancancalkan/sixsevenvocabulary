@@ -1,4 +1,4 @@
-/* Verified CEFR A2 Vocabulary (300 entries) — see data/SOURCES.md */
+/* Verified CEFR A2 Vocabulary (350 entries) — see data/SOURCES.md */
 window.VOCAB_A2 = [
   {
     "id": "a2_u15_butter_noun",
@@ -4912,6 +4912,811 @@ window.VOCAB_A2 = [
       "en": "Never leave a burning candle unattended near bedroom curtains.",
       "vi": "Đừng bao giờ để nến đang cháy không ai trông gần rèm.",
       "tr": "Yatak odası perdelerinin yakınında yanan bir mumu asla başıboş bırakmayın."
+    }
+  },
+  {
+    "id": "a2_u27_brave_adj",
+    "en": "brave",
+    "pos": "adj",
+    "ipa": "/ˈbɹeɪv/",
+    "vi": "dũng cảm, gan dạ",
+    "tr": "cesur, yürekli",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l1",
+    "example": {
+      "en": "It was brave of her to speak before three hundred people.",
+      "vi": "Cô ấy thật dũng cảm khi phát biểu trước ba trăm người.",
+      "tr": "Üç yüz kişinin önünde konuşması çok cesurcaydı."
+    }
+  },
+  {
+    "id": "a2_u27_smart_adj",
+    "en": "smart",
+    "pos": "adj",
+    "ipa": "/ˈsmɑɹt/",
+    "vi": "thông minh, lanh lợi",
+    "tr": "zeki, akıllı",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l1",
+    "synGroup": "smart_clever",
+    "example": {
+      "en": "Bringing a folding stool to the parade was a smart move.",
+      "vi": "Mang ghế gấp đi xem diễu hành là một nước đi thông minh.",
+      "tr": "Geçit törenine katlanır tabure getirmek akıllıca bir hareketti."
+    }
+  },
+  {
+    "id": "a2_u27_clever_adj",
+    "en": "clever",
+    "pos": "adj",
+    "ipa": "/ˈkɫɛvɝ/",
+    "vi": "khéo léo, sắc sảo",
+    "tr": "kurnaz, pratik zekalı",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l1",
+    "synGroup": "smart_clever",
+    "example": {
+      "en": "A clever crow dropped pebbles into the pitcher to drink.",
+      "vi": "Con quạ khôn ngoan thả sỏi vào bình để uống được nước.",
+      "tr": "Pratik zekalı bir karga su içmek için testinin içine çakıl taşları attı."
+    }
+  },
+  {
+    "id": "a2_u27_polite_adj",
+    "en": "polite",
+    "pos": "adj",
+    "ipa": "/pəˈɫaɪt/",
+    "vi": "lịch sự, lễ phép",
+    "tr": "nazik, kibar",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l1",
+    "example": {
+      "en": "Write a polite note thanking the host for dinner.",
+      "vi": "Hãy viết một lời nhắn lịch sự cảm ơn chủ nhà bữa tối.",
+      "tr": "Ev sahibine akşam yemeği için teşekkür eden nazik bir not yazın."
+    }
+  },
+  {
+    "id": "a2_u27_honest_adj",
+    "en": "honest",
+    "pos": "adj",
+    "ipa": "/ˈɑnəst/",
+    "vi": "trung thực, thật thà",
+    "tr": "dürüst",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l1",
+    "example": {
+      "en": "An honest finder turned my lost wallet in to security.",
+      "vi": "Một người nhặt trung thực đã nộp ví thất lạc của tôi cho bảo vệ.",
+      "tr": "Dürüst bir bulan kayıp cüzdanımı güvenliğe teslim etti."
+    }
+  },
+  {
+    "id": "a2_u27_lazy_adj",
+    "en": "lazy",
+    "pos": "adj",
+    "ipa": "/ˈɫeɪzi/",
+    "vi": "lười biếng",
+    "tr": "tembel, üşengeç",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l2",
+    "example": {
+      "en": "Warm Sunday afternoons make even active dogs feel lazy.",
+      "vi": "Chiều Chủ Nhật ấm áp làm những chú chó năng động cũng lười.",
+      "tr": "Ilık pazar öğleden sonraları hareketli köpekleri bile tembelleştirir."
+    }
+  },
+  {
+    "id": "a2_u27_careful_adj",
+    "en": "careful",
+    "pos": "adj",
+    "ipa": "/ˈkɛɹfəɫ/",
+    "vi": "cẩn thận",
+    "tr": "dikkatli",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l2",
+    "example": {
+      "en": "Be extra careful while cycling across wet tram tracks.",
+      "vi": "Hãy thật cẩn thận khi đạp xe qua đường ray xe điện ướt.",
+      "tr": "Islak tramvay raylarından bisikletle geçerken ekstra dikkatli olun."
+    }
+  },
+  {
+    "id": "a2_u27_careless_adj",
+    "en": "careless",
+    "pos": "adj",
+    "ipa": "/ˈkɛɹɫəs/",
+    "vi": "bất cẩn, cẩu thả",
+    "tr": "dikkatsiz",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l2",
+    "example": {
+      "en": "One careless typo changed the meaning of the whole notice.",
+      "vi": "Một lỗi gõ phím bất cẩn làm đổi nghĩa cả thông báo.",
+      "tr": "Dikkatsiz bir yazım hatası bütün duyurunun anlamını değiştirdi."
+    }
+  },
+  {
+    "id": "a2_u27_patient_adj",
+    "en": "patient",
+    "pos": "adj",
+    "ipa": "/ˈpeɪʃənt/",
+    "vi": "kiên nhẫn",
+    "tr": "sabırlı",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l2",
+    "example": {
+      "en": "Good language teachers stay patient when beginners hesitate.",
+      "vi": "Giáo viên ngoại ngữ giỏi luôn kiên nhẫn khi người mới ngập ngừng.",
+      "tr": "İyi dil öğretmenleri yeni başlayanlar duraksadığında sabırlı kalır."
+    }
+  },
+  {
+    "id": "a2_u27_creative_adj",
+    "en": "creative",
+    "pos": "adj",
+    "ipa": "/kɹiˈeɪtɪv/",
+    "vi": "sáng tạo",
+    "tr": "yaratıcı",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l2",
+    "example": {
+      "en": "Kids found creative ways to build castles from cardboard boxes.",
+      "vi": "Lũ trẻ tìm ra nhiều cách sáng tạo dựng lâu đài từ thùng giấy.",
+      "tr": "Çocuklar karton kutulardan kaleler yapmak için yaratıcı yollar buldu."
+    }
+  },
+  {
+    "id": "a2_u27_shy_adj",
+    "en": "shy",
+    "pos": "adj",
+    "ipa": "/ˈʃaɪ/",
+    "vi": "nhút nhát, rụt rè",
+    "tr": "utangaç, çekingen",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l3",
+    "example": {
+      "en": "Our new puppy was shy at first around loud visitors.",
+      "vi": "Chú cún mới ban đầu khá nhút nhát trước khách nói to.",
+      "tr": "Yeni yavru köpeğimiz gürültülü misafirlerin yanında ilk başta utangaçtı."
+    }
+  },
+  {
+    "id": "a2_u27_proud_adj",
+    "en": "proud",
+    "pos": "adj",
+    "ipa": "/ˈpɹaʊd/",
+    "vi": "tự hào",
+    "tr": "gururlu",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l3",
+    "example": {
+      "en": "She felt proud after baking bread from scratch by herself.",
+      "vi": "Cô ấy thấy tự hào sau khi tự nướng mẻ bánh mì từ đầu.",
+      "tr": "Tek başına sıfırdan ekmek pişirdikten sonra kendini gururlu hissetti."
+    }
+  },
+  {
+    "id": "a2_u27_afraid_adj",
+    "en": "afraid",
+    "pos": "adj",
+    "ipa": "/əˈfɹeɪd/",
+    "vi": "sợ hãi, e sợ",
+    "tr": "korkmuş",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l3",
+    "synGroup": "afraid_scared",
+    "example": {
+      "en": "Don't be afraid to ask questions during the workshop.",
+      "vi": "Đừng ngại đặt câu hỏi trong suốt buổi thực hành nhé.",
+      "tr": "Atölye çalışması sırasında soru sormaktan çekinip korkmayın."
+    }
+  },
+  {
+    "id": "a2_u27_worried_adj",
+    "en": "worried",
+    "pos": "adj",
+    "ipa": "/ˈwɝid/",
+    "vi": "lo lắng",
+    "tr": "endişeli",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l3",
+    "example": {
+      "en": "Parents grew worried when the school bus ran twenty minutes late.",
+      "vi": "Phụ huynh bắt đầu lo lắng khi xe trường trễ hai mươi phút.",
+      "tr": "Okul otobüsü yirmi dakika gecikince veliler endişelendi."
+    }
+  },
+  {
+    "id": "a2_u27_nervous_adj",
+    "en": "nervous",
+    "pos": "adj",
+    "ipa": "/ˈnɝvəs/",
+    "vi": "hồi hộp, bồn chồn",
+    "tr": "gergin, heyecanlı",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l3",
+    "example": {
+      "en": "My hands always get cold when I feel nervous onstage.",
+      "vi": "Tay tôi lúc nào cũng lạnh khi thấy hồi hộp trên sân khấu.",
+      "tr": "Sahnede gergin hissettiğimde ellerim her zaman buz keser."
+    }
+  },
+  {
+    "id": "a2_u27_excited_adj",
+    "en": "excited",
+    "pos": "adj",
+    "ipa": "/ɪkˈsaɪtəd/",
+    "vi": "háo hức, phấn khởi",
+    "tr": "heyecanlı, coşkulu",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l4",
+    "example": {
+      "en": "First graders were too excited to sleep before the zoo trip.",
+      "vi": "Học sinh lớp một háo hức đến mức không ngủ được trước chuyến đi sở thú.",
+      "tr": "Birinci sınıflar hayvanat bahçesi gezisinden önce uyuyamayacak kadar heyecanlıydı."
+    }
+  },
+  {
+    "id": "a2_u27_surprised_adj",
+    "en": "surprised",
+    "pos": "adj",
+    "ipa": "/səˈpɹaɪzd/",
+    "vi": "ngạc nhiên",
+    "tr": "şaşırmış",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l4",
+    "example": {
+      "en": "Everyone looked surprised when snow fell in late April.",
+      "vi": "Mọi người đều ngạc nhiên khi tuyết rơi vào cuối tháng Tư.",
+      "tr": "Nisan sonlarında kar yağınca herkes şaşırmış göründü."
+    }
+  },
+  {
+    "id": "a2_u27_bored_adj",
+    "en": "bored",
+    "pos": "adj",
+    "ipa": "/ˈbɔɹd/",
+    "vi": "chán nản (cảm giác)",
+    "tr": "sıkılmış, canı sıkkın",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l4",
+    "example": {
+      "en": "Waiting two hours at the terminal left the twins bored.",
+      "vi": "Đợi hai tiếng ở nhà ga làm cặp song sinh thấy chán.",
+      "tr": "Terminalde iki saat beklemek ikizlerin canını sıktı."
+    }
+  },
+  {
+    "id": "a2_u27_lucky_adj",
+    "en": "lucky",
+    "pos": "adj",
+    "ipa": "/ˈɫəki/",
+    "vi": "may mắn",
+    "tr": "şanslı",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l4",
+    "example": {
+      "en": "We were lucky to catch the last dry seat outdoors.",
+      "vi": "Chúng tôi thật may mắn kiếm được chỗ ngồi khô cuối cùng.",
+      "tr": "Dışarıdaki son kuru koltuğu yakaladığımız için şanslıydık."
+    }
+  },
+  {
+    "id": "a2_u27_calm_adj",
+    "en": "calm",
+    "pos": "adj",
+    "ipa": "/ˈkɑɫm/",
+    "vi": "bình tĩnh, êm ả",
+    "tr": "sakin, dingin",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l4",
+    "example": {
+      "en": "Stay calm and walk toward the nearest green exit sign.",
+      "vi": "Hãy giữ bình tĩnh và bước tới biển lối thoát xanh gần nhất.",
+      "tr": "Sakin kalın ve en yakındaki yeşil çıkış tabelasına doğru yürüyün."
+    }
+  },
+  {
+    "id": "a2_u27_lonely_adj",
+    "en": "lonely",
+    "pos": "adj",
+    "ipa": "/ˈɫoʊnɫi/",
+    "vi": "cô đơn, lẻ loi",
+    "tr": "yalnız",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l5",
+    "example": {
+      "en": "Moving to a new city can feel lonely at first.",
+      "vi": "Chuyển tới một thành phố mới ban đầu có thể thấy cô đơn.",
+      "tr": "Yeni bir şehre taşınmak başlangıçta yalnız hissettirebilir."
+    }
+  },
+  {
+    "id": "a2_u27_serious_adj",
+    "en": "serious",
+    "pos": "adj",
+    "ipa": "/ˈsɪɹiəs/",
+    "vi": "nghiêm túc, nghiêm trọng",
+    "tr": "ciddi",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l5",
+    "example": {
+      "en": "Luckily the cyclist's fall looked worse than any serious injury.",
+      "vi": "May sao cú ngã xe đạp không gây chấn thương nghiêm trọng nào.",
+      "tr": "Neyse ki bisikletçinin düşüşü ciddi bir yaralanmaya yol açmadı."
+    }
+  },
+  {
+    "id": "a2_u27_smile_verb",
+    "en": "smile",
+    "pos": "verb",
+    "ipa": "/ˈsmaɪɫ/",
+    "vi": "mỉm cười",
+    "tr": "gülümsemek",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l5",
+    "example": {
+      "en": "The cashier smiled warmly and wished us a pleasant weekend.",
+      "vi": "Nhân viên thu ngân mỉm cười ấm áp chúc chúng tôi cuối tuần vui.",
+      "tr": "Kasiyer içtenlikle gülümsedi ve bize iyi hafta sonları diledi."
+    }
+  },
+  {
+    "id": "a2_u27_cry_verb",
+    "en": "cry",
+    "pos": "verb",
+    "ipa": "/ˈkɹaɪ/",
+    "vi": "khóc",
+    "tr": "ağlamak",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l5",
+    "example": {
+      "en": "Both block mascots cry big blue tears after a wrong tap.",
+      "vi": "Cả hai nhân vật khối đều khóc nước mắt xanh khi bấm sai.",
+      "tr": "Yanlış bir dokunuştan sonra iki blok maskot da mavi gözyaşları döker."
+    }
+  },
+  {
+    "id": "a2_u27_laugh_verb",
+    "en": "laugh",
+    "pos": "verb",
+    "ipa": "/ˈɫæf/",
+    "vi": "cười vang",
+    "tr": "gülmek, kahkaha atmak",
+    "cefr": "A2",
+    "unitId": "u27",
+    "lessonId": "u27_l5",
+    "example": {
+      "en": "Audiences laughed aloud throughout the clever puppet performance.",
+      "vi": "Khán giả cười vang suốt buổi biểu diễn múa rối khéo léo.",
+      "tr": "İzleyiciler zekice hazırlanan kukla gösterisi boyunca sesli güldü."
+    }
+  },
+  {
+    "id": "a2_u28_look_for_phrase",
+    "en": "look for",
+    "pos": "phrase",
+    "ipa": "/ˈɫʊk fɝ/",
+    "vi": "tìm kiếm",
+    "tr": "aramak",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l1",
+    "example": {
+      "en": "Help your sister look for her missing blue hairbrush.",
+      "vi": "Hãy giúp em gái tìm chiếc lược chải tóc màu xanh bị thất lạc.",
+      "tr": "Kız kardeşinin kayıp mavi saç fırçasını aramasına yardım et."
+    }
+  },
+  {
+    "id": "a2_u28_look_after_phrase",
+    "en": "look after",
+    "pos": "phrase",
+    "ipa": "/ˈɫʊk ˈæftɝ/",
+    "vi": "chăm sóc, trông nom",
+    "tr": "göz kulak olmak, bakmak",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l1",
+    "synGroup": "care_for",
+    "example": {
+      "en": "Could you look after our goldfish while we travel north?",
+      "vi": "Bạn trông giúp bể cá vàng khi chúng tôi đi miền Bắc nhé?",
+      "tr": "Biz kuzeye seyahat ederken japon balığımıza göz kulak olabilir misin?"
+    }
+  },
+  {
+    "id": "a2_u28_put_on_phrase",
+    "en": "put on",
+    "pos": "phrase",
+    "ipa": "/ˈpʊt ˈɑn/",
+    "vi": "mặc vào, đội vào",
+    "tr": "giymek, takmak",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l1",
+    "example": {
+      "en": "Put on a reflective vest before jogging after sunset.",
+      "vi": "Hãy mặc áo phản quang vào trước khi chạy bộ sau hoàng hôn.",
+      "tr": "Gün batımından sonra koşuya çıkmadan önce fosforlu yelek giyin."
+    }
+  },
+  {
+    "id": "a2_u28_turn_on_phrase",
+    "en": "turn on",
+    "pos": "phrase",
+    "ipa": "/ˈtɝn ˈɑn/",
+    "vi": "bật lên",
+    "tr": "açmak (cihaz, ışık)",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l1",
+    "example": {
+      "en": "Turn on the porch lantern so our guests see the steps.",
+      "vi": "Hãy bật đèn hiên nhà lên để khách nhìn rõ bậc thềm.",
+      "tr": "Misafirlerimizin basamakları görmesi için veranda fenerini açın."
+    }
+  },
+  {
+    "id": "a2_u28_pick_up_phrase",
+    "en": "pick up",
+    "pos": "phrase",
+    "ipa": "/ˈpɪk ˈəp/",
+    "vi": "nhặt lên, đón ai",
+    "tr": "yerden almak, birini almak",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l1",
+    "example": {
+      "en": "Dad will pick up my brother outside swimming practice.",
+      "vi": "Bố sẽ đón em trai tôi bên ngoài chỗ tập bơi.",
+      "tr": "Babam yüzme antrenmanının çıkışında erkek kardeşimi alacak."
+    }
+  },
+  {
+    "id": "a2_u28_give_up_phrase",
+    "en": "give up",
+    "pos": "phrase",
+    "ipa": "/ˈɡɪv ˈəp/",
+    "vi": "từ bỏ, bỏ cuộc",
+    "tr": "vazgeçmek, pes etmek",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l2",
+    "example": {
+      "en": "Never give up on pronunciation just because one word feels tricky.",
+      "vi": "Đừng bao giờ bỏ cuộc chuyện phát âm chỉ vì một từ khó.",
+      "tr": "Sırf bir kelime zor geliyor diye telaffuzdan asla vazgeçmeyin."
+    }
+  },
+  {
+    "id": "a2_u28_grow_up_phrase",
+    "en": "grow up",
+    "pos": "phrase",
+    "ipa": "/ˈɡɹoʊ ˈəp/",
+    "vi": "lớn lên, trưởng thành",
+    "tr": "büyümek, yetişmek",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l2",
+    "example": {
+      "en": "My mother grew up near a quiet river in Hue.",
+      "vi": "Mẹ tôi lớn lên bên một dòng sông êm đềm ở Huế.",
+      "tr": "Annem Hue'de sakin bir nehrin kenarında büyüdü."
+    }
+  },
+  {
+    "id": "a2_u28_find_out_phrase",
+    "en": "find out",
+    "pos": "phrase",
+    "ipa": "/ˈfaɪnd ˈaʊt/",
+    "vi": "tìm ra, biết được",
+    "tr": "öğrenmek, keşfetmek",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l2",
+    "example": {
+      "en": "Call the station desk to find out when trains resume.",
+      "vi": "Hãy gọi quầy nhà ga để biết khi nào tàu chạy lại.",
+      "tr": "Trenlerin ne zaman yeniden başlayacağını öğrenmek için danışmayı arayın."
+    }
+  },
+  {
+    "id": "a2_u28_fill_in_phrase",
+    "en": "fill in",
+    "pos": "phrase",
+    "ipa": "/ˈfɪɫ ˈɪn/",
+    "vi": "điền vào (biểu mẫu)",
+    "tr": "doldurmak (form)",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l2",
+    "example": {
+      "en": "Fill in every required box on the library card form.",
+      "vi": "Hãy điền đầy đủ mọi ô bắt buộc trên đơn làm thẻ thư viện.",
+      "tr": "Kütüphane kartı formundaki zorunlu her kutucuğu doldurun."
+    }
+  },
+  {
+    "id": "a2_u28_sit_down_phrase",
+    "en": "sit down",
+    "pos": "phrase",
+    "ipa": "/ˈsɪt ˈdaʊn/",
+    "vi": "ngồi xuống",
+    "tr": "oturmak",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l2",
+    "example": {
+      "en": "Please sit down in the shade and drink some cool water.",
+      "vi": "Mời bạn ngồi xuống bóng râm và uống chút nước mát.",
+      "tr": "Lütfen gölgeye oturun ve biraz serin su için."
+    }
+  },
+  {
+    "id": "a2_u28_stand_up_phrase",
+    "en": "stand up",
+    "pos": "phrase",
+    "ipa": "/ˈstænd ˈəp/",
+    "vi": "đứng dậy",
+    "tr": "ayağa kalkmak",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l3",
+    "example": {
+      "en": "Stretch your legs and stand up every forty-five minutes.",
+      "vi": "Hãy duỗi chân và đứng dậy sau mỗi bốn mươi lăm phút.",
+      "tr": "Her kırk beş dakikada bir bacaklarınızı esnetip ayağa kalkın."
+    }
+  },
+  {
+    "id": "a2_u28_get_on_phrase",
+    "en": "get on",
+    "pos": "phrase",
+    "ipa": "/ˈɡɛt ˈɑn/",
+    "vi": "lên xe, lên tàu",
+    "tr": "binmek (otobüs, tren)",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l3",
+    "example": {
+      "en": "Let elderly passengers get on the tram before rushing forward.",
+      "vi": "Hãy nhường hành khách lớn tuổi lên tàu điện trước khi bước tới.",
+      "tr": "İleri atılmadan önce yaşlı yolcuların tramvaya binmesine izin verin."
+    }
+  },
+  {
+    "id": "a2_u28_get_off_phrase",
+    "en": "get off",
+    "pos": "phrase",
+    "ipa": "/ˈɡɛt ˈɔf/",
+    "vi": "xuống xe, xuống tàu",
+    "tr": "inmek (otobüs, tren)",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l3",
+    "example": {
+      "en": "Get off at the third metro stop for the central market.",
+      "vi": "Hãy xuống tàu ở trạm metro thứ ba để tới chợ trung tâm.",
+      "tr": "Merkez pazarı için üçüncü metro durağında inin."
+    }
+  },
+  {
+    "id": "a2_u28_pay_attention_phrase",
+    "en": "pay attention",
+    "pos": "phrase",
+    "ipa": "/ˈpeɪ əˈtɛnʃən/",
+    "vi": "chú ý, tập trung",
+    "tr": "dikkat etmek",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l3",
+    "example": {
+      "en": "Pay attention to where the stress mark sits in IPA.",
+      "vi": "Hãy chú ý vị trí dấu trọng âm đặt trong phiên âm.",
+      "tr": "Fonetik yazımda vurgu işaretinin nerede durduğuna dikkat edin."
+    }
+  },
+  {
+    "id": "a2_u28_make_sure_phrase",
+    "en": "make sure",
+    "pos": "phrase",
+    "ipa": "/ˈmeɪk ˈʃʊɹ/",
+    "vi": "đảm bảo, chắc chắn rằng",
+    "tr": "emin olmak",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l3",
+    "example": {
+      "en": "Make sure every window latch is closed before the storm.",
+      "vi": "Hãy chắc chắn mọi chốt cửa sổ đã cài trước cơn bão.",
+      "tr": "Fırtınadan önce her pencere mandalının kapalı olduğundan emin olun."
+    }
+  },
+  {
+    "id": "a2_u28_on_time_phrase",
+    "en": "on time",
+    "pos": "phrase",
+    "ipa": "/ˈɑn ˈtaɪm/",
+    "vi": "đúng giờ",
+    "tr": "zamanında, vaktinde",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l4",
+    "example": {
+      "en": "Despite heavy rain, the morning ferry departed right on time.",
+      "vi": "Bất chấp mưa lớn, chuyến phà buổi sáng vẫn rời bến đúng giờ.",
+      "tr": "Şiddetli yağmura rağmen sabah feribotu tam vaktinde kalktı."
+    }
+  },
+  {
+    "id": "a2_u28_in_front_of_phrase",
+    "en": "in front of",
+    "pos": "phrase",
+    "ipa": "/ˈɪn ˈfɹənt ˈəv/",
+    "vi": "ở phía trước",
+    "tr": "önünde",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l4",
+    "example": {
+      "en": "Wait for me in front of the yellow ticket kiosk.",
+      "vi": "Hãy đợi tôi ở ngay phía trước quầy vé màu vàng.",
+      "tr": "Sarı bilet gişesinin önünde beni bekle."
+    }
+  },
+  {
+    "id": "a2_u28_next_to_phrase",
+    "en": "next to",
+    "pos": "phrase",
+    "ipa": "/ˈnɛks tə/",
+    "vi": "bên cạnh, sát vách",
+    "tr": "bitişiğinde, yanında",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l4",
+    "example": {
+      "en": "Hang your raincoat on the wooden hook next to mine.",
+      "vi": "Hãy treo áo mưa của bạn lên móc gỗ ngay cạnh áo tôi.",
+      "tr": "Yağmurluğunu benimkinin yanındaki ahşap askıya as."
+    }
+  },
+  {
+    "id": "a2_u28_each_other_phrase",
+    "en": "each other",
+    "pos": "phrase",
+    "ipa": "/ˈitʃ ˈəðɝ/",
+    "vi": "lẫn nhau, với nhau",
+    "tr": "birbirini, birbirine",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l4",
+    "example": {
+      "en": "Study partners test each other on five new words daily.",
+      "vi": "Đôi bạn cùng học kiểm tra lẫn nhau năm từ mới mỗi ngày.",
+      "tr": "Çalışma arkadaşları her gün beş yeni kelimede birbirini dener."
+    }
+  },
+  {
+    "id": "a2_u28_right_away_phrase",
+    "en": "right away",
+    "pos": "phrase",
+    "ipa": "/ˈɹaɪt əˈweɪ/",
+    "vi": "ngay lập tức",
+    "tr": "hemen, derhal",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l4",
+    "synGroup": "immediately_now",
+    "example": {
+      "en": "Wipe up spilled oil on the tiles right away.",
+      "vi": "Hãy lau sạch vết dầu đổ trên gạch ngay lập tức.",
+      "tr": "Fayanslara dökülen yağı hemen silip temizleyin."
+    }
+  },
+  {
+    "id": "a2_u28_take_a_walk_phrase",
+    "en": "take a walk",
+    "pos": "phrase",
+    "ipa": "/ˈteɪk ə ˈwɑk/",
+    "vi": "đi dạo bộ",
+    "tr": "yürüyüşe çıkmak",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l5",
+    "example": {
+      "en": "Grandparents take a walk along the river embankment after supper.",
+      "vi": "Ông bà thường đi dạo dọc bờ kè sông sau bữa tối.",
+      "tr": "Büyükanne ve büyükbabam akşam yemeğinden sonra nehir kıyısında yürüyüşe çıkar."
+    }
+  },
+  {
+    "id": "a2_u28_do_the_dishes_phrase",
+    "en": "do the dishes",
+    "pos": "phrase",
+    "ipa": "/ˈdu ˈðə ˈdɪʃəz/",
+    "vi": "rửa bát đĩa",
+    "tr": "bulaşıkları yıkamak",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l5",
+    "example": {
+      "en": "Since you cooked tonight, I will gladly do the dishes.",
+      "vi": "Vì tối nay bạn đã nấu ăn nên tôi vui vẻ rửa bát.",
+      "tr": "Bu akşam yemeği sen pişirdiğin için bulaşıkları memnuniyetle ben yıkayacağım."
+    }
+  },
+  {
+    "id": "a2_u28_make_the_bed_phrase",
+    "en": "make the bed",
+    "pos": "phrase",
+    "ipa": "/ˈmeɪk ˈðə ˈbɛd/",
+    "vi": "dọn giường chiếu",
+    "tr": "yatağı toplamak",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l5",
+    "example": {
+      "en": "Making the bed each morning takes less than two minutes.",
+      "vi": "Dọn gọn giường mỗi buổi sáng chỉ mất chưa tới hai phút.",
+      "tr": "Her sabah yatağı toplamak iki dakikadan az sürer."
+    }
+  },
+  {
+    "id": "a2_u28_get_ready_phrase",
+    "en": "get ready",
+    "pos": "phrase",
+    "ipa": "/ˈɡɛt ˈɹɛdi/",
+    "vi": "chuẩn bị sẵn sàng",
+    "tr": "hazırlanmak",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l5",
+    "example": {
+      "en": "We have fifteen minutes to get ready before the cab arrives.",
+      "vi": "Chúng ta có mười lăm phút chuẩn bị trước khi taxi tới.",
+      "tr": "Taksi gelmeden önce hazırlanmak için on beş dakikamız var."
+    }
+  },
+  {
+    "id": "a2_u28_have_fun_phrase",
+    "en": "have fun",
+    "pos": "phrase",
+    "ipa": "/ˈhæv ˈfən/",
+    "vi": "vui chơi thoải mái",
+    "tr": "eğlenmek, iyi vakit geçirmek",
+    "cefr": "A2",
+    "unitId": "u28",
+    "lessonId": "u28_l5",
+    "example": {
+      "en": "Drive safely and have fun at your cousin's beach cabin!",
+      "vi": "Lái xe an toàn và chơi vui ở nhà gỗ biển nhé!",
+      "tr": "Dikkatli sürün ve kuzeninizin sahil kulübesinde iyi eğlenin!"
     }
   }
 ];

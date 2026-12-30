@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (26 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (28 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -1931,6 +1931,155 @@ window.CURRICULUM_UNITS = [
           "a2_u26_often_adv",
           "a2_u26_sometimes_adv",
           "a2_u26_never_adv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u27",
+    "cefr": "A2",
+    "order": 27,
+    "icon": "star",
+    "color": "#d946ef",
+    "legacyWorlds": [
+      "adjectives",
+      "emotions_b1"
+    ],
+    "titleVi": "Tính cách & Cảm xúc thường ngày",
+    "titleTr": "Kişilik ve Günlük Duygular",
+    "lessons": [
+      {
+        "id": "u27_l1",
+        "titleVi": "Phẩm chất đáng quý",
+        "titleTr": "Olumlu Kişilik Özellikleri",
+        "wordIds": [
+          "a2_u27_brave_adj",
+          "a2_u27_smart_adj",
+          "a2_u27_clever_adj",
+          "a2_u27_polite_adj",
+          "a2_u27_honest_adj"
+        ]
+      },
+      {
+        "id": "u27_l2",
+        "titleVi": "Cẩn trọng & Sáng tạo",
+        "titleTr": "Dikkat, Tembellik ve Yaratıcılık",
+        "wordIds": [
+          "a2_u27_lazy_adj",
+          "a2_u27_careful_adj",
+          "a2_u27_careless_adj",
+          "a2_u27_patient_adj",
+          "a2_u27_creative_adj"
+        ]
+      },
+      {
+        "id": "u27_l3",
+        "titleVi": "Cảm giác trước đám đông",
+        "titleTr": "Heyecan, Korku ve Kaygı",
+        "wordIds": [
+          "a2_u27_shy_adj",
+          "a2_u27_proud_adj",
+          "a2_u27_afraid_adj",
+          "a2_u27_worried_adj",
+          "a2_u27_nervous_adj"
+        ]
+      },
+      {
+        "id": "u27_l4",
+        "titleVi": "Hào hứng & May mắn",
+        "titleTr": "Şaşkınlık, Şans ve Sakinlik",
+        "wordIds": [
+          "a2_u27_excited_adj",
+          "a2_u27_surprised_adj",
+          "a2_u27_bored_adj",
+          "a2_u27_lucky_adj",
+          "a2_u27_calm_adj"
+        ]
+      },
+      {
+        "id": "u27_l5",
+        "titleVi": "Biểu lộ cảm xúc",
+        "titleTr": "Gülümsemek, Ağlamak ve Güvenmek",
+        "wordIds": [
+          "a2_u27_lonely_adj",
+          "a2_u27_serious_adj",
+          "a2_u27_smile_verb",
+          "a2_u27_cry_verb",
+          "a2_u27_laugh_verb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u28",
+    "cefr": "A2",
+    "order": 28,
+    "icon": "layers",
+    "color": "#0284c7",
+    "legacyWorlds": [
+      "verbs"
+    ],
+    "titleVi": "Cụm động từ & Kết hợp từ A2",
+    "titleTr": "A2 Deyimsel Fiiller ve Kalıplar",
+    "lessons": [
+      {
+        "id": "u28_l1",
+        "titleVi": "Tìm kiếm & Chăm sóc",
+        "titleTr": "Aramak, Bakmak ve Kıyafet",
+        "wordIds": [
+          "a2_u28_look_for_phrase",
+          "a2_u28_look_after_phrase",
+          "a2_u28_put_on_phrase",
+          "a2_u28_turn_on_phrase",
+          "a2_u28_pick_up_phrase"
+        ]
+      },
+      {
+        "id": "u28_l2",
+        "titleVi": "Kiên trì & Khám phá thông tin",
+        "titleTr": "Azim, Keşif ve Doldurma",
+        "wordIds": [
+          "a2_u28_give_up_phrase",
+          "a2_u28_grow_up_phrase",
+          "a2_u28_find_out_phrase",
+          "a2_u28_fill_in_phrase",
+          "a2_u28_sit_down_phrase"
+        ]
+      },
+      {
+        "id": "u28_l3",
+        "titleVi": "Di chuyển & Phương tiện công cộng",
+        "titleTr": "İnmek, Binmek ve Dikkat",
+        "wordIds": [
+          "a2_u28_stand_up_phrase",
+          "a2_u28_get_on_phrase",
+          "a2_u28_get_off_phrase",
+          "a2_u28_pay_attention_phrase",
+          "a2_u28_make_sure_phrase"
+        ]
+      },
+      {
+        "id": "u28_l4",
+        "titleVi": "Kịp giờ & Giao lưu bạn bè",
+        "titleTr": "Zamanında Olmak ve İletişim",
+        "wordIds": [
+          "a2_u28_on_time_phrase",
+          "a2_u28_in_front_of_phrase",
+          "a2_u28_next_to_phrase",
+          "a2_u28_each_other_phrase",
+          "a2_u28_right_away_phrase"
+        ]
+      },
+      {
+        "id": "u28_l5",
+        "titleVi": "Đi dạo, Dọn dẹp & Nghỉ cuối tuần",
+        "titleTr": "Yürüyüş, Düzen ve Hazırlık",
+        "wordIds": [
+          "a2_u28_take_a_walk_phrase",
+          "a2_u28_do_the_dishes_phrase",
+          "a2_u28_make_the_bed_phrase",
+          "a2_u28_get_ready_phrase",
+          "a2_u28_have_fun_phrase"
         ]
       }
     ]
