@@ -18,6 +18,9 @@
   "actor": [
     "/ˈæktɝ/"
   ],
+  "adapt": [
+    "/əˈdæpt/"
+  ],
   "adventure": [
     "/ædˈvɛntʃɝ/",
     "/ədˈvɛntʃɝ/"
@@ -53,6 +56,10 @@
   "ambulance": [
     "/ˈæmbjəɫəns/"
   ],
+  "ancient": [
+    "/ˈeɪnʃənt/",
+    "/ˈeɪntʃənt/"
+  ],
   "angry": [
     "/ˈæŋɡɹi/"
   ],
@@ -67,6 +74,9 @@
   ],
   "appointment": [
     "/əˈpɔɪntmənt/"
+  ],
+  "architecture": [
+    "/ˈɑɹkəˌtɛktʃɝ/"
   ],
   "arm": [
     "/ˈɑɹm/"
@@ -111,6 +121,9 @@
   ],
   "back": [
     "/ˈbæk/"
+  ],
+  "background": [
+    "/ˈbækˌɡɹaʊnd/"
   ],
   "backpack": [
     "/ˈbækˌpæk/"
@@ -171,6 +184,9 @@
   ],
   "bee": [
     "/ˈbi/"
+  ],
+  "belief": [
+    "/bɪˈɫif/"
   ],
   "belt": [
     "/ˈbɛɫt/"
@@ -366,6 +382,9 @@
   "celebrate": [
     "/ˈsɛɫəˌbɹeɪt/"
   ],
+  "ceremony": [
+    "/ˈsɛɹəˌmoʊni/"
+  ],
   "chair": [
     "/ˈtʃɛɹ/"
   ],
@@ -386,6 +405,9 @@
   ],
   "charge": [
     "/ˈtʃɑɹdʒ/"
+  ],
+  "charity": [
+    "/ˈtʃɛɹɪti/"
   ],
   "cheap": [
     "/ˈtʃip/"
@@ -417,6 +439,10 @@
   ],
   "cinema": [
     "/ˈsɪnəmə/"
+  ],
+  "citizen": [
+    "/ˈsɪtəzən/",
+    "/ˈsɪtɪzən/"
   ],
   "city": [
     "/ˈsɪti/"
@@ -490,6 +516,10 @@
   "comic": [
     "/ˈkɑmɪk/"
   ],
+  "community": [
+    "/kəmˈjunəti/",
+    "/kəmˈjunɪti/"
+  ],
   "company": [
     "/ˈkəmpəˌni/"
   ],
@@ -543,17 +573,26 @@
   "country": [
     "/ˈkəntɹi/"
   ],
+  "court": [
+    "/ˈkɔɹt/"
+  ],
   "cousin": [
     "/ˈkəzən/"
   ],
   "cow": [
     "/ˈkaʊ/"
   ],
+  "craft": [
+    "/ˈkɹæft/"
+  ],
   "create": [
     "/kɹiˈeɪt/"
   ],
   "creative": [
     "/kɹiˈeɪtɪv/"
+  ],
+  "crime": [
+    "/ˈkɹaɪm/"
   ],
   "crop": [
     "/ˈkɹɑp/"
@@ -564,8 +603,14 @@
   "cry": [
     "/ˈkɹaɪ/"
   ],
+  "culture": [
+    "/ˈkəɫtʃɝ/"
+  ],
   "curtain": [
     "/ˈkɝtən/"
+  ],
+  "custom": [
+    "/ˈkəstəm/"
   ],
   "customer": [
     "/ˈkəstəmɝ/"
@@ -658,6 +703,10 @@
     "/ˈdɪʃəz/",
     "/ˈdɪʃɪz/"
   ],
+  "diversity": [
+    "/daɪˈvɝsɪti/",
+    "/dɪˈvɝsɪti/"
+  ],
   "do": [
     "/ˈdu/"
   ],
@@ -729,6 +778,10 @@
   "eat": [
     "/ˈit/"
   ],
+  "economy": [
+    "/iˈkɑnəmi/",
+    "/ɪˈkɑnəmi/"
+  ],
   "effort": [
     "/ˈɛfɝt/"
   ],
@@ -737,6 +790,9 @@
   ],
   "eight": [
     "/ˈeɪt/"
+  ],
+  "election": [
+    "/ɪˈɫɛkʃən/"
   ],
   "electricity": [
     "/ɪˌɫɛkˈtɹɪsəti/"
@@ -771,6 +827,9 @@
   "environment": [
     "/ɪnˈvaɪɹənmənt/"
   ],
+  "equality": [
+    "/ɪˈkwɑɫəti/"
+  ],
   "eraser": [
     "/iˈɹeɪsɝ/",
     "/ɪˈɹeɪsɝ/"
@@ -784,6 +843,9 @@
   "exam": [
     "/ɪɡˈzæm/"
   ],
+  "exchange": [
+    "/ɪksˈtʃeɪndʒ/"
+  ],
   "excited": [
     "/ɪkˈsaɪtəd/",
     "/ɪkˈsaɪtɪd/"
@@ -793,6 +855,9 @@
   ],
   "exercise": [
     "/ˈɛksɝˌsaɪz/"
+  ],
+  "exhibition": [
+    "/ˌɛksəˈbɪʃən/"
   ],
   "expensive": [
     "/ɪkˈspɛnsɪv/"
@@ -814,6 +879,9 @@
   ],
   "face": [
     "/ˈfeɪs/"
+  ],
+  "fair": [
+    "/ˈfɛɹ/"
   ],
   "family": [
     "/ˈfæməɫi/",
@@ -938,6 +1006,9 @@
   "free": [
     "/ˈfɹi/"
   ],
+  "freedom": [
+    "/ˈfɹidəm/"
+  ],
   "friday": [
     "/ˈfɹaɪˌdeɪ/",
     "/ˈfɹaɪdi/"
@@ -980,6 +1051,9 @@
   "garlic": [
     "/ˈɡɑɹɫɪk/"
   ],
+  "generation": [
+    "/ˌdʒɛnɝˈeɪʃən/"
+  ],
   "geography": [
     "/dʒiˈɑɡɹəfi/"
   ],
@@ -1003,6 +1077,9 @@
     "/ˈɡɫæsəz/",
     "/ˈɡɫæsɪz/"
   ],
+  "global": [
+    "/ˈɡɫoʊbəɫ/"
+  ],
   "glove": [
     "/ˈɡɫəv/"
   ],
@@ -1018,6 +1095,10 @@
   "good": [
     "/ˈɡʊd/",
     "/ɡɪd/"
+  ],
+  "government": [
+    "/ˈɡəvɝmənt/",
+    "/ˈɡəvɝnmənt/"
   ],
   "grade": [
     "/ˈɡɹeɪd/"
@@ -1111,6 +1192,10 @@
   "help": [
     "/ˈhɛɫp/"
   ],
+  "heritage": [
+    "/ˈhɛɹətədʒ/",
+    "/ˈhɛɹɪtɪdʒ/"
+  ],
   "hill": [
     "/ˈhɪɫ/"
   ],
@@ -1178,6 +1263,12 @@
   "idea": [
     "/aɪˈdiə/"
   ],
+  "identity": [
+    "/aɪˈdɛntɪˌti/"
+  ],
+  "immigrant": [
+    "/ˈɪməɡɹənt/"
+  ],
   "immune": [
     "/ˌɪmˈjun/"
   ],
@@ -1203,6 +1294,10 @@
   ],
   "injury": [
     "/ˈɪndʒɝi/"
+  ],
+  "international": [
+    "/ˌɪnɝˈnæʃənəɫ/",
+    "/ˌɪntɝˈnæʃənəɫ/"
   ],
   "internet": [
     "/ˈɪntɝˌnɛt/"
@@ -1230,11 +1325,18 @@
   "join": [
     "/ˈdʒɔɪn/"
   ],
+  "judge": [
+    "/ˈdʒədʒ/"
+  ],
   "juice": [
     "/ˈdʒus/"
   ],
   "jump": [
     "/ˈdʒəmp/"
+  ],
+  "justice": [
+    "/ˈdʒəstəs/",
+    "/ˈdʒəstɪs/"
   ],
   "key": [
     "/ˈki/"
@@ -1286,8 +1388,16 @@
   "laugh": [
     "/ˈɫæf/"
   ],
+  "law": [
+    "/ˈɫɑ/",
+    "/ˈɫɔ/"
+  ],
   "lazy": [
     "/ˈɫeɪzi/"
+  ],
+  "lead": [
+    "/ˈɫɛd/",
+    "/ˈɫid/"
   ],
   "leaf": [
     "/ˈɫif/"
@@ -1334,12 +1444,18 @@
   "listen": [
     "/ˈɫɪsən/"
   ],
+  "literature": [
+    "/ˈɫɪtɝətʃɝ/"
+  ],
   "live": [
     "/ˈɫaɪv/",
     "/ˈɫɪv/"
   ],
   "loan": [
     "/ˈɫoʊn/"
+  ],
+  "local": [
+    "/ˈɫoʊkəɫ/"
   ],
   "lock": [
     "/ˈɫɑk/"
@@ -1455,6 +1571,9 @@
   "mistake": [
     "/mɪˈsteɪk/"
   ],
+  "modern": [
+    "/ˈmɑdɝn/"
+  ],
   "monday": [
     "/ˈmənˌdeɪ/",
     "/ˈməndi/"
@@ -1501,6 +1620,9 @@
   ],
   "name": [
     "/ˈneɪm/"
+  ],
+  "native": [
+    "/ˈneɪtɪv/"
   ],
   "near": [
     "/ˈnɪɹ/"
@@ -1679,6 +1801,9 @@
   "pay": [
     "/ˈpeɪ/"
   ],
+  "peaceful": [
+    "/ˈpisfəɫ/"
+  ],
   "pen": [
     "/ˈpɛn/"
   ],
@@ -1752,11 +1877,17 @@
   "police": [
     "/pəˈɫis/"
   ],
+  "policy": [
+    "/ˈpɑɫəsi/"
+  ],
   "polite": [
     "/pəˈɫaɪt/"
   ],
   "pollution": [
     "/pəˈɫuʃən/"
+  ],
+  "population": [
+    "/ˌpɑpjəˈɫeɪʃən/"
   ],
   "potato": [
     "/pəˈteɪˌtoʊ/"
@@ -1831,6 +1962,9 @@
   ],
   "prove": [
     "/ˈpɹuv/"
+  ],
+  "public": [
+    "/ˈpəbɫɪk/"
   ],
   "purple": [
     "/ˈpɝpəɫ/"
@@ -1924,6 +2058,10 @@
   "resource": [
     "/ˈɹisɔɹs/"
   ],
+  "respect": [
+    "/ɹiˈspɛkt/",
+    "/ɹɪˈspɛkt/"
+  ],
   "responsible": [
     "/ɹiˈspɑnsəbəɫ/"
   ],
@@ -1982,6 +2120,9 @@
   ],
   "room": [
     "/ˈɹum/"
+  ],
+  "rule": [
+    "/ˈɹuɫ/"
   ],
   "ruler": [
     "/ˈɹuɫɝ/"
@@ -2306,6 +2447,9 @@
   "supply": [
     "/səˈpɫaɪ/"
   ],
+  "support": [
+    "/səˈpɔɹt/"
+  ],
   "sure": [
     "/ˈʃʊɹ/"
   ],
@@ -2334,6 +2478,9 @@
   ],
   "swim": [
     "/ˈswɪm/"
+  ],
+  "symbol": [
+    "/ˈsɪmbəɫ/"
   ],
   "symptom": [
     "/ˈsɪmptəm/"
@@ -2467,6 +2614,9 @@
   "toy": [
     "/ˈtɔɪ/"
   ],
+  "tradition": [
+    "/tɹəˈdɪʃən/"
+  ],
   "traffic": [
     "/ˈtɹæfɪk/"
   ],
@@ -2487,6 +2637,9 @@
   ],
   "truck": [
     "/ˈtɹək/"
+  ],
+  "trust": [
+    "/ˈtɹəst/"
   ],
   "try": [
     "/ˈtɹaɪ/"
@@ -2559,6 +2712,12 @@
   "volleyball": [
     "/ˈvɑɫiˌbɔɫ/"
   ],
+  "volunteer": [
+    "/ˌvɑɫənˈtɪɹ/"
+  ],
+  "vote": [
+    "/ˈvoʊt/"
+  ],
   "wait": [
     "/ˈweɪt/"
   ],
@@ -2608,6 +2767,9 @@
   ],
   "week": [
     "/ˈwik/"
+  ],
+  "welcoming": [
+    "/ˈwɛɫkəmɪŋ/"
   ],
   "west": [
     "/ˈwɛst/"

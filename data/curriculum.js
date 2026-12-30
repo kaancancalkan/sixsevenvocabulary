@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (34 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (36 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -2528,6 +2528,154 @@ window.CURRICULUM_UNITS = [
           "b1_u34_challenge_noun",
           "b1_u34_fluent_adj",
           "b1_u34_accurate_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u35",
+    "cefr": "B1",
+    "order": 35,
+    "icon": "landmark",
+    "color": "#0369a1",
+    "legacyWorlds": [
+      "society_b1"
+    ],
+    "titleVi": "Xã hội, Luật pháp & Công dân",
+    "titleTr": "Toplum, Hukuk ve Vatandaşlık",
+    "lessons": [
+      {
+        "id": "u35_l1",
+        "titleVi": "Cộng đồng & Tình nguyện",
+        "titleTr": "Toplum, Vatandaş ve Gönüllülük",
+        "wordIds": [
+          "b1_u35_community_noun",
+          "b1_u35_citizen_noun",
+          "b1_u35_volunteer_noun",
+          "b1_u35_charity_noun",
+          "b1_u35_government_noun"
+        ]
+      },
+      {
+        "id": "u35_l2",
+        "titleVi": "Pháp luật & Quyền bình đẳng",
+        "titleTr": "Kanun, Özgürlük ve Eşitlik",
+        "wordIds": [
+          "b1_u35_economy_noun",
+          "b1_u35_law_noun",
+          "b1_u35_election_noun",
+          "b1_u35_freedom_noun",
+          "b1_u35_equality_noun"
+        ]
+      },
+      {
+        "id": "u35_l3",
+        "titleVi": "Quy tắc, Công lý & Tòa án",
+        "titleTr": "Adalet, Kural ve Mahkeme",
+        "wordIds": [
+          "b1_u35_justice_noun",
+          "b1_u35_rule_noun",
+          "b1_u35_policy_noun",
+          "b1_u35_crime_noun",
+          "b1_u35_court_noun"
+        ]
+      },
+      {
+        "id": "u35_l4",
+        "titleVi": "Hòa bình, Dân số & Bỏ phiếu",
+        "titleTr": "Barış, Nüfus ve Oy",
+        "wordIds": [
+          "b1_u35_judge_noun",
+          "b1_u35_peaceful_adj",
+          "b1_u35_population_noun",
+          "b1_u35_public_adj",
+          "b1_u35_vote_verb"
+        ]
+      },
+      {
+        "id": "u35_l5",
+        "titleVi": "Hỗ trợ, Tôn trọng & Lãnh đạo",
+        "titleTr": "Destek, Saygı ve Liderlik",
+        "wordIds": [
+          "b1_u35_support_verb",
+          "b1_u35_respect_verb",
+          "b1_u35_trust_verb",
+          "b1_u35_lead_verb",
+          "b1_u35_fair_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u36",
+    "cefr": "B1",
+    "order": 36,
+    "icon": "globe",
+    "color": "#9333ea",
+    "legacyWorlds": [
+      "society_b1"
+    ],
+    "titleVi": "Văn hóa, Truyền thống & Thế giới",
+    "titleTr": "Kültür, Gelenek ve Küresel Yaşam",
+    "lessons": [
+      {
+        "id": "u36_l1",
+        "titleVi": "Di sản & Phong tục",
+        "titleTr": "Kültür, Gelenek ve Miras",
+        "wordIds": [
+          "b1_u36_culture_noun",
+          "b1_u36_tradition_noun",
+          "b1_u36_custom_noun",
+          "b1_u36_ceremony_noun",
+          "b1_u36_heritage_noun"
+        ]
+      },
+      {
+        "id": "u36_l2",
+        "titleVi": "Toàn cầu & Bản địa",
+        "titleTr": "Küresel ve Yerel Bağlar",
+        "wordIds": [
+          "b1_u36_global_adj",
+          "b1_u36_international_adj",
+          "b1_u36_local_adj",
+          "b1_u36_native_adj",
+          "b1_u36_ancient_adj"
+        ]
+      },
+      {
+        "id": "u36_l3",
+        "titleVi": "Hiện đại, Thế hệ & Biểu tượng",
+        "titleTr": "Modernite, Kuşak ve Sembol",
+        "wordIds": [
+          "b1_u36_modern_adj",
+          "b1_u36_generation_noun",
+          "b1_u36_identity_noun",
+          "b1_u36_belief_noun",
+          "b1_u36_symbol_noun"
+        ]
+      },
+      {
+        "id": "u36_l4",
+        "titleVi": "Văn học, Triển lãm & Đa dạng",
+        "titleTr": "Edebiyat, Sergi ve Çeşitlilik",
+        "wordIds": [
+          "b1_u36_literature_noun",
+          "b1_u36_architecture_noun",
+          "b1_u36_exhibition_noun",
+          "b1_u36_craft_noun",
+          "b1_u36_diversity_noun"
+        ]
+      },
+      {
+        "id": "u36_l5",
+        "titleVi": "Di cư, Hội nhập & Giao lưu",
+        "titleTr": "Uyum, Göç ve Paylaşım",
+        "wordIds": [
+          "b1_u36_background_noun",
+          "b1_u36_immigrant_noun",
+          "b1_u36_adapt_verb",
+          "b1_u36_exchange_noun",
+          "b1_u36_welcoming_adj"
         ]
       }
     ]

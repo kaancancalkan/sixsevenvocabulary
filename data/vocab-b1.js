@@ -1,4 +1,4 @@
-/* Verified CEFR B1 Vocabulary (150 entries) — see data/SOURCES.md */
+/* Verified CEFR B1 Vocabulary (200 entries) — see data/SOURCES.md */
 window.VOCAB_B1 = [
   {
     "id": "b1_u29_interview_noun",
@@ -2427,6 +2427,808 @@ window.VOCAB_B1 = [
       "en": "Phonemic transcription gives learners an accurate guide to vowel sounds.",
       "vi": "Phiên âm âm vị cho người học chỉ dẫn chuẩn xác về nguyên âm.",
       "tr": "Fonetik yazım öğrencilere ünlü sesler için tam ve doğru bir rehber sunar."
+    }
+  },
+  {
+    "id": "b1_u35_community_noun",
+    "en": "community",
+    "pos": "noun",
+    "ipa": "/kəmˈjunəti/",
+    "vi": "cộng đồng",
+    "tr": "topluluk, mahalle halkı",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l1",
+    "example": {
+      "en": "Neighbors turned an empty lot into a thriving community vegetable garden.",
+      "vi": "Hàng xóm biến khu đất trống thành vườn rau cộng đồng xanh tốt.",
+      "tr": "Komşular boş bir arsayı verimli bir mahalle sebze bahçesine dönüştürdü."
+    }
+  },
+  {
+    "id": "b1_u35_citizen_noun",
+    "en": "citizen",
+    "pos": "noun",
+    "ipa": "/ˈsɪtəzən/",
+    "vi": "công dân",
+    "tr": "vatandaş, yurttaş",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l1",
+    "example": {
+      "en": "Every registered citizen may vote at the local school hall.",
+      "vi": "Mọi công dân đã đăng ký đều được bỏ phiếu tại hội trường.",
+      "tr": "Kayıtlı her vatandaş yerel okul salonunda oy kullanabilir."
+    }
+  },
+  {
+    "id": "b1_u35_volunteer_noun",
+    "en": "volunteer",
+    "pos": "noun",
+    "ipa": "/ˌvɑɫənˈtɪɹ/",
+    "vi": "tình nguyện viên",
+    "tr": "gönüllü",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l1",
+    "example": {
+      "en": "Forty student volunteers served hot porridge after the coastal storm.",
+      "vi": "Bốn mươi sinh viên tình nguyện phát cháo nóng sau cơn bão biển.",
+      "tr": "Kırk öğrenci gönüllü kıyı fırtınasından sonra sıcak çorba dağıttı."
+    }
+  },
+  {
+    "id": "b1_u35_charity_noun",
+    "en": "charity",
+    "pos": "noun",
+    "ipa": "/ˈtʃɛɹɪti/",
+    "vi": "tổ chức từ thiện, việc thiện nguyện",
+    "tr": "hayır kurumu, yardım",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l1",
+    "example": {
+      "en": "Proceeds from Sunday's marathon went directly to a children's charity.",
+      "vi": "Tiền thu từ giải chạy Chủ Nhật chuyển thẳng cho quỹ từ thiện trẻ em.",
+      "tr": "Pazar günkü maratonun geliri doğrudan bir çocuk yardım kurumuna aktarıldı."
+    }
+  },
+  {
+    "id": "b1_u35_government_noun",
+    "en": "government",
+    "pos": "noun",
+    "ipa": "/ˈɡəvɝmənt/",
+    "vi": "chính phủ, chính quyền",
+    "tr": "hükümet, devlet yönetimi",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l1",
+    "emoji": "🏛️",
+    "example": {
+      "en": "Municipal government funded free evening language courses for newcomers.",
+      "vi": "Chính quyền thành phố tài trợ lớp ngôn ngữ tối miễn phí cho người mới.",
+      "tr": "Yerel yönetim yeni gelenler için ücretsiz akşam dil kurslarını finanse etti."
+    }
+  },
+  {
+    "id": "b1_u35_economy_noun",
+    "en": "economy",
+    "pos": "noun",
+    "ipa": "/iˈkɑnəmi/",
+    "vi": "nền kinh tế",
+    "tr": "ekonomi",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l2",
+    "example": {
+      "en": "Tourism and olive farming drive the island's local economy.",
+      "vi": "Du lịch và trồng ô-liu thúc đẩy nền kinh tế địa phương đảo.",
+      "tr": "Turizm ve zeytincilik adanın yerel ekonomisini ayakta tutuyor."
+    }
+  },
+  {
+    "id": "b1_u35_law_noun",
+    "en": "law",
+    "pos": "noun",
+    "ipa": "/ˈɫɑ/",
+    "vi": "luật pháp, đạo luật",
+    "tr": "kanun, yasa, hukuk",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l2",
+    "example": {
+      "en": "Traffic law requires cyclists to use front lamps after dark.",
+      "vi": "Luật giao thông yêu cầu người đi xe đạp bật đèn trước khi tối.",
+      "tr": "Trafik yasası bisikletlilerin hava karardıktan sonra ön far kullanmasını zorunlu kılar."
+    }
+  },
+  {
+    "id": "b1_u35_election_noun",
+    "en": "election",
+    "pos": "noun",
+    "ipa": "/ɪˈɫɛkʃən/",
+    "vi": "cuộc bầu cử",
+    "tr": "seçim",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l2",
+    "emoji": "🗳️",
+    "example": {
+      "en": "Voter turnout reached seventy percent during Tuesday's town election.",
+      "vi": "Tỷ lệ cử tri đi bầu đạt bảy mươi phần trăm hôm thứ Ba.",
+      "tr": "Salı günkü belediye seçiminde katılım oranı yüzde yetmişe ulaştı."
+    }
+  },
+  {
+    "id": "b1_u35_freedom_noun",
+    "en": "freedom",
+    "pos": "noun",
+    "ipa": "/ˈfɹidəm/",
+    "vi": "sự tự do",
+    "tr": "özgürlük",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l2",
+    "example": {
+      "en": "Remote work gave her the freedom to live near her parents.",
+      "vi": "Làm việc từ xa cho cô sự tự do sống gần cha mẹ.",
+      "tr": "Uzaktan çalışma ona ailesinin yakınında yaşama özgürlüğü verdi."
+    }
+  },
+  {
+    "id": "b1_u35_equality_noun",
+    "en": "equality",
+    "pos": "noun",
+    "ipa": "/ɪˈkwɑɫəti/",
+    "vi": "sự bình đẳng",
+    "tr": "eşitlik",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l2",
+    "example": {
+      "en": "Fair access to public libraries promotes educational equality everywhere.",
+      "vi": "Tiếp cận công bằng thư viện công thúc đẩy bình đẳng giáo dục mọi nơi.",
+      "tr": "Halk kütüphanelerine adil erişim her yerde eğitim eşitliğini destekler."
+    }
+  },
+  {
+    "id": "b1_u35_justice_noun",
+    "en": "justice",
+    "pos": "noun",
+    "ipa": "/ˈdʒəstəs/",
+    "vi": "công lý, sự công bằng",
+    "tr": "adalet",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l3",
+    "example": {
+      "en": "Independent courts exist to uphold justice for every resident equally.",
+      "vi": "Tòa án độc lập tồn tại nhằm bảo vệ công lý bình đẳng.",
+      "tr": "Bağımsız mahkemeler her sakin için adaleti eşit biçimde korumak amacıyla vardır."
+    }
+  },
+  {
+    "id": "b1_u35_rule_noun",
+    "en": "rule",
+    "pos": "noun",
+    "ipa": "/ˈɹuɫ/",
+    "vi": "quy định, nội quy",
+    "tr": "kural",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l3",
+    "example": {
+      "en": "Follow one simple pool rule: shower before entering the water.",
+      "vi": "Hãy tuân thủ quy định hồ bơi đơn giản: tắm tráng trước khi xuống.",
+      "tr": "Basit bir havuz kuralına uyun: suya girmeden önce duş alın."
+    }
+  },
+  {
+    "id": "b1_u35_policy_noun",
+    "en": "policy",
+    "pos": "noun",
+    "ipa": "/ˈpɑɫəsi/",
+    "vi": "chính sách",
+    "tr": "politika, ilke, uygulama",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l3",
+    "example": {
+      "en": "The museum adopted a strict no-flash photography policy indoors.",
+      "vi": "Bảo tàng áp dụng chính sách cấm chụp đèn flash nghiêm ngặt trong nhà.",
+      "tr": "Müze içeride flaşsız fotoğraf çekimi politikasını sıkı biçimde benimsedi."
+    }
+  },
+  {
+    "id": "b1_u35_crime_noun",
+    "en": "crime",
+    "pos": "noun",
+    "ipa": "/ˈkɹaɪm/",
+    "vi": "tội phạm, hành vi phạm tội",
+    "tr": "suç",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l3",
+    "example": {
+      "en": "Better street lighting helped lower petty crime near the station.",
+      "vi": "Đèn đường sáng hơn giúp giảm tội phạm vặt gần nhà ga.",
+      "tr": "Daha iyi sokak aydınlatması istasyon çevresindeki adi suçları azaltmaya yardımcı oldu."
+    }
+  },
+  {
+    "id": "b1_u35_court_noun",
+    "en": "court",
+    "pos": "noun",
+    "ipa": "/ˈkɔɹt/",
+    "vi": "tòa án, sân đấu",
+    "tr": "mahkeme",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l3",
+    "example": {
+      "en": "Two witnesses testified before the district court on Monday morning.",
+      "vi": "Hai nhân chứng ra làm chứng trước tòa án quận sáng thứ Hai.",
+      "tr": "Pazartesi sabahı bölge mahkemesinde iki tanık ifade verdi."
+    }
+  },
+  {
+    "id": "b1_u35_judge_noun",
+    "en": "judge",
+    "pos": "noun",
+    "ipa": "/ˈdʒədʒ/",
+    "vi": "thẩm phán, giám khảo",
+    "tr": "yargıç, hakim, jüri",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l4",
+    "example": {
+      "en": "Three culinary judges tasted each soup without knowing the chef.",
+      "vi": "Ba giám khảo ẩm thực nếm từng món súp mà không biết đầu bếp.",
+      "tr": "Üç yemek jürisi aşçıyı bilmeden her çorbanın tadına baktı."
+    }
+  },
+  {
+    "id": "b1_u35_peaceful_adj",
+    "en": "peaceful",
+    "pos": "adj",
+    "ipa": "/ˈpisfəɫ/",
+    "vi": "yên bình, hòa bình",
+    "tr": "barışçıl, huzurlu",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l4",
+    "example": {
+      "en": "Early dawn remains the most peaceful hour along the harbor.",
+      "vi": "Rạng sáng vẫn là khung giờ yên bình nhất dọc bến cảng.",
+      "tr": "Şafak vakti liman boyunca günün en huzurlu saati olmayı sürdürüyor."
+    }
+  },
+  {
+    "id": "b1_u35_population_noun",
+    "en": "population",
+    "pos": "noun",
+    "ipa": "/ˌpɑpjəˈɫeɪʃən/",
+    "vi": "dân số",
+    "tr": "nüfus",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l4",
+    "example": {
+      "en": "The island's winter population doubles once summer ferries arrive.",
+      "vi": "Dân số mùa đông của đảo tăng gấp đôi khi phà hè tới.",
+      "tr": "Yaz feribotları gelmeye başladığında adanın kış nüfusu ikiye katlanır."
+    }
+  },
+  {
+    "id": "b1_u35_public_adj",
+    "en": "public",
+    "pos": "adj",
+    "ipa": "/ˈpəbɫɪk/",
+    "vi": "công cộng, chung",
+    "tr": "kamuya açık, toplu",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l4",
+    "example": {
+      "en": "Clean public transit makes daily commuting cheaper for working families.",
+      "vi": "Giao thông công cộng sạch giúp đi lại rẻ hơn cho gia đình.",
+      "tr": "Temiz toplu taşıma çalışan aileler için günlük ulaşımı daha ucuz hale getirir."
+    }
+  },
+  {
+    "id": "b1_u35_vote_verb",
+    "en": "vote",
+    "pos": "verb",
+    "ipa": "/ˈvoʊt/",
+    "vi": "bỏ phiếu, bình chọn",
+    "tr": "oy vermek",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l4",
+    "example": {
+      "en": "Club members voted unanimously to repair the boathouse roof first.",
+      "vi": "Thành viên câu lạc bộ nhất trí bỏ phiếu sửa mái nhà thuyền trước.",
+      "tr": "Kulüp üyeleri önce kayıkhane çatısını onarmak için oybirliğiyle oy verdi."
+    }
+  },
+  {
+    "id": "b1_u35_support_verb",
+    "en": "support",
+    "pos": "verb",
+    "ipa": "/səˈpɔɹt/",
+    "vi": "ủng hộ, hỗ trợ",
+    "tr": "desteklemek",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l5",
+    "example": {
+      "en": "Buying from weekend stalls directly supports small family orchards.",
+      "vi": "Mua hàng ở sạp cuối tuần trực tiếp hỗ trợ vườn cây gia đình.",
+      "tr": "Hafta sonu tezgahlarından alışveriş yapmak küçük aile bahçelerini doğrudan destekler."
+    }
+  },
+  {
+    "id": "b1_u35_respect_verb",
+    "en": "respect",
+    "pos": "verb",
+    "ipa": "/ɹiˈspɛkt/",
+    "vi": "tôn trọng, kính trọng",
+    "tr": "saygı duymak",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l5",
+    "example": {
+      "en": "Hikers should respect local customs when passing through mountain villages.",
+      "vi": "Người leo núi nên tôn trọng phong tục khi đi qua bản làng.",
+      "tr": "Doğa yürüyüşçüleri dağ köylerinden geçerken yerel geleneklere saygı göstermelidir."
+    }
+  },
+  {
+    "id": "b1_u35_trust_verb",
+    "en": "trust",
+    "pos": "verb",
+    "ipa": "/ˈtɹəst/",
+    "vi": "tin tưởng",
+    "tr": "güvenmek",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l5",
+    "example": {
+      "en": "Patients trust Dr. Kaya because she explains every option honestly.",
+      "vi": "Bệnh nhân tin tưởng bác sĩ Kaya vì bà giải thích thật thà.",
+      "tr": "Hastalar her seçeneği dürüstçe açıkladığı için Doktor Kaya'ya güveniyor."
+    }
+  },
+  {
+    "id": "b1_u35_lead_verb",
+    "en": "lead",
+    "pos": "verb",
+    "ipa": "/ˈɫɛd/",
+    "vi": "dẫn dắt, lãnh đạo",
+    "tr": "liderlik etmek, yönetmek",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l5",
+    "example": {
+      "en": "An experienced botanist will lead tomorrow's guided walk through wetlands.",
+      "vi": "Một nhà thực vật học giàu kinh nghiệm sẽ dẫn đoàn đi đầm lầy.",
+      "tr": "Deneyimli bir botanikçi yarınki sulak alan yürüyüşüne rehberlik edecek."
+    }
+  },
+  {
+    "id": "b1_u35_fair_adj",
+    "en": "fair",
+    "pos": "adj",
+    "ipa": "/ˈfɛɹ/",
+    "vi": "công bằng, hợp lý",
+    "tr": "adil, hakkaniyetli",
+    "cefr": "B1",
+    "unitId": "u35",
+    "lessonId": "u35_l5",
+    "example": {
+      "en": "Splitting the fuel cost four ways seemed fair to everyone.",
+      "vi": "Chia đều tiền xăng cho bốn người có vẻ công bằng với cả nhóm.",
+      "tr": "Yakıt masrafını dörde bölmek herkese adil göründü."
+    }
+  },
+  {
+    "id": "b1_u36_culture_noun",
+    "en": "culture",
+    "pos": "noun",
+    "ipa": "/ˈkəɫtʃɝ/",
+    "vi": "văn hóa",
+    "tr": "kültür",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l1",
+    "example": {
+      "en": "Street food markets reflect the living culture of a city.",
+      "vi": "Chợ ẩm thực đường phố phản ánh văn hóa sống động của đô thị.",
+      "tr": "Sokak lezzetleri pazarları bir şehrin yaşayan kültürünü yansıtır."
+    }
+  },
+  {
+    "id": "b1_u36_tradition_noun",
+    "en": "tradition",
+    "pos": "noun",
+    "ipa": "/tɹəˈdɪʃən/",
+    "vi": "truyền thống",
+    "tr": "gelenek",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l1",
+    "example": {
+      "en": "Making sticky rice cakes together remains a cherished New Year tradition.",
+      "vi": "Cùng gói bánh chưng vẫn là truyền thống Tết đáng trân quý.",
+      "tr": "Birlikte pirinç keki hazırlamak değer verilen bir yeni yıl geleneği olmayı sürdürüyor."
+    }
+  },
+  {
+    "id": "b1_u36_custom_noun",
+    "en": "custom",
+    "pos": "noun",
+    "ipa": "/ˈkəstəm/",
+    "vi": "phong tục, tập quán",
+    "tr": "adet, görenek",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l1",
+    "example": {
+      "en": "Removing shoes at the entrance is a common household custom.",
+      "vi": "Cởi giày ngay lối vào là phong tục gia đình phổ biến.",
+      "tr": "Girişte ayakkabı çıkarmak yaygın bir ev adetidir."
+    }
+  },
+  {
+    "id": "b1_u36_ceremony_noun",
+    "en": "ceremony",
+    "pos": "noun",
+    "ipa": "/ˈsɛɹəˌmoʊni/",
+    "vi": "nghi lễ, buổi lễ",
+    "tr": "tören, merasim",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l1",
+    "example": {
+      "en": "Graduates wore dark gowns during the outdoor diploma ceremony.",
+      "vi": "Tân cử nhân mặc áo choàng sẫm trong lễ trao bằng ngoài trời.",
+      "tr": "Mezunlar açık havadaki diploma töreninde koyu renk cübbeler giydi."
+    }
+  },
+  {
+    "id": "b1_u36_heritage_noun",
+    "en": "heritage",
+    "pos": "noun",
+    "ipa": "/ˈhɛɹətədʒ/",
+    "vi": "di sản",
+    "tr": "miras, kültürel miras",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l1",
+    "example": {
+      "en": "Stone bridges and wooden houses form the town's architectural heritage.",
+      "vi": "Cầu đá và nhà gỗ tạo nên di sản kiến trúc thị trấn.",
+      "tr": "Taş köprüler ve ahşap evler kasabanın mimari mirasını oluşturur."
+    }
+  },
+  {
+    "id": "b1_u36_global_adj",
+    "en": "global",
+    "pos": "adj",
+    "ipa": "/ˈɡɫoʊbəɫ/",
+    "vi": "toàn cầu",
+    "tr": "küresel",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l2",
+    "example": {
+      "en": "Shipping delays showed how closely connected global supply chains are.",
+      "vi": "Chậm trễ vận tải cho thấy chuỗi cung ứng toàn cầu gắn kết chặt.",
+      "tr": "Sevkiyat gecikmeleri küresel tedarik zincirlerinin ne kadar sıkı bağlı olduğunu gösterdi."
+    }
+  },
+  {
+    "id": "b1_u36_international_adj",
+    "en": "international",
+    "pos": "adj",
+    "ipa": "/ˌɪnɝˈnæʃənəɫ/",
+    "vi": "quốc tế",
+    "tr": "uluslararası",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l2",
+    "example": {
+      "en": "Scholars from twelve nations spoke at the international linguistics forum.",
+      "vi": "Học giả từ mười hai nước phát biểu tại diễn đàn ngôn ngữ quốc tế.",
+      "tr": "On iki ülkeden akademisyen uluslararası dilbilim forumunda konuştu."
+    }
+  },
+  {
+    "id": "b1_u36_local_adj",
+    "en": "local",
+    "pos": "adj",
+    "ipa": "/ˈɫoʊkəɫ/",
+    "vi": "địa phương, bản địa",
+    "tr": "yerel, yöresel",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l2",
+    "example": {
+      "en": "Ask local fishermen where the calmest morning coves lie.",
+      "vi": "Hãy hỏi ngư dân địa phương xem vịnh nhỏ nào êm nhất buổi sáng.",
+      "tr": "Sabahları en durgun koyların nerede olduğunu yerel balıkçılara sorun."
+    }
+  },
+  {
+    "id": "b1_u36_native_adj",
+    "en": "native",
+    "pos": "adj",
+    "ipa": "/ˈneɪtɪv/",
+    "vi": "bản ngữ, bản địa",
+    "tr": "ana (dil), yerli",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l2",
+    "example": {
+      "en": "Listening to native speakers helps train your ear for rhythm.",
+      "vi": "Nghe người bản ngữ nói giúp rèn tai cảm nhận nhịp điệu.",
+      "tr": "Ana dili konuşanları dinlemek kulağınızı ritim konusunda eğitmeye yardımcı olur."
+    }
+  },
+  {
+    "id": "b1_u36_ancient_adj",
+    "en": "ancient",
+    "pos": "adj",
+    "ipa": "/ˈeɪnʃənt/",
+    "vi": "cổ đại, cổ kính",
+    "tr": "antik, çok eski",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l2",
+    "example": {
+      "en": "Olive groves surround the ruins of an ancient marble theater.",
+      "vi": "Những vườn ô-liu bao quanh phế tích nhà hát đá cẩm thạch cổ.",
+      "tr": "Zeytinlikler antik bir mermer tiyatronun kalıntılarını çevreliyor."
+    }
+  },
+  {
+    "id": "b1_u36_modern_adj",
+    "en": "modern",
+    "pos": "adj",
+    "ipa": "/ˈmɑdɝn/",
+    "vi": "hiện đại",
+    "tr": "modern, çağdaş",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l3",
+    "example": {
+      "en": "The architect blended modern glass skylights into the brick warehouse.",
+      "vi": "Kiến trúc sư kết hợp giếng trời kính hiện đại vào kho gạch.",
+      "tr": "Mimar tuğla depoya modern cam çatı pencerelerini uyumlu biçimde ekledi."
+    }
+  },
+  {
+    "id": "b1_u36_generation_noun",
+    "en": "generation",
+    "pos": "noun",
+    "ipa": "/ˌdʒɛnɝˈeɪʃən/",
+    "vi": "thế hệ",
+    "tr": "kuşak, nesil",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l3",
+    "example": {
+      "en": "Three generations of weavers still run that family silk workshop.",
+      "vi": "Ba thế hệ thợ dệt vẫn điều hành xưởng lụa gia đình đó.",
+      "tr": "O aile ipek atölyesini hala üç kuşak dokumacı birlikte işletiyor."
+    }
+  },
+  {
+    "id": "b1_u36_identity_noun",
+    "en": "identity",
+    "pos": "noun",
+    "ipa": "/aɪˈdɛntɪˌti/",
+    "vi": "bản sắc, danh tính",
+    "tr": "kimlik",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l3",
+    "example": {
+      "en": "Regional dialects remain an important part of cultural identity.",
+      "vi": "Phương ngữ vùng miền vẫn là phần quan trọng của bản sắc văn hóa.",
+      "tr": "Yöresel ağızlar kültürel kimliğin önemli bir parçası olmayı sürdürüyor."
+    }
+  },
+  {
+    "id": "b1_u36_belief_noun",
+    "en": "belief",
+    "pos": "noun",
+    "ipa": "/bɪˈɫif/",
+    "vi": "niềm tin, tín ngưỡng",
+    "tr": "inanç, kanı",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l3",
+    "example": {
+      "en": "Mutual respect lets neighbors with different beliefs live in harmony.",
+      "vi": "Tôn trọng lẫn nhau giúp hàng xóm khác niềm tin sống hòa thuận.",
+      "tr": "Karşılıklı saygı farklı inançlara sahip komşuların uyum içinde yaşamasını sağlar."
+    }
+  },
+  {
+    "id": "b1_u36_symbol_noun",
+    "en": "symbol",
+    "pos": "noun",
+    "ipa": "/ˈsɪmbəɫ/",
+    "vi": "biểu tượng",
+    "tr": "sembol, simge",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l3",
+    "example": {
+      "en": "The white dove has long served as a symbol of peace.",
+      "vi": "Chim bồ câu trắng từ lâu đã là biểu tượng hòa bình.",
+      "tr": "Beyaz güvercin uzun süredir barışın simgesi olarak kabul edilir."
+    }
+  },
+  {
+    "id": "b1_u36_literature_noun",
+    "en": "literature",
+    "pos": "noun",
+    "ipa": "/ˈɫɪtɝətʃɝ/",
+    "vi": "văn học",
+    "tr": "edebiyat",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l4",
+    "example": {
+      "en": "Translating folk literature requires sensitivity to proverbs and humor.",
+      "vi": "Dịch văn học dân gian đòi hỏi sự tinh tế với tục ngữ.",
+      "tr": "Halk edebiyatını çevirmek atasözlerine ve mizaha karşı duyarlılık gerektirir."
+    }
+  },
+  {
+    "id": "b1_u36_architecture_noun",
+    "en": "architecture",
+    "pos": "noun",
+    "ipa": "/ˈɑɹkəˌtɛktʃɝ/",
+    "vi": "kiến trúc",
+    "tr": "mimari, mimarlık",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l4",
+    "example": {
+      "en": "Wide eaves in traditional architecture keep wooden verandas dry.",
+      "vi": "Mái hiên rộng trong kiến trúc truyền thống giữ hàng hiên gỗ khô.",
+      "tr": "Geleneksel mimarideki geniş saçaklar ahşap verandaları kuru tutar."
+    }
+  },
+  {
+    "id": "b1_u36_exhibition_noun",
+    "en": "exhibition",
+    "pos": "noun",
+    "ipa": "/ˌɛksəˈbɪʃən/",
+    "vi": "cuộc triển lãm",
+    "tr": "sergi",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l4",
+    "example": {
+      "en": "An autumn photography exhibition showcased portraits of lighthouse keepers.",
+      "vi": "Triển lãm nhiếp ảnh mùa thu trưng bày chân dung người gác đèn biển.",
+      "tr": "Sonbahar fotoğraf sergisi deniz feneri bekçilerinin portrelerini sergiledi."
+    }
+  },
+  {
+    "id": "b1_u36_craft_noun",
+    "en": "craft",
+    "pos": "noun",
+    "ipa": "/ˈkɹæft/",
+    "vi": "nghề thủ công",
+    "tr": "zanaat, el sanatı",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l4",
+    "example": {
+      "en": "Apprentices spent years mastering the traditional craft of pottery.",
+      "vi": "Người học việc dành nhiều năm tinh thông nghề gốm thủ công.",
+      "tr": "Çıraklar geleneksel çömlekçilik zanaatında ustalaşmak için yıllar harcadı."
+    }
+  },
+  {
+    "id": "b1_u36_diversity_noun",
+    "en": "diversity",
+    "pos": "noun",
+    "ipa": "/daɪˈvɝsɪti/",
+    "vi": "sự đa dạng",
+    "tr": "çeşitlilik",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l4",
+    "example": {
+      "en": "Coral reefs support an astonishing diversity of marine life.",
+      "vi": "Rạn san hô nuôi dưỡng sự đa dạng sinh vật biển đáng kinh ngạc.",
+      "tr": "Mercan resifleri şaşırtıcı bir deniz yaşamı çeşitliliğini barındırır."
+    }
+  },
+  {
+    "id": "b1_u36_background_noun",
+    "en": "background",
+    "pos": "noun",
+    "ipa": "/ˈbækˌɡɹaʊnd/",
+    "vi": "xuất thân, nền tảng, hậu cảnh",
+    "tr": "geçmiş, altyapı, arka plan",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l5",
+    "example": {
+      "en": "Team members from varied backgrounds spotted flaws nobody else noticed.",
+      "vi": "Thành viên từ nhiều nền tảng khác nhau nhận ra lỗi ít ai thấy.",
+      "tr": "Farklı geçmişlerden gelen ekip üyeleri kimsenin fark etmediği eksikleri yakaladı."
+    }
+  },
+  {
+    "id": "b1_u36_immigrant_noun",
+    "en": "immigrant",
+    "pos": "noun",
+    "ipa": "/ˈɪməɡɹənt/",
+    "vi": "người nhập cư",
+    "tr": "göçmen",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l5",
+    "example": {
+      "en": "Immigrant bakers introduced sourdough and sesame bread to the district.",
+      "vi": "Thợ bánh nhập cư mang bánh mì men tự nhiên tới khu phố.",
+      "tr": "Göçmen fırıncılar mahalleye ekşi mayalı ve susamlı ekmekleri tanıttı."
+    }
+  },
+  {
+    "id": "b1_u36_adapt_verb",
+    "en": "adapt",
+    "pos": "verb",
+    "ipa": "/əˈdæpt/",
+    "vi": "thích nghi",
+    "tr": "uyum sağlamak, adapte olmak",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l5",
+    "example": {
+      "en": "Newcomers adapt faster when neighborhoods offer friendly language cafes.",
+      "vi": "Người mới đến thích nghi nhanh hơn khi khu phố có cà phê ngôn ngữ.",
+      "tr": "Mahalleler samimi dil kafeleri sunduğunda yeni gelenler daha hızlı uyum sağlar."
+    }
+  },
+  {
+    "id": "b1_u36_exchange_noun",
+    "en": "exchange",
+    "pos": "noun",
+    "ipa": "/ɪksˈtʃeɪndʒ/",
+    "vi": "sự trao đổi, giao lưu",
+    "tr": "değişim, takas",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l5",
+    "example": {
+      "en": "A semester cultural exchange deepened friendships between both partner schools.",
+      "vi": "Học kỳ giao lưu văn hóa thắt chặt tình bạn giữa hai trường.",
+      "tr": "Bir dönemlik kültür değişimi iki kardeş okul arasındaki dostluğu derinleştirdi."
+    }
+  },
+  {
+    "id": "b1_u36_welcoming_adj",
+    "en": "welcoming",
+    "pos": "adj",
+    "ipa": "/ˈwɛɫkəmɪŋ/",
+    "vi": "hiếu khách, niềm nở",
+    "tr": "misafirperver, sıcakkanlı",
+    "cefr": "B1",
+    "unitId": "u36",
+    "lessonId": "u36_l5",
+    "example": {
+      "en": "Travelers praised the islanders for their warm and welcoming spirit.",
+      "vi": "Du khách ca ngợi người dân đảo vì tinh thần niềm nở hiếu khách.",
+      "tr": "Gezginler ada halkını sıcak ve misafirperver ruhları nedeniyle övdü."
     }
   }
 ];
