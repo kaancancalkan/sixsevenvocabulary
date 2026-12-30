@@ -72,6 +72,12 @@
   "ask": [
     "/ˈæsk/"
   ],
+  "astronaut": [
+    "/ˈæstɹəˌnɑt/"
+  ],
+  "atmosphere": [
+    "/ˈætməsˌfɪɹ/"
+  ],
   "attention": [
     "/əˈtɛnʃən/"
   ],
@@ -363,6 +369,10 @@
   "chef": [
     "/ˈʃɛf/"
   ],
+  "chemical": [
+    "/ˈkɛməkəɫ/",
+    "/ˈkɛmɪkəɫ/"
+  ],
   "chess": [
     "/ˈtʃɛs/"
   ],
@@ -392,6 +402,10 @@
   ],
   "click": [
     "/ˈkɫɪk/"
+  ],
+  "climate": [
+    "/ˈkɫaɪmət/",
+    "/ˈkɫaɪmɪt/"
   ],
   "climb": [
     "/ˈkɫaɪm/"
@@ -499,6 +513,9 @@
   "creative": [
     "/kɹiˈeɪtɪv/"
   ],
+  "crop": [
+    "/ˈkɹɑp/"
+  ],
   "cross": [
     "/ˈkɹɔs/"
   ],
@@ -514,8 +531,16 @@
   "cute": [
     "/ˈkjut/"
   ],
+  "damage": [
+    "/ˈdæmədʒ/",
+    "/ˈdæmɪdʒ/"
+  ],
   "dance": [
     "/ˈdæns/"
+  ],
+  "data": [
+    "/ˈdætə/",
+    "/ˈdeɪtə/"
   ],
   "date": [
     "/ˈdeɪt/"
@@ -556,6 +581,9 @@
   "desk": [
     "/ˈdɛsk/"
   ],
+  "destroy": [
+    "/dɪˈstɹɔɪ/"
+  ],
   "dictionary": [
     "/ˈdɪkʃəˌnɛɹi/"
   ],
@@ -568,6 +596,9 @@
   "discount": [
     "/ˈdɪskaʊnt/",
     "/dɪˈskaʊnt/"
+  ],
+  "discover": [
+    "/dɪˈskəvɝ/"
   ],
   "dishes": [
     "/ˈdɪʃəz/",
@@ -610,6 +641,9 @@
   "driver": [
     "/ˈdɹaɪvɝ/"
   ],
+  "drought": [
+    "/ˈdɹaʊt/"
+  ],
   "drum": [
     "/ˈdɹəm/"
   ],
@@ -629,6 +663,9 @@
   "early": [
     "/ˈɝɫi/"
   ],
+  "earthquake": [
+    "/ˈɝθˌkweɪk/"
+  ],
   "east": [
     "/ˈist/"
   ],
@@ -647,6 +684,9 @@
   "eight": [
     "/ˈeɪt/"
   ],
+  "electricity": [
+    "/ɪˌɫɛkˈtɹɪsəti/"
+  ],
   "elephant": [
     "/ˈɛɫəfənt/"
   ],
@@ -656,6 +696,9 @@
   "email": [
     "/iˈmeɪɫ/"
   ],
+  "energy": [
+    "/ˈɛnɝdʒi/"
+  ],
   "engineer": [
     "/ˈɛndʒəˈnɪɹ/"
   ],
@@ -663,12 +706,18 @@
     "/ˌɛnˈdʒɔɪ/",
     "/ɪnˈdʒɔɪ/"
   ],
+  "environment": [
+    "/ɪnˈvaɪɹənmənt/"
+  ],
   "eraser": [
     "/iˈɹeɪsɝ/",
     "/ɪˈɹeɪsɝ/"
   ],
   "evening": [
     "/ˈivnɪŋ/"
+  ],
+  "evidence": [
+    "/ˈɛvədəns/"
   ],
   "exam": [
     "/ɪɡˈzæm/"
@@ -686,8 +735,14 @@
   "experience": [
     "/ɪkˈspɪɹiəns/"
   ],
+  "experiment": [
+    "/ɪkˈspɛɹəmənt/"
+  ],
   "explain": [
     "/ɪksˈpɫeɪn/"
+  ],
+  "explore": [
+    "/ɪksˈpɫɔɹ/"
   ],
   "eye": [
     "/ˈaɪ/"
@@ -764,6 +819,9 @@
   "flight": [
     "/ˈfɫaɪt/"
   ],
+  "flood": [
+    "/ˈfɫəd/"
+  ],
   "floor": [
     "/ˈfɫɔɹ/"
   ],
@@ -831,6 +889,10 @@
   ],
   "fry": [
     "/ˈfɹaɪ/"
+  ],
+  "fuel": [
+    "/ˈfjuəɫ/",
+    "/ˈfjuɫ/"
   ],
   "fun": [
     "/ˈfən/"
@@ -901,6 +963,10 @@
   ],
   "grass": [
     "/ˈɡɹæs/"
+  ],
+  "gravity": [
+    "/ˈɡɹævəti/",
+    "/ˈɡɹævɪti/"
   ],
   "gray": [
     "/ˈɡɹeɪ/"
@@ -1105,6 +1171,9 @@
   "knife": [
     "/ˈnaɪf/"
   ],
+  "laboratory": [
+    "/ˈɫæbɹəˌtɔɹi/"
+  ],
   "lake": [
     "/ˈɫeɪk/"
   ],
@@ -1239,6 +1308,9 @@
   "math": [
     "/ˈmæθ/"
   ],
+  "measure": [
+    "/ˈmɛʒɝ/"
+  ],
   "meat": [
     "/ˈmit/"
   ],
@@ -1257,6 +1329,12 @@
   ],
   "metal": [
     "/ˈmɛtəɫ/"
+  ],
+  "method": [
+    "/ˈmɛθəd/"
+  ],
+  "microscope": [
+    "/ˈmaɪkɹəˌskoʊp/"
   ],
   "milk": [
     "/ˈmɪɫk/"
@@ -1383,6 +1461,9 @@
   "nurse": [
     "/ˈnɝs/"
   ],
+  "observe": [
+    "/əbˈzɝv/"
+  ],
   "of": [
     "/ˈəv/"
   ],
@@ -1440,6 +1521,10 @@
   ],
   "oven": [
     "/ˈəvən/"
+  ],
+  "oxygen": [
+    "/ˈɑksədʒən/",
+    "/ˈɑksɪdʒən/"
   ],
   "pack": [
     "/ˈpæk/"
@@ -1538,6 +1623,9 @@
   "plane": [
     "/ˈpɫeɪn/"
   ],
+  "planet": [
+    "/ˈpɫænət/"
+  ],
   "plastic": [
     "/ˈpɫæstɪk/"
   ],
@@ -1559,8 +1647,14 @@
   "polite": [
     "/pəˈɫaɪt/"
   ],
+  "pollution": [
+    "/pəˈɫuʃən/"
+  ],
   "potato": [
     "/pəˈteɪˌtoʊ/"
+  ],
+  "power": [
+    "/ˈpaʊɝ/"
   ],
   "practice": [
     "/ˈpɹæktəs/",
@@ -1568,6 +1662,11 @@
   ],
   "presentation": [
     "/ˌpɹɛzənˈteɪʃən/"
+  ],
+  "preserve": [
+    "/pɹəˈzɝv/",
+    "/pɹiˈzɝv/",
+    "/pɹɪˈzɝv/"
   ],
   "price": [
     "/ˈpɹaɪs/"
@@ -1600,8 +1699,14 @@
   "promote": [
     "/pɹəˈmoʊt/"
   ],
+  "protect": [
+    "/pɹəˈtɛkt/"
+  ],
   "proud": [
     "/ˈpɹaʊd/"
+  ],
+  "prove": [
+    "/ˈpɹuv/"
   ],
   "purple": [
     "/ˈpɝpəɫ/"
@@ -1652,6 +1757,9 @@
     "/ɹiˈsit/",
     "/ɹɪˈsit/"
   ],
+  "recycle": [
+    "/ɹiˈsaɪkəɫ/"
+  ],
   "red": [
     "/ˈɹɛd/"
   ],
@@ -1668,12 +1776,22 @@
     "/ɹiˈmɛmbɝ/",
     "/ɹɪˈmɛmbɝ/"
   ],
+  "renewable": [
+    "/ɹiˈnuəbəɫ/"
+  ],
   "rent": [
     "/ˈɹɛnt/"
   ],
   "repeat": [
     "/ɹiˈpit/",
     "/ɹɪˈpit/"
+  ],
+  "research": [
+    "/ˈɹisɝtʃ/",
+    "/ɹiˈsɝtʃ/"
+  ],
+  "resource": [
+    "/ˈɹisɔɹs/"
   ],
   "responsible": [
     "/ɹiˈspɑnsəbəɫ/"
@@ -1724,6 +1842,9 @@
     "/ˈɹoʊˌbɑt/",
     "/ˈɹoʊˌbət/"
   ],
+  "rocket": [
+    "/ˈɹɑkət/"
+  ],
   "roof": [
     "/ˈɹuf/",
     "/ˈɹʊf/"
@@ -1749,6 +1870,9 @@
   "salt": [
     "/ˈsɔɫt/"
   ],
+  "satellite": [
+    "/ˈsætəˌɫaɪt/"
+  ],
   "save": [
     "/ˈseɪv/"
   ],
@@ -1767,6 +1891,9 @@
   ],
   "science": [
     "/ˈsaɪəns/"
+  ],
+  "scientist": [
+    "/ˈsaɪəntɪst/"
   ],
   "score": [
     "/ˈskɔɹ/"
@@ -1907,6 +2034,15 @@
   "sofa": [
     "/ˈsoʊfə/"
   ],
+  "soil": [
+    "/ˈsɔɪɫ/"
+  ],
+  "solar": [
+    "/ˈsoʊɫɝ/"
+  ],
+  "solution": [
+    "/səˈɫuʃən/"
+  ],
   "sometimes": [
     "/ˈsəmˌtaɪmz/",
     "/səmˈtaɪmz/"
@@ -1931,6 +2067,9 @@
   ],
   "speaker": [
     "/ˈspikɝ/"
+  ],
+  "species": [
+    "/ˈspiʃiz/"
   ],
   "spend": [
     "/ˈspɛnd/"
@@ -2038,6 +2177,9 @@
     "/səˈpɹaɪzd/",
     "/sɝˈpɹaɪzd/"
   ],
+  "sustainable": [
+    "/səˈsteɪnəbəɫ/"
+  ],
   "sweater": [
     "/ˈswɛtɝ/"
   ],
@@ -2077,8 +2219,15 @@
   "team": [
     "/ˈtim/"
   ],
+  "telescope": [
+    "/ˈtɛɫəˌskoʊp/"
+  ],
   "tell": [
     "/ˈtɛɫ/"
+  ],
+  "temperature": [
+    "/ˈtɛmpɝətʃɝ/",
+    "/ˈtɛmpɹətʃɝ/"
   ],
   "ten": [
     "/ˈtɛn/"
@@ -2100,6 +2249,10 @@
   ],
   "theater": [
     "/ˈθiətɝ/"
+  ],
+  "theory": [
+    "/ˈθiɝi/",
+    "/ˈθɪɹi/"
   ],
   "thirsty": [
     "/ˈθɝsti/"
@@ -2212,6 +2365,9 @@
   "uniform": [
     "/ˈjunəˌfɔɹm/"
   ],
+  "universe": [
+    "/ˈjunəˌvɝs/"
+  ],
   "up": [
     "/ˈəp/"
   ],
@@ -2270,6 +2426,9 @@
   "wash": [
     "/ˈwɑʃ/"
   ],
+  "waste": [
+    "/ˈweɪst/"
+  ],
   "watch": [
     "/ˈwɑtʃ/",
     "/ˈwɔtʃ/"
@@ -2304,6 +2463,9 @@
   ],
   "wild": [
     "/ˈwaɪɫd/"
+  ],
+  "wildlife": [
+    "/ˈwaɪɫdˌɫaɪf/"
   ],
   "win": [
     "/ˈwɪn/"

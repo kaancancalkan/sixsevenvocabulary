@@ -1,4 +1,4 @@
-/* Verified CEFR B1 Vocabulary (50 entries) — see data/SOURCES.md */
+/* Verified CEFR B1 Vocabulary (100 entries) — see data/SOURCES.md */
 window.VOCAB_B1 = [
   {
     "id": "b1_u29_interview_noun",
@@ -807,6 +807,820 @@ window.VOCAB_B1 = [
       "en": "Mountain huts keep an emergency supply of blankets and dry food.",
       "vi": "Trạm nghỉ trên núi trữ nguồn chăn và đồ khô khẩn cấp.",
       "tr": "Dağ kulübeleri acil durum için battaniye ve kuru gıda malzemesi bulundurur."
+    }
+  },
+  {
+    "id": "b1_u31_experiment_noun",
+    "en": "experiment",
+    "pos": "noun",
+    "ipa": "/ɪkˈspɛɹəmənt/",
+    "vi": "thí nghiệm",
+    "tr": "deney",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l1",
+    "emoji": "🧪",
+    "example": {
+      "en": "Wear protective goggles throughout every chemistry laboratory experiment.",
+      "vi": "Hãy đeo kính bảo hộ trong suốt mọi thí nghiệm hóa học.",
+      "tr": "Her kimya laboratuvarı deneyi boyunca koruyucu gözlük takın."
+    }
+  },
+  {
+    "id": "b1_u31_research_noun",
+    "en": "research",
+    "pos": "noun",
+    "ipa": "/ˈɹisɝtʃ/",
+    "vi": "nghiên cứu khoa học",
+    "tr": "araştırma",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l1",
+    "example": {
+      "en": "Recent medical research links regular brisk walking to better memory.",
+      "vi": "Nghiên cứu y học gần đây gắn đi bộ nhanh với trí nhớ tốt.",
+      "tr": "Son tıbbi araştırmalar düzenli tempolu yürüyüşü daha güçlü hafızayla ilişkilendiriyor."
+    }
+  },
+  {
+    "id": "b1_u31_scientist_noun",
+    "en": "scientist",
+    "pos": "noun",
+    "ipa": "/ˈsaɪəntɪst/",
+    "vi": "nhà khoa học",
+    "tr": "bilim insanı",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l1",
+    "emoji": "👩‍🔬",
+    "example": {
+      "en": "Marine scientists tagged twelve sea turtles to track migration routes.",
+      "vi": "Các nhà khoa học biển gắn thẻ mười hai rùa theo dõi di cư.",
+      "tr": "Deniz bilimcileri göç rotalarını izlemek için on iki deniz kaplumbağasını etiketledi."
+    }
+  },
+  {
+    "id": "b1_u31_laboratory_noun",
+    "en": "laboratory",
+    "pos": "noun",
+    "ipa": "/ˈɫæbɹəˌtɔɹi/",
+    "vi": "phòng thí nghiệm",
+    "tr": "laboratuvar",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l1",
+    "example": {
+      "en": "Samples must stay refrigerated inside the biology laboratory overnight.",
+      "vi": "Mẫu vật phải được giữ lạnh trong phòng thí nghiệm sinh học qua đêm.",
+      "tr": "Numuneler gece boyunca biyoloji laboratuvarında soğutucuda kalmalıdır."
+    }
+  },
+  {
+    "id": "b1_u31_microscope_noun",
+    "en": "microscope",
+    "pos": "noun",
+    "ipa": "/ˈmaɪkɹəˌskoʊp/",
+    "vi": "kính hiển vi",
+    "tr": "mikroskop",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l1",
+    "emoji": "🔬",
+    "example": {
+      "en": "Under the optical microscope, pond water revealed tiny moving cells.",
+      "vi": "Dưới kính hiển vi quang học, nước ao lộ ra tế bào nhỏ.",
+      "tr": "Optik mikroskop altında gölet suyu hareket eden minik hücreleri ortaya çıkardı."
+    }
+  },
+  {
+    "id": "b1_u31_telescope_noun",
+    "en": "telescope",
+    "pos": "noun",
+    "ipa": "/ˈtɛɫəˌskoʊp/",
+    "vi": "kính thiên văn",
+    "tr": "teleskop",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l2",
+    "emoji": "🔭",
+    "example": {
+      "en": "Point the backyard telescope toward Jupiter just after twilight.",
+      "vi": "Hãy hướng kính thiên văn sân sau về Sao Mộc sau chạng vạng.",
+      "tr": "Arka bahçedeki teleskopu alacakaranlıktan hemen sonra Jüpiter'e çevirin."
+    }
+  },
+  {
+    "id": "b1_u31_universe_noun",
+    "en": "universe",
+    "pos": "noun",
+    "ipa": "/ˈjunəˌvɝs/",
+    "vi": "vũ trụ",
+    "tr": "evren, kainat",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l2",
+    "emoji": "🌌",
+    "example": {
+      "en": "Astronomers study faint radio waves from across the early universe.",
+      "vi": "Nhà thiên văn nghiên cứu sóng vô tuyến mờ từ vũ trụ sơ khai.",
+      "tr": "Gökbilimciler erken evrenin dört bir yanından gelen zayıf radyo dalgalarını inceler."
+    }
+  },
+  {
+    "id": "b1_u31_planet_noun",
+    "en": "planet",
+    "pos": "noun",
+    "ipa": "/ˈpɫænət/",
+    "vi": "hành tinh",
+    "tr": "gezegen",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l2",
+    "emoji": "🪐",
+    "example": {
+      "en": "Mars is often called the red planet because of iron dust.",
+      "vi": "Sao Hỏa thường được gọi là hành tinh đỏ do bụi sắt.",
+      "tr": "Mars demir tozu yüzünden sıklıkla kızıl gezegen olarak adlandırılır."
+    }
+  },
+  {
+    "id": "b1_u31_satellite_noun",
+    "en": "satellite",
+    "pos": "noun",
+    "ipa": "/ˈsætəˌɫaɪt/",
+    "vi": "vệ tinh",
+    "tr": "uydu",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l2",
+    "emoji": "🛰️",
+    "example": {
+      "en": "Weather satellites photograph typhoon clouds forming above warm oceans.",
+      "vi": "Vệ tinh thời tiết chụp mây bão hình thành trên đại dương ấm.",
+      "tr": "Meteoroloji uyduları sıcak okyanusların üzerinde oluşan tayfun bulutlarını fotoğraflar."
+    }
+  },
+  {
+    "id": "b1_u31_astronaut_noun",
+    "en": "astronaut",
+    "pos": "noun",
+    "ipa": "/ˈæstɹəˌnɑt/",
+    "vi": "phi hành gia",
+    "tr": "astronot",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l2",
+    "emoji": "🧑‍🚀",
+    "example": {
+      "en": "Three astronauts floated weightlessly inside the orbiting space module.",
+      "vi": "Ba phi hành gia lơ lửng không trọng lượng trong khoang quỹ đạo.",
+      "tr": "Üç astronot yörüngedeki uzay modülünün içinde ağırlıksız süzüldü."
+    }
+  },
+  {
+    "id": "b1_u31_rocket_noun",
+    "en": "rocket",
+    "pos": "noun",
+    "ipa": "/ˈɹɑkət/",
+    "vi": "tên lửa",
+    "tr": "roket, füze",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l3",
+    "emoji": "🚀",
+    "example": {
+      "en": "Crowds cheered as the booster rocket climbed through morning clouds.",
+      "vi": "Đám đông reo hò khi tên lửa đẩy vươn qua mây sớm.",
+      "tr": "İtici roket sabah bulutlarının arasından yükselirken kalabalık alkışladı."
+    }
+  },
+  {
+    "id": "b1_u31_gravity_noun",
+    "en": "gravity",
+    "pos": "noun",
+    "ipa": "/ˈɡɹævəti/",
+    "vi": "trọng lực, lực hấp dẫn",
+    "tr": "yerçekimi",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l3",
+    "example": {
+      "en": "Lunar gravity is roughly one sixth as strong as Earth's.",
+      "vi": "Trọng lực Mặt Trăng chỉ mạnh khoảng một phần sáu Trái Đất.",
+      "tr": "Ay'daki yerçekimi yaklaşık olarak Dünya'dakinin altıda biri kadardır."
+    }
+  },
+  {
+    "id": "b1_u31_oxygen_noun",
+    "en": "oxygen",
+    "pos": "noun",
+    "ipa": "/ˈɑksədʒən/",
+    "vi": "khí ô-xy",
+    "tr": "oksijen",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l3",
+    "example": {
+      "en": "Climbers carry bottled oxygen near the freezing highest mountain peaks.",
+      "vi": "Người leo núi mang bình ô-xy gần những đỉnh núi băng giá nhất.",
+      "tr": "Dağcılar dondurucu en yüksek dağ zirvelerinin yakınında tüplü oksijen taşır."
+    }
+  },
+  {
+    "id": "b1_u31_chemical_noun",
+    "en": "chemical",
+    "pos": "noun",
+    "ipa": "/ˈkɛməkəɫ/",
+    "vi": "hóa chất",
+    "tr": "kimyasal madde",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l3",
+    "emoji": "⚗️",
+    "example": {
+      "en": "Store household cleaning chemicals inside a locked upper cabinet.",
+      "vi": "Hãy cất hóa chất tẩy rửa gia đình trong tủ khóa trên cao.",
+      "tr": "Ev temizlik kimyasallarını kilitli bir üst dolabın içinde saklayın."
+    }
+  },
+  {
+    "id": "b1_u31_temperature_noun",
+    "en": "temperature",
+    "pos": "noun",
+    "ipa": "/ˈtɛmpɝətʃɝ/",
+    "vi": "nhiệt độ",
+    "tr": "sıcaklık",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l3",
+    "emoji": "🌡️",
+    "example": {
+      "en": "Ocean surface temperature dropped two degrees after the autumn gale.",
+      "vi": "Nhiệt độ mặt biển giảm hai độ sau trận gió lớn mùa thu.",
+      "tr": "Sonbahar fırtınasından sonra okyanus yüzey sıcaklığı iki derece düştü."
+    }
+  },
+  {
+    "id": "b1_u31_discover_verb",
+    "en": "discover",
+    "pos": "verb",
+    "ipa": "/dɪˈskəvɝ/",
+    "vi": "phát hiện ra, khám phá",
+    "tr": "keşfetmek, bulmak",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l4",
+    "example": {
+      "en": "Archaeologists discovered painted pottery beneath the old marketplace.",
+      "vi": "Các nhà khảo cổ phát hiện đồ gốm vẽ dưới khu chợ cổ.",
+      "tr": "Arkeologlar eski pazar yerinin altında boyalı çömlekler keşfetti."
+    }
+  },
+  {
+    "id": "b1_u31_explore_verb",
+    "en": "explore",
+    "pos": "verb",
+    "ipa": "/ɪksˈpɫɔɹ/",
+    "vi": "thám hiểm, tìm tòi",
+    "tr": "araştırıp gezmek, keşfe çıkmak",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l4",
+    "example": {
+      "en": "Divers used waterproof lamps to explore the underwater limestone cave.",
+      "vi": "Thợ lặn dùng đèn chống nước thám hiểm hang đá vôi ngầm.",
+      "tr": "Dalgıçlar su altındaki kireçtaşı mağarasını gezmek için su geçirmez fener kullandı."
+    }
+  },
+  {
+    "id": "b1_u31_measure_verb",
+    "en": "measure",
+    "pos": "verb",
+    "ipa": "/ˈmɛʒɝ/",
+    "vi": "đo lường, đo",
+    "tr": "ölçmek",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l4",
+    "example": {
+      "en": "Measure the doorway width twice before ordering a new sofa.",
+      "vi": "Hãy đo chiều rộng khung cửa hai lần trước khi đặt ghế sô-pha.",
+      "tr": "Yeni bir kanepe sipariş etmeden önce kapı genişliğini iki kez ölçün."
+    }
+  },
+  {
+    "id": "b1_u31_observe_verb",
+    "en": "observe",
+    "pos": "verb",
+    "ipa": "/əbˈzɝv/",
+    "vi": "quan sát kỹ",
+    "tr": "gözlemlemek",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l4",
+    "example": {
+      "en": "Sit quietly behind the blind to observe nesting herons.",
+      "vi": "Hãy ngồi yên sau tấm chắn để quan sát đàn diệc làm tổ.",
+      "tr": "Yuva yapan balıkçılları gözlemlemek için paravanın arkasında sessizce oturun."
+    }
+  },
+  {
+    "id": "b1_u31_prove_verb",
+    "en": "prove",
+    "pos": "verb",
+    "ipa": "/ˈpɹuv/",
+    "vi": "chứng minh",
+    "tr": "kanıtlamak, ispatlamak",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l4",
+    "example": {
+      "en": "Ice core samples prove how rapidly ancient climates shifted.",
+      "vi": "Mẫu lõi băng chứng minh khí hậu cổ đại biến đổi nhanh thế nào.",
+      "tr": "Buz çekirdeği örnekleri eski iklimlerin ne kadar hızla değiştiğini kanıtlıyor."
+    }
+  },
+  {
+    "id": "b1_u31_solution_noun",
+    "en": "solution",
+    "pos": "noun",
+    "ipa": "/səˈɫuʃən/",
+    "vi": "giải pháp, dung dịch",
+    "tr": "çözüm",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l5",
+    "example": {
+      "en": "Car-free Sundays offered a practical solution to downtown congestion.",
+      "vi": "Chủ Nhật không xe hơi mang lại giải pháp thiết thực cho kẹt xe.",
+      "tr": "Araçsız pazar günleri merkezdeki sıkışıklığa pratik bir çözüm sundu."
+    }
+  },
+  {
+    "id": "b1_u31_evidence_noun",
+    "en": "evidence",
+    "pos": "noun",
+    "ipa": "/ˈɛvədəns/",
+    "vi": "bằng chứng, chứng cứ",
+    "tr": "kanıt, delil",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l5",
+    "synGroup": "proof_evidence",
+    "example": {
+      "en": "Fossil footprints provided clear evidence of dinosaurs along this ridge.",
+      "vi": "Dấu chân hóa thạch cung cấp bằng chứng rõ về khủng long ở đây.",
+      "tr": "Fosil ayak izleri bu sırtta dinozorların yaşadığına dair net kanıt sağladı."
+    }
+  },
+  {
+    "id": "b1_u31_theory_noun",
+    "en": "theory",
+    "pos": "noun",
+    "ipa": "/ˈθiɝi/",
+    "vi": "lý thuyết, giả thuyết",
+    "tr": "kuram, teori",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l5",
+    "example": {
+      "en": "Every scientific theory must survive repeated independent testing.",
+      "vi": "Mọi lý thuyết khoa học đều phải vượt qua kiểm nghiệm độc lập.",
+      "tr": "Her bilimsel kuram tekrarlanan bağımsız testlerden başarıyla geçmelidir."
+    }
+  },
+  {
+    "id": "b1_u31_method_noun",
+    "en": "method",
+    "pos": "noun",
+    "ipa": "/ˈmɛθəd/",
+    "vi": "phương pháp",
+    "tr": "yöntem, metot",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l5",
+    "example": {
+      "en": "Spaced repetition is an effective method for remembering vocabulary.",
+      "vi": "Lặp lại ngắt quãng là phương pháp hiệu quả để nhớ từ vựng.",
+      "tr": "Aralıklı tekrar kelime dağarcığını hatırlamak için etkili bir yöntemdir."
+    }
+  },
+  {
+    "id": "b1_u31_data_noun",
+    "en": "data",
+    "pos": "noun",
+    "ipa": "/ˈdætə/",
+    "vi": "dữ liệu, số liệu",
+    "tr": "veri, veriler",
+    "cefr": "B1",
+    "unitId": "u31",
+    "lessonId": "u31_l5",
+    "example": {
+      "en": "Check rainfall data from thirty stations before drawing conclusions.",
+      "vi": "Hãy kiểm tra số liệu lượng mưa từ ba mươi trạm trước khi kết luận.",
+      "tr": "Sonuç çıkarmadan önce otuz istasyondan gelen yağış verilerini inceleyin."
+    }
+  },
+  {
+    "id": "b1_u32_environment_noun",
+    "en": "environment",
+    "pos": "noun",
+    "ipa": "/ɪnˈvaɪɹənmənt/",
+    "vi": "môi trường tự nhiên",
+    "tr": "çevre, doğal ortam",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l1",
+    "example": {
+      "en": "Refillable bottles help protect the marine environment from plastic waste.",
+      "vi": "Bình tái sử dụng giúp bảo vệ môi trường biển khỏi rác nhựa.",
+      "tr": "Yeniden doldurulabilir şişeler deniz çevresini plastik atıklardan korumaya yardımcı olur."
+    }
+  },
+  {
+    "id": "b1_u32_climate_noun",
+    "en": "climate",
+    "pos": "noun",
+    "ipa": "/ˈkɫaɪmət/",
+    "vi": "khí hậu",
+    "tr": "iklim",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l1",
+    "example": {
+      "en": "Olive trees thrive in a mild coastal climate with dry summers.",
+      "vi": "Cây ô-liu phát triển tốt ở khí hậu ven biển ôn hòa mùa hè khô.",
+      "tr": "Zeytin ağaçları yazları kurak geçen ılıman kıyı ikliminde iyi yetişir."
+    }
+  },
+  {
+    "id": "b1_u32_pollution_noun",
+    "en": "pollution",
+    "pos": "noun",
+    "ipa": "/pəˈɫuʃən/",
+    "vi": "sự ô nhiễm",
+    "tr": "kirlilik",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l1",
+    "example": {
+      "en": "Electric city buses cut air pollution along crowded avenues.",
+      "vi": "Xe buýt điện thành phố cắt giảm ô nhiễm không khí trên đại lộ đông.",
+      "tr": "Elektrikli şehir otobüsleri kalabalık bulvarlarda hava kirliliğini azalttı."
+    }
+  },
+  {
+    "id": "b1_u32_recycle_verb",
+    "en": "recycle",
+    "pos": "verb",
+    "ipa": "/ɹiˈsaɪkəɫ/",
+    "vi": "tái chế",
+    "tr": "geri dönüştürmek",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l1",
+    "example": {
+      "en": "Rinse empty aluminum cans before placing them in the recycle bin.",
+      "vi": "Hãy tráng lon nhôm rỗng trước khi bỏ vào thùng tái chế.",
+      "tr": "Boş alüminyum kutuları geri dönüşüm kutusuna atmadan önce çalkalayın."
+    }
+  },
+  {
+    "id": "b1_u32_energy_noun",
+    "en": "energy",
+    "pos": "noun",
+    "ipa": "/ˈɛnɝdʒi/",
+    "vi": "năng lượng",
+    "tr": "enerji",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l1",
+    "example": {
+      "en": "Insulated windows save heating energy throughout frosty winter months.",
+      "vi": "Cửa sổ cách nhiệt tiết kiệm năng lượng sưởi suốt tháng đông giá.",
+      "tr": "Yalıtımlı pencereler soğuk kış ayları boyunca ısınma enerjisinden tasarruf sağlar."
+    }
+  },
+  {
+    "id": "b1_u32_solar_adj",
+    "en": "solar",
+    "pos": "adj",
+    "ipa": "/ˈsoʊɫɝ/",
+    "vi": "thuộc năng lượng mặt trời",
+    "tr": "güneş enerjili, güneşe ait",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l2",
+    "example": {
+      "en": "Villagers installed solar water heaters across forty tin roofs.",
+      "vi": "Dân làng lắp máy nước nóng năng lượng mặt trời trên bốn mươi mái.",
+      "tr": "Köylüler kırk teneke çatıya güneş enerjili su ısıtıcısı kurdu."
+    }
+  },
+  {
+    "id": "b1_u32_electricity_noun",
+    "en": "electricity",
+    "pos": "noun",
+    "ipa": "/ɪˌɫɛkˈtɹɪsəti/",
+    "vi": "điện năng, điện",
+    "tr": "elektrik",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l2",
+    "example": {
+      "en": "Fallen pine branches cut off electricity to three mountain hamlets.",
+      "vi": "Cành thông gãy làm mất điện của ba xóm núi.",
+      "tr": "Devrilen çam dalları üç dağ mezrasının elektriğini kesti."
+    }
+  },
+  {
+    "id": "b1_u32_power_noun",
+    "en": "power",
+    "pos": "noun",
+    "ipa": "/ˈpaʊɝ/",
+    "vi": "nguồn điện, sức mạnh",
+    "tr": "güç, elektrik enerjisi",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l2",
+    "example": {
+      "en": "Wind turbines offshore generate clean power for coastal factories.",
+      "vi": "Tua-bin gió ngoài khơi tạo nguồn điện sạch cho nhà máy ven biển.",
+      "tr": "Açık denizdeki rüzgar türbinleri kıyı fabrikaları için temiz güç üretir."
+    }
+  },
+  {
+    "id": "b1_u32_fuel_noun",
+    "en": "fuel",
+    "pos": "noun",
+    "ipa": "/ˈfjuəɫ/",
+    "vi": "nhiên liệu",
+    "tr": "yakıt",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l2",
+    "example": {
+      "en": "Modern cargo ships are testing cleaner fuel alternatives at sea.",
+      "vi": "Tàu chở hàng hiện đại đang thử nhiên liệu thay thế sạch hơn.",
+      "tr": "Modern yük gemileri denizde daha temiz yakıt alternatiflerini test ediyor."
+    }
+  },
+  {
+    "id": "b1_u32_waste_noun",
+    "en": "waste",
+    "pos": "noun",
+    "ipa": "/ˈweɪst/",
+    "vi": "chất thải, sự lãng phí",
+    "tr": "atık, israf",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l2",
+    "synGroup": "trash_garbage",
+    "example": {
+      "en": "Composting kitchen scraps turns food waste into rich garden soil.",
+      "vi": "Ủ rau củ thừa biến chất thải thực phẩm thành đất vườn màu mỡ.",
+      "tr": "Mutfak artıklarını kompost yapmak gıda atıklarını verimli bahçe toprağına dönüştürür."
+    }
+  },
+  {
+    "id": "b1_u32_protect_verb",
+    "en": "protect",
+    "pos": "verb",
+    "ipa": "/pɹəˈtɛkt/",
+    "vi": "bảo vệ",
+    "tr": "korumak",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l3",
+    "example": {
+      "en": "Mangrove forests protect low-lying villages from fierce typhoon waves.",
+      "vi": "Rừng ngập mặn bảo vệ các làng trũng khỏi sóng bão dữ.",
+      "tr": "Mangrov ormanları alçak rakımlı köyleri şiddetli tayfun dalgalarından korur."
+    }
+  },
+  {
+    "id": "b1_u32_preserve_verb",
+    "en": "preserve",
+    "pos": "verb",
+    "ipa": "/pɹəˈzɝv/",
+    "vi": "gìn giữ, bảo tồn",
+    "tr": "muhafaza etmek, yaşatmak",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l3",
+    "example": {
+      "en": "National parks preserve wetlands where migratory cranes spend winter.",
+      "vi": "Vườn quốc gia bảo tồn vùng đầm lầy nơi sếu di cư trú đông.",
+      "tr": "Milli parklar göçmen turnaların kışı geçirdiği sulak alanları muhafaza eder."
+    }
+  },
+  {
+    "id": "b1_u32_destroy_verb",
+    "en": "destroy",
+    "pos": "verb",
+    "ipa": "/dɪˈstɹɔɪ/",
+    "vi": "phá hủy, tàn phá",
+    "tr": "yok etmek, tahrip etmek",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l3",
+    "example": {
+      "en": "Uncontrolled wildfires can destroy decades of pine growth overnight.",
+      "vi": "Cháy rừng mất kiểm soát có thể thiêu rụi rừng thông nhiều thập kỷ.",
+      "tr": "Kontrolsüz orman yangınları onlarca yıllık çam dokusunu bir gecede yok edebilir."
+    }
+  },
+  {
+    "id": "b1_u32_damage_noun",
+    "en": "damage",
+    "pos": "noun",
+    "ipa": "/ˈdæmədʒ/",
+    "vi": "thiệt hại, sự hư hại",
+    "tr": "hasar, zarar",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l3",
+    "example": {
+      "en": "Hailstones caused minor damage to greenhouse roofs across the valley.",
+      "vi": "Mưa đá gây thiệt hại nhỏ cho mái nhà kính khắp thung lũng.",
+      "tr": "Dolu taneleri vadideki sera çatılarında küçük çaplı hasara yol açtı."
+    }
+  },
+  {
+    "id": "b1_u32_flood_noun",
+    "en": "flood",
+    "pos": "noun",
+    "ipa": "/ˈfɫəd/",
+    "vi": "trận lũ lụt",
+    "tr": "sel, taşkın",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l3",
+    "example": {
+      "en": "Sandbags kept the autumn river flood away from the bakery.",
+      "vi": "Bao cát ngăn dòng lũ sông mùa thu tràn vào tiệm bánh.",
+      "tr": "Kum torbaları sonbahar nehir taşkınını fırından uzak tuttu."
+    }
+  },
+  {
+    "id": "b1_u32_drought_noun",
+    "en": "drought",
+    "pos": "noun",
+    "ipa": "/ˈdɹaʊt/",
+    "vi": "hạn hán",
+    "tr": "kuraklık",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l4",
+    "example": {
+      "en": "Months of severe drought lowered water levels in the reservoir.",
+      "vi": "Nhiều tháng hạn hán khốc liệt làm hạ mực nước hồ chứa.",
+      "tr": "Aylar süren şiddetli kuraklık baraj gölündeki su seviyesini düşürdü."
+    }
+  },
+  {
+    "id": "b1_u32_earthquake_noun",
+    "en": "earthquake",
+    "pos": "noun",
+    "ipa": "/ˈɝθˌkweɪk/",
+    "vi": "trận động đất",
+    "tr": "deprem",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l4",
+    "example": {
+      "en": "Flexible steel frames help tall towers withstand a strong earthquake.",
+      "vi": "Khung thép đàn hồi giúp tháp cao chịu được động đất mạnh.",
+      "tr": "Esnek çelik iskeletler yüksek kulelerin şiddetli bir depreme dayanmasını sağlar."
+    }
+  },
+  {
+    "id": "b1_u32_species_noun",
+    "en": "species",
+    "pos": "noun",
+    "ipa": "/ˈspiʃiz/",
+    "vi": "loài sinh vật",
+    "tr": "tür (canlı)",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l4",
+    "example": {
+      "en": "Biologists recorded four rare orchid species on that misty ridge.",
+      "vi": "Nhà sinh vật ghi nhận bốn loài lan quý trên sườn núi mờ sương.",
+      "tr": "Biyologlar o sisli sırtta dört nadir orkide türü kaydetti."
+    }
+  },
+  {
+    "id": "b1_u32_wildlife_noun",
+    "en": "wildlife",
+    "pos": "noun",
+    "ipa": "/ˈwaɪɫdˌɫaɪf/",
+    "vi": "động vật hoang dã",
+    "tr": "yaban hayatı",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l4",
+    "example": {
+      "en": "Keep dogs on leashes so ground-nesting wildlife remains undisturbed.",
+      "vi": "Hãy xích chó lại để không làm kinh động động vật làm tổ dưới đất.",
+      "tr": "Yerde yuva yapan yaban hayatının rahatsız olmaması için köpekleri tasmalı tutun."
+    }
+  },
+  {
+    "id": "b1_u32_soil_noun",
+    "en": "soil",
+    "pos": "noun",
+    "ipa": "/ˈsɔɪɫ/",
+    "vi": "đất trồng",
+    "tr": "toprak",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l4",
+    "example": {
+      "en": "Earthworms loosen heavy clay soil and help roots breathe.",
+      "vi": "Giun đất làm tơi đất sét nặng và giúp rễ cây thở.",
+      "tr": "Toprak solucanları ağır killi toprağı gevşetir ve köklerin nefes almasını sağlar."
+    }
+  },
+  {
+    "id": "b1_u32_crop_noun",
+    "en": "crop",
+    "pos": "noun",
+    "ipa": "/ˈkɹɑp/",
+    "vi": "cây trồng, vụ mùa",
+    "tr": "ekin, mahsul",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l5",
+    "emoji": "🌾",
+    "example": {
+      "en": "Rotating bean and rice crops keeps farmland fertile naturally.",
+      "vi": "Luân canh vụ đậu và lúa giữ đất ruộng màu mỡ tự nhiên.",
+      "tr": "Fasulye ve pirinç ekinlerini dönüşümlü ekmek tarım arazisini doğal biçimde verimli tutar."
+    }
+  },
+  {
+    "id": "b1_u32_atmosphere_noun",
+    "en": "atmosphere",
+    "pos": "noun",
+    "ipa": "/ˈætməsˌfɪɹ/",
+    "vi": "bầu khí quyển, bầu không khí",
+    "tr": "atmosfer, ortam",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l5",
+    "example": {
+      "en": "Earth's thick atmosphere shields living things from harmful radiation.",
+      "vi": "Khí quyển dày của Trái Đất che chở sinh vật khỏi bức xạ hại.",
+      "tr": "Dünya'nın kalın atmosferi canlıları zararlı radyasyondan korur."
+    }
+  },
+  {
+    "id": "b1_u32_resource_noun",
+    "en": "resource",
+    "pos": "noun",
+    "ipa": "/ˈɹisɔɹs/",
+    "vi": "tài nguyên, nguồn lực",
+    "tr": "kaynak",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l5",
+    "example": {
+      "en": "Clean groundwater is a precious resource in dry inland basins.",
+      "vi": "Nước ngầm sạch là tài nguyên quý giá ở lưu vực khô hạn.",
+      "tr": "Temiz yer altı suyu kurak iç havzalarda çok değerli bir kaynaktır."
+    }
+  },
+  {
+    "id": "b1_u32_renewable_adj",
+    "en": "renewable",
+    "pos": "adj",
+    "ipa": "/ɹiˈnuəbəɫ/",
+    "vi": "có thể tái tạo",
+    "tr": "yenilenebilir",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l5",
+    "example": {
+      "en": "Islands are replacing diesel generators with renewable wind and solar.",
+      "vi": "Các hòn đảo đang thay máy phát dầu bằng điện gió mặt trời tái tạo.",
+      "tr": "Adalar dizel jeneratörleri yenilenebilir rüzgar ve güneş enerjisiyle değiştiriyor."
+    }
+  },
+  {
+    "id": "b1_u32_sustainable_adj",
+    "en": "sustainable",
+    "pos": "adj",
+    "ipa": "/səˈsteɪnəbəɫ/",
+    "vi": "bền vững",
+    "tr": "sürdürülebilir",
+    "cefr": "B1",
+    "unitId": "u32",
+    "lessonId": "u32_l5",
+    "example": {
+      "en": "Bamboo offers a fast-growing sustainable material for light flooring.",
+      "vi": "Tre cung cấp vật liệu bền vững mọc nhanh làm sàn nhẹ.",
+      "tr": "Bambu hafif zemin kaplaması için hızlı büyüyen sürdürülebilir bir malzeme sunar."
     }
   }
 ];

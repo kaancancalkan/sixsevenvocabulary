@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (30 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (32 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -2229,6 +2229,156 @@ window.CURRICULUM_UNITS = [
           "b1_u30_increase_verb",
           "b1_u30_reduce_verb",
           "b1_u30_supply_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u31",
+    "cefr": "B1",
+    "order": 31,
+    "icon": "flask",
+    "color": "#6d28d9",
+    "legacyWorlds": [
+      "science_b1",
+      "jobs"
+    ],
+    "titleVi": "Khoa học, Vũ trụ & Khám phá",
+    "titleTr": "Bilim, Uzay ve Keşif",
+    "lessons": [
+      {
+        "id": "u31_l1",
+        "titleVi": "Phòng thí nghiệm",
+        "titleTr": "Laboratuvar ve Deney",
+        "wordIds": [
+          "b1_u31_experiment_noun",
+          "b1_u31_research_noun",
+          "b1_u31_scientist_noun",
+          "b1_u31_laboratory_noun",
+          "b1_u31_microscope_noun"
+        ]
+      },
+      {
+        "id": "u31_l2",
+        "titleVi": "Thiên văn & Vũ trụ",
+        "titleTr": "Uzay ve Gök Bilimi",
+        "wordIds": [
+          "b1_u31_telescope_noun",
+          "b1_u31_universe_noun",
+          "b1_u31_planet_noun",
+          "b1_u31_satellite_noun",
+          "b1_u31_astronaut_noun"
+        ]
+      },
+      {
+        "id": "u31_l3",
+        "titleVi": "Vật lý & Hóa chất",
+        "titleTr": "Fizik, Kimya ve Ölçüm",
+        "wordIds": [
+          "b1_u31_rocket_noun",
+          "b1_u31_gravity_noun",
+          "b1_u31_oxygen_noun",
+          "b1_u31_chemical_noun",
+          "b1_u31_temperature_noun"
+        ]
+      },
+      {
+        "id": "u31_l4",
+        "titleVi": "Quan sát, Đo lường & Chứng minh",
+        "titleTr": "Keşif, Kanıt ve Gözlem",
+        "wordIds": [
+          "b1_u31_discover_verb",
+          "b1_u31_explore_verb",
+          "b1_u31_measure_verb",
+          "b1_u31_observe_verb",
+          "b1_u31_prove_verb"
+        ]
+      },
+      {
+        "id": "u31_l5",
+        "titleVi": "Dữ liệu, Giả thuyết & Giải pháp",
+        "titleTr": "Veri, Yöntem ve Çözüm",
+        "wordIds": [
+          "b1_u31_solution_noun",
+          "b1_u31_evidence_noun",
+          "b1_u31_theory_noun",
+          "b1_u31_method_noun",
+          "b1_u31_data_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u32",
+    "cefr": "B1",
+    "order": 32,
+    "icon": "leaf",
+    "color": "#15803d",
+    "legacyWorlds": [
+      "science_b1",
+      "nature"
+    ],
+    "titleVi": "Môi trường, Khí hậu & Năng lượng",
+    "titleTr": "Çevre, İklim ve Enerji",
+    "lessons": [
+      {
+        "id": "u32_l1",
+        "titleVi": "Khí hậu & Hệ sinh thái",
+        "titleTr": "Çevre, İklim ve Kirlilik",
+        "wordIds": [
+          "b1_u32_environment_noun",
+          "b1_u32_climate_noun",
+          "b1_u32_pollution_noun",
+          "b1_u32_recycle_verb",
+          "b1_u32_energy_noun"
+        ]
+      },
+      {
+        "id": "u32_l2",
+        "titleVi": "Điện năng & Nguồn sạch",
+        "titleTr": "Temiz Enerji ve Kaynaklar",
+        "wordIds": [
+          "b1_u32_solar_adj",
+          "b1_u32_electricity_noun",
+          "b1_u32_power_noun",
+          "b1_u32_fuel_noun",
+          "b1_u32_waste_noun"
+        ]
+      },
+      {
+        "id": "u32_l3",
+        "titleVi": "Bảo tồn thiên nhiên",
+        "titleTr": "Koruma ve Doğal Afetler",
+        "wordIds": [
+          "b1_u32_protect_verb",
+          "b1_u32_preserve_verb",
+          "b1_u32_destroy_verb",
+          "b1_u32_damage_noun",
+          "b1_u32_flood_noun"
+        ]
+      },
+      {
+        "id": "u32_l4",
+        "titleVi": "Thiên tai & Nông nghiệp",
+        "titleTr": "Kuraklık, Toprak ve Ürün",
+        "wordIds": [
+          "b1_u32_drought_noun",
+          "b1_u32_earthquake_noun",
+          "b1_u32_species_noun",
+          "b1_u32_wildlife_noun",
+          "b1_u32_soil_noun"
+        ]
+      },
+      {
+        "id": "u32_l5",
+        "titleVi": "Tài nguyên bền vững",
+        "titleTr": "Hasat, Kaynak ve Sürdürülebilirlik",
+        "wordIds": [
+          "b1_u32_crop_noun",
+          "b1_u32_atmosphere_noun",
+          "b1_u32_resource_noun",
+          "b1_u32_renewable_adj",
+          "b1_u32_sustainable_adj"
         ]
       }
     ]
