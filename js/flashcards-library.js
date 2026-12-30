@@ -85,8 +85,10 @@
 
       // Duolingo-style 4-tile interactive meaning quiz directly below the 3D Roblox card (sibling controls, zero nested buttons)
       const quizArea = document.getElementById("fc-quiz-area");
-      if (quizArea && typeof pickUniqueDistractors === "function") {
-        const distractors = pickUniqueDistractors(w, getActivePool(), 3);
+      if (quizArea) {
+        const distractors = typeof pickStrictDistractors === "function"
+          ? pickStrictDistractors(w, getActivePool(), 3)
+          : (typeof pickUniqueDistractors === "function" ? pickUniqueDistractors(w, getActivePool(), 3) : []);
         const options = [w, ...distractors].toSorted(() => Math.random() - 0.5);
         quizArea.innerHTML = options.map((opt, idx) => {
           const safeEn = escapeHtmlAttr(opt.en);
@@ -256,15 +258,20 @@
       document.getElementById("lib-tbody").innerHTML = slice.map(w => {
         const safeEn = escapeHtmlAttr(w.en);
         const sent = getWordExample(w);
+        const emojiSpan = w.emoji
+          ? `<span class="select-none cursor-pointer" data-speak="${safeEn}" title="Tap to pronounce">${w.emoji}</span>`
+          : "";
         return `
         <tr class="lib-row transition-colors">
           <td class="p-3">
             <div class="flex flex-col gap-0.5">
-              <div class="inline-flex items-center gap-2">
-                <span class="select-none cursor-pointer" data-speak="${safeEn}" title="Tap to pronounce">${w.emoji}</span>
+              <div class="inline-flex items-center gap-2 flex-wrap">
+                ${emojiSpan}
                 ${renderSpeakableWords(w.en, "duo-word-inline font-extrabold")}
+                ${w.ipa ? `<span class="font-mono text-[11px] xp-meta-text">${escapeHtmlAttr(w.ipa)}</span>` : ""}
+                ${w.pos ? `<span class="px-1.5 py-0.5 rounded bg-black/5 font-mono text-[10px] uppercase xp-meta-text">${escapeHtmlAttr(w.pos)}</span>` : ""}
               </div>
-              <div class="text-[11px] xp-meta-text pl-6">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
+              <div class="text-[11px] xp-meta-text">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
             </div>
           </td>
           ${showVi ? `<td class="p-3 lib-cell-muted">${escapeHtmlAttr(w.vi)}</td>` : ""}

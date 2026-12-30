@@ -1,4 +1,4 @@
-/* Verified CEFR A1 Vocabulary (350 entries) — see data/SOURCES.md */
+/* Verified CEFR A1 Vocabulary (352 entries) — see data/SOURCES.md */
 window.VOCAB_A1 = [
   {
     "id": "a1_u01_dog_noun",
@@ -5770,6 +5770,38 @@ window.VOCAB_A1 = [
       "en": "Call your mother as soon as your plane lands safely.",
       "vi": "Hãy gọi cho mẹ ngay khi máy bay của bạn hạ cánh.",
       "tr": "Uçağın güvenle iner inmez anneni ara."
+    }
+  },
+  {
+    "id": "a1_u04_thank_you_phrase",
+    "en": "thank you",
+    "pos": "phrase",
+    "ipa": "/ˈθæŋk ˈju/",
+    "vi": "cảm ơn bạn",
+    "tr": "teşekkür ederim",
+    "cefr": "A1",
+    "unitId": "u04",
+    "lessonId": "u04_l5",
+    "example": {
+      "en": "Say thank you when grandma hands you warm milk.",
+      "vi": "Hãy nói lời cảm ơn khi bà đưa sữa ấm cho bạn.",
+      "tr": "Büyükannen sana ılık süt uzattığında teşekkür ederim de."
+    }
+  },
+  {
+    "id": "a1_u11_good_morning_phrase",
+    "en": "good morning",
+    "pos": "phrase",
+    "ipa": "/ˈɡʊd ˈmɔɹnɪŋ/",
+    "vi": "chào buổi sáng",
+    "tr": "günaydın",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l1",
+    "example": {
+      "en": "She smiled and said good morning to the bus driver.",
+      "vi": "Cô ấy mỉm cười và chào buổi sáng bác tài xế xe buýt.",
+      "tr": "Gülümsedi ve otobüs şoförüne günaydın dedi."
     }
   }
 ];

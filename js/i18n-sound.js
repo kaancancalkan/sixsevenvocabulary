@@ -3,7 +3,37 @@
        ========================================================================= */
     const I18N = {
       vi: {
-        navMap: "Bản đồ Obby", navCards: "Thẻ 3D", navLib: "Thư viện", navShop: "Cửa hàng", navImport: "Nhập 5K+",
+        navPath: "Lộ trình", navArcade: "Arcade", navMap: "Lộ trình", navCards: "Thẻ từ", navLib: "Từ điển", navShop: "Cửa hàng", navImport: "Nhập CSV",
+        weakReviewTitle: "Ôn tập từ yếu & đến hạn",
+        weakReviewReadyDesc: "từ cần ôn tập ngay để giữ trí nhớ dài hạn",
+        weakReviewEmptyDesc: "Chưa có từ yếu hay đến hạn — hãy học bài mới trên lộ trình!",
+        weakReviewBtn: "Ôn tập ngay",
+        unitLabel: "Chặng",
+        lessonLabel: "Bài",
+        lessonStartBtn: "Học ngay",
+        lessonPracticeBtn: "Ôn lại",
+        lessonCurrentBadge: "TIẾP THEO",
+        lessonDoneBadge: "ĐÃ XONG",
+        stepHearMeaning: "Nghe & chọn nghĩa đúng",
+        stepMeaningPickEn: "Chọn từ tiếng Anh phù hợp",
+        stepListening: "Nghe và chọn từ bạn nghe được",
+        stepMatchPairs: "Ghép các cặp từ & nghĩa",
+        stepSentenceBuilder: "Sắp xếp các từ thành câu đúng",
+        stepTyping: "Gõ từ tiếng Anh tương ứng",
+        requeueBadge: "ÔN LẠI CÂU SAI",
+        threeMissRevealMsg: "Đã sai 3 lần — hệ thống mở đáp án để bạn đi tiếp và đánh dấu vào Ôn tập từ yếu.",
+        cantListenBtn: "Không nghe được? Xem gợi ý phiên âm",
+        typingPlaceholder: "Gõ từ tiếng Anh tại đây...",
+        checkAnswerBtn: "Kiểm tra",
+        continueBtn: "Tiếp tục",
+        correctHeading: "Chính xác!",
+        wrongHeading: "Chưa đúng",
+        arcadeTitle: "Đấu trường Arcade 6-7",
+        arcadeSubtitle: "Luyện phản xạ tốc độ cao với từ vựng A1–B1 đã xác thực",
+        arcadeDeckLabel: "Bộ từ:",
+        arcadePlayBtn: "Vào chơi",
+        modeMatchMadnessTitle: "Ghép cặp siêu tốc",
+        modeMatchMadnessDesc: "Ghép nhanh 5 cặp từ liên hoàn • Chạm để nghe phát âm",
         questsBtn: "Nhiệm vụ", questsTitle: "Nhiệm vụ & Cây kỹ năng",
         questsTabDaily: "Hàng ngày", questsTabTree: "Cây nhiệm vụ",
         topbarSub: "Roblox 6-7 Studio • EN / VN",
@@ -118,7 +148,37 @@
         oofMsg: ["Hu hu... sai mất rồi! Nhân vật đang khóc nhè, xem đáp án bên dưới nhé!", "Oa oa! Trượt câu này rồi, lau nước mắt thử lại nào!", "Hu hu! Đừng buồn, xem từ đúng rồi nhảy tiếp nhé!"]
       },
       tr: {
-        navMap: "Obby Haritası", navCards: "3D Kartlar", navLib: "Kütüphane", navShop: "Mağaza", navImport: "5K+ Yükle",
+        navPath: "Öğrenme Yolu", navArcade: "Arcade", navMap: "Öğrenme Yolu", navCards: "Kartlar", navLib: "Sözlük", navShop: "Mağaza", navImport: "CSV Yükle",
+        weakReviewTitle: "Zayıf ve Tekrarı Gelen Kelimeler",
+        weakReviewReadyDesc: "kelime uzun süreli hafıza için tekrar bekliyor",
+        weakReviewEmptyDesc: "Şu an zayıf veya tekrarı gelen kelime yok — yoldan yeni derse başla!",
+        weakReviewBtn: "Tekrar Yap",
+        unitLabel: "Ünite",
+        lessonLabel: "Ders",
+        lessonStartBtn: "Başla",
+        lessonPracticeBtn: "Tekrar Et",
+        lessonCurrentBadge: "SIRADAKİ",
+        lessonDoneBadge: "TAMAM",
+        stepHearMeaning: "Dinle ve doğru anlamı seç",
+        stepMeaningPickEn: "Doğru İngilizce kelimeyi seç",
+        stepListening: "Dinle ve duyduğun kelimeyi seç",
+        stepMatchPairs: "Kelime ve anlam çiftlerini eşleştir",
+        stepSentenceBuilder: "Kelimeleri sıralayarak cümleyi kur",
+        stepTyping: "Karşılık gelen İngilizce kelimeyi yaz",
+        requeueBadge: "HATA TEKRARI",
+        threeMissRevealMsg: "3 kez hata yapıldı — doğru cevap açıldı ve kelime Zayıf Kelime Tekrarına eklendi.",
+        cantListenBtn: "Dinleyemiyor musun? Telaffuz ipucunu göster",
+        typingPlaceholder: "İngilizce kelimeyi buraya yaz...",
+        checkAnswerBtn: "Kontrol Et",
+        continueBtn: "Devam Et",
+        correctHeading: "Doğru!",
+        wrongHeading: "Yanlış Cevap",
+        arcadeTitle: "6-7 Arcade Arenası",
+        arcadeSubtitle: "Doğrulanmış A1–B1 kelimelerle yüksek tempolu refleks modları",
+        arcadeDeckLabel: "Kelime Grubu:",
+        arcadePlayBtn: "Hemen Oyna",
+        modeMatchMadnessTitle: "Eşleştirme Fırtınası",
+        modeMatchMadnessDesc: "5'li kelime-anlam çiftlerini hızla eşleştir • Tıkla ve dinle",
         questsBtn: "Görevler", questsTitle: "Görevler & Görev Ağacı",
         questsTabDaily: "Günlük Görevler", questsTabTree: "Görev Ağacı",
         topbarSub: "Roblox 6-7 Stüdyo • EN / TR",
@@ -394,11 +454,60 @@
         return `${groupId}::${mode}`;
       },
       _isValidSession(s) {
+        if (!s || typeof s !== "object") return false;
+        if (s.kind === "lesson" || Array.isArray(s.exercises)) {
+          return Boolean(
+            Array.isArray(s.exercises) && s.exercises.length > 0 &&
+            typeof s.exerciseIndex === "number" && s.exerciseIndex >= 0 && s.exerciseIndex < s.exercises.length
+          );
+        }
         return Boolean(
-          s && typeof s === "object" &&
           Array.isArray(s.words) && s.words.length > 0 &&
           typeof s.index === "number" && s.index >= 0 && s.index < s.words.length
         );
+      },
+      saveLessonSession(sess) {
+        if (!sess || !Array.isArray(sess.exercises) || !sess.exercises.length) return;
+        const data = this.load();
+        const key = this.makeKey(sess.lessonId || sess.groupId, "lesson");
+        const nextExIdx = sess.answered ? sess.exerciseIndex + 1 : sess.exerciseIndex;
+        if (nextExIdx >= sess.exercises.length) {
+          delete data.sessions[key];
+          if (data.lastSessionKey === key) data.lastSessionKey = null;
+          this.save(data);
+          return;
+        }
+        data.sessions[key] = {
+          kind: "lesson",
+          lessonId: sess.lessonId,
+          unitId: sess.unitId || null,
+          groupId: sess.lessonId,
+          gameMode: "lesson",
+          title: sess.title,
+          wordIds: Array.isArray(sess.wordIds) ? [...sess.wordIds] : [],
+          exercises: sess.exercises.map(ex => ({ ...ex })),
+          initialExerciseCount: Number(sess.initialExerciseCount) || sess.exercises.length,
+          exerciseIndex: nextExIdx,
+          correct: Number(sess.correct) || 0,
+          mistakes: Number(sess.mistakes) || 0,
+          streak: Number(sess.streak) || 0,
+          hearts: typeof sess.hearts === "number" ? sess.hearts : 5,
+          buxEarned: Number(sess.buxEarned) || 0,
+          xpEarned: Number(sess.xpEarned) || 0,
+          missedWordIds: Array.isArray(sess.missedWordIds) ? [...sess.missedWordIds] : [],
+          creditedWordIds: Array.isArray(sess.creditedWordIds) ? [...sess.creditedWordIds] : [],
+          pairsMatched: !sess.answered && Array.isArray(sess.pairsMatched) ? [...sess.pairsMatched] : [],
+          updatedAt: Date.now()
+        };
+        data.lastSessionKey = key;
+        const keys = Object.keys(data.sessions);
+        if (keys.length > 30) {
+          keys
+            .sort((a, b) => (data.sessions[a]?.updatedAt || 0) - (data.sessions[b]?.updatedAt || 0))
+            .slice(0, keys.length - 30)
+            .forEach(k => delete data.sessions[k]);
+        }
+        this.save(data);
       },
       setPrefs(prefs = {}) {
         const data = this.load();
@@ -737,6 +846,7 @@
       },
 
       async fetchHumanAudioUrl(word) {
+        if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
         const key = word.toLowerCase().trim();
         if (this.audioCache.has(key)) return this.audioCache.get(key);
 
@@ -775,55 +885,61 @@
       },
 
       async speak(text, opts = {}) {
-        const clean = String(text ?? "").trim();
-        if (!clean) return;
-        const slow = Boolean(opts && opts.slow);
-        const triggerEl = (opts && opts.triggerEl) || null;
+        try {
+          const clean = String(text ?? "").trim();
+          if (!clean) return false;
+          const slow = Boolean(opts && opts.slow);
+          const triggerEl = (opts && opts.triggerEl) || null;
 
-        if (opts && opts.trackQuest) {
-          state.audioCount = (state.audioCount || 0) + 1;
-          saveState();
-          if (typeof trackQuestProgress === "function") trackQuestProgress("audio_ear", 1);
-          else if (typeof updateQuestHUD === "function") updateQuestHUD();
-        }
+          if (opts && opts.trackQuest) {
+            state.audioCount = (state.audioCount || 0) + 1;
+            saveState();
+            if (typeof trackQuestProgress === "function") trackQuestProgress("audio_ear", 1);
+            else if (typeof updateQuestHUD === "function") updateQuestHUD();
+          }
 
-        if (state.muted) return;
+          if (state.muted) return false;
 
-        this.initVoices();
-        this.stopSpeech();
-        const seq = ++this._speakSeq;
+          this.initVoices();
+          this.stopSpeech();
+          const seq = ++this._speakSeq;
 
-        // Strip outer punctuation so sentence-edge words still match real human dictionary MP3s
-        const strippedWord = clean.replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, "");
-        const isSingleWord = /^[a-zA-Z'-]+$/.test(strippedWord);
-        if (isSingleWord) {
-          const url = await this.fetchHumanAudioUrl(strippedWord);
-          if (seq !== this._speakSeq || state.muted) return;
-          if (url) {
-            try {
-              const audio = new Audio(url);
-              audio.volume = 1.0;
-              if ("preservesPitch" in audio) audio.preservesPitch = true;
-              if ("webkitPreservesPitch" in audio) audio.webkitPreservesPitch = true;
-              audio.playbackRate = slow ? 0.68 : 1.0;
-              this.currentAudio = audio;
-              this._markSpeaking(strippedWord, triggerEl, true);
-              const clear = () => {
-                if (this.currentAudio === audio) this.currentAudio = null;
+          // Strip outer punctuation so sentence-edge words still match real human dictionary MP3s
+          const strippedWord = clean.replace(/^[^a-zA-Z0-9'-]+|[^a-zA-Z0-9'-]+$/g, "");
+          const isSingleWord = /^[a-zA-Z'-]+$/.test(strippedWord);
+          if (isSingleWord && typeof Audio !== "undefined") {
+            const url = await this.fetchHumanAudioUrl(strippedWord);
+            if (seq !== this._speakSeq || state.muted) return false;
+            if (url) {
+              try {
+                const audio = new Audio(url);
+                audio.volume = 1.0;
+                if ("preservesPitch" in audio) audio.preservesPitch = true;
+                if ("webkitPreservesPitch" in audio) audio.webkitPreservesPitch = true;
+                audio.playbackRate = slow ? 0.68 : 1.0;
+                this.currentAudio = audio;
+                this._markSpeaking(strippedWord, triggerEl, true);
+                const clear = () => {
+                  if (this.currentAudio === audio) this.currentAudio = null;
+                  if (seq === this._speakSeq) this._markSpeaking("", null, false);
+                };
+                audio.addEventListener("ended", clear, { once: true });
+                audio.addEventListener("error", clear, { once: true });
+                await audio.play();
+                return true;
+              } catch (e) {
                 if (seq === this._speakSeq) this._markSpeaking("", null, false);
-              };
-              audio.addEventListener("ended", clear, { once: true });
-              audio.addEventListener("error", clear, { once: true });
-              await audio.play();
-              return;
-            } catch (e) {
-              if (seq === this._speakSeq) this._markSpeaking("", null, false);
+              }
             }
           }
-        }
 
-        if (seq !== this._speakSeq || state.muted) return;
-        this.speakNeuralFallback(clean, { slow, triggerEl });
+          if (seq !== this._speakSeq || state.muted) return false;
+          this.speakNeuralFallback(clean, { slow, triggerEl });
+          return true;
+        } catch (err) {
+          this._markSpeaking("", null, false);
+          return false;
+        }
       }
     };
 

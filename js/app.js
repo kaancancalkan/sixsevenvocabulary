@@ -1,29 +1,58 @@
-    let currentView = "map";
+    let currentView = "path";
     let prevHudValues = { bux: null, xp: null, streak: null, level: null };
 
-    function applyViewDOM(name) {
+    function openImportModal() {
+      const dlg = document.getElementById("import-modal");
+      if (dlg && typeof dlg.showModal === "function") {
+        if (!dlg.open) dlg.showModal();
+      } else if (dlg) {
+        dlg.setAttribute("open", "");
+      }
+    }
+
+    function normalizeViewName(name) {
+      if (name === "map") return "path";
+      if (name === "import") return "library";
+      return name;
+    }
+
+    function applyViewDOM(rawName) {
+      if (rawName === "import") {
+        applyViewDOM("library");
+        openImportModal();
+        return;
+      }
+      const name = normalizeViewName(rawName);
       if (currentView === "game" && name !== "game") {
         if (typeof stopSpeedrunTimer === "function") stopSpeedrunTimer();
         if (typeof persistCurrentSession === "function") persistCurrentSession();
       }
       currentView = name;
       if (typeof LevelCache !== "undefined") LevelCache.setPrefs({ lastView: name });
-      ["map", "game", "flashcards", "library", "shop", "import"].forEach(v => {
-        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== name);
+      ["path", "arcade", "game", "flashcards", "library", "shop"].forEach(v => {
+        document.getElementById(`view-${v}`)?.classList.toggle("hidden", v !== name);
       });
-      const activeNav = name === "game" ? "map" : name;
-      ["map", "flashcards", "library", "shop", "import"].forEach(n => {
+      const activeNav = name === "game"
+        ? (typeof session === "object" && session && session.kind === "arcade" ? "arcade" : "path")
+        : name;
+      ["path", "arcade", "flashcards", "library", "shop"].forEach(n => {
         const tab = document.getElementById(`nav-${n}`);
         if (tab) tab.classList.toggle("is-active", n === activeNav);
       });
-      if (name === "map" && typeof renderStages === "function") renderStages();
+      if (name === "path" && typeof renderStages === "function") renderStages();
+      if (name === "arcade" && typeof populateArcadeUnits === "function") populateArcadeUnits();
       if (name === "flashcards") { populateFlashcardWorlds(); initFlashcardDeck(); }
       if (name === "library") { populateLibraryGroups(); renderLibrary(); }
       if (name === "shop") renderShop();
       enforceSingleFooter();
     }
 
-    function openView(name) {
+    function openView(rawName) {
+      const name = normalizeViewName(rawName);
+      if (rawName === "import") {
+        applyViewDOM("import");
+        return;
+      }
       const focusTarget = () => {
         const panel = document.getElementById(`view-${name}`);
         if (panel) panel.focus({ preventScroll: true });
@@ -48,10 +77,13 @@
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
       const searchInput = document.getElementById("lib-search");
       if (searchInput) searchInput.placeholder = t("libSearchPlaceholder");
+      const typingInput = document.getElementById("typing-input");
+      if (typingInput) typingInput.placeholder = t("typingPlaceholder");
       setSpeech(t("welcome"));
       saveState();
       if (window.CloudSync) window.CloudSync.updateUI();
       if (typeof renderStages === "function") renderStages();
+      if (typeof populateArcadeUnits === "function") populateArcadeUnits();
       if (typeof populateFlashcardWorlds === "function") populateFlashcardWorlds();
       if (typeof populateLibraryGroups === "function") populateLibraryGroups();
       if (currentView === "flashcards" && fcDeck.length) renderFlashcard();
@@ -63,16 +95,8 @@
       if (currentView === "game" && session) {
         if (!session.answered) {
           renderQuestion();
-        } else if (session.words[session.index] && typeof formatRevealMeaning === "function") {
-          const w = session.words[session.index];
-          const sent = getWordExample(w);
-          const ex = document.getElementById("example-text");
-          if (ex) {
-            ex.innerHTML = `
-              <div>${renderSpeakableWords(w.en, "duo-word-inline")} <span class="opacity-50 mx-1.5">—</span> ${formatRevealMeaning(w)}</div>
-              <div class="mt-1 text-xs font-bold opacity-85">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
-            `;
-          }
+        } else if (typeof refreshFeedbackDrawerLanguage === "function") {
+          refreshFeedbackDrawerLanguage();
         }
       }
     }
@@ -327,22 +351,36 @@
       requestAnimationFrame(animateFX);
     }
 
-    /* Keyboard Shortcuts (1-4 answer, Enter next, R normal audio, S slow turtle audio) */
+    /* Keyboard Shortcuts (1-4 answer, Enter submit typing or continue, R normal audio, S slow turtle audio) */
     document.addEventListener("keydown", e => {
+      if (document.getElementById("quests-modal")?.open || document.getElementById("cloud-modal")?.open || document.getElementById("import-modal")?.open) return;
+
+      if (e.target.id === "typing-input") {
+        if (e.key === "Enter" && currentView === "game" && session) {
+          e.preventDefault();
+          if (session.answered) nextQuestion();
+          else if (typeof checkTypingAnswer === "function") checkTypingAnswer();
+        }
+        return;
+      }
+
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
-      if (document.getElementById("quests-modal")?.open) return;
 
       const keyLower = e.key.toLowerCase();
       if (currentView === "game") {
-        if (["blitz", "enpick", "listen", "speedrun", "boss"].includes(gameMode) && ["1","2","3","4"].includes(e.key)) {
-          const btns = document.querySelectorAll("#blitz-area .choice-answer-btn");
-          const b = btns[Number(e.key) - 1];
-          if (b) b.click();
+        if (session && !session.answered && ["1", "2", "3", "4"].includes(e.key)) {
+          const blitzArea = document.getElementById("blitz-area");
+          if (blitzArea && !blitzArea.classList.contains("hidden")) {
+            const btns = blitzArea.querySelectorAll(".choice-answer-btn");
+            const b = btns[Number(e.key) - 1];
+            if (b) b.click();
+          }
         } else if (e.key === "Enter" && session && session.answered) {
+          e.preventDefault();
           nextQuestion();
-        } else if (keyLower === "r" && gameMode !== "enpick") {
+        } else if (keyLower === "r") {
           speakCurrentWord(false);
-        } else if (keyLower === "s" && gameMode !== "enpick") {
+        } else if (keyLower === "s") {
           speakCurrentWord(true);
         }
       } else if (currentView === "flashcards") {
@@ -406,10 +444,20 @@
 
       if (cachedPrefs && cachedPrefs.lastView === "game" && typeof LevelCache !== "undefined") {
         const lastSess = LevelCache.getLastActiveSession();
-        if (lastSess && (lastSess.index > 0 || (lastSess.pairsMatched && lastSess.pairsMatched.length > 0) || (lastSess.bossState && lastSess.bossState.bossHp < lastSess.bossState.bossMax))) {
-          gameMode = lastSess.gameMode || gameMode;
-          if (typeof syncModeButtons === "function") syncModeButtons(gameMode);
-          startStage(lastSess.groupId, { resumeAnyMode: false });
+        if (lastSess) {
+          const hasLessonProg = lastSess.kind === "lesson" && (
+            lastSess.exerciseIndex > 0 ||
+            (Array.isArray(lastSess.pairsMatched) && lastSess.pairsMatched.length > 0) ||
+            (Number(lastSess.mistakes) || 0) > 0
+          );
+          const hasArcadeProg = lastSess.kind !== "lesson" && (
+            lastSess.index > 0 ||
+            (lastSess.pairsMatched && lastSess.pairsMatched.length > 0) ||
+            (lastSess.bossState && lastSess.bossState.bossHp < lastSess.bossState.bossMax)
+          );
+          if (hasLessonProg || hasArcadeProg) {
+            resumeLastLevel({ silentResume: true });
+          }
         }
       }
 

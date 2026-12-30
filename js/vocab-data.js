@@ -360,12 +360,12 @@ function recordWordResult(wordOrId, isCorrect, opts = {}) {
     nextScore = Math.min(5, prev.masteryScore + 1);
     const days = SRS_INTERVAL_DAYS[nextScore] || 1;
     nextReviewAt = nowMs + days * DAY_MS;
-    if (nextScore >= 3 && !forceWeak) weak = false;
+    if (!forceWeak) weak = false;
   } else {
     nextScore = Math.max(0, prev.masteryScore - 2);
     nextMistakes = prev.mistakes + 1;
     nextReviewAt = nowMs; // Due immediately
-    if (forceWeak || nextScore === 0) weak = true;
+    if (forceWeak || prev.weak) weak = true;
   }
   if (forceWeak) weak = true;
 
@@ -458,4 +458,233 @@ function getWordExample(w) {
 function formatSentenceMeaning(sent) {
   if (!sent) return "";
   return state.lang === "tr" ? sent.tr : sent.vi;
+}
+
+/* =========================================================================
+   STRICT POS + CEFR NON-SYNONYM DISTRACTOR ENGINE & ANSWER VALIDATORS
+   ========================================================================= */
+function splitTranslationGlosses(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, " ")
+    .split(/[,;/]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+function areWordsSynonyms(a, b) {
+  if (!a || !b) return false;
+  if (a.id && b.id && a.id === b.id) return true;
+  if (String(a.en || "").trim().toLowerCase() === String(b.en || "").trim().toLowerCase()) return true;
+  if (a.synGroup && b.synGroup && a.synGroup === b.synGroup) return true;
+
+  const aVi = splitTranslationGlosses(a.vi);
+  const bVi = new Set(splitTranslationGlosses(b.vi));
+  if (aVi.some(g => bVi.has(g))) return true;
+
+  const aTr = splitTranslationGlosses(a.tr);
+  const bTr = new Set(splitTranslationGlosses(b.tr));
+  if (aTr.some(g => bTr.has(g))) return true;
+
+  return false;
+}
+
+function pickStrictDistractors(targetWord, pool = VOCAB_ALL, count = 3) {
+  const source = Array.isArray(pool) && pool.length >= 4 ? pool : VOCAB_ALL;
+  const targetPos = targetWord?.pos || "noun";
+  const targetCefr = targetWord?.cefr || "A1";
+
+  const picked = [];
+  const canAdd = cand => {
+    if (!cand || !cand.en) return false;
+    if (areWordsSynonyms(targetWord, cand)) return false;
+    for (const existing of picked) {
+      if (areWordsSynonyms(existing, cand)) return false;
+    }
+    return true;
+  };
+
+  // Primary strict pass: SAME part of speech AND SAME CEFR level, never a synonym
+  const strictMatches = source
+    .filter(c => c.pos === targetPos && c.cefr === targetCefr && canAdd(c))
+    .toSorted(() => Math.random() - 0.5);
+
+  for (const cand of strictMatches) {
+    if (picked.length >= count) break;
+    if (canAdd(cand)) picked.push(cand);
+  }
+
+  // Fallback only for small custom-imported user decks lacking pos metadata
+  if (picked.length < count && VOCAB_ALL.length > 0) {
+    const globalStrict = VOCAB_ALL
+      .filter(c => c.pos === targetPos && c.cefr === targetCefr && canAdd(c))
+      .toSorted(() => Math.random() - 0.5);
+    for (const cand of globalStrict) {
+      if (picked.length >= count) break;
+      if (canAdd(cand)) picked.push(cand);
+    }
+  }
+  if (picked.length < count) {
+    const samePosAnyCefr = VOCAB_ALL
+      .filter(c => c.pos === targetPos && canAdd(c))
+      .toSorted(() => Math.random() - 0.5);
+    for (const cand of samePosAnyCefr) {
+      if (picked.length >= count) break;
+      if (canAdd(cand)) picked.push(cand);
+    }
+  }
+  return picked;
+}
+
+function normalizeSentenceToken(tok) {
+  return String(tok || "")
+    .replace(/[’‘`]/g, "'")
+    .replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "")
+    .toLowerCase();
+}
+
+function tokenizeSentenceDisplay(sentenceEn) {
+  return String(sentenceEn || "")
+    .trim()
+    .replace(/[.?!]+$/, "")
+    .split(/\s+/)
+    .map(t => t.replace(/^[,;:"]+/, "").replace(/[,;:"]+$/, ""))
+    .filter(Boolean);
+}
+
+const MOVABLE_SINGLE_ADVERBS = new Set([
+  "today", "tomorrow", "yesterday", "tonight", "now", "daily", "weekly",
+  "monthly", "yearly", "indoors", "outdoors", "outside", "inside", "here",
+  "there", "abroad", "downtown", "upstairs", "downstairs", "early",
+  "everywhere", "immediately", "first", "together"
+]);
+
+const MOVABLE_EDGE_PHRASES = [
+  ["on", "average"],
+  ["in", "general"],
+  ["in", "fact"],
+  ["for", "instance"],
+  ["at", "dawn"],
+  ["at", "dusk"],
+  ["at", "noon"],
+  ["at", "night"],
+  ["at", "midnight"],
+  ["after", "dark"],
+  ["after", "overtime"],
+  ["before", "sunrise"],
+  ["before", "leaving"],
+  ["before", "baking"],
+  ["every", "morning"],
+  ["every", "evening"],
+  ["every", "day"],
+  ["every", "spring"],
+  ["every", "summer"],
+  ["every", "autumn"],
+  ["every", "winter"],
+  ["every", "time"],
+  ["on", "monday"],
+  ["on", "tuesday"],
+  ["on", "friday"],
+  ["on", "saturday"],
+  ["on", "sunday"],
+  ["in", "winter"],
+  ["in", "summer"],
+  ["in", "spring"],
+  ["in", "autumn"]
+];
+
+function getAcceptedSentenceOrders(sentenceEn, altExamples = []) {
+  const accepted = new Set();
+  const seeds = [sentenceEn, ...(Array.isArray(altExamples) ? altExamples : [])].filter(Boolean);
+
+  const addTokens = (toks) => {
+    const norm = toks.map(normalizeSentenceToken).filter(Boolean);
+    if (norm.length) accepted.add(norm.join(" "));
+    return norm;
+  };
+
+  const baseLists = [];
+  for (const s of seeds) {
+    const norm = addTokens(tokenizeSentenceDisplay(s));
+    if (norm.length) baseLists.push(norm);
+  }
+
+  // Generate grammatically valid permutations from each seed sentence
+  const queue = [...baseLists];
+  const visited = new Set(accepted);
+
+  const enqueue = (arr) => {
+    const key = arr.join(" ");
+    if (!visited.has(key) && visited.size < 64) {
+      visited.add(key);
+      accepted.add(key);
+      queue.push(arr);
+    }
+  };
+
+  while (queue.length > 0) {
+    const cur = queue.shift();
+    const len = cur.length;
+    if (len < 3) continue;
+
+    // 1. Coordinated noun/adjective pairs: "X and Y" <-> "Y and X", "X or Y" <-> "Y or X"
+    for (let i = 1; i < len - 1; i++) {
+      if (cur[i] === "and" || cur[i] === "or") {
+        const swapped = [...cur];
+        [swapped[i - 1], swapped[i + 1]] = [swapped[i + 1], swapped[i - 1]];
+        enqueue(swapped);
+      }
+    }
+
+    // 2. Trailing movable single-word time/place adverb -> fronted
+    if (MOVABLE_SINGLE_ADVERBS.has(cur[len - 1])) {
+      enqueue([cur[len - 1], ...cur.slice(0, len - 1)]);
+    }
+    // Leading movable single-word time/place adverb -> end
+    if (MOVABLE_SINGLE_ADVERBS.has(cur[0])) {
+      enqueue([...cur.slice(1), cur[0]]);
+    }
+
+    // 3. Movable 2-word edge adverbial / time prepositional phrases (front <-> end)
+    for (const [p0, p1] of MOVABLE_EDGE_PHRASES) {
+      if (len >= 4 && cur[len - 2] === p0 && cur[len - 1] === p1) {
+        enqueue([p0, p1, ...cur.slice(0, len - 2)]);
+      }
+      if (len >= 4 && cur[0] === p0 && cur[1] === p1) {
+        enqueue([...cur.slice(2), p0, p1]);
+      }
+    }
+  }
+
+  return accepted;
+}
+
+function isValidSentenceOrder(attemptTokensOrString, wordEntry) {
+  const sent = getWordExample(wordEntry);
+  const rawTokens = Array.isArray(attemptTokensOrString)
+    ? attemptTokensOrString
+    : String(attemptTokensOrString || "").trim().split(/\s+/);
+  const attemptNorm = rawTokens.map(normalizeSentenceToken).filter(Boolean).join(" ");
+  if (!attemptNorm) return false;
+  const accepted = getAcceptedSentenceOrders(sent.en, wordEntry?.altExamples);
+  return accepted.has(attemptNorm);
+}
+
+function normalizeTypingAnswer(str) {
+  return String(str ?? "")
+    .replace(/[’‘`]/g, "'")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
+function isValidTypingAnswer(rawInput, wordEntry) {
+  if (!wordEntry || !wordEntry.en) return false;
+  const attempt = normalizeTypingAnswer(rawInput);
+  const target = normalizeTypingAnswer(wordEntry.en);
+  if (!attempt || !target) return false;
+  if (attempt === target) return true;
+  // Also accept hyphen-vs-space equivalence on hyphenated words
+  if (attempt.replace(/-/g, " ") === target.replace(/-/g, " ")) return true;
+  return false;
 }

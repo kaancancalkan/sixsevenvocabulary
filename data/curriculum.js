@@ -291,7 +291,8 @@ window.CURRICULUM_UNITS = [
           "a1_u04_mirror_noun",
           "a1_u04_fridge_noun",
           "a1_u04_clean_adj",
-          "a1_u04_live_verb"
+          "a1_u04_live_verb",
+          "a1_u04_thank_you_phrase"
         ]
       }
     ]
@@ -764,7 +765,8 @@ window.CURRICULUM_UNITS = [
           "a1_u11_bus_noun",
           "a1_u11_bike_noun",
           "a1_u11_train_noun",
-          "a1_u11_plane_noun"
+          "a1_u11_plane_noun",
+          "a1_u11_good_morning_phrase"
         ]
       },
       {
