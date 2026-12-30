@@ -1,29 +1,61 @@
-    let currentView = "map";
+    let currentView = "path";
     let prevHudValues = { bux: null, xp: null, streak: null, level: null };
 
-    function applyViewDOM(name) {
+    function openImportModal() {
+      const dlg = document.getElementById("import-modal");
+      if (dlg && typeof dlg.showModal === "function") {
+        if (!dlg.open) dlg.showModal();
+      } else if (dlg) {
+        dlg.setAttribute("open", "");
+      }
+    }
+
+    function normalizeViewName(name) {
+      if (name === "map") return "path";
+      if (name === "import") return "library";
+      return name;
+    }
+
+    function applyViewDOM(rawName) {
+      if (rawName === "import") {
+        applyViewDOM("library");
+        openImportModal();
+        return;
+      }
+      const name = normalizeViewName(rawName);
       if (currentView === "game" && name !== "game") {
         if (typeof stopSpeedrunTimer === "function") stopSpeedrunTimer();
         if (typeof persistCurrentSession === "function") persistCurrentSession();
+        if (typeof clearCenterDuoOverlay === "function") clearCenterDuoOverlay();
+        particles = [];
       }
       currentView = name;
+      document.body?.classList.toggle("in-lesson", name === "game");
       if (typeof LevelCache !== "undefined") LevelCache.setPrefs({ lastView: name });
-      ["map", "game", "flashcards", "library", "shop", "import"].forEach(v => {
-        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== name);
+      ["path", "arcade", "game", "flashcards", "library", "shop"].forEach(v => {
+        document.getElementById(`view-${v}`)?.classList.toggle("hidden", v !== name);
       });
-      const activeNav = name === "game" ? "map" : name;
-      ["map", "flashcards", "library", "shop", "import"].forEach(n => {
+      const activeNav = name === "game"
+        ? (typeof session === "object" && session && session.kind === "arcade" ? "arcade" : "path")
+        : name;
+      ["path", "arcade", "flashcards", "library", "shop"].forEach(n => {
         const tab = document.getElementById(`nav-${n}`);
         if (tab) tab.classList.toggle("is-active", n === activeNav);
       });
-      if (name === "map" && typeof renderStages === "function") renderStages();
+      if (name === "path" && typeof renderStages === "function") renderStages();
+      if (name === "arcade" && typeof populateArcadeUnits === "function") populateArcadeUnits();
       if (name === "flashcards") { populateFlashcardWorlds(); initFlashcardDeck(); }
       if (name === "library") { populateLibraryGroups(); renderLibrary(); }
       if (name === "shop") renderShop();
       enforceSingleFooter();
     }
 
-    function openView(name) {
+    function openView(rawName) {
+      const name = normalizeViewName(rawName);
+      if (rawName === "import") {
+        applyViewDOM("import");
+        return;
+      }
       const focusTarget = () => {
         const panel = document.getElementById(`view-${name}`);
         if (panel) panel.focus({ preventScroll: true });
@@ -41,6 +73,7 @@
     function setLang(l) {
       const safeLang = l === "tr" ? "tr" : "vi";
       state.lang = safeLang;
+      if (document.documentElement) document.documentElement.lang = safeLang;
       ["vi", "tr"].forEach(k => {
         const b = document.getElementById(`lang-${k}`);
         if (b) b.classList.toggle("is-active", k === safeLang);
@@ -48,10 +81,15 @@
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
       const searchInput = document.getElementById("lib-search");
       if (searchInput) searchInput.placeholder = t("libSearchPlaceholder");
+      const typingInput = document.getElementById("typing-input");
+      if (typingInput) typingInput.placeholder = t("typingPlaceholder");
       setSpeech(t("welcome"));
+      syncThemeIcon();
+      updateHUD();
       saveState();
       if (window.CloudSync) window.CloudSync.updateUI();
       if (typeof renderStages === "function") renderStages();
+      if (typeof populateArcadeUnits === "function") populateArcadeUnits();
       if (typeof populateFlashcardWorlds === "function") populateFlashcardWorlds();
       if (typeof populateLibraryGroups === "function") populateLibraryGroups();
       if (currentView === "flashcards" && fcDeck.length) renderFlashcard();
@@ -61,32 +99,22 @@
         renderQuestsDialogBody();
       }
       if (currentView === "game" && session) {
+        if (typeof updateActiveStageTitle === "function") updateActiveStageTitle();
         if (!session.answered) {
           renderQuestion();
-        } else if (session.words[session.index] && typeof formatRevealMeaning === "function") {
-          const w = session.words[session.index];
-          const sent = buildWordSentence(w);
-          const ex = document.getElementById("example-text");
-          if (ex) {
-            ex.innerHTML = `
-              <div>${renderSpeakableWords(w.en, "duo-word-inline")} <span class="opacity-50 mx-1.5">—</span> ${formatRevealMeaning(w)}</div>
-              <div class="mt-1 text-xs font-bold opacity-85">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
-            `;
-          }
+        } else if (typeof refreshFeedbackDrawerLanguage === "function") {
+          refreshFeedbackDrawerLanguage();
         }
       }
     }
 
     /* =========================================================================
-       MODERN TWO-STATE COLOR SCHEME TOGGLE (SYSTEM-REVERTIBLE, ZERO FOUC)
+       LIGHT-BY-DEFAULT / WARM CHARCOAL DARK COLOR SCHEME TOGGLE (ZERO FOUC)
        ========================================================================= */
-    const darkMediaQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
-
     function getRenderedScheme() {
       let stored = null;
       try { stored = localStorage.getItem("color-scheme"); } catch {}
-      if (stored === "dark" || stored === "light") return stored;
-      return darkMediaQuery?.matches ? "dark" : "light";
+      return stored === "dark" ? "dark" : "light";
     }
 
     function syncThemeIcon() {
@@ -94,40 +122,37 @@
       const moonEl = document.getElementById("theme-icon-moon");
       const sunEl = document.getElementById("theme-icon-sun");
       const btn = document.getElementById("theme-btn");
+      if (document.documentElement) {
+        if (isDark) document.documentElement.dataset.theme = "dark";
+        else delete document.documentElement.dataset.theme;
+      }
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.content = isDark ? "#1b1917" : "#f6f4ee";
       if (moonEl) moonEl.classList.toggle("hidden", isDark);
       if (sunEl) sunEl.classList.toggle("hidden", !isDark);
       if (btn) {
-        const label = isDark ? "Switch to light theme" : "Switch to dark theme";
-        btn.title = label;
+        const label = isDark
+          ? (state.lang === "tr" ? "Açık tema" : "Giao diện sáng")
+          : (state.lang === "tr" ? "Koyu tema" : "Giao diện tối");
         btn.setAttribute("aria-label", label);
       }
     }
 
     function toggleColorScheme() {
-      const currentRendered = getRenderedScheme();
-      const target = currentRendered === "dark" ? "light" : "dark";
-      const systemScheme = darkMediaQuery?.matches ? "dark" : "light";
+      const target = getRenderedScheme() === "dark" ? "light" : "dark";
       const meta = document.querySelector('meta[name="color-scheme"]');
-
       try {
-        if (target === systemScheme) {
-          localStorage.removeItem("color-scheme");
-          if (meta) meta.content = "light dark";
-        } else {
-          localStorage.setItem("color-scheme", target);
-          if (meta) meta.content = target;
-        }
-      } catch {
-        if (meta) meta.content = target === systemScheme ? "light dark" : target;
-      }
+        if (target === "light") localStorage.removeItem("color-scheme");
+        else localStorage.setItem("color-scheme", "dark");
+      } catch {}
+      if (meta) meta.content = target;
       syncThemeIcon();
     }
 
-    darkMediaQuery?.addEventListener?.("change", syncThemeIcon);
     window.addEventListener("storage", e => {
       if (e.key === "color-scheme") {
         const meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta) meta.content = e.newValue ?? "light dark";
+        if (meta) meta.content = e.newValue === "dark" ? "dark" : "light";
         syncThemeIcon();
       }
     });
@@ -148,18 +173,99 @@
       saveState();
     }
 
-    function toggleAmbientMotion() {
-      const paused = document.body.classList.toggle("ambient-paused");
-      const btn = document.getElementById("motion-btn");
-      const pauseIcon = document.getElementById("motion-icon-pause");
-      const playIcon = document.getElementById("motion-icon-play");
-      if (pauseIcon) pauseIcon.classList.toggle("hidden", paused);
-      if (playIcon) playIcon.classList.toggle("hidden", !paused);
-      if (btn) {
-        const label = paused ? "Resume background motion" : "Pause background motion";
-        btn.title = label;
-        btn.setAttribute("aria-label", label);
+    function syncAnimIcon() {
+      const enabled = state.animationsEnabled !== false;
+      const label = t("animBtnLabel");
+      for (const [btnId, onId, offId] of [
+        ["anim-btn", "anim-icon-on", "anim-icon-off"],
+        ["lesson-anim-btn", "lesson-anim-icon-on", "lesson-anim-icon-off"]
+      ]) {
+        const btn = document.getElementById(btnId);
+        const onEl = document.getElementById(onId);
+        const offEl = document.getElementById(offId);
+        if (onEl && offEl) {
+          onEl.classList.toggle("hidden", !enabled);
+          offEl.classList.toggle("hidden", enabled);
+        }
+        if (btn) {
+          btn.setAttribute("aria-pressed", String(enabled));
+          btn.setAttribute("aria-label", label);
+          btn.title = label;
+          btn.classList.toggle("is-anim-off", !enabled);
+        }
       }
+      document.body?.classList.toggle("animations-disabled", !enabled);
+    }
+
+    function toggleAnimations() {
+      state.animationsEnabled = state.animationsEnabled === false;
+      syncAnimIcon();
+      if (!state.animationsEnabled) {
+        if (typeof clearCenterDuoOverlay === "function") clearCenterDuoOverlay();
+        particles = [];
+      }
+      saveState();
+      showToast(state.animationsEnabled ? t("animOnToast") : t("animOffToast"));
+    }
+
+    function exportProgressBackup() {
+      const payload = {
+        schemaVersion: 4,
+        exportedAt: new Date().toISOString(),
+        state,
+        levelCache: typeof LevelCache !== "undefined" ? LevelCache.load() : null
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sixseven-vocab-backup-${getTodayStr()}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      const stEl = document.getElementById("backup-status");
+      if (stEl) stEl.textContent = t("backupExportedToast");
+      showToast(t("backupExportedToast"));
+    }
+
+    function applyProgressBackupObject(parsed) {
+      if (!parsed || typeof parsed !== "object") return false;
+      const incomingState = parsed.state && typeof parsed.state === "object" ? parsed.state : parsed;
+      if (typeof incomingState.bux !== "number" && typeof incomingState.xp !== "number" && !incomingState.wordProgress && !incomingState.lessonProgress) {
+        return false;
+      }
+      const migrated = typeof migrateSavedStateToV4 === "function" ? migrateSavedStateToV4(incomingState) : incomingState;
+      if (migrated.lang === "both" || (migrated.lang !== "vi" && migrated.lang !== "tr")) {
+        migrated.lang = "vi";
+      }
+      state = { ...state, ...migrated };
+      if (parsed.levelCache && typeof parsed.levelCache === "object" && typeof LevelCache !== "undefined") {
+        const sanitized = typeof sanitizeLevelCacheToV4 === "function" ? sanitizeLevelCacheToV4(parsed.levelCache) : parsed.levelCache;
+        LevelCache.save(sanitized);
+      }
+      saveState();
+      setLang(state.lang);
+      updateHUD();
+      renderStages();
+      renderMascotGear();
+      return true;
+    }
+
+    function importProgressBackup(ev) {
+      const file = ev?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const stEl = document.getElementById("backup-status");
+        try {
+          const parsed = JSON.parse(String(e.target?.result || ""));
+          if (!applyProgressBackupObject(parsed)) throw new Error("Invalid schema");
+          if (stEl) stEl.textContent = t("backupImportedToast");
+          showToast(t("backupImportedToast"));
+        } catch {
+          if (stEl) stEl.textContent = t("backupInvalidToast");
+          showToast(t("backupInvalidToast"));
+        }
+      };
+      reader.readAsText(file);
     }
 
     function bumpHudChip(el) {
@@ -170,36 +276,13 @@
       chip.classList.add("hud-bump");
     }
 
-    function renderRobloxLeaderboard() {
-      const lbEl = document.getElementById("rblx-leaderboard-list");
-      if (!lbEl) return;
-      const bots = [
-        { name: "BaconHair99", xp: 180, isMe: false },
-        { name: "NoobMaster67", xp: 520, isMe: false },
-        { name: "ObbyQueen_VN", xp: 940, isMe: false },
-        { name: "BloxKing_TR", xp: 1450, isMe: false },
-        { name: "You (Hero)", xp: state.xp, isMe: true }
-      ];
-      bots.sort((a, b) => b.xp - a.xp);
-      const rankColors = ["text-amber-300", "text-slate-300", "text-amber-600", "text-slate-500"];
-      lbEl.innerHTML = bots.slice(0, 4).map((p, idx) => `
-        <div class="flex items-center justify-between gap-1.5 px-1.5 py-0.5 rounded-md ${p.isMe ? "bg-white/10 text-amber-300 font-extrabold" : "text-slate-300"}">
-          <span class="truncate flex items-center gap-1.5">
-            <span class="font-mono text-[10px] ${rankColors[idx] || "text-slate-500"}">#${idx + 1}</span>
-            <span class="truncate">${p.name}</span>
-          </span>
-          <span class="shrink-0 font-mono text-[11px] tabular-nums ${p.isMe ? "text-emerald-300" : "text-slate-400"}">${p.xp.toLocaleString()}</span>
-        </div>
-      `).join("");
-    }
-
     function updateHUD() {
       const info = getLevelInfo(state.xp);
       const buxEl = document.getElementById("hud-bux");
       const xpEl = document.getElementById("hud-xp");
       const streakEl = document.getElementById("hud-streak");
       const lvEl = document.getElementById("hud-level");
-      const curStreak = session ? session.streak : 0;
+      const curStreak = Number(state.daily?.streak) || 1;
 
       if (buxEl) {
         buxEl.textContent = state.bux.toLocaleString();
@@ -216,23 +299,15 @@
 
       prevHudValues = { bux: state.bux, xp: state.xp, streak: curStreak, level: info.level };
 
-      const iconEl = document.getElementById("hud-rank-icon");
       const badgeEl = document.getElementById("xp-rank-badge");
-      const billboardEl = document.getElementById("r6-billboard-rank");
       const fillEl = document.getElementById("xp-progress-fill");
       const textEl = document.getElementById("xp-progress-text");
-      const textDesktopEl = document.getElementById("xp-progress-text-desktop");
 
       if (lvEl) lvEl.textContent = info.level;
-      if (iconEl) iconEl.textContent = info.rank.icon;
-      if (badgeEl) badgeEl.textContent = `${info.rank.icon} Lv.${info.level} • ${info.rank.title}`;
-      if (billboardEl) billboardEl.textContent = `${info.rank.icon} ${info.rank.title} • Lv.${info.level}`;
+      if (badgeEl) badgeEl.textContent = `${t("levelLabel")} ${info.level}`;
       if (fillEl) fillEl.style.width = `${info.progressPct}%`;
-      const xpLabel = `${info.xpInLevel.toLocaleString()} / ${info.xpNeeded.toLocaleString()} XP (${info.progressPct}%)`;
+      const xpLabel = `${info.xpInLevel.toLocaleString()} / ${info.xpNeeded.toLocaleString()} XP`;
       if (textEl) textEl.textContent = xpLabel;
-      if (textDesktopEl) textDesktopEl.textContent = xpLabel;
-
-      renderRobloxLeaderboard();
     }
 
     function setSpeech(msg) {
@@ -252,6 +327,7 @@
     }
 
     function floatPopup(text, color, x, y) {
+      if (state.animationsEnabled === false) return;
       const el = document.createElement("div");
       el.className = "float-popup";
       el.style.color = color;
@@ -270,7 +346,7 @@
     window.addEventListener("resize", resizeCanvas);
 
     function spawnCubes(x, y, count = 20, symbols = null) {
-      if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+      if (state.animationsEnabled === false || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
       const colors = ["#fde047", "#22c55e", "#38bdf8", "#a855f7", "#fb923c"];
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
@@ -327,22 +403,36 @@
       requestAnimationFrame(animateFX);
     }
 
-    /* Keyboard Shortcuts (1-4 answer, Enter next, R normal audio, S slow turtle audio) */
+    /* Keyboard Shortcuts (1-4 answer, Enter submit typing or continue, R normal audio, S slow turtle audio) */
     document.addEventListener("keydown", e => {
+      if (document.getElementById("quests-modal")?.open || document.getElementById("cloud-modal")?.open || document.getElementById("import-modal")?.open) return;
+
+      if (e.target.id === "typing-input") {
+        if (e.key === "Enter" && currentView === "game" && session) {
+          e.preventDefault();
+          if (session.answered) nextQuestion();
+          else if (typeof checkTypingAnswer === "function") checkTypingAnswer();
+        }
+        return;
+      }
+
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
-      if (document.getElementById("quests-modal")?.open) return;
 
       const keyLower = e.key.toLowerCase();
       if (currentView === "game") {
-        if (["blitz", "enpick", "listen", "speedrun", "boss"].includes(gameMode) && ["1","2","3","4"].includes(e.key)) {
-          const btns = document.querySelectorAll("#blitz-area button");
-          const b = btns[Number(e.key) - 1];
-          if (b) b.click();
+        if (session && !session.answered && ["1", "2", "3", "4"].includes(e.key)) {
+          const blitzArea = document.getElementById("blitz-area");
+          if (blitzArea && !blitzArea.classList.contains("hidden")) {
+            const btns = blitzArea.querySelectorAll(".choice-answer-btn");
+            const b = btns[Number(e.key) - 1];
+            if (b) b.click();
+          }
         } else if (e.key === "Enter" && session && session.answered) {
+          e.preventDefault();
           nextQuestion();
-        } else if (keyLower === "r" && gameMode !== "enpick") {
+        } else if (keyLower === "r") {
           speakCurrentWord(false);
-        } else if (keyLower === "s" && gameMode !== "enpick") {
+        } else if (keyLower === "s") {
           speakCurrentWord(true);
         }
       } else if (currentView === "flashcards") {
@@ -386,6 +476,7 @@
       resizeCanvas();
       animateFX();
       syncMuteIcon();
+      syncAnimIcon();
       syncThemeIcon();
       renderMascotGear();
       updateHUD();
@@ -397,13 +488,6 @@
           gameMode = cachedPrefs.gameMode;
           if (typeof syncModeButtons === "function") syncModeButtons(gameMode);
         }
-        if (cachedPrefs.poolMode && (cachedPrefs.poolMode === "core" || cachedPrefs.poolMode === "mega")) {
-          poolMode = cachedPrefs.poolMode;
-          const coreBtn = document.getElementById("pool-core");
-          const megaBtn = document.getElementById("pool-mega");
-          if (coreBtn) coreBtn.className = `rblx-btn ${poolMode === "core" ? "btn-rblx-blue" : "btn-rblx-white"} px-3 py-1.5 text-xs`;
-          if (megaBtn) megaBtn.className = `rblx-btn ${poolMode === "mega" ? "btn-rblx-purple" : "btn-rblx-white"} px-3 py-1.5 text-xs`;
-        }
         const cefrSel = document.getElementById("cefr-filter");
         if (cefrSel && cachedPrefs.cefrFilter) cefrSel.value = cachedPrefs.cefrFilter;
       }
@@ -413,10 +497,20 @@
 
       if (cachedPrefs && cachedPrefs.lastView === "game" && typeof LevelCache !== "undefined") {
         const lastSess = LevelCache.getLastActiveSession();
-        if (lastSess && (lastSess.index > 0 || (lastSess.pairsMatched && lastSess.pairsMatched.length > 0) || (lastSess.bossState && lastSess.bossState.bossHp < lastSess.bossState.bossMax))) {
-          gameMode = lastSess.gameMode || gameMode;
-          if (typeof syncModeButtons === "function") syncModeButtons(gameMode);
-          startStage(lastSess.groupId, { resumeAnyMode: false });
+        if (lastSess) {
+          const hasLessonProg = lastSess.kind === "lesson" && (
+            lastSess.exerciseIndex > 0 ||
+            (Array.isArray(lastSess.pairsMatched) && lastSess.pairsMatched.length > 0) ||
+            (Number(lastSess.mistakes) || 0) > 0
+          );
+          const hasArcadeProg = lastSess.kind !== "lesson" && (
+            lastSess.index > 0 ||
+            (lastSess.pairsMatched && lastSess.pairsMatched.length > 0) ||
+            (lastSess.bossState && lastSess.bossState.bossHp < lastSess.bossState.bossMax)
+          );
+          if (hasLessonProg || hasArcadeProg) {
+            resumeLastLevel({ silentResume: true });
+          }
         }
       }
 
@@ -424,10 +518,6 @@
         window.CloudSync.init();
       }
 
-      if (typeof addRobloxChat === "function") {
-        addRobloxChat("Server", "Connected to 6-7 Vocab Obby Studio", "text-sky-400");
-        addRobloxChat("NoobMaster67", "Tap any English word to hear it like Duolingo!", "text-amber-300");
-      }
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }

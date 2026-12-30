@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "python3 -m http.server 8000",
     "start": "python3 -m http.server 8000",
-    "check": "node --check sw.js && node --check js/i18n-sound.js && node --check js/vocab-data.js && node --check js/shop-quests.js && node --check js/game.js && node --check js/flashcards-library.js && node --check js/firebase-config.js && node --check js/firebase-sync.js && node --check js/app.js",
+    "check": "node --check sw.js && for f in data/*.js js/*.js scripts/*.mjs; do node --check \"$f\" || exit 1; done",
+    "test:unit": "node scripts/test-unit.mjs",
     "test": "node scripts/verify-e2e.mjs"
   },
   "author": "Kaan Can Calkan",

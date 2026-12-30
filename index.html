@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="light" />
   <script>
     try {
-      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved === "dark" ? "dark" : "light";
+      if (saved === "dark") document.documentElement.dataset.theme = "dark";
     } catch {}
   </script>
-  <meta name="theme-color" content="#0b1220" />
-  <title>ROBLOX 6-7 VOCAB OBBY — Studio Edition (A1–B1 EN • VN / TR)</title>
+  <meta name="theme-color" content="#f6f4ee" />
+  <title>6-7 Vocab • A1–B1</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='48' height='48' rx='12' transform='rotate(-10 32 32)' fill='%23facc15' stroke='%230f172a' stroke-width='5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='26' fill='%230f172a'%3E67%3C/text%3E%3C/svg%3E" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='48' height='48' rx='12' transform='rotate(-8 32 32)' fill='%23facc15' stroke='%231c1917' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='26' fill='%231c1917'%3E67%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -21,862 +22,798 @@
 </head>
 <body>
 
-  <!-- CLEAN CALM BACKDROP -->
+  <!-- NON-BLOCKING FX & TOAST LAYERS -->
+  <canvas id="fx-canvas" class="fx-layer" aria-hidden="true"></canvas>
+  <div id="popup-layer" class="fx-layer" aria-hidden="true"></div>
+  <div id="answer-fx-layer" class="fx-layer" aria-hidden="true"></div>
+  <div id="toast-layer" aria-live="polite"></div>
 
-  <!-- COMPOSITOR FX & NOTIFICATION LAYERS -->
-  <canvas id="fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50" aria-hidden="true"></canvas>
-  <div id="popup-layer" class="fixed inset-0 pointer-events-none z-50" aria-hidden="true"></div>
-  <div id="answer-fx-layer" class="fixed inset-0 pointer-events-none z-[60]" aria-hidden="true"></div>
-  <div id="toast-layer" class="fixed top-20 right-3 left-3 sm:left-auto sm:right-5 z-[75] flex flex-col gap-2 pointer-events-none items-end" aria-live="polite"></div>
+  <!-- ==================== TOPBAR (67 MARK, VN|TR, STREAK, BUX, SYNC, THEME, SOUND) ==================== -->
+  <header class="app-topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-lockup" onclick="openView('path')" id="brand-home-btn">
+        <span class="brand-block-67" aria-hidden="true">67</span>
+        <span class="brand-title-wrap">
+          <span class="brand-title" data-i18n="brandTitle">Từ vựng 6-7</span>
+          <span class="brand-sub" data-i18n="topbarSub">Lộ trình tiếng Anh A1–B1</span>
+        </span>
+      </button>
 
-  <!-- 6-7 FEVER MODE HUD CHIP (BOTTOM FLOATING SO IT NEVER OVERLAPS HEADER CARDS) -->
-  <div id="fever-banner" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 fever-pill whitespace-nowrap" role="status">
-    <span class="fever-dot"></span>
-    <span data-i18n="feverBanner">6-7 FEVER ĐANG BẬT — X2 BLOXBUX &amp; XP</span>
-  </div>
-
-  <!-- ==================== STUDIO EXPERIENCE TOPBAR HUD ==================== -->
-  <header class="rblx-topbar sticky top-0 z-40 text-white">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-
-      <!-- Brand Lockup -->
-      <div class="flex items-center gap-3">
-        <div class="rblx-logo-tilt" aria-hidden="true">
-          <span class="text-sm sm:text-base">67</span>
+      <!-- Row 2 on narrow phones, inline center on >=680px: VN|TR + Streak + BloxBux -->
+      <div class="topbar-row-secondary">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" onclick="setLang('vi')" id="lang-vi" class="lang-btn is-active">VN</button>
+          <button type="button" onclick="setLang('tr')" id="lang-tr" class="lang-btn">TR</button>
         </div>
-        <div class="leading-none">
-          <div class="flex items-center gap-2">
-            <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
-              6-7 VOCAB OBBY
-            </h1>
-            <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-mono font-bold text-emerald-300 uppercase tracking-wider">A1–B1</span>
-          </div>
-          <p class="text-[11px] font-bold text-slate-400 tracking-wide mt-0.5" data-i18n="topbarSub">Roblox 6-7 Studio • EN / VN</p>
+
+        <div class="topbar-stats-group">
+          <button type="button" onclick="openQuestsModal()" id="streak-quests-btn" class="topbar-pill" aria-label="Quests">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3c.5 3.2-1 5.2-2.6 7-1.7 1.8-3.4 3.7-3.4 6.5a6 6 0 0 0 12 0c0-2.6-1.2-5-2.9-6.8-.4 1.5-1.3 2.5-2.5 2.9.6-2.8.8-6.4-.6-9.6Z"/>
+            </svg>
+            <span id="hud-streak" class="tabular-nums">1</span>
+            <span id="quest-badge" class="hidden notify-pip" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" onclick="openView('shop')" id="bux-pill-btn" class="topbar-pill" aria-label="BloxBux">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 20 6.8 20 17.2 12 22 4 17.2 4 6.8 12 2"/>
+              <circle cx="12" cy="12" r="3.2"/>
+            </svg>
+            <span id="hud-bux" class="tabular-nums">150</span>
+          </button>
         </div>
       </div>
 
-      <!-- Right Controls: Language, Economy Readouts & System Actions -->
-      <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 w-full md:w-auto">
+      <!-- Row 1 right on narrow phones, inline right on >=680px: Sync + Theme + Sound -->
+      <div class="topbar-system-group" style="grid-column:2; grid-row:1;">
+        <button type="button" onclick="openCloudModal()" id="cloud-sync-btn" class="topbar-pill" aria-label="Cloud sync">
+          <span id="cloud-status-dot" class="status-dot"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 18h10a4 4 0 0 0 .6-7.95A5.8 5.8 0 0 0 6.3 8.2 4.4 4.4 0 0 0 7 18Z"/>
+          </svg>
+          <span id="cloud-status-label" class="sync-label-text">Cục bộ</span>
+        </button>
 
-        <!-- Segmented Language Switcher (STRICTLY VN or TR) -->
-        <div class="hud-segmented" role="group" aria-label="Translation language">
-          <button type="button" onclick="setLang('vi')" id="lang-vi" class="hud-seg-btn is-active">VN</button>
-          <button type="button" onclick="setLang('tr')" id="lang-tr" class="hud-seg-btn">TR</button>
-        </div>
+        <button type="button" onclick="toggleAnimations()" id="anim-btn" class="topbar-icon-btn" aria-label="Animations" aria-pressed="true">
+          <svg id="anim-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l2.2 5.2L19.5 10l-5.3 1.8L12 17l-2.2-5.2L4.5 10l5.3-1.8L12 3Z"/>
+          </svg>
+          <svg id="anim-icon-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l2.2 5.2L19.5 10l-5.3 1.8L12 17l-2.2-5.2L4.5 10l5.3-1.8L12 3Z"/>
+            <line x1="4" y1="4" x2="20" y2="20"/>
+          </svg>
+        </button>
 
-        <!-- Telemetry Counters -->
-        <div class="flex items-center gap-1.5">
-          <div id="hud-level-pill" class="hud-stat-chip hud-stat-level" title="Player Level">
-            <span id="hud-rank-icon" class="text-xs">🥓</span>
-            <span>Lv.<span id="hud-level" class="tabular-nums">1</span></span>
-          </div>
+        <button type="button" onclick="toggleColorScheme()" id="theme-btn" class="topbar-icon-btn" aria-label="Theme">
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+          </svg>
+          <svg id="theme-icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
+          </svg>
+        </button>
 
-          <div class="hud-stat-chip hud-stat-bux" title="BloxBux Balance">
-            <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M10 1.5 17.5 5.8v8.4L10 18.5 2.5 14.2V5.8L10 1.5Zm0 3.1L5.2 7.4v5.2L10 15.4l4.8-2.8V7.4L10 4.6Zm0 2.6a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/>
-            </svg>
-            <span id="hud-bux" class="tabular-nums">0</span>
-          </div>
-
-          <div class="hud-stat-chip hud-stat-xp" title="Total Experience">
-            <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M11.3 1.8 4.2 11h4.9l-.9 7.2 7.6-9.2h-5l.5-7.2Z"/>
-            </svg>
-            <span id="hud-xp" class="tabular-nums">0</span>
-          </div>
-
-          <div class="hud-stat-chip hud-stat-streak" title="Active Streak">
-            <svg class="w-3.5 h-3.5 text-orange-400 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M10.7 1.7c.4 2.5-.7 4.2-2 5.6-1.4 1.5-2.7 3-2.7 5.3A4.5 4.5 0 0 0 10.5 17a4.5 4.5 0 0 0 4.5-4.5c0-2-.9-3.9-2.2-5.3-.3 1.2-1 2-1.9 2.3.5-2.2.6-5.2-.2-7.8Z"/>
-            </svg>
-            <span id="hud-streak" class="tabular-nums">0</span>
-          </div>
-        </div>
-
-        <!-- Cloud Sync, Quests & Theme / Motion / Audio Utility Buttons -->
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="openCloudModal()" id="cloud-sync-btn" class="hud-quest-btn" title="Firebase Cloud Auto-Save">
-            <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
-            <svg class="w-3.5 h-3.5 text-sky-300 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M6.2 15.5h8.2a3.3 3.3 0 0 0 .5-6.56A4.8 4.8 0 0 0 5.6 7.4a3.6 3.6 0 0 0 .6 8.1Z"/>
-            </svg>
-            <span id="cloud-status-label" class="text-xs whitespace-nowrap">Cục bộ</span>
-          </button>
-
-          <button type="button" onclick="openQuestsModal()" class="hud-quest-btn">
-            <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h10A1.5 1.5 0 0 1 16.5 5v11.5l-3.2-1.8-3.3 1.8-3.3-1.8-3.2 1.8V5A1.5 1.5 0 0 1 5 3.5Zm2.5 4h5m-5 3h3"/>
-            </svg>
-            <span data-i18n="questsBtn" class="whitespace-nowrap">Nhiệm vụ</span>
-            <span id="hud-quest-count" class="hud-quest-counter tabular-nums">0/5</span>
-            <span id="quest-badge" class="hidden hud-notify-dot" aria-label="Unclaimed quest reward">!</span>
-          </button>
-
-          <button type="button" onclick="toggleColorScheme()" id="theme-btn" class="hud-icon-btn" title="Switch color theme" aria-label="Switch color theme">
-            <svg id="theme-icon-moon" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M17.2 12.8A7.5 7.5 0 0 1 7.2 2.8a7.5 7.5 0 1 0 10 10Z"/>
-            </svg>
-            <svg id="theme-icon-sun" class="w-3.5 h-3.5 hidden text-amber-300" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="10" cy="10" r="3.5"/>
-              <path stroke-linecap="round" d="M10 2.2v2m0 11.6v2M2.2 10h2m11.6 0h2M4.5 4.5l1.4 1.4m8.2 8.2 1.4 1.4m0-11-1.4 1.4m-8.2 8.2-1.4 1.4"/>
-            </svg>
-          </button>
-
-          <button type="button" onclick="toggleAmbientMotion()" id="motion-btn" class="hud-icon-btn" title="Pause background motion" aria-label="Pause background motion">
-            <svg id="motion-icon-pause" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <rect x="5" y="4" width="3.2" height="12" rx="1"/>
-              <rect x="11.8" y="4" width="3.2" height="12" rx="1"/>
-            </svg>
-            <svg id="motion-icon-play" class="w-3.5 h-3.5 hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M6 4.2 15.5 10 6 15.8V4.2Z"/>
-            </svg>
-          </button>
-
-          <button type="button" onclick="toggleMute()" id="mute-btn" class="hud-icon-btn" title="Toggle Sound" aria-label="Toggle Sound">
-            <svg id="mute-icon-on" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/>
-            </svg>
-            <svg id="mute-icon-off" class="w-3.5 h-3.5 hidden text-rose-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path fill="currentColor" stroke="none" d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Z"/>
-              <path stroke-linecap="round" d="m13 7.5 4.5 5m0-5-4.5 5"/>
-            </svg>
-          </button>
-        </div>
+        <button type="button" onclick="toggleMute()" id="mute-btn" class="topbar-icon-btn" aria-label="Sound">
+          <svg id="mute-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+          </svg>
+          <svg id="mute-icon-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="m16 9 6 6M22 9l-6 6"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="relative z-10 max-w-6xl mx-auto px-3 sm:px-5 pt-4 pb-10 space-y-4">
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <main class="app-main">
 
-    <!-- COMPACT CLEAN STUDIO HEADER (ROW 1: AVATAR + RANK, ROW 2: FULL-WIDTH NAV DOCK, ROW 3: XP RAIL) -->
-    <section class="rblx-card studio-shell p-3.5 sm:p-4 space-y-3">
-      <!-- Row 1: Mini R6 Avatar & Quick /e 67 / /e cry -->
-      <div class="flex items-center gap-3.5">
-        <div class="r6-stage-box r6-mini-box p-1.5 w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center shrink-0">
-          <svg id="r6-hero-svg" viewBox="75 20 150 148" class="w-16 h-16 sm:w-20 sm:h-20 overflow-visible">
-            <g id="rblx-spawn-pad">
-              <rect x="92" y="144" width="116" height="12" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2.5" />
-              <ellipse id="r6-ground-shadow" cx="150" cy="146" rx="32" ry="4.5" fill="rgba(15,23,42,0.28)" />
-              <ellipse id="r6-tear-puddle" cx="150" cy="147" rx="40" ry="5.5" fill="#38bdf8" opacity="0" />
-            </g>
-            <g id="r6-hero-rig" class="state-idle">
-              <g id="gear-hero-back"></g>
-              <g id="r6-leg-l">
-                <rect x="128" y="118" width="20" height="28" rx="4" fill="#1d4ed8" stroke="#0f172a" stroke-width="3" />
-                <rect x="128" y="139" width="20" height="7" rx="2" fill="#0f172a" />
-              </g>
-              <g id="r6-leg-r">
-                <rect x="152" y="118" width="20" height="28" rx="4" fill="#1d4ed8" stroke="#0f172a" stroke-width="3" />
-                <rect x="152" y="139" width="20" height="7" rx="2" fill="#0f172a" />
-              </g>
-              <g id="r6-torso-group">
-                <rect x="126" y="70" width="48" height="48" rx="6" fill="#16a34a" stroke="#0f172a" stroke-width="3.2" />
-                <rect x="132" y="81" width="36" height="27" rx="5" fill="#0f172a" />
-                <text x="150" y="101.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="21" fill="#fde047">67</text>
-              </g>
-              <g id="r6-arm-l"><rect x="105" y="72" width="19" height="42" rx="5" fill="#fde047" stroke="#0f172a" stroke-width="3" /></g>
-              <g id="r6-arm-r"><rect x="176" y="72" width="19" height="42" rx="5" fill="#fde047" stroke="#0f172a" stroke-width="3" /></g>
-              <g id="hand-num-6" opacity="0"><rect x="54" y="42" width="28" height="28" rx="8" fill="#16a34a" stroke="#0f172a" stroke-width="2.8" /><text x="68" y="62.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#fef08a">6</text></g>
-              <g id="hand-num-7" opacity="0"><rect x="218" y="42" width="28" height="28" rx="8" fill="#7c3aed" stroke="#0f172a" stroke-width="2.8" /><text x="232" y="62.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#7dd3fc">7</text></g>
-              <g id="r6-head-group">
-                <rect x="130" y="36" width="40" height="33" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="3.2" />
-                <g id="r6-face-idle">
-                  <ellipse class="r6-eye" cx="143" cy="50" rx="2.8" ry="3.1" fill="#0f172a" />
-                  <ellipse class="r6-eye" cx="157" cy="50" rx="2.8" ry="3.1" fill="#0f172a" />
-                  <path d="M142.5 58.5 Q150 64 157.5 58.5" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" />
-                </g>
-                <g id="r6-face-happy" class="hidden">
-                  <polygon points="142,44 143.6,47.5 147.4,48 144.6,50.6 145.3,54.4 142,52.5 138.7,54.4 139.4,50.6 136.6,48 140.4,47.5" fill="#0f172a" />
-                  <polygon points="158,44 159.6,47.5 163.4,48 160.6,50.6 161.3,54.4 158,52.5 154.7,54.4 155.4,50.6 152.6,48 156.4,47.5" fill="#0f172a" />
-                  <path d="M140.5 56.5 Q150 67 159.5 56.5 Z" fill="#0f172a" />
-                </g>
-                <g id="r6-face-cry" class="hidden">
-                  <path d="M137.5 48.5 L144 51 L137.5 53.5" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
-                  <path d="M162.5 48.5 L156 51 L162.5 53.5" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
-                  <rect class="r6-tear-col-l" x="137.5" y="52.5" width="5.5" height="36" rx="2.7" fill="#38bdf8" opacity="0.92" />
-                  <rect class="r6-tear-col-r" x="157" y="52.5" width="5.5" height="36" rx="2.7" fill="#38bdf8" opacity="0.92" />
-                  <path class="r6-sob-mouth" d="M142.5 63.5 Q150 55.5 157.5 63.5 Q150 66 142.5 63.5 Z" fill="#0f172a" />
-                </g>
-                <g id="r6-face-fail" class="hidden"><path d="M139 46.5 L146 53.5 M146 46.5 L139 53.5" stroke="#be123c" stroke-width="2.8" /><path d="M154 46.5 L161 53.5 M161 46.5 L154 53.5" stroke="#be123c" stroke-width="2.8" /></g>
-                <g id="r6-face-hype" class="hidden"><rect x="133.5" y="44.5" width="14" height="8.5" rx="2" fill="#0f172a" /><rect x="152.5" y="44.5" width="14" height="8.5" rx="2" fill="#0f172a" /></g>
-                <g id="gear-hero-front"></g>
-              </g>
-              <ellipse id="r6-forcefield" cx="150" cy="94" rx="60" ry="68" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 6" class="hidden rblx-forcefield" />
-              <g id="r6-dance-notes" opacity="0"></g>
-              <g id="r6-cry-cloud" opacity="0"></g>
-            </g>
-            <g id="pet-slot" class="r6-pet-bob"></g>
+    <!-- FIVE PRIMARY TABS (PATH, ARCADE, FLASHCARDS, DICTIONARY, SHOP — FITS AT 360PX) -->
+    <div class="chrome-nav-wrap">
+      <nav class="primary-tabs" aria-label="Primary">
+        <button type="button" onclick="openView('path')" id="nav-path" class="nav-tab is-active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 19c3-3.5 11-1.5 14-5.5S9 9 12 4.5"/>
+            <circle cx="5" cy="19" r="2"/>
+            <circle cx="12" cy="4.5" r="2"/>
           </svg>
-        </div>
-        <div class="flex-1 min-w-0 space-y-1.5">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span id="xp-rank-badge" class="rank-plate">🥓 Lv.1 • Bacon Hair</span>
-            <button type="button" onclick="playEmote('67')" class="emote-chip emote-chip-featured" title="6-7 Dance">/e 67</button>
-            <button type="button" onclick="playEmote('cry')" class="emote-chip emote-chip-danger" title="Cry">/e cry</button>
-          </div>
-          <p class="text-xs sm:text-sm font-bold xp-meta-text leading-snug" id="mascot-speech"></p>
-        </div>
-      </div>
-
-      <!-- Row 2: Full-Width Segmented Primary Navigation Dock (Zero Collision in VN & TR) -->
-      <nav class="nav-dock grid grid-cols-2 sm:grid-cols-5 gap-1.5 w-full" aria-label="Primary sections">
-        <button type="button" onclick="openView('map')" id="nav-map" class="nav-tab is-active">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5.2 7.5 3.5l5 1.7 4.5-1.7v11.3l-4.5 1.7-5-1.7L3 16.5V5.2Zm4.5-1.7v11.3m5-9.6v11.3"/>
+          <span data-i18n="navPath">Lộ trình</span>
+        </button>
+        <button type="button" onclick="openView('arcade')" id="nav-arcade" class="nav-tab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>
           </svg>
-          <span data-i18n="navMap">Bản đồ Obby</span>
+          <span data-i18n="navArcade">Đấu trường</span>
         </button>
         <button type="button" onclick="openView('flashcards')" id="nav-flashcards" class="nav-tab">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="4" y="5" width="10" height="12" rx="2"/>
-            <path stroke-linecap="round" d="M7 3h8a2 2 0 0 1 2 2v9"/>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="6" width="12" height="15" rx="2.5"/>
+            <path d="M8 3h10a2.5 2.5 0 0 1 2.5 2.5V17"/>
           </svg>
-          <span data-i18n="navCards">Thẻ 3D</span>
+          <span data-i18n="navCards">Thẻ từ</span>
         </button>
         <button type="button" onclick="openView('library')" id="nav-library" class="nav-tab">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 4.5h5A1.5 1.5 0 0 1 10 6v10.5a1.2 1.2 0 0 0-1.2-1.2H3.5V4.5Zm13 0h-5A1.5 1.5 0 0 0 10 6v10.5a1.2 1.2 0 0 1 1.2-1.2h5.3V4.5Z"/>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5.5h6A2 2 0 0 1 12 7.5v12a1.5 1.5 0 0 0-1.5-1.5H4v-12.5Zm16 0h-6A2 2 0 0 0 12 7.5v12a1.5 1.5 0 0 1 1.5-1.5H20v-12.5Z"/>
           </svg>
-          <span data-i18n="navLib">Thư viện</span>
+          <span data-i18n="navLib">Từ điển</span>
         </button>
         <button type="button" onclick="openView('shop')" id="nav-shop" class="nav-tab">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5 5 4h10l1.5 4.5M4.5 8.5v7.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V8.5M3.5 8.5h13"/>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10 6 4h12l2 6M5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M4 10h16"/>
           </svg>
           <span data-i18n="navShop">Cửa hàng</span>
         </button>
-        <button type="button" onclick="openView('import')" id="nav-import" class="nav-tab col-span-2 sm:col-span-1">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10 3.5v9m0 0-3.2-3.2M10 12.5l3.2-3.2M4 14.5v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-1"/>
-          </svg>
-          <span data-i18n="navImport">Nhập 5K+</span>
-        </button>
       </nav>
+    </div>
 
-      <!-- Row 3: Slim XP Progression Rail -->
-      <div class="pt-2.5 surface-divider flex items-center gap-3">
-        <div class="xp-rail flex-1">
-          <div id="xp-progress-fill" class="xp-bar-fill" style="width: 0%"></div>
+    <!-- ==================== VIEW 1: WINDING LEARNING PATH (A1 -> A2 -> B1) ==================== -->
+    <section id="view-path" class="view-panel stack-md" tabindex="-1">
+
+      <!-- Mascot Companion + Level XP Strip (Single Level-1 Card on Canvas) -->
+      <div class="surface-card path-overview-bar">
+        <div class="mascot-companion">
+          <div class="mascot-avatar-frame">
+            <svg id="r6-hero-svg" viewBox="75 20 150 148" class="mascot-svg" aria-hidden="true">
+              <g id="rblx-spawn-pad">
+                <rect x="92" y="144" width="116" height="10" rx="4" fill="#78716c" stroke="#1c1917" stroke-width="2.5" />
+                <ellipse id="r6-ground-shadow" cx="150" cy="146" rx="30" ry="4" fill="rgba(28,25,23,0.22)" />
+                <ellipse id="r6-tear-puddle" cx="150" cy="147" rx="38" ry="5" fill="#38bdf8" opacity="0" />
+              </g>
+              <g id="r6-hero-rig" class="state-idle">
+                <g id="gear-hero-back"></g>
+                <g id="r6-leg-l">
+                  <rect x="128" y="118" width="20" height="28" rx="4" fill="#0284c7" stroke="#1c1917" stroke-width="3" />
+                  <rect x="128" y="139" width="20" height="7" rx="2" fill="#1c1917" />
+                </g>
+                <g id="r6-leg-r">
+                  <rect x="152" y="118" width="20" height="28" rx="4" fill="#0284c7" stroke="#1c1917" stroke-width="3" />
+                  <rect x="152" y="139" width="20" height="7" rx="2" fill="#1c1917" />
+                </g>
+                <g id="r6-torso-group">
+                  <rect x="126" y="70" width="48" height="48" rx="6" fill="#16a34a" stroke="#1c1917" stroke-width="3" />
+                  <rect x="132" y="81" width="36" height="27" rx="5" fill="#1c1917" />
+                  <text x="150" y="101.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="21" fill="#facc15">67</text>
+                </g>
+                <g id="r6-arm-l"><rect x="105" y="72" width="19" height="42" rx="5" fill="#facc15" stroke="#1c1917" stroke-width="3" /></g>
+                <g id="r6-arm-r"><rect x="176" y="72" width="19" height="42" rx="5" fill="#facc15" stroke="#1c1917" stroke-width="3" /></g>
+                <g id="r6-head-group">
+                  <rect x="130" y="36" width="40" height="33" rx="8" fill="#facc15" stroke="#1c1917" stroke-width="3" />
+                  <g id="r6-face-idle">
+                    <circle cx="143" cy="50" r="2.8" fill="#1c1917" />
+                    <circle cx="157" cy="50" r="2.8" fill="#1c1917" />
+                    <path d="M142.5 58.5 Q150 64 157.5 58.5" fill="none" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round" />
+                  </g>
+                  <g id="r6-face-happy" class="hidden">
+                    <circle cx="143" cy="49" r="3" fill="#1c1917" />
+                    <circle cx="157" cy="49" r="3" fill="#1c1917" />
+                    <path d="M140.5 56.5 Q150 66 159.5 56.5 Z" fill="#1c1917" />
+                  </g>
+                  <g id="r6-face-cry" class="hidden">
+                    <path d="M138 49 L144 51.5 L138 54" fill="none" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M162 49 L156 51.5 L162 54" fill="none" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round" />
+                    <rect x="138" y="53" width="5" height="32" rx="2.5" fill="#38bdf8" />
+                    <rect x="157" y="53" width="5" height="32" rx="2.5" fill="#38bdf8" />
+                  </g>
+                  <g id="r6-face-fail" class="hidden"></g>
+                  <g id="r6-face-hype" class="hidden"></g>
+                  <g id="gear-hero-front"></g>
+                </g>
+                <ellipse id="r6-forcefield" cx="150" cy="94" rx="58" ry="66" fill="none" stroke="#0284c7" stroke-width="3" class="hidden" />
+              </g>
+              <g id="pet-slot"></g>
+            </svg>
+          </div>
+          <div class="stack-sm" style="gap:4px; min-width:0; flex:1;">
+            <div class="flex-row-wrap" style="gap:8px;">
+              <span id="xp-rank-badge" class="font-display" style="font-size:14px; font-weight:600;">Cấp 1</span>
+              <span id="xp-progress-text" class="font-mono text-muted tabular-nums" style="font-size:12px;">0 / 100 XP</span>
+              <span class="font-mono text-muted tabular-nums" style="font-size:12px;">· <span id="total-pool-badge">1052</span> <span data-i18n="wordsUnit">từ</span></span>
+            </div>
+            <div class="progress-rail" style="max-width:220px; height:8px;">
+              <div id="xp-progress-fill" class="progress-fill" style="width:0%"></div>
+            </div>
+            <p id="mascot-speech" class="sr-only"></p>
+          </div>
         </div>
-        <span id="xp-progress-text" class="text-[11px] font-mono font-bold xp-meta-text sm:hidden tabular-nums shrink-0">0 / 100 XP</span>
-        <div class="hidden sm:block text-xs font-mono font-bold xp-meta-text shrink-0 text-right tabular-nums" id="xp-progress-text-desktop">
-          0 / 100 XP (0%)
+
+        <!-- Compact Controls: CEFR Filter + Weak Review Action -->
+        <div class="flex-row-wrap" style="gap:8px;">
+          <select id="cefr-filter" onchange="renderStages()" aria-label="CEFR" class="studio-select">
+            <option value="ALL" data-i18n="cefrAll">Tất cả cấp độ (A1–B1)</option>
+            <option value="A1" data-i18n="cefrA1">A1 Cơ bản</option>
+            <option value="A2" data-i18n="cefrA2">A2 Sơ trung</option>
+            <option value="B1" data-i18n="cefrB1">B1 Trung cấp</option>
+          </select>
+          <button type="button" id="weak-review-btn" onclick="startWeakWordsLesson()" class="toy-btn btn-rblx-white" style="gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>
+            </svg>
+            <span data-i18n="weakReviewBtn">Ôn tập</span>
+            <span id="weak-review-count" class="weak-count-dot tabular-nums">0</span>
+          </button>
+          <span id="weak-review-desc" class="sr-only"></span>
+        </div>
+      </div>
+
+      <!-- Mid-Lesson Resume Strip (Shown only when LevelCache has an unfinished checkpoint) -->
+      <div id="resume-level-banner" class="hidden surface-card resume-strip">
+        <div class="flex-row-wrap" style="flex:1; min-width:0; gap:8px;">
+          <span id="resume-mode-pill" class="cefr-badge cefr-A1">Lộ trình</span>
+          <strong id="resume-stage-title" class="font-display" style="font-size:15px; font-weight:600;">Bài 1</strong>
+          <span id="resume-stage-progress" class="font-mono text-muted tabular-nums" style="font-size:12px;">1 / 11</span>
+          <div class="world-mastery-track" style="max-width:120px;">
+            <div id="resume-progress-fill" class="world-mastery-fill" style="width:10%"></div>
+          </div>
+        </div>
+        <div class="flex-row-wrap" style="gap:8px;">
+          <button type="button" onclick="resumeLastLevel()" id="resume-lesson-btn" class="toy-btn btn-green" data-i18n="resumeBtn">Tiếp tục</button>
+          <button type="button" onclick="discardLastLevelCache()" class="toy-btn btn-rblx-white" data-i18n="resetProgressBtn">Học lại</button>
+        </div>
+      </div>
+
+      <!-- Winding Duolingo-Style Stepping-Stone Path -->
+      <div id="stages-grid" class="path-units-stack"></div>
+    </section>
+
+    <!-- ==================== VIEW 1B: ARCADE TAB ==================== -->
+    <section id="view-arcade" class="view-panel hidden stack-md" tabindex="-1">
+      <div class="surface-card card-pad flex-between">
+        <div>
+          <h2 class="font-display" style="font-size:22px;" data-i18n="arcadeTitle">Đấu trường phản xạ 6-7</h2>
+          <p class="text-muted" style="font-size:13.5px;" data-i18n="arcadeSubtitle">Luyện tốc độ cao với kho từ vựng A1–B1 đã xác thực</p>
+        </div>
+        <div class="flex-row-wrap">
+          <label for="arcade-unit-select" class="font-mono text-muted" style="font-size:12px;" data-i18n="arcadeDeckLabel">Bộ từ:</label>
+          <select id="arcade-unit-select" class="studio-select"></select>
+        </div>
+      </div>
+
+      <div class="arcade-cards-grid">
+        <div class="surface-card card-pad stack-sm" style="justify-content:space-between;">
+          <div class="stack-sm">
+            <div class="flex-between">
+              <span class="lesson-step-block" style="background:var(--accent-amber-soft); color:var(--accent-amber-ink);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/></svg>
+              </span>
+              <span class="tag-pill">45s</span>
+            </div>
+            <h3 class="font-display" style="font-size:18px;" data-i18n="modeSpeedrunTitle">Đua Tháp 45 Giây</h3>
+            <p class="text-muted" style="font-size:13px;" data-i18n="modeSpeedrunDesc">Đúng +3 giây • Sai -4 giây • Nhân đôi điểm thưởng</p>
+          </div>
+          <button type="button" id="arcade-speedrun-btn" onclick="startArcadeMode('speedrun')" class="toy-btn btn-yellow" style="width:100%;" data-i18n="arcadePlayBtn">Vào chơi</button>
+        </div>
+
+        <div class="surface-card card-pad stack-sm" style="justify-content:space-between;">
+          <div class="stack-sm">
+            <div class="flex-between">
+              <span class="lesson-step-block" style="background:var(--accent-rose-soft); color:var(--accent-rose-ink);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 6v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4Z"/></svg>
+              </span>
+              <span class="tag-pill">100 HP</span>
+            </div>
+            <h3 class="font-display" style="font-size:18px;" data-i18n="modeBossTitle">Đấu Trùm 6-7</h3>
+            <p class="text-muted" style="font-size:13px;" data-i18n="modeBossDesc">Hạ Trùm 100 HP • Thưởng rương +150 xu</p>
+          </div>
+          <button type="button" id="arcade-boss-btn" onclick="startArcadeMode('boss')" class="toy-btn btn-rose" style="width:100%;" data-i18n="arcadePlayBtn">Vào chơi</button>
+        </div>
+
+        <div class="surface-card card-pad stack-sm" style="justify-content:space-between;">
+          <div class="stack-sm">
+            <div class="flex-between">
+              <span class="lesson-step-block" style="background:var(--accent-green-soft); color:var(--accent-green-ink);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>
+              </span>
+              <span class="tag-pill">5×5</span>
+            </div>
+            <h3 class="font-display" style="font-size:18px;" data-i18n="modeMatchMadnessTitle">Ghép cặp siêu tốc</h3>
+            <p class="text-muted" style="font-size:13px;" data-i18n="modeMatchMadnessDesc">Ghép nhanh 5 cặp từ liên hoàn • Chạm để nghe phát âm</p>
+          </div>
+          <button type="button" id="arcade-pairs-btn" onclick="startArcadeMode('pairs')" class="toy-btn btn-green" style="width:100%;" data-i18n="arcadePlayBtn">Vào chơi</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 1: OBBY WORLD MAP ==================== -->
-    <section id="view-map" class="view-panel space-y-4" tabindex="-1">
-      <!-- LOCAL CACHE RESUME BANNER (AUTO-SHOWN WHEN AN UNFINISHED LEVEL EXISTS) -->
-      <div id="resume-level-banner" class="hidden rblx-card resume-banner-card p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="resume-play-badge shrink-0" aria-hidden="true">▶</span>
-          <div class="min-w-0 flex-1 space-y-1">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300" data-i18n="resumeBannerLabel">Tiếp tục màn chơi đang dở</span>
-              <span id="resume-mode-pill" class="px-2 py-0.5 rounded-md bg-slate-900 text-amber-300 font-mono font-bold text-[10px] uppercase">BLITZ</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="resume-stage-title" class="font-display font-bold text-sm sm:text-base truncate">Animals</span>
-              <span id="resume-stage-progress" class="font-mono font-bold text-xs xp-meta-text tabular-nums shrink-0">1 / 10</span>
-            </div>
-            <div class="world-mastery-track max-w-xs">
-              <div id="resume-progress-fill" class="world-mastery-fill" style="width:10%"></div>
-            </div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="resumeLastLevel()" class="rblx-btn btn-rblx-green px-4 py-2 text-xs sm:text-sm" data-i18n="resumeBtn">Tiếp tục ngay</button>
-          <button type="button" onclick="discardLastLevelCache()" class="rblx-btn btn-rblx-white px-3 py-2 text-xs sm:text-sm" data-i18n="resetProgressBtn">Chơi lại</button>
-        </div>
-      </div>
+    <!-- ==================== VIEW 2: FOCUSED LESSON STAGE (MAX-WIDTH: 680PX) ==================== -->
+    <section id="view-game" class="view-panel hidden" tabindex="-1">
+      <div id="game-stage" class="lesson-stage-wrap">
 
-      <!-- 6-7 ROBLOX & DUOLINGO GAME MODES HUB (FRONT & CENTER ABOVE THE FOLD) -->
-      <div class="rblx-card p-3.5 sm:p-5 space-y-3.5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-lg bg-slate-900 text-amber-300 font-mono font-bold text-xs whitespace-nowrap" data-i18n="modesBadge">8 CHẾ ĐỘ</span>
-            <h2 class="font-display font-bold text-base sm:text-lg" data-i18n="modesHeading">8 Chế độ chơi Duolingo &amp; Roblox 6-7 (Bấm để chơi ngay)</h2>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="workbench-seg">
-              <button type="button" onclick="setPoolMode('core')" id="pool-core" class="rblx-btn btn-rblx-blue px-3 py-1 text-xs" data-i18n="poolCore">Cơ bản 520</button>
-              <button type="button" onclick="setPoolMode('mega')" id="pool-mega" class="rblx-btn btn-rblx-white px-3 py-1 text-xs" data-i18n="poolMega">7.000+ Mở rộng</button>
+        <!-- Lesson Topbar: Close Button, Progress Bar, Hearts & Combo -->
+        <div class="lesson-topbar">
+          <button type="button" id="lesson-close-btn" onclick="closeActiveStage()" class="topbar-icon-btn" aria-label="Close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"/>
+            </svg>
+          </button>
+
+          <div class="lesson-progress-col">
+            <div class="lesson-meta-row">
+              <span id="stage-title" class="font-display" style="font-weight:700;">Bài 1</span>
+              <span id="stage-progress-pill" class="font-mono tabular-nums text-muted">1 / 11</span>
             </div>
-            <select id="cefr-filter" onchange="renderStages()" aria-label="Filter by CEFR level" class="studio-select">
-              <option value="ALL" data-i18n="cefrAll">Tất cả cấp độ (A1–B1)</option>
-              <option value="A1" data-i18n="cefrA1">A1 Cơ bản</option>
-              <option value="A2" data-i18n="cefrA2">A2 Sơ trung</option>
-              <option value="B1" data-i18n="cefrB1">B1 Trung cấp</option>
-            </select>
-            <button type="button" onclick="startStage('MIXED')" class="rblx-btn btn-rblx-purple px-3.5 py-1.5 text-xs sm:text-sm">
-              <span data-i18n="quickPlay">Chơi nhanh</span>
-              <span class="px-1.5 py-0.5 rounded-md bg-black/25 text-[10px] font-mono tabular-nums" id="total-pool-badge">520</span>
+            <div class="progress-rail">
+              <div id="lesson-progress-fill" class="progress-fill" style="width:9%"></div>
+            </div>
+          </div>
+
+          <div class="lesson-stat-pills">
+            <button type="button" onclick="toggleAnimations()" id="lesson-anim-btn" class="topbar-icon-btn" style="width:38px; height:38px; min-width:38px; min-height:38px;" aria-label="Animations" aria-pressed="true">
+              <svg id="lesson-anim-icon-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l2.2 5.2L19.5 10l-5.3 1.8L12 17l-2.2-5.2L4.5 10l5.3-1.8L12 3Z"/>
+              </svg>
+              <svg id="lesson-anim-icon-off" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l2.2 5.2L19.5 10l-5.3 1.8L12 17l-2.2-5.2L4.5 10l5.3-1.8L12 3Z"/>
+                <line x1="4" y1="4" x2="20" y2="20"/>
+              </svg>
             </button>
+            <span class="stat-chip stat-chip-hearts">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 20.5s-7.5-4.7-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 5.5c-1.8 4.3-9.3 9-9.3 9Z"/>
+              </svg>
+              <span id="lesson-hearts-pill" class="tabular-nums">5</span>
+            </span>
+            <span class="stat-chip stat-chip-combo">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>
+              </svg>
+              <span id="lesson-combo-pill" class="tabular-nums">x0</span>
+            </span>
           </div>
         </div>
 
-        <!-- 8 Visual Mode Cards — Click Any Card to Launch Immediately -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <button type="button" onclick="setGameMode('blitz', true)" id="mode-blitz" class="mode-hub-card is-active">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-xl sm:text-2xl">🏃</span>
-              <span class="mode-badge-duo">DUOLINGO</span>
-            </div>
-            <div class="font-display font-bold text-sm leading-tight" data-i18n="modeBlitzTitle">Obby Blitz</div>
-            <div class="text-[11px] font-semibold xp-meta-text leading-snug" data-i18n="modeBlitzDesc">Từ EN + câu mẫu → chọn nghĩa đúng</div>
-          </button>
-
-          <button type="button" onclick="setGameMode('enpick', true)" id="mode-enpick" class="mode-hub-card">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-xl sm:text-2xl">🎯</span>
-              <span class="mode-badge-duo">DUOLINGO</span>
-            </div>
-            <div class="font-display font-bold text-sm leading-tight" data-i18n="modeEnpickTitle">Chọn từ EN</div>
-            <div class="text-[11px] font-semibold xp-meta-text leading-snug" data-i18n="modeEnpickDesc">Xem nghĩa → chạm thẻ phát âm EN</div>
-          </button>
-
-          <button type="button" onclick="setGameMode('listen', true)" id="mode-listen" class="mode-hub-card">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-xl sm:text-2xl">🔊</span>
-              <span class="mode-badge-duo">DUOLINGO</span>
-            </div>
-            <div class="font-display font-bold text-sm leading-tight" data-i18n="modeListenTitle">Nghe Obby</div>
-            <div class="text-[11px] font-semibold xp-meta-text leading-snug" data-i18n="modeListenDesc">Nghe giọng chuẩn → chọn từ EN</div>
-          </button>
-
-          <button type="button" onclick="setGameMode('pairs', true)" id="mode-pairs" class="mode-hub-card">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-xl sm:text-2xl">🧩</span>
-              <span class="mode-badge-duo">DUOLINGO</span>
-            </div>
-            <div class="font-display font-bold text-sm leading-tight" data-i18n="modePairsTitle">Ghép cặp siêu tốc</div>
-            <div class="text-[11px] font-semibold xp-meta-text leading-snug" data-i18n="modePairsDesc">Bảng 5×5 chạm để nghe &amp; ghép cặp</div>
-          </button>
-
-          <button type="button" onclick="setGameMode('sentence', true)" id="mode-sentence" class="mode-hub-card">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-xl sm:text-2xl">🧱</span>
-              <span class="mode-badge-duo">DUOLINGO</span>
-            </div>
-            <div class="font-display font-bold text-sm leading-tight" data-i18n="modeSentenceTitle">Ghép câu</div>
-            <div class="text-[11px] font-semibold xp-meta-text leading-snug" data-i18n="modeSentenceDesc">Chạm khối từ để ghép câu hoàn chỉnh</div>
-          </button>
-
-          <button type="button" onclick="setGameMode('speedrun', true)" id="mode-speedrun" class="mode-hub-card">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-xl sm:text-2xl">⚡</span>
-              <span class="mode-badge-rblx">ROBLOX 6-7</span>
-            </div>
-            <div class="font-display font-bold text-sm leading-tight" data-i18n="modeSpeedrunTitle">Đua Tháp 45s</div>
-            <div class="text-[11px] font-semibold xp-meta-text leading-snug" data-i18n="modeSpeedrunDesc">Tháp 45s • Đúng +3s / Sai -4s • 2x Bux</div>
-          </button>
-
-          <button type="button" onclick="setGameMode('boss', true)" id="mode-boss" class="mode-hub-card">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-xl sm:text-2xl">🐉</span>
-              <span class="mode-badge-rblx">ROBLOX 6-7</span>
-            </div>
-            <div class="font-display font-bold text-sm leading-tight" data-i18n="modeBossTitle">Săn Boss 6-7</div>
-            <div class="text-[11px] font-semibold xp-meta-text leading-snug" data-i18n="modeBossDesc">Hạ Boss 100 HP • Rương +150 Bux</div>
-          </button>
-
-          <button type="button" onclick="setGameMode('spell', true)" id="mode-spell" class="mode-hub-card">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-xl sm:text-2xl">⌨️</span>
-              <span class="mode-badge-rblx">ROBLOX 6-7</span>
-            </div>
-            <div class="font-display font-bold text-sm leading-tight" data-i18n="modeSpellTitle">Đánh vần Luau</div>
-            <div class="text-[11px] font-semibold xp-meta-text leading-snug" data-i18n="modeSpellDesc">Nghe &amp; chạm từng chữ cái để đánh vần</div>
-          </button>
+        <!-- Non-Overlapping Inline 6-7 FEVER Indicator -->
+        <div id="fever-banner" class="hidden fever-inline-bar" role="status">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>
+          </svg>
+          <span data-i18n="feverBanner">CHẾ ĐỘ 6-7 • X2 ĐIỂM THƯỞNG</span>
         </div>
-      </div>
 
-      <!-- 26 Roblox World Groups Grid -->
-      <div id="stages-grid" class="stages-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-    </section>
+        <!-- Arcade Speedrun Timer Bar (Hidden in Path Lessons) -->
+        <div id="speedrun-hud" class="hidden surface-card card-pad flex-between">
+          <div class="flex-row-wrap">
+            <span class="cefr-badge cefr-A1" data-i18n="speedrunBadge">ĐUA THÁP 45S</span>
+            <span class="text-muted" style="font-size:12.5px;" data-i18n="speedrunRules">Đúng +3s • Sai -4s • Nhân đôi xu</span>
+          </div>
+          <div class="flex-row-wrap" style="min-width:160px; flex:1; max-width:240px;">
+            <div class="progress-rail" style="flex:1;">
+              <div id="speedrun-bar-fill" class="progress-fill" style="width:100%"></div>
+            </div>
+            <span id="speedrun-timer-text" class="font-mono tabular-nums">45s</span>
+          </div>
+        </div>
 
-    <!-- ==================== VIEW 2: ACTIVE OBBY GAME STAGE ==================== -->
-    <section id="view-game" class="view-panel hidden space-y-4" tabindex="-1">
-      <div id="game-stage" class="rblx-card p-4 sm:p-6 space-y-4">
-        <!-- Stage Topbar + Mode Quick-Switch -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 surface-divider-bottom">
-          <button type="button" onclick="openView('map')" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12.5 4.5 7 10l5.5 5.5"/></svg>
-            <span data-i18n="backMap">Bản đồ</span>
-          </button>
-          <div class="font-display font-bold text-base sm:text-xl text-center flex-1 truncate px-2" id="stage-title">World 1</div>
-          <div class="flex items-center gap-1.5 sm:gap-2">
-            <span class="px-3 py-1 rounded-xl bg-slate-900 text-amber-300 font-mono font-bold text-xs sm:text-sm tabular-nums" id="stage-progress-pill">1 / 10</span>
-            <button type="button" onclick="replayStage()" class="rblx-btn btn-rblx-white px-2.5 py-1.5 text-xs sm:text-sm" title="Restart level from question 1" aria-label="Restart level">↺</button>
-            <button type="button" onclick="speakCurrentWord(false, this)" class="rblx-btn btn-rblx-blue px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm" title="Listen normal speed (R)">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
-              <span class="hidden sm:inline" data-i18n="listenBtn">Nghe</span>
+        <!-- Arcade Boss Raid Bar (Hidden in Path Lessons) -->
+        <div id="boss-hud" class="hidden surface-card card-pad stack-sm">
+          <div class="flex-between">
+            <strong class="font-display" data-i18n="bossName">TRÙM 6-7</strong>
+            <span id="boss-hp-text" class="tag-pill tabular-nums">100 / 100 HP</span>
+          </div>
+          <div class="progress-rail"><div id="boss-hp-fill" class="progress-fill" style="width:100%; background:var(--accent-rose);"></div></div>
+          <div class="flex-between" style="font-size:12px;">
+            <span data-i18n="bossSquadLabel">Đội của bạn</span>
+            <span id="boss-squad-hp-text" class="font-mono tabular-nums">100 HP</span>
+          </div>
+          <div class="progress-rail"><div id="boss-squad-hp-fill" class="progress-fill" style="width:100%;"></div></div>
+        </div>
+
+        <!-- Step Instruction Header -->
+        <div class="exercise-heading-row">
+          <div class="flex-row-wrap">
+            <h2 id="exercise-step-label" class="exercise-instruction">Nghe &amp; chọn nghĩa đúng</h2>
+            <span id="exercise-requeue-badge" class="hidden lesson-status-tag is-next" data-i18n="requeueBadge">ÔN LẠI CÂU SAI</span>
+          </div>
+          <span id="exercise-miss-badge" class="hidden tag-pill"></span>
+        </div>
+
+        <!-- Prompt Zone (Calm, Focused Space) -->
+        <div id="question-card" class="lesson-prompt-zone">
+          <div class="prompt-meta-line font-mono text-muted">
+            <span id="q-cefr">A1</span>
+            <span aria-hidden="true">·</span>
+            <span id="q-pos">danh từ</span>
+            <span id="q-group" class="sr-only"></span>
+          </div>
+
+          <div id="q-emoji" class="hidden prompt-noun-emoji"></div>
+          <div id="q-prompt" class="prompt-target-word">dog</div>
+          <div id="q-ipa" class="prompt-ipa">/ˈdɔɡ/</div>
+
+          <!-- Audio Pill Pair (Normal + 0.68x Slow) -->
+          <div id="prompt-audio-bar" class="prompt-audio-controls">
+            <button type="button" onclick="speakCurrentWord(false, this)" class="duo-audio-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              </svg>
+              <span data-i18n="speakBtn">Nghe (R)</span>
             </button>
-            <button type="button" onclick="speakCurrentWord(true, this)" class="rblx-btn btn-rblx-white px-2.5 py-1.5 text-xs sm:text-sm" title="Slow Duolingo turtle speed (S)" aria-label="Listen slowly">
-              🐢
-            </button>
-          </div>
-        </div>
-
-        <!-- 1-CLICK IN-GAME 8-MODE SWITCHER BAR -->
-        <div class="flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Switch game mode">
-          <button type="button" onclick="setGameMode('blitz')" id="inmode-blitz" class="inmode-pill is-active" data-i18n="inmodeBlitz">🏃 Blitz</button>
-          <button type="button" onclick="setGameMode('enpick')" id="inmode-enpick" class="inmode-pill" data-i18n="inmodeEnpick">🎯 Chọn EN</button>
-          <button type="button" onclick="setGameMode('listen')" id="inmode-listen" class="inmode-pill" data-i18n="inmodeListen">🔊 Nghe</button>
-          <button type="button" onclick="setGameMode('pairs')" id="inmode-pairs" class="inmode-pill" data-i18n="inmodePairs">🧩 Ghép cặp</button>
-          <button type="button" onclick="setGameMode('sentence')" id="inmode-sentence" class="inmode-pill" data-i18n="inmodeSentence">🧱 Ghép câu</button>
-          <button type="button" onclick="setGameMode('speedrun')" id="inmode-speedrun" class="inmode-pill" data-i18n="inmodeSpeedrun">⚡ Đua 45s</button>
-          <button type="button" onclick="setGameMode('boss')" id="inmode-boss" class="inmode-pill" data-i18n="inmodeBoss">🐉 Boss</button>
-          <button type="button" onclick="setGameMode('spell')" id="inmode-spell" class="inmode-pill" data-i18n="inmodeSpell">⌨️ Đánh vần</button>
-        </div>
-
-        <!-- ROBLOX TOWER OF HELL SPEEDRUN HUD -->
-        <div id="speedrun-hud" class="hidden speedrun-hud-bar p-3 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-lg bg-amber-300 text-slate-900 font-mono font-bold text-xs" data-i18n="speedrunBadge">⚡ ĐUA THÁP 45S</span>
-            <span class="text-xs font-extrabold text-slate-200" data-i18n="speedrunRules">Đúng +3s • Sai -4s • 2x Bux</span>
-          </div>
-          <div class="flex items-center gap-2.5 flex-1 sm:max-w-xs">
-            <div class="flex-1 h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
-              <div id="speedrun-bar-fill" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width:100%"></div>
-            </div>
-            <span id="speedrun-timer-text" class="font-mono font-bold text-sm text-amber-300 tabular-nums shrink-0">45s</span>
-          </div>
-        </div>
-
-        <!-- ROBLOX 6-7 BOSS RAID HUD -->
-        <div id="boss-hud" class="hidden boss-hud-bar p-3 rounded-2xl space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="text-2xl" id="boss-avatar-icon">🐉</span>
-              <div>
-                <div class="font-display font-bold text-sm text-amber-300 leading-tight" data-i18n="bossName">TRÙM 6-7 MEGA NOOB</div>
-                <div class="text-[11px] font-mono text-slate-300" data-i18n="bossRules">Đánh trúng -20 HP • Trùm phản đòn -25 HP</div>
-              </div>
-            </div>
-            <span id="boss-hp-text" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-mono font-bold text-xs tabular-nums">100 / 100 HP</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div class="space-y-1">
-              <div class="flex justify-between text-[10px] font-mono font-bold text-rose-300 uppercase"><span data-i18n="bossHpLabel">Máu Boss</span><span data-i18n="bossRaidTag">Săn Boss 6-7</span></div>
-              <div class="h-3 bg-slate-900 rounded-full overflow-hidden border border-rose-500/40">
-                <div id="boss-hp-fill" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300" style="width:100%"></div>
-              </div>
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[10px] font-mono font-bold text-emerald-300 uppercase"><span data-i18n="bossSquadLabel">Đội 6-7 của bạn</span><span id="boss-squad-hp-text">100 HP</span></div>
-              <div class="h-3 bg-slate-900 rounded-full overflow-hidden border border-emerald-500/40">
-                <div id="boss-squad-hp-fill" class="h-full bg-gradient-to-r from-emerald-500 to-sky-400 transition-all duration-300" style="width:100%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- LIVE 10-PLATFORM 3D EXTRUDED OBBY COURSE TRACK -->
-        <div class="obby-track-viewport">
-          <div id="obby-track" class="flex items-end justify-between gap-1 sm:gap-1.5 w-full pt-8 sm:pt-10 pb-2 px-1 sm:px-2.5"></div>
-        </div>
-
-        <!-- Question Prompt Card -->
-        <div id="question-card" class="prompt-stage-card p-5 sm:p-6 text-center space-y-2.5">
-          <div class="flex items-center justify-center gap-2">
-            <span id="q-cefr" class="px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-mono font-bold tracking-wider uppercase">A1</span>
-            <span id="q-group" class="px-2.5 py-0.5 rounded-md prompt-group-pill text-[11px] font-extrabold">Animals</span>
-          </div>
-          <div id="q-emoji" class="text-5xl sm:text-6xl leading-none py-1 select-none cursor-pointer inline-block transition-transform hover:scale-110">🐶</div>
-          <div id="q-prompt" class="font-display font-bold text-2xl sm:text-4xl break-words tracking-tight">dog</div>
-
-          <!-- Duolingo Audio Pill Pair (Normal + Slow Turtle) -->
-          <div id="prompt-audio-bar" class="flex items-center justify-center gap-2 pt-1">
-            <button type="button" onclick="speakCurrentWord(false, this)" class="duo-audio-pill" title="Play studio pronunciation (Key R)">
-              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
-              <span data-i18n="speakBtn">Phát âm (R)</span>
-            </button>
-            <button type="button" onclick="speakCurrentWord(true, this)" class="duo-audio-pill duo-audio-pill-slow" title="Play slow pronunciation (Key S)">
-              <span>🐢</span>
+            <button type="button" id="turtle-slow-btn" onclick="speakCurrentWord(true, this)" class="duo-audio-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+              <span class="font-mono" style="font-size:12px;">0.68x</span>
               <span data-i18n="slowBtn">Chậm (S)</span>
             </button>
           </div>
 
-          <div id="q-hint" class="text-xs sm:text-sm font-bold xp-meta-text" data-i18n="hintBlitz">Chạm bất kỳ từ tiếng Anh nào để nghe • Chọn nghĩa đúng (Phím 1–4)</div>
-        </div>
-
-        <!-- Answer Reveal Banner -->
-        <div id="example-banner" class="hidden answer-reveal-bar">
-          <span id="example-text"></span>
-        </div>
-
-        <!-- Obby Blitz / EN Pick 4-Choice Area -->
-        <div id="blitz-area" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
-
-        <!-- Duolingo Tap Pairs 2-Column Match Board -->
-        <div id="pairs-area" class="hidden space-y-3">
-          <div id="pairs-board-status" class="text-center text-xs sm:text-sm font-extrabold xp-meta-text" data-i18n="pairsHint">
-            Chạm thẻ tiếng Anh để nghe &amp; ghép với nghĩa tiếng Việt tương ứng
+          <!-- Non-blocking Listening Fallback -->
+          <div id="listening-fallback-wrap" class="hidden stack-sm" style="align-items:center;">
+            <button type="button" id="listening-fallback-btn" onclick="toggleListeningFallbackHint()" class="toy-btn btn-rblx-white" style="min-height:38px; padding:6px 12px; font-size:12px;" data-i18n="cantListenBtn">Xem gợi ý phiên âm</button>
+            <div id="listening-fallback-hint" class="hidden tag-pill"></div>
           </div>
-          <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
-            <div id="pairs-col-en" class="space-y-2.5"></div>
-            <div id="pairs-col-tr" class="space-y-2.5"></div>
-          </div>
+
+          <p id="q-hint" class="text-muted hidden" style="font-size:13px;"></p>
         </div>
 
-        <!-- Duolingo Word Bank Sentence Builder Area -->
-        <div id="sentence-area" class="hidden space-y-3.5">
-          <div id="sentence-slots" class="spell-slot-tray items-center"></div>
-          <div id="sentence-bank" class="flex flex-wrap justify-center gap-2"></div>
-          <div class="flex justify-center gap-2.5 pt-1">
-            <button type="button" onclick="clearSentenceBuilder()" class="rblx-btn btn-rblx-white px-4 py-2 text-sm" data-i18n="resetWordsBtn">Xếp lại từ</button>
-            <button type="button" onclick="checkSentenceBuilder()" class="rblx-btn btn-rblx-green px-5 py-2 text-sm" data-i18n="checkSentenceBtn">Kiểm tra câu</button>
+        <!-- 2x2 Tactile Choice Grid -->
+        <div id="blitz-area"></div>
+
+        <!-- Step 4: Match 4-5 Pairs -->
+        <div id="pairs-area" class="hidden stack-sm">
+          <p id="pairs-board-status" class="text-muted" style="text-align:center; font-size:13px;" data-i18n="pairsHint">
+            Chạm thẻ tiếng Anh để nghe &amp; ghép với nghĩa tương ứng
+          </p>
+          <div class="pairs-columns">
+            <div id="pairs-col-en" class="pairs-col"></div>
+            <div id="pairs-col-tr" class="pairs-col"></div>
           </div>
         </div>
 
-        <!-- Luau Block Spell Area -->
-        <div id="spell-area" class="hidden space-y-3.5">
-          <div id="spell-slots" class="spell-slot-tray"></div>
-          <div id="spell-letters" class="flex flex-wrap justify-center gap-2"></div>
-          <div class="flex justify-center gap-2.5 pt-1">
-            <button type="button" onclick="clearSpell()" class="rblx-btn btn-rblx-white px-4 py-2 text-sm" data-i18n="resetTilesBtn">Xếp lại chữ</button>
-            <button type="button" onclick="checkSpell()" class="rblx-btn btn-rblx-green px-5 py-2 text-sm" data-i18n="submitWordBtn">Gửi đáp án</button>
+        <!-- Step 5: Word-Bank Sentence Builder -->
+        <div id="sentence-area" class="hidden stack-sm">
+          <div id="sentence-slots" class="spell-slot-tray"></div>
+          <div id="sentence-bank" class="flex-row-wrap" style="justify-content:center;"></div>
+          <div class="flex-row-wrap" style="justify-content:center; padding-top:4px;">
+            <button type="button" onclick="clearSentenceBuilder()" class="toy-btn btn-rblx-white" data-i18n="resetWordsBtn">Xếp lại từ</button>
+            <button type="button" id="check-sentence-btn" onclick="checkSentenceBuilder()" class="toy-btn btn-green" data-i18n="checkSentenceBtn">Kiểm tra câu</button>
           </div>
         </div>
 
-        <!-- Next Platform CTA -->
-        <div id="next-wrap" class="hidden text-center pt-1">
-          <button type="button" onclick="nextQuestion()" class="rblx-btn btn-rblx-green px-8 py-3 text-base sm:text-lg w-full sm:w-auto">
-            <span data-i18n="nextPlatformBtn">Chặng tiếp theo</span>
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
-          </button>
+        <!-- Step 6: Typing Exercise -->
+        <div id="typing-area" class="hidden stack-sm">
+          <label for="typing-input" class="sr-only" data-i18n="stepTyping">Gõ từ tiếng Anh tương ứng</label>
+          <div class="flex-row-wrap">
+            <input id="typing-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="studio-input font-display" style="flex:1; min-width:200px; font-size:17px;" placeholder="Gõ từ tiếng Anh tại đây..." />
+            <button type="button" id="typing-submit-btn" onclick="checkTypingAnswer()" class="toy-btn btn-green" data-i18n="checkAnswerBtn">Kiểm tra</button>
+          </div>
+        </div>
+
+        <!-- Sticky Viewport-Bottom Feedback Drawer (Emerald Correct / Rose Wrong, Icon + Label + Example + Continue) -->
+        <div id="example-banner" class="hidden feedback-drawer" role="region" aria-live="polite">
+          <div class="feedback-drawer-inner">
+            <div class="feedback-row">
+              <span id="feedback-status-icon" class="feedback-badge-icon" aria-hidden="true"></span>
+              <div style="flex:1; min-width:0;" class="stack-sm">
+                <div id="feedback-status-heading" class="font-display" style="font-size:16.5px; font-weight:700;"></div>
+                <div id="example-text" style="font-size:13.5px;" class="stack-sm"></div>
+              </div>
+            </div>
+            <div id="next-wrap" class="hidden feedback-cta-col">
+              <button type="button" id="continue-btn" onclick="nextQuestion()" class="toy-btn btn-green" style="width:100%; min-height:48px; font-size:15.5px;">
+                <span data-i18n="continueBtn">Tiếp tục</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 6 6 6-6 6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Stage Complete Card with Clickable Word Recap -->
-      <div id="stage-complete" class="hidden rblx-card p-6 sm:p-8 text-center space-y-4">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-100 text-slate-900 border-3 border-slate-900 text-3xl mx-auto shadow-sm">🏁</div>
-        <div id="stage-stars-display" class="flex items-center justify-center gap-2 text-3xl"></div>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl" data-i18n="checkpointCleared">Hoàn thành màn chơi!</h2>
-        <p id="stage-summary" class="font-extrabold xp-meta-text text-sm sm:text-base"></p>
+      <!-- Lesson Complete Card -->
+      <div id="stage-complete" class="hidden surface-card card-pad stack-md" style="max-width:680px; margin:0 auto; text-align:center;">
+        <div style="display:flex; justify-content:center;">
+          <span class="lesson-step-block" style="width:60px; height:60px; background:var(--brand-yellow); border-color:#1c1917;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1c1917" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4a2 2 0 0 1 0-4h2m12 4h2a2 2 0 0 0 0-4h-2M6 5h12v5a6 6 0 0 1-12 0V5Zm6 11v4m-4 0h8"/>
+            </svg>
+          </span>
+        </div>
+        <div id="stage-stars-display" class="flex-row-wrap" style="justify-content:center;"></div>
+        <h2 class="font-display" style="font-size:26px;" data-i18n="checkpointCleared">Hoàn thành bài học!</h2>
+        <p id="stage-summary" class="text-muted"></p>
 
-        <div class="pt-1 space-y-2 max-w-2xl mx-auto">
-          <div class="text-[11px] font-mono font-bold uppercase tracking-wider xp-meta-text" data-i18n="tapRecapHint">Chạm vào bất kỳ từ nào để nghe phát âm</div>
-          <div id="stage-words-recap" class="flex flex-wrap items-center justify-center gap-2"></div>
+        <div class="stack-sm">
+          <div class="font-mono text-muted" style="font-size:11.5px;" data-i18n="tapRecapHint">Chạm vào bất kỳ từ nào để nghe phát âm</div>
+          <div id="stage-words-recap" class="flex-row-wrap" style="justify-content:center;"></div>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-3 pt-2">
-          <button type="button" onclick="replayStage()" class="rblx-btn btn-rblx-green px-5 py-2.5 text-sm sm:text-base" data-i18n="playAgainBtn">Chơi lại</button>
-          <button type="button" onclick="openView('map')" class="rblx-btn btn-rblx-blue px-5 py-2.5 text-sm sm:text-base" data-i18n="backToMapBtn">Về bản đồ</button>
+        <div class="flex-row-wrap" style="justify-content:center;">
+          <button type="button" onclick="replayStage()" class="toy-btn btn-rblx-white" data-i18n="playAgainBtn">Học lại</button>
+          <button type="button" onclick="closeActiveStage()" class="toy-btn btn-green" data-i18n="backToMapBtn">Về lộ trình</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: 3D COLLECTIBLE BLOX FLASHCARDS ==================== -->
-    <section id="view-flashcards" class="view-panel hidden space-y-4" tabindex="-1">
-      <div class="rblx-card workbench-bar p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="fc-world" onchange="initFlashcardDeck()" aria-label="Flashcard world" class="studio-select max-w-full"></select>
-          <select id="fc-pool" onchange="initFlashcardDeck()" aria-label="Flashcard word pool" class="studio-select">
-            <option value="core" data-i18n="poolCore">Cơ bản 520</option>
-            <option value="mega" data-i18n="poolMega">7.000+ Mở rộng</option>
-          </select>
-          <select id="fc-cefr" onchange="initFlashcardDeck()" aria-label="Flashcard CEFR level" class="studio-select">
+    <!-- ==================== VIEW 3: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="view-panel hidden stack-md" tabindex="-1">
+      <div class="surface-card card-pad flex-between">
+        <div class="flex-row-wrap">
+          <select id="fc-world" onchange="initFlashcardDeck()" aria-label="Flashcard unit" class="studio-select"></select>
+          <select id="fc-cefr" onchange="initFlashcardDeck()" aria-label="Flashcard CEFR" class="studio-select">
             <option value="ALL" data-i18n="fcAllCefr">A1 + A2 + B1</option>
             <option value="A1">A1</option>
             <option value="A2">A2</option>
             <option value="B1">B1</option>
           </select>
         </div>
-        <div class="flex items-center justify-between sm:justify-end gap-2">
+        <div class="flex-row-wrap">
           <label class="studio-toggle-label">
-            <input type="checkbox" id="fc-autospeak" checked class="w-4 h-4" />
+            <input type="checkbox" id="fc-autospeak" checked />
             <span data-i18n="fcAutoSpeak">Tự động đọc</span>
           </label>
-          <span id="fc-counter" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 font-mono font-bold text-xs sm:text-sm tabular-nums">1 / 12</span>
+          <span id="fc-counter" class="tag-pill tabular-nums">1 / 12</span>
         </div>
       </div>
 
-      <!-- DUOLINGO-STYLE ROBLOX 6-7 WORD-GAME FLASHCARD STAGE -->
-      <div id="fc-stage" class="max-w-xl mx-auto space-y-4">
-        <!-- Chunky Duolingo Progress Rail + Streak -->
-        <div class="rblx-card p-3 flex items-center gap-3">
-          <span class="px-2 py-0.5 rounded-lg bg-slate-900 text-amber-300 font-mono font-bold text-xs shrink-0" data-i18n="fcDeckBadge">BỘ THẺ 6-7</span>
-          <div class="fc-duo-progress flex-1">
+      <div id="fc-stage" class="stack-md" style="max-width:620px; margin:0 auto; width:100%;">
+        <div class="flex-row-wrap">
+          <span class="tag-pill" data-i18n="fcDeckBadge">BỘ THẺ 6-7</span>
+          <div class="fc-duo-progress" style="flex:1;">
             <div id="fc-progress-fill" class="fc-duo-progress-fill" style="width:8%"></div>
           </div>
-          <span id="fc-streak-pill" class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-400 font-mono font-bold text-xs shrink-0 tabular-nums">🔥 0</span>
+          <span id="fc-streak-pill" class="tag-pill tabular-nums">0</span>
         </div>
 
         <div class="fc-deck-stack">
           <div class="fc-scene" id="fc-tilt-zone">
-            <div id="fc-card" class="fc-card" onclick="if(!event.target.closest('[data-stop-flip]')) flipFlashcard()">
-              <!-- Front Face -->
+            <div id="fc-card" class="fc-card">
               <div class="fc-face fc-front">
-                <div class="fc-stud top-3.5 left-3.5"></div>
-                <div class="fc-stud top-3.5 right-3.5"></div>
-                <div class="fc-stud bottom-3.5 left-3.5"></div>
-                <div class="fc-stud bottom-3.5 right-3.5"></div>
-                <span id="fc-front-badge" class="px-3 py-1 rounded-md bg-slate-900 text-amber-300 text-[11px] font-mono font-bold tracking-wider mb-2">A1 • ANIMALS</span>
-                <div id="fc-emoji" class="text-5xl sm:text-6xl mb-1.5 select-none cursor-pointer transition-transform hover:scale-110">🦁</div>
-                <div id="fc-en" class="font-display font-bold text-3xl sm:text-5xl text-center break-words max-w-full px-2 tracking-tight">lion</div>
-                <div class="mt-4 flex items-center gap-2">
+                <button type="button" class="fc-flip-overlay" onclick="flipFlashcard()" aria-label="Flip"></button>
+                <span id="fc-front-badge" class="tag-pill">A1</span>
+                <div id="fc-emoji" class="prompt-noun-emoji" style="margin:6px 0;"></div>
+                <div id="fc-en" class="prompt-target-word">lion</div>
+                <div class="prompt-audio-controls" style="margin-top:12px;">
                   <button type="button" onclick="event.stopPropagation(); speakFlashcard(false, this);" class="duo-audio-pill">
-                    <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
                     <span data-i18n="speakBtn">Phát âm (R)</span>
                   </button>
-                  <button type="button" onclick="event.stopPropagation(); speakFlashcard(true, this);" class="duo-audio-pill duo-audio-pill-slow" title="Slow Duolingo turtle speed (S)">
-                    <span>🐢</span>
+                  <button type="button" onclick="event.stopPropagation(); speakFlashcard(true, this);" class="duo-audio-pill">
+                    <span class="font-mono" style="font-size:12px;">0.68x</span>
                     <span data-i18n="slowBtn">Chậm (S)</span>
                   </button>
                 </div>
-                <p class="mt-2.5 text-[11px] font-bold xp-meta-text" data-i18n="fcCardHint">Chọn nghĩa đúng bên dưới như Duolingo • hoặc chạm thẻ để lật</p>
+                <p class="text-muted" style="font-size:12px; margin-top:10px;" data-i18n="fcCardHint">Chọn nghĩa đúng bên dưới • hoặc chạm thẻ để lật</p>
               </div>
-              <!-- Back Face -->
               <div class="fc-face fc-back">
-                <div class="fc-stud fc-stud-dark top-3.5 left-3.5"></div>
-                <div class="fc-stud fc-stud-dark top-3.5 right-3.5"></div>
-                <div class="fc-stud fc-stud-dark bottom-3.5 left-3.5"></div>
-                <div class="fc-stud fc-stud-dark bottom-3.5 right-3.5"></div>
-                <div class="text-[10px] font-mono font-bold uppercase tracking-widest text-sky-400 mb-1.5" data-i18n="fcBackLabel">Thẻ dịch nghĩa 6-7</div>
-                <div id="fc-back-en" class="font-display font-bold text-xl sm:text-2xl text-amber-300 mb-3 text-center break-words max-w-full">lion</div>
-                <div id="fc-translations" class="space-y-2 text-center w-full max-w-sm"></div>
-                <p class="mt-4 text-[11px] font-mono text-slate-400" data-i18n="fcBackLegend">← Học lại • Đã thuộc →</p>
+                <button type="button" class="fc-flip-overlay" onclick="flipFlashcard()" aria-label="Flip"></button>
+                <div class="tag-pill" data-i18n="fcBackLabel">Nghĩa &amp; Ví dụ</div>
+                <div id="fc-back-en" class="font-display" style="font-size:22px; margin:8px 0;">lion</div>
+                <div id="fc-translations" class="stack-sm" style="text-align:center; width:100%;"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Duolingo-Style 4-Tile Quick Check Word Game -->
-        <div id="fc-quiz-area" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div id="fc-quiz-area"></div>
 
-        <!-- Flashcard Action Controls -->
-        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-          <button type="button" onclick="flashcardAction('again')" class="rblx-btn btn-rblx-red px-3 sm:px-5 py-2.5 text-xs sm:text-sm" data-i18n="fcStudyAgain">Học lại (←)</button>
-          <button type="button" onclick="flipFlashcard()" class="rblx-btn btn-rblx-white px-3 sm:px-5 py-2.5 text-xs sm:text-sm" data-i18n="fcFlipCard">Lật thẻ</button>
-          <button type="button" onclick="flashcardAction('gotit')" class="rblx-btn btn-rblx-green px-3 sm:px-5 py-2.5 text-xs sm:text-sm" data-i18n="fcGotIt">Đã thuộc! (→)</button>
+        <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px;">
+          <button type="button" onclick="flashcardAction('again')" class="toy-btn btn-rose" data-i18n="fcStudyAgain">Học lại</button>
+          <button type="button" onclick="flipFlashcard()" class="toy-btn btn-rblx-white" data-i18n="fcFlipCard">Lật thẻ</button>
+          <button type="button" onclick="flashcardAction('gotit')" class="toy-btn btn-green" data-i18n="fcGotIt">Đã thuộc</button>
         </div>
       </div>
 
-      <!-- Deck Complete Card -->
-      <div id="fc-complete-card" class="hidden rblx-card p-6 sm:p-8 text-center space-y-4 max-w-xl mx-auto">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-100 text-slate-900 border-3 border-slate-900 text-3xl mx-auto">🏆</div>
-        <h3 class="font-display text-2xl sm:text-3xl font-bold" data-i18n="fcDeckComplete">Hoàn thành bộ thẻ!</h3>
-        <p class="font-extrabold xp-meta-text" data-i18n="fcDeckBonus">Thưởng +100 BloxBux &amp; +100 XP</p>
-        <div class="flex flex-wrap justify-center gap-3 pt-1">
-          <button type="button" onclick="initFlashcardDeck()" class="rblx-btn btn-rblx-green px-5 py-2.5 text-sm sm:text-base" data-i18n="fcNewDeck">Bộ 12 thẻ mới</button>
-          <button type="button" onclick="openView('map')" class="rblx-btn btn-rblx-blue px-5 py-2.5 text-sm sm:text-base" data-i18n="backToMapBtn">Về bản đồ</button>
+      <div id="fc-complete-card" class="hidden surface-card card-pad stack-md" style="max-width:620px; margin:0 auto; text-align:center;">
+        <h3 class="font-display" style="font-size:24px;" data-i18n="fcDeckComplete">Hoàn thành bộ thẻ!</h3>
+        <p class="text-muted" data-i18n="fcDeckBonus">Thưởng +100 BloxBux &amp; +100 XP</p>
+        <div class="flex-row-wrap" style="justify-content:center;">
+          <button type="button" onclick="initFlashcardDeck()" class="toy-btn btn-green" data-i18n="fcNewDeck">Bộ 12 thẻ mới</button>
+          <button type="button" onclick="openView('path')" class="toy-btn btn-rblx-white" data-i18n="backToMapBtn">Về lộ trình</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: PAGINATED BLOX VOCAB LIBRARY ==================== -->
-    <section id="view-library" class="view-panel hidden space-y-4" tabindex="-1">
-      <div class="rblx-card p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+    <!-- ==================== VIEW 4: DICTIONARY ==================== -->
+    <section id="view-library" class="view-panel hidden stack-md" tabindex="-1">
+      <div class="surface-card card-pad stack-md">
+        <div class="flex-between">
           <div>
-            <h2 class="font-display font-bold text-lg sm:text-xl" data-i18n="libTitle">Từ điển từ vựng</h2>
-            <p class="text-xs font-bold xp-meta-text"><span id="lib-count" class="font-mono">0</span> <span data-i18n="libEntriesSuffix">mục • Chạm từ tiếng Anh để nghe đọc chuẩn hoặc đọc chậm 🐢</span></p>
+            <h2 class="font-display" style="font-size:20px;" data-i18n="libTitle">Từ điển từ vựng</h2>
+            <p class="text-muted" style="font-size:12.5px;"><span id="lib-count" class="font-mono">0</span> <span data-i18n="libEntriesSuffix">mục • Chạm từ tiếng Anh để nghe phát âm</span></p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <input id="lib-search" oninput="libPage=1; renderLibrary();" type="search" placeholder="Tìm tiếng Anh hoặc Tiếng Việt..." aria-label="Search vocabulary" class="studio-input w-full sm:w-56" />
-            <select id="lib-group" onchange="libPage=1; renderLibrary();" aria-label="Filter by world" class="studio-select"></select>
-            <select id="lib-cefr" onchange="libPage=1; renderLibrary();" aria-label="Filter by CEFR" class="studio-select">
+          <div class="flex-row-wrap">
+            <input id="lib-search" oninput="libPage=1; renderLibrary();" type="search" placeholder="Tìm tiếng Anh hoặc Tiếng Việt..." aria-label="Search" class="studio-input" />
+            <select id="lib-group" onchange="libPage=1; renderLibrary();" aria-label="Unit" class="studio-select"></select>
+            <select id="lib-cefr" onchange="libPage=1; renderLibrary();" aria-label="CEFR" class="studio-select">
               <option value="ALL" data-i18n="libAllCefr">Mọi cấp độ</option>
               <option value="A1">A1</option>
               <option value="A2">A2</option>
               <option value="B1">B1</option>
             </select>
-            <select id="lib-pool" onchange="libPage=1; renderLibrary();" aria-label="Select pool" class="studio-select">
-              <option value="core" data-i18n="poolCore">Cơ bản 520</option>
-              <option value="mega" data-i18n="poolMega">7.000+ Mở rộng</option>
-            </select>
+            <button type="button" id="open-import-btn" onclick="openImportModal()" class="toy-btn btn-rblx-white" data-i18n="navImport">Nhập CSV</button>
           </div>
         </div>
 
-        <div class="overflow-x-auto rounded-2xl border-2 border-slate-900">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <div class="dict-table-wrap">
+          <table class="dict-table">
             <thead>
-              <tr class="bg-slate-900 text-slate-200 font-display text-xs uppercase tracking-wider">
-                <th class="p-3" data-i18n="libThEn">Tiếng Anh (Chạm để nghe)</th>
-                <th id="lib-th-vi" class="p-3">Tiếng Việt</th>
-                <th id="lib-th-tr" class="p-3 hidden">Türkçe</th>
-                <th class="p-3 whitespace-nowrap" data-i18n="libThLevel">Cấp độ</th>
-                <th class="p-3 text-center" data-i18n="libThAudio">Âm thanh</th>
+              <tr>
+                <th scope="col" data-i18n="libThEn">Tiếng Anh</th>
+                <th scope="col" id="lib-th-vi">Tiếng Việt</th>
+                <th scope="col" id="lib-th-tr" class="hidden">Türkçe</th>
+                <th scope="col" data-i18n="libThLevel">Cấp độ</th>
+                <th scope="col" style="text-align:center;" data-i18n="libThAudio">Âm thanh</th>
               </tr>
             </thead>
-            <tbody id="lib-tbody" class="lib-table-body divide-y font-bold"></tbody>
+            <tbody id="lib-tbody"></tbody>
           </table>
         </div>
 
-        <div class="flex items-center justify-between pt-1">
-          <button type="button" onclick="changeLibPage(-1)" class="rblx-btn btn-rblx-white px-4 py-1.5 text-xs sm:text-sm" data-i18n="libPrev">Trước</button>
-          <span id="lib-page-info" class="font-mono font-bold text-xs sm:text-sm xp-meta-text tabular-nums">1 / 1</span>
-          <button type="button" onclick="changeLibPage(1)" class="rblx-btn btn-rblx-white px-4 py-1.5 text-xs sm:text-sm" data-i18n="libNext">Sau</button>
+        <div class="flex-between">
+          <button type="button" onclick="changeLibPage(-1)" class="toy-btn btn-rblx-white" data-i18n="libPrev">Trước</button>
+          <span id="lib-page-info" class="font-mono tabular-nums text-muted">1 / 1</span>
+          <button type="button" onclick="changeLibPage(1)" class="toy-btn btn-rblx-white" data-i18n="libNext">Sau</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 5: CATALOG AVATAR SHOP & PETS ==================== -->
-    <section id="view-shop" class="view-panel hidden space-y-4" tabindex="-1">
-      <div class="rblx-card crate-showcase p-4 sm:p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-4 w-full sm:w-auto">
-          <div id="crate-box-icon" class="crate-art-frame">
-            <img src="assets/mystery-crate.jpg" alt="Mystery 6-7 Roblox Crate" class="w-full h-full object-cover" />
-          </div>
-          <div>
-            <span class="hero-kicker hero-kicker-gold mb-1.5" data-i18n="shopKicker">PHIÊN BẢN GIỚI HẠN • PHỤ KIỆN AVATAR</span>
-            <h2 class="font-display font-bold text-xl sm:text-2xl text-white leading-tight" data-i18n="shopCrateTitle">Rương Bí Ẩn 6-7</h2>
-            <p class="text-xs sm:text-sm font-semibold text-slate-300 mt-0.5" data-i18n="shopCrateDesc">Mở ngẫu nhiên Mũ, Dominus, Cánh hoặc Thú cưng bay. Trùng đồ hoàn lại 60 Bux.</p>
-          </div>
+    <!-- ==================== VIEW 5: SHOP ==================== -->
+    <section id="view-shop" class="view-panel hidden stack-md" tabindex="-1">
+      <div class="surface-card card-pad flex-between">
+        <div>
+          <span class="tag-pill" data-i18n="shopKicker">PHỤ KIỆN NHÂN VẬT</span>
+          <h2 class="font-display" style="font-size:22px; margin-top:4px;" data-i18n="shopCrateTitle">Rương Bí Ẩn 6-7</h2>
+          <p class="text-muted" style="font-size:13px;" data-i18n="shopCrateDesc">Mở ngẫu nhiên Mũ, Cánh hoặc Thú cưng. Trùng đồ hoàn lại 60 xu.</p>
         </div>
-        <button type="button" onclick="hatchMysteryCrate(100)" class="rblx-btn btn-rblx-yellow px-5 py-3 text-sm sm:text-base w-full sm:w-auto shrink-0">
+        <button type="button" id="crate-box-icon" onclick="hatchMysteryCrate(100)" class="toy-btn btn-yellow">
           <span data-i18n="shopUnboxBtn">Mở Rương</span>
-          <span class="px-2 py-0.5 rounded-md bg-slate-900/15 font-mono text-xs">100</span>
+          <span class="font-mono">100</span>
         </button>
       </div>
 
-      <div id="crate-result" class="hidden rblx-card p-4 bg-emerald-50 text-center font-display font-bold text-base text-emerald-900"></div>
+      <div id="crate-result" class="hidden surface-card card-pad font-display" style="text-align:center;"></div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rblx-card p-4 sm:p-5 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-display font-bold text-lg" data-i18n="shopHatsTitle">Mũ &amp; Cánh Avatar</h3>
-            <span class="text-xs font-mono font-bold xp-meta-text">R6 RIG</span>
-          </div>
-          <div id="shop-hats" class="grid grid-cols-2 gap-2.5"></div>
+      <div class="shop-grid-two">
+        <div class="surface-card card-pad stack-sm">
+          <h3 class="font-display" style="font-size:18px;" data-i18n="shopHatsTitle">Mũ &amp; Cánh Avatar</h3>
+          <div id="shop-hats" class="shop-items-grid"></div>
         </div>
-        <div class="rblx-card p-4 sm:p-5 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-display font-bold text-lg" data-i18n="shopPetsTitle">Thú cưng đồng hành</h3>
-            <span class="text-xs font-mono font-bold xp-meta-text">PET SLOT</span>
-          </div>
-          <div id="shop-pets" class="grid grid-cols-2 gap-2.5"></div>
+        <div class="surface-card card-pad stack-sm">
+          <h3 class="font-display" style="font-size:18px;" data-i18n="shopPetsTitle">Thú cưng đồng hành</h3>
+          <div id="shop-pets" class="shop-items-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 6: BULK 5,000+ CSV / JSON IMPORTER ==================== -->
-    <section id="view-import" class="view-panel hidden space-y-4" tabindex="-1">
-      <div class="rblx-card p-4 sm:p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <!-- ==================== CUSTOM CSV / JSON IMPORTER DIALOG ==================== -->
+    <dialog id="import-modal" closedby="any" aria-labelledby="import-dialog-title" class="quests-dialog">
+      <div class="quests-dialog-surface stack-md">
+        <div class="flex-between">
           <div>
-            <h2 class="font-display font-bold text-xl sm:text-2xl" data-i18n="importTitle">Trình nhập từ vựng 5.000+</h2>
-            <p class="text-xs sm:text-sm font-semibold xp-meta-text" data-i18n="importDesc">Nhập danh sách CSV (en,vi,tr,group,cefr,emoji) hoặc JSON vào bộ nhớ trình duyệt.</p>
+            <h2 id="import-dialog-title" class="font-display" style="font-size:20px;" data-i18n="importTitle">Nhập từ vựng tùy chỉnh</h2>
+            <p class="text-muted" style="font-size:13px;" data-i18n="importDesc">Nhập danh sách CSV (en,vi,tr,group,cefr) hoặc JSON vào trình duyệt.</p>
           </div>
-          <div class="flex gap-2">
-            <button type="button" onclick="downloadSampleCSV()" class="rblx-btn btn-rblx-blue px-3.5 py-2 text-xs sm:text-sm" data-i18n="importSampleBtn">Tải CSV mẫu</button>
-            <button type="button" onclick="clearCustomWords()" class="rblx-btn btn-rblx-red px-3.5 py-2 text-xs sm:text-sm" data-i18n="importClearBtn">Xóa từ đã nhập</button>
-          </div>
+          <form method="dialog">
+            <button type="submit" value="close" class="topbar-icon-btn" aria-label="Close">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </form>
         </div>
-
-        <input type="file" id="import-file" accept=".csv,.json,.txt" onchange="handleImportFile(event)" class="block w-full text-xs sm:text-sm font-bold file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-2 file:border-slate-900 file:bg-amber-300 file:text-slate-900 file:font-extrabold file:cursor-pointer" />
-
-        <textarea id="import-text" rows="5" placeholder="dragon,con rồng,ejderha,Fantasy,A2,🐉&#10;castle,lâu đài,kale,Fantasy,A1,🏰&#10;gravity,trọng lực,yerçekimi,Science,B1,🪐" class="studio-textarea w-full p-3.5 rounded-2xl border-2 border-slate-900 font-mono text-xs sm:text-sm"></textarea>
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span id="import-status" class="text-xs sm:text-sm font-extrabold text-emerald-600"></span>
-          <button type="button" onclick="importPastedWords()" class="rblx-btn btn-rblx-green px-6 py-2.5 text-sm sm:text-base w-full sm:w-auto" data-i18n="importBuildBtn">Tạo thế giới riêng</button>
+        <div class="flex-row-wrap">
+          <button type="button" onclick="downloadSampleCSV()" class="toy-btn btn-blue" data-i18n="importSampleBtn">Tải CSV mẫu</button>
+          <button type="button" onclick="clearCustomWords()" class="toy-btn btn-rose" data-i18n="importClearBtn">Xóa từ đã nhập</button>
+        </div>
+        <input type="file" id="import-file" accept=".csv,.json,.txt" onchange="handleImportFile(event)" class="studio-input" />
+        <textarea id="import-text" rows="5" placeholder="dragon,con rồng,ejderha,Fantasy,A2" class="studio-textarea font-mono" style="width:100%;"></textarea>
+        <div class="flex-between">
+          <span id="import-status" style="font-size:13px;"></span>
+          <button type="button" onclick="importPastedWords()" class="toy-btn btn-green" data-i18n="importBuildBtn">Lưu bộ từ</button>
         </div>
       </div>
-    </section>
+    </dialog>
 
   </main>
 
   <!-- ==================== PERSISTENT SINGLE FOOTER ==================== -->
-  <footer id="footer" class="relative z-10 py-6 sm:py-8 border-t bg-background">
-    <div class="container mx-auto px-4 text-center text-xs sm:text-sm">
-      <p class="text-muted-foreground">
-        © <span id="footer-year"></span>
-        <a href="https://kaancancalkan.github.io/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold">Kaan Can Calkan.</a>
-        All Rights Reserved.
-      </p>
-    </div>
+  <footer id="footer">
+    <p>
+      © <span id="footer-year"></span>
+      <a href="https://kaancancalkan.github.io/" target="_blank" rel="noopener noreferrer">Kaan Can Calkan.</a>
+      <span data-i18n="footerRights">Bảo lưu mọi quyền.</span>
+    </p>
   </footer>
 
-  <!-- ==================== NATIVE TOP-LAYER DAILY QUESTS & QUEST TREE DIALOG ==================== -->
+  <!-- ==================== DAILY QUESTS & QUEST TREE DIALOG ==================== -->
   <dialog id="quests-modal" closedby="any" aria-labelledby="quests-dialog-title" class="quests-dialog">
-    <div class="quests-dialog-surface p-4 sm:p-6 space-y-4">
-      <div class="flex items-start justify-between gap-3">
+    <div class="quests-dialog-surface stack-md">
+      <div class="flex-between">
         <div>
-          <h1 id="quests-dialog-title" class="font-display font-bold text-xl sm:text-2xl" data-i18n="questsTitle">Nhiệm vụ &amp; Cây kỹ năng</h1>
-          <p class="text-xs font-mono font-bold xp-meta-text mt-0.5">
-            <span data-i18n="questsStreakLabel">Chuỗi ngày:</span> <span id="dq-streak">1</span> <span data-i18n="questsDayUnit">ngày</span> &nbsp;•&nbsp; <span data-i18n="questsResetsIn">Làm mới sau</span> <span id="dq-timer" class="tabular-nums">00:00:00</span>
+          <h2 id="quests-dialog-title" class="font-display" style="font-size:20px;" data-i18n="questsTitle">Nhiệm vụ &amp; Cây kỹ năng</h2>
+          <p class="font-mono text-muted" style="font-size:12px;">
+            <span data-i18n="questsStreakLabel">Chuỗi ngày:</span> <span id="dq-streak">1</span> <span data-i18n="questsDayUnit">ngày</span> • <span data-i18n="questsResetsIn">Làm mới sau</span> <span id="dq-timer" class="tabular-nums">00:00:00</span>
           </p>
         </div>
         <form method="dialog">
-          <button type="submit" value="close" autofocus class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs" aria-label="Close Quests">✕</button>
+          <button type="submit" value="close" class="topbar-icon-btn" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
         </form>
       </div>
 
-      <!-- Segmented Tabs: Daily Quests vs Quest Tree -->
-      <div id="quests-tablist" class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/10 border border-slate-700/30" role="tablist" aria-label="Quest sections">
-        <button type="button" id="quests-tab-daily" role="tab" aria-selected="true" tabindex="0" onclick="switchQuestsTab('daily')" class="quest-tab-btn rblx-btn btn-rblx-green px-3 py-1.5 text-xs sm:text-sm">
+      <div id="quests-tablist" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;" role="tablist">
+        <button type="button" id="quests-tab-daily" role="tab" aria-selected="true" tabindex="0" onclick="switchQuestsTab('daily')" class="toy-btn btn-green">
           <span data-i18n="questsTabDaily">Hàng ngày</span>
         </button>
-        <button type="button" id="quests-tab-tree" role="tab" aria-selected="false" tabindex="-1" onclick="switchQuestsTab('tree')" class="quest-tab-btn rblx-btn btn-rblx-white px-3 py-1.5 text-xs sm:text-sm relative">
-          <span>🌳</span>
+        <button type="button" id="quests-tab-tree" role="tab" aria-selected="false" tabindex="-1" onclick="switchQuestsTab('tree')" class="toy-btn btn-rblx-white">
           <span data-i18n="questsTabTree">Cây nhiệm vụ</span>
-          <span id="qtree-tab-badge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-mono font-bold leading-none">!</span>
+          <span id="qtree-tab-badge" class="hidden tag-pill">!</span>
         </button>
       </div>
 
-      <!-- Panel 1: Daily Quests -->
-      <div id="quests-panel-daily" role="tabpanel" aria-labelledby="quests-tab-daily" class="space-y-3">
-        <div id="dq-list" class="space-y-2.5"></div>
-
-        <!-- Grand Prize -->
-        <div class="grand-prize-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div id="quests-panel-daily" role="tabpanel" aria-labelledby="quests-tab-daily" class="stack-sm">
+        <div id="dq-list" class="stack-sm"></div>
+        <div class="surface-card card-pad flex-between" style="background:var(--accent-amber-soft);">
           <div>
-            <div class="font-display font-bold text-sm sm:text-base text-slate-900" data-i18n="questsGrandTitle">Rương Hoàn Thành Hàng Ngày (5/5)</div>
-            <div class="text-xs font-bold text-slate-700" data-i18n="questsGrandDesc">+500 BloxBux, +150 XP &amp; Rương Bí Ẩn 6-7 miễn phí</div>
+            <div class="font-display" data-i18n="questsGrandTitle">Rương Hoàn Thành Hàng Ngày (5/5)</div>
+            <div class="text-muted" style="font-size:12.5px;" data-i18n="questsGrandDesc">+500 xu, +150 XP &amp; Rương Bí Ẩn miễn phí</div>
           </div>
-          <button type="button" id="dq-grand-btn" onclick="claimGrandPrize()" class="rblx-btn btn-rblx-dark px-4 py-2 text-xs sm:text-sm w-full sm:w-auto shrink-0" data-i18n="questsLocked">Đã khóa</button>
+          <button type="button" id="dq-grand-btn" onclick="claimGrandPrize()" class="toy-btn btn-rblx-dark" data-i18n="questsLocked">Đã khóa</button>
         </div>
       </div>
 
-      <!-- Panel 2: Progression Quest Tree -->
-      <div id="quests-panel-tree" role="tabpanel" aria-labelledby="quests-tab-tree" hidden class="hidden space-y-3">
-        <div class="flex items-center justify-between text-xs font-mono font-bold xp-meta-text px-1">
-          <span data-i18n="questsTreeSubtitle">3 Nhánh Kỹ Năng Roblox (Bậc I → II → III)</span>
+      <div id="quests-panel-tree" role="tabpanel" aria-labelledby="quests-tab-tree" hidden class="hidden stack-sm">
+        <div class="flex-between font-mono text-muted" style="font-size:12px;">
+          <span data-i18n="questsTreeSubtitle">3 Nhánh Kỹ Năng (Bậc I → II → III)</span>
           <span id="qtree-summary" class="tabular-nums">0 / 9</span>
         </div>
-        <div id="qtree-list" class="space-y-3.5"></div>
+        <div id="qtree-list" class="stack-sm"></div>
       </div>
     </div>
   </dialog>
 
   <!-- ==================== FIREBASE CLOUD AUTO-SAVE DIALOG ==================== -->
   <dialog id="cloud-modal" closedby="any" aria-labelledby="cloud-dialog-title" class="quests-dialog">
-    <div class="quests-dialog-surface p-4 sm:p-6 space-y-4">
-      <div class="flex items-start justify-between gap-3">
+    <div class="quests-dialog-surface stack-md">
+      <div class="flex-between">
         <div>
-          <h1 id="cloud-dialog-title" class="font-display font-bold text-xl sm:text-2xl" data-i18n="cloudTitle">Đồng bộ đám mây Firebase</h1>
-          <p class="text-xs font-mono font-bold xp-meta-text mt-0.5">
-            <span id="cloud-modal-status">Cục bộ</span> &nbsp;•&nbsp; <span data-i18n="cloudLastSyncLabel">Lần đồng bộ cuối:</span> <span id="cloud-last-sync" class="tabular-nums">—</span>
+          <h2 id="cloud-dialog-title" class="font-display" style="font-size:20px;" data-i18n="cloudTitle">Đồng bộ đám mây Firebase</h2>
+          <p class="font-mono text-muted" style="font-size:12px;">
+            <span id="cloud-modal-status">Cục bộ</span> • <span data-i18n="cloudLastSyncLabel">Lần đồng bộ cuối:</span> <span id="cloud-last-sync" class="tabular-nums">—</span>
           </p>
         </div>
         <form method="dialog">
-          <button type="submit" value="close" autofocus class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs" aria-label="Close Cloud Sync">✕</button>
+          <button type="submit" value="close" class="topbar-icon-btn" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
         </form>
       </div>
 
-      <div class="p-3.5 rounded-2xl border border-slate-500/25 bg-black/5 space-y-2.5">
-        <div id="cloud-account-info" class="text-xs sm:text-sm font-bold" data-i18n="cloudNotConnectedDesc">Chưa kết nối Firebase (đang lưu trên máy).</div>
-        <div id="cloud-error-box" class="hidden text-xs font-bold text-rose-500"></div>
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <button type="button" id="cloud-google-btn" onclick="CloudSync.signInWithGoogle()" class="rblx-btn btn-rblx-blue px-3.5 py-2 text-xs sm:text-sm" data-i18n="cloudSignInGoogle">Đăng nhập Google</button>
-          <button type="button" id="cloud-syncnow-btn" onclick="CloudSync.pushNow('manual')" class="rblx-btn btn-rblx-green px-3.5 py-2 text-xs sm:text-sm" data-i18n="cloudSyncNow" disabled>Đồng bộ ngay</button>
-          <button type="button" id="cloud-signout-btn" onclick="CloudSync.signOutAccount()" class="hidden rblx-btn btn-rblx-white px-3.5 py-2 text-xs sm:text-sm" data-i18n="cloudSignOut">Đăng xuất</button>
+      <div class="surface-card card-pad stack-sm">
+        <div id="cloud-account-info" style="font-size:13.5px;" data-i18n="cloudNotConnectedDesc">Chưa kết nối Firebase (đang lưu trên máy).</div>
+        <div id="cloud-error-box" class="hidden" style="color:var(--accent-rose); font-size:12.5px;"></div>
+        <div class="flex-row-wrap">
+          <button type="button" id="cloud-google-btn" onclick="CloudSync.signInWithGoogle()" class="toy-btn btn-blue" data-i18n="cloudSignInGoogle">Đăng nhập Google</button>
+          <button type="button" id="cloud-syncnow-btn" onclick="CloudSync.pushNow('manual')" class="toy-btn btn-green" data-i18n="cloudSyncNow" disabled>Đồng bộ ngay</button>
+          <button type="button" id="cloud-signout-btn" onclick="CloudSync.signOutAccount()" class="hidden toy-btn btn-rblx-white" data-i18n="cloudSignOut">Đăng xuất</button>
         </div>
       </div>
 
-      <div class="space-y-2">
-        <label for="cloud-config-input" class="block text-xs font-mono font-bold uppercase tracking-wider xp-meta-text" data-i18n="cloudConfigLabel">Cấu hình Firebase Web (JSON / JS)</label>
-        <textarea id="cloud-config-input" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="studio-textarea w-full p-3 rounded-xl border-2 border-slate-900 font-mono text-[11px]"></textarea>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="cloud-config-feedback" class="text-xs font-bold"></span>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="handleResetCloudConfig()" class="rblx-btn btn-rblx-white px-3 py-1.5 text-xs" data-i18n="cloudResetBtn">Đặt lại</button>
-            <button type="button" onclick="handleSaveCloudConfig()" class="rblx-btn btn-rblx-purple px-4 py-1.5 text-xs sm:text-sm" data-i18n="cloudSaveConfig">Kết nối Firebase</button>
+      <div class="surface-card card-pad stack-sm">
+        <div class="font-display" style="font-size:15px;" data-i18n="backupTitle">Sao lưu &amp; Khôi phục JSON</div>
+        <div class="flex-row-wrap">
+          <button type="button" id="backup-export-btn" onclick="exportProgressBackup()" class="toy-btn btn-rblx-white" data-i18n="backupExportBtn">Xuất JSON</button>
+          <label for="backup-import-file" class="toy-btn btn-rblx-white" style="cursor:pointer;">
+            <span data-i18n="backupImportBtn">Nhập JSON</span>
+            <input type="file" id="backup-import-file" accept=".json,application/json" onchange="importProgressBackup(event)" class="sr-only" />
+          </label>
+        </div>
+        <div id="backup-status" class="text-muted" style="font-size:12.5px;"></div>
+      </div>
+
+      <div class="stack-sm">
+        <label for="cloud-config-input" class="font-mono text-muted" style="font-size:11.5px;" data-i18n="cloudConfigLabel">Cấu hình Firebase Web (JSON / JS)</label>
+        <textarea id="cloud-config-input" rows="4" placeholder='{"apiKey":"...","projectId":"..."}' class="studio-textarea font-mono" style="width:100%; font-size:12px;"></textarea>
+        <div class="flex-between">
+          <span id="cloud-config-feedback" style="font-size:12.5px;"></span>
+          <div class="flex-row-wrap">
+            <button type="button" onclick="handleResetCloudConfig()" class="toy-btn btn-rblx-white" data-i18n="cloudResetBtn">Đặt lại</button>
+            <button type="button" onclick="handleSaveCloudConfig()" class="toy-btn btn-rblx-purple" data-i18n="cloudSaveConfig">Kết nối Firebase</button>
           </div>
         </div>
       </div>
@@ -885,6 +822,10 @@
 
   <!-- ==================== JAVASCRIPT ENGINE ==================== -->
   <script src="js/i18n-sound.js"></script>
+  <script src="data/vocab-a1.js"></script>
+  <script src="data/vocab-a2.js"></script>
+  <script src="data/vocab-b1.js"></script>
+  <script src="data/curriculum.js"></script>
   <script src="js/vocab-data.js"></script>
   <script src="js/shop-quests.js"></script>
   <script src="js/game.js"></script>
