@@ -1,4 +1,4 @@
-/* Verified CEFR A2 Vocabulary (50 entries) — see data/SOURCES.md */
+/* Verified CEFR A2 Vocabulary (100 entries) — see data/SOURCES.md */
 window.VOCAB_A2 = [
   {
     "id": "a2_u15_butter_noun",
@@ -821,6 +821,829 @@ window.VOCAB_A2 = [
       "en": "Label each cardboard box clearly before moving day arrives.",
       "vi": "Hãy dán nhãn rõ từng thùng giấy trước khi đến ngày chuyển nhà.",
       "tr": "Taşınma günü gelmeden önce her karton kutuyu açıkça etiketleyin."
+    }
+  },
+  {
+    "id": "a2_u17_airport_noun",
+    "en": "airport",
+    "pos": "noun",
+    "ipa": "/ˈɛɹˌpɔɹt/",
+    "vi": "sân bay",
+    "tr": "havalimanı",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l1",
+    "emoji": "🛫",
+    "example": {
+      "en": "Reach the international airport two hours before your flight.",
+      "vi": "Hãy có mặt ở sân bay quốc tế hai tiếng trước chuyến bay.",
+      "tr": "Uçuşunuzdan iki saat önce uluslararası havalimanına ulaşın."
+    }
+  },
+  {
+    "id": "a2_u17_passport_noun",
+    "en": "passport",
+    "pos": "noun",
+    "ipa": "/ˈpæsˌpɔɹt/",
+    "vi": "hộ chiếu",
+    "tr": "pasaport",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l1",
+    "emoji": "🛂",
+    "example": {
+      "en": "Show your passport and boarding pass to the officer.",
+      "vi": "Hãy xuất trình hộ chiếu và thẻ lên tàu bay cho nhân viên.",
+      "tr": "Görevliye pasaportunuzu ve biniş kartınızı gösterin."
+    }
+  },
+  {
+    "id": "a2_u17_luggage_noun",
+    "en": "luggage",
+    "pos": "noun",
+    "ipa": "/ˈɫəɡədʒ/",
+    "vi": "hành lý",
+    "tr": "bagaj, valizler",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l1",
+    "emoji": "🧳",
+    "synGroup": "luggage_baggage",
+    "example": {
+      "en": "Store small hand luggage safely inside the overhead bin.",
+      "vi": "Hãy cất hành lý xách tay nhỏ gọn vào ngăn phía trên.",
+      "tr": "Küçük el bagajınızı baş üstü dolabına güvenle yerleştirin."
+    }
+  },
+  {
+    "id": "a2_u17_suitcase_noun",
+    "en": "suitcase",
+    "pos": "noun",
+    "ipa": "/ˈsutˌkeɪs/",
+    "vi": "chiếc va li",
+    "tr": "bavul",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l1",
+    "emoji": "🧳",
+    "example": {
+      "en": "Tie a bright yellow ribbon around your black suitcase.",
+      "vi": "Hãy buộc dải ruy băng vàng sáng quanh chiếc va li đen.",
+      "tr": "Siyah bavulunun etrafına parlak sarı bir kurdele bağla."
+    }
+  },
+  {
+    "id": "a2_u17_flight_noun",
+    "en": "flight",
+    "pos": "noun",
+    "ipa": "/ˈfɫaɪt/",
+    "vi": "chuyến bay",
+    "tr": "uçuş",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l1",
+    "example": {
+      "en": "Heavy fog delayed our morning flight by forty minutes.",
+      "vi": "Sương mù dày làm chuyến bay sáng bị trễ bốn mươi phút.",
+      "tr": "Yoğun sis sabah uçuşumuzu kırk dakika geciktirdi."
+    }
+  },
+  {
+    "id": "a2_u17_passenger_noun",
+    "en": "passenger",
+    "pos": "noun",
+    "ipa": "/ˈpæsəndʒɝ/",
+    "vi": "hành khách",
+    "tr": "yolcu",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l2",
+    "example": {
+      "en": "Every passenger must fasten their seat belt during takeoff.",
+      "vi": "Mọi hành khách phải cài dây an toàn trong lúc cất cánh.",
+      "tr": "Kalkış sırasında her yolcu emniyet kemerini bağlamalıdır."
+    }
+  },
+  {
+    "id": "a2_u17_holiday_noun",
+    "en": "holiday",
+    "pos": "noun",
+    "ipa": "/ˈhɑɫəˌdeɪ/",
+    "vi": "kỳ nghỉ, ngày lễ",
+    "tr": "tatil",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l2",
+    "synGroup": "holiday_vacation",
+    "example": {
+      "en": "Where are you planning to spend your winter holiday?",
+      "vi": "Bạn dự định dành kỳ nghỉ đông của mình ở đâu?",
+      "tr": "Kış tatilini nerede geçirmeyi planlıyorsun?"
+    }
+  },
+  {
+    "id": "a2_u17_guest_noun",
+    "en": "guest",
+    "pos": "noun",
+    "ipa": "/ˈɡɛst/",
+    "vi": "vị khách",
+    "tr": "konuk, misafir",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l2",
+    "example": {
+      "en": "Hotel guests may use the indoor pool free of charge.",
+      "vi": "Khách lưu trú khách sạn được dùng hồ bơi trong nhà miễn phí.",
+      "tr": "Otel konukları kapalı havuzu ücretsiz olarak kullanabilir."
+    }
+  },
+  {
+    "id": "a2_u17_guide_noun",
+    "en": "guide",
+    "pos": "noun",
+    "ipa": "/ˈɡaɪd/",
+    "vi": "hướng dẫn viên",
+    "tr": "rehber",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l2",
+    "example": {
+      "en": "A local mountain guide led our group past the waterfall.",
+      "vi": "Một hướng dẫn viên vùng núi dẫn đoàn đi qua thác nước.",
+      "tr": "Yerel bir dağ rehberi grubumuzu şelalenin yanından geçirdi."
+    }
+  },
+  {
+    "id": "a2_u17_tent_noun",
+    "en": "tent",
+    "pos": "noun",
+    "ipa": "/ˈtɛnt/",
+    "vi": "cái lều cắm trại",
+    "tr": "çadır",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l2",
+    "emoji": "⛺",
+    "example": {
+      "en": "Pitch the camping tent on dry ground before sunset.",
+      "vi": "Hãy dựng lều cắm trại trên nền đất khô trước hoàng hôn.",
+      "tr": "Gün batımından önce kamp çadırını kuru zemine kurun."
+    }
+  },
+  {
+    "id": "a2_u17_camp_verb",
+    "en": "camp",
+    "pos": "verb",
+    "ipa": "/ˈkæmp/",
+    "vi": "cắm trại",
+    "tr": "kamp yapmak",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l3",
+    "example": {
+      "en": "Six college friends camped beside the pine forest lake.",
+      "vi": "Sáu người bạn đại học cắm trại cạnh hồ rừng thông.",
+      "tr": "Altı üniversite arkadaşı çam ormanı gölünün kenarında kamp yaptı."
+    }
+  },
+  {
+    "id": "a2_u17_pack_verb",
+    "en": "pack",
+    "pos": "verb",
+    "ipa": "/ˈpæk/",
+    "vi": "đóng gói, xếp đồ",
+    "tr": "eşya toplamak, paketlemek",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l3",
+    "example": {
+      "en": "Pack warm socks and a flashlight for the hiking trip.",
+      "vi": "Hãy xếp tất ấm và đèn pin cho chuyến đi bộ đường dài.",
+      "tr": "Yürüyüş gezisi için çantana sıcak çoraplar ve el feneri koy."
+    }
+  },
+  {
+    "id": "a2_u17_leave_verb",
+    "en": "leave",
+    "pos": "verb",
+    "ipa": "/ˈɫiv/",
+    "vi": "rời đi, khởi hành",
+    "tr": "ayrılmak, kalkmak",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l3",
+    "synGroup": "leave_depart",
+    "example": {
+      "en": "The last ferry leaves the mainland pier at eight sharp.",
+      "vi": "Chuyến phà cuối cùng rời bến đất liền lúc đúng tám giờ.",
+      "tr": "Son feribot anakara iskelesinden tam sekizde kalkıyor."
+    }
+  },
+  {
+    "id": "a2_u17_visit_verb",
+    "en": "visit",
+    "pos": "verb",
+    "ipa": "/ˈvɪzɪt/",
+    "vi": "ghé thăm, tham quan",
+    "tr": "ziyaret etmek",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l3",
+    "example": {
+      "en": "Thousands of tourists visit the ancient stone castle each spring.",
+      "vi": "Hàng nghìn du khách tham quan lâu đài đá cổ mỗi mùa xuân.",
+      "tr": "Her bahar binlerce turist tarihi taş kaleyi ziyaret eder."
+    }
+  },
+  {
+    "id": "a2_u17_stay_verb",
+    "en": "stay",
+    "pos": "verb",
+    "ipa": "/ˈsteɪ/",
+    "vi": "ở lại, lưu trú",
+    "tr": "kalmak, konaklamak",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l3",
+    "example": {
+      "en": "We stayed at a quiet wooden guesthouse for three nights.",
+      "vi": "Chúng tôi ở lại một nhà nghỉ gỗ yên tĩnh ba đêm.",
+      "tr": "Üç gece boyunca sakin bir ahşap konukevinde kaldık."
+    }
+  },
+  {
+    "id": "a2_u17_adventure_noun",
+    "en": "adventure",
+    "pos": "noun",
+    "ipa": "/ædˈvɛntʃɝ/",
+    "vi": "cuộc phiêu lưu",
+    "tr": "macera",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l4",
+    "example": {
+      "en": "Sailing across the bay felt like a real adventure.",
+      "vi": "Chèo thuyền băng qua vịnh giống như một cuộc phiêu lưu thật.",
+      "tr": "Körfezin karşısına yelken açmak gerçek bir macera gibiydi."
+    }
+  },
+  {
+    "id": "a2_u17_abroad_adv",
+    "en": "abroad",
+    "pos": "adv",
+    "ipa": "/əˈbɹɔd/",
+    "vi": "ở nước ngoài",
+    "tr": "yurt dışında, yurt dışına",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l4",
+    "example": {
+      "en": "My older cousin studied architecture abroad for two years.",
+      "vi": "Chị họ tôi đã du học ngành kiến trúc ở nước ngoài hai năm.",
+      "tr": "Ablamın kuzeni iki yıl yurt dışında mimarlık okudu."
+    }
+  },
+  {
+    "id": "a2_u17_foreign_adj",
+    "en": "foreign",
+    "pos": "adj",
+    "ipa": "/ˈfɑɹən/",
+    "vi": "nước ngoài, ngoại quốc",
+    "tr": "yabancı",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l4",
+    "example": {
+      "en": "Learning a foreign language opens doors to new friendships.",
+      "vi": "Học một ngoại ngữ mở ra cánh cửa tới những tình bạn mới.",
+      "tr": "Yabancı bir dil öğrenmek yeni dostluklara kapı açar."
+    }
+  },
+  {
+    "id": "a2_u17_harbor_noun",
+    "en": "harbor",
+    "pos": "noun",
+    "ipa": "/ˈhɑɹbɝ/",
+    "vi": "bến cảng",
+    "tr": "liman",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l4",
+    "emoji": "⚓",
+    "example": {
+      "en": "Wooden fishing boats sheltered inside the harbor before the storm.",
+      "vi": "Thuyền gỗ đánh cá trú ẩn trong bến cảng trước cơn bão.",
+      "tr": "Ahşap balıkçı tekneleri fırtınadan önce limanın içine sığındı."
+    }
+  },
+  {
+    "id": "a2_u17_island_noun",
+    "en": "island",
+    "pos": "noun",
+    "ipa": "/ˈaɪɫənd/",
+    "vi": "hòn đảo",
+    "tr": "ada",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l4",
+    "emoji": "🏝️",
+    "example": {
+      "en": "You can reach that coral island only by small boat.",
+      "vi": "Bạn chỉ có thể ra hòn đảo san hô đó bằng thuyền nhỏ.",
+      "tr": "O mercan adasına yalnızca küçük bir tekneyle ulaşabilirsiniz."
+    }
+  },
+  {
+    "id": "a2_u17_bridge_noun",
+    "en": "bridge",
+    "pos": "noun",
+    "ipa": "/ˈbɹɪdʒ/",
+    "vi": "cây cầu",
+    "tr": "köprü",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l5",
+    "emoji": "🌉",
+    "example": {
+      "en": "Pedestrians crossed the suspension bridge to watch the sunset.",
+      "vi": "Người đi bộ băng qua cầu treo để ngắm hoàng hôn.",
+      "tr": "Yayalar gün batımını izlemek için asma köprüden geçti."
+    }
+  },
+  {
+    "id": "a2_u17_traffic_noun",
+    "en": "traffic",
+    "pos": "noun",
+    "ipa": "/ˈtɹæfɪk/",
+    "vi": "giao thông, xe cộ",
+    "tr": "trafik",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l5",
+    "emoji": "🚦",
+    "example": {
+      "en": "Morning traffic moves slowly near the central river tunnel.",
+      "vi": "Giao thông buổi sáng nhích chậm gần hầm qua sông trung tâm.",
+      "tr": "Merkez nehir tünelinin yakınında sabah trafiği yavaş ilerler."
+    }
+  },
+  {
+    "id": "a2_u17_check_in_phrase",
+    "en": "check in",
+    "pos": "phrase",
+    "ipa": "/ˈtʃɛk ˈɪn/",
+    "vi": "làm thủ tục nhận phòng/bay",
+    "tr": "giriş kaydı yaptırmak",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l5",
+    "example": {
+      "en": "Travelers can check in online twenty-four hours before departure.",
+      "vi": "Hành khách có thể làm thủ tục trực tuyến hai mươi bốn giờ trước.",
+      "tr": "Yolcular kalkıştan yirmi dört saat önce internetten kayıt yaptırabilir."
+    }
+  },
+  {
+    "id": "a2_u17_take_off_phrase",
+    "en": "take off",
+    "pos": "phrase",
+    "ipa": "/ˈteɪk ˈɔf/",
+    "vi": "cất cánh",
+    "tr": "havalanmak, kalkmak",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l5",
+    "example": {
+      "en": "Watch the silver jet take off along the main runway.",
+      "vi": "Hãy nhìn chiếc phản lực bạc cất cánh dọc đường băng chính.",
+      "tr": "Gümüş uçağın ana pist boyunca havalanışını izleyin."
+    }
+  },
+  {
+    "id": "a2_u17_delay_noun",
+    "en": "delay",
+    "pos": "noun",
+    "ipa": "/dɪˈɫeɪ/",
+    "vi": "sự chậm trễ, trì hoãn",
+    "tr": "gecikme, rötar",
+    "cefr": "A2",
+    "unitId": "u17",
+    "lessonId": "u17_l5",
+    "example": {
+      "en": "Track repairs caused a twenty-minute delay on the southern line.",
+      "vi": "Việc sửa đường ray gây trễ hai mươi phút ở tuyến phía nam.",
+      "tr": "Ray onarımları güney hattında yirmi dakikalık gecikmeye yol açtı."
+    }
+  },
+  {
+    "id": "a2_u18_north_noun",
+    "en": "north",
+    "pos": "noun",
+    "ipa": "/ˈnɔɹθ/",
+    "vi": "hướng Bắc, miền Bắc",
+    "tr": "kuzey",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l1",
+    "example": {
+      "en": "Cold winds blow down from the north every January.",
+      "vi": "Gió lạnh thổi tràn từ hướng Bắc xuống mỗi tháng Giêng.",
+      "tr": "Her ocak ayında kuzeyden aşağı soğuk rüzgarlar eser."
+    }
+  },
+  {
+    "id": "a2_u18_south_noun",
+    "en": "south",
+    "pos": "noun",
+    "ipa": "/ˈsaʊθ/",
+    "vi": "hướng Nam, miền Nam",
+    "tr": "güney",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l1",
+    "example": {
+      "en": "Warm beaches in the south stay sunny throughout November.",
+      "vi": "Các bãi biển ấm ở miền Nam vẫn nắng suốt tháng Mười Một.",
+      "tr": "Güneydeki sıcak plajlar kasım ayı boyunca güneşli kalır."
+    }
+  },
+  {
+    "id": "a2_u18_east_noun",
+    "en": "east",
+    "pos": "noun",
+    "ipa": "/ˈist/",
+    "vi": "hướng Đông, phía Đông",
+    "tr": "doğu",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l1",
+    "example": {
+      "en": "Bright dawn light appears first in the clear east.",
+      "vi": "Ánh bình minh rực rỡ xuất hiện đầu tiên ở hướng Đông.",
+      "tr": "Parlak şafak ışığı önce berrak doğu ufkunda belirir."
+    }
+  },
+  {
+    "id": "a2_u18_west_noun",
+    "en": "west",
+    "pos": "noun",
+    "ipa": "/ˈwɛst/",
+    "vi": "hướng Tây, phía Tây",
+    "tr": "batı",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l1",
+    "example": {
+      "en": "Orange clouds glowed across the west as evening fell.",
+      "vi": "Mây màu cam rực sáng phía Tây khi chiều buông xuống.",
+      "tr": "Akşam çökerken batı boyunca turuncu bulutlar parladı."
+    }
+  },
+  {
+    "id": "a2_u18_compass_noun",
+    "en": "compass",
+    "pos": "noun",
+    "ipa": "/ˈkəmpəs/",
+    "vi": "chiếc la bàn",
+    "tr": "pusula",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l1",
+    "emoji": "🧭",
+    "example": {
+      "en": "Carry a pocket compass whenever you hike in thick woods.",
+      "vi": "Hãy mang la bàn bỏ túi mỗi khi đi bộ rừng rậm.",
+      "tr": "Sık ormanda yürüyüşe çıktığınızda yanınızda cep pusulası taşıyın."
+    }
+  },
+  {
+    "id": "a2_u18_corner_noun",
+    "en": "corner",
+    "pos": "noun",
+    "ipa": "/ˈkɔɹnɝ/",
+    "vi": "góc phố, góc phòng",
+    "tr": "köşe",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l2",
+    "example": {
+      "en": "There is a red postbox right on the street corner.",
+      "vi": "Có một hòm thư màu đỏ ngay tại góc phố.",
+      "tr": "Sokak köşesinde tam orada kırmızı bir posta kutusu var."
+    }
+  },
+  {
+    "id": "a2_u18_cross_verb",
+    "en": "cross",
+    "pos": "verb",
+    "ipa": "/ˈkɹɔs/",
+    "vi": "băng qua, đi qua",
+    "tr": "karşıya geçmek",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l2",
+    "example": {
+      "en": "Wait for the green walking sign before you cross.",
+      "vi": "Hãy đợi đèn xanh hình người đi bộ trước khi băng qua.",
+      "tr": "Karşıya geçmeden önce yeşil yaya ışığının yanmasını bekleyin."
+    }
+  },
+  {
+    "id": "a2_u18_straight_adv",
+    "en": "straight",
+    "pos": "adv",
+    "ipa": "/ˈstɹeɪt/",
+    "vi": "thẳng",
+    "tr": "düz, dosdoğru",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l2",
+    "example": {
+      "en": "Keep walking straight ahead for two blocks past the square.",
+      "vi": "Hãy cứ đi thẳng về phía trước hai dãy nhà qua quảng trường.",
+      "tr": "Meydanı geçtikten sonra iki blok boyunca dümdüz yürümeye devam edin."
+    }
+  },
+  {
+    "id": "a2_u18_opposite_adj",
+    "en": "opposite",
+    "pos": "adj",
+    "ipa": "/ˈɑpəzət/",
+    "vi": "đối diện",
+    "tr": "karşı, karşısındaki",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l2",
+    "example": {
+      "en": "The pharmacy sits on the opposite side of the avenue.",
+      "vi": "Hiệu thuốc nằm ngay phía bên kia đối diện đại lộ.",
+      "tr": "Eczane bulvarın tam karşı tarafında yer alıyor."
+    }
+  },
+  {
+    "id": "a2_u18_path_noun",
+    "en": "path",
+    "pos": "noun",
+    "ipa": "/ˈpæθ/",
+    "vi": "lối mòn, đường nhỏ",
+    "tr": "patika, yürüyüş yolu",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l2",
+    "example": {
+      "en": "This gravel path leads directly down to the waterfall.",
+      "vi": "Lối nhỏ rải sỏi này dẫn thẳng xuống chân thác nước.",
+      "tr": "Bu çakıllı patika doğrudan şelaleye doğru iner."
+    }
+  },
+  {
+    "id": "a2_u18_forest_noun",
+    "en": "forest",
+    "pos": "noun",
+    "ipa": "/ˈfɔɹəst/",
+    "vi": "khu rừng",
+    "tr": "orman",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l3",
+    "emoji": "🌲",
+    "example": {
+      "en": "Sunlight filtered softly through the tall pine forest.",
+      "vi": "Ánh nắng xuyên nhẹ qua khu rừng thông cao vút.",
+      "tr": "Güneş ışığı uzun çam ormanının arasından yumuşakça süzüldü."
+    }
+  },
+  {
+    "id": "a2_u18_desert_noun",
+    "en": "desert",
+    "pos": "noun",
+    "ipa": "/ˈdɛzɝt/",
+    "vi": "sa mạc",
+    "tr": "çöl",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l3",
+    "emoji": "🏜️",
+    "example": {
+      "en": "Nights in the dry desert become surprisingly cold.",
+      "vi": "Ban đêm trên sa mạc khô cằn trở nên lạnh bất ngờ.",
+      "tr": "Kurak çölde geceler şaşırtıcı derecede soğuk olur."
+    }
+  },
+  {
+    "id": "a2_u18_valley_noun",
+    "en": "valley",
+    "pos": "noun",
+    "ipa": "/ˈvæɫi/",
+    "vi": "thung lũng",
+    "tr": "vadi",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l3",
+    "example": {
+      "en": "Morning mist covered the green farms across the valley.",
+      "vi": "Sương sớm bao phủ những nông trại xanh khắp thung lũng.",
+      "tr": "Sabah sisi vadi boyunca uzanan yeşil çiftlikleri kapladı."
+    }
+  },
+  {
+    "id": "a2_u18_hill_noun",
+    "en": "hill",
+    "pos": "noun",
+    "ipa": "/ˈhɪɫ/",
+    "vi": "ngọn đồi",
+    "tr": "tepe",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l3",
+    "example": {
+      "en": "From the top of the hill we saw the sea.",
+      "vi": "Từ trên đỉnh ngọn đồi chúng tôi nhìn thấy mặt biển.",
+      "tr": "Tepenin zirvesinden denizi görebildik."
+    }
+  },
+  {
+    "id": "a2_u18_coast_noun",
+    "en": "coast",
+    "pos": "noun",
+    "ipa": "/ˈkoʊst/",
+    "vi": "bờ biển, vùng duyên hải",
+    "tr": "kıyı, sahil şeridi",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l3",
+    "example": {
+      "en": "Strong autumn storms often hit the rocky western coast.",
+      "vi": "Những cơn bão mùa thu mạnh thường đổ bộ bờ biển tây.",
+      "tr": "Şiddetli sonbahar fırtınaları sık sık kayalık batı kıyısını vurur."
+    }
+  },
+  {
+    "id": "a2_u18_country_noun",
+    "en": "country",
+    "pos": "noun",
+    "ipa": "/ˈkəntɹi/",
+    "vi": "đất nước, quốc gia",
+    "tr": "ülke",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l4",
+    "example": {
+      "en": "Which country would you most like to explore someday?",
+      "vi": "Đất nước nào bạn muốn đặt chân khám phá nhất một ngày kia?",
+      "tr": "Bir gün en çok hangi ülkeyi keşfetmek isterdin?"
+    }
+  },
+  {
+    "id": "a2_u18_world_noun",
+    "en": "world",
+    "pos": "noun",
+    "ipa": "/ˈwɝɫd/",
+    "vi": "thế giới",
+    "tr": "dünya",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l4",
+    "emoji": "🌍",
+    "example": {
+      "en": "Travelers from around the world gather at this summer festival.",
+      "vi": "Du khách từ khắp thế giới tụ hội tại lễ hội hè này.",
+      "tr": "Dünyanın dört bir yanından gezginler bu yaz festivalinde buluşur."
+    }
+  },
+  {
+    "id": "a2_u18_flag_noun",
+    "en": "flag",
+    "pos": "noun",
+    "ipa": "/ˈfɫæɡ/",
+    "vi": "lá cờ",
+    "tr": "bayrak",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l4",
+    "emoji": "🚩",
+    "example": {
+      "en": "A red flag on the beach warns swimmers of waves.",
+      "vi": "Lá cờ đỏ trên bãi biển cảnh báo người bơi về sóng lớn.",
+      "tr": "Plajdaki kırmızı bayrak yüzücüleri dalgalara karşı uyarır."
+    }
+  },
+  {
+    "id": "a2_u18_castle_noun",
+    "en": "castle",
+    "pos": "noun",
+    "ipa": "/ˈkæsəɫ/",
+    "vi": "lâu đài",
+    "tr": "kale, şato",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l4",
+    "emoji": "🏰",
+    "example": {
+      "en": "Thick stone walls still surround the medieval hilltop castle.",
+      "vi": "Những bức tường đá dày vẫn bao quanh lâu đài trên đồi.",
+      "tr": "Kalın taş duvarlar tepedeki ortaçağ kalesini hala çevreliyor."
+    }
+  },
+  {
+    "id": "a2_u18_tower_noun",
+    "en": "tower",
+    "pos": "noun",
+    "ipa": "/ˈtaʊɝ/",
+    "vi": "tòa tháp",
+    "tr": "kule",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l4",
+    "emoji": "🗼",
+    "example": {
+      "en": "Climb the bell tower for a wide view over rooftops.",
+      "vi": "Hãy leo lên tháp chuông để ngắm toàn cảnh những mái nhà.",
+      "tr": "Çatıların üzerinden geniş bir manzara görmek için çan kulesine çıkın."
+    }
+  },
+  {
+    "id": "a2_u18_storm_noun",
+    "en": "storm",
+    "pos": "noun",
+    "ipa": "/ˈstɔɹm/",
+    "vi": "cơn bão, giông bão",
+    "tr": "fırtına",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l5",
+    "emoji": "⛈️",
+    "example": {
+      "en": "Close every shutter tightly before the coastal storm arrives.",
+      "vi": "Hãy đóng chặt mọi cánh cửa chớp trước khi bão biển tới.",
+      "tr": "Kıyı fırtınası ulaşmadan önce her panjuru sıkıca kapatın."
+    }
+  },
+  {
+    "id": "a2_u18_fog_noun",
+    "en": "fog",
+    "pos": "noun",
+    "ipa": "/ˈfɑɡ/",
+    "vi": "sương mù",
+    "tr": "sis",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l5",
+    "emoji": "🌫️",
+    "example": {
+      "en": "Thick river fog hid the suspension bridge until nine.",
+      "vi": "Sương mù dày trên sông che khuất cầu treo tới chín giờ.",
+      "tr": "Yoğun nehir sisi saat dokuza kadar asma köprüyü gizledi."
+    }
+  },
+  {
+    "id": "a2_u18_thunder_noun",
+    "en": "thunder",
+    "pos": "noun",
+    "ipa": "/ˈθəndɝ/",
+    "vi": "tiếng sấm",
+    "tr": "gök gürültüsü",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l5",
+    "example": {
+      "en": "Loud thunder woke our puppy in the middle of night.",
+      "vi": "Tiếng sấm lớn đánh thức chú cún giữa đêm khuya.",
+      "tr": "Yüksek gök gürültüsü gecenin bir yarısı yavru köpeğimizi uyandırdı."
+    }
+  },
+  {
+    "id": "a2_u18_ice_noun",
+    "en": "ice",
+    "pos": "noun",
+    "ipa": "/ˈaɪs/",
+    "vi": "băng, nước đá",
+    "tr": "buz",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l5",
+    "emoji": "🧊",
+    "example": {
+      "en": "Walk slowly because thin ice covers the stone steps.",
+      "vi": "Hãy bước chậm vì có lớp băng mỏng phủ bậc thềm đá.",
+      "tr": "Taş basamakları ince bir buz tabakası kapladığı için yavaş yürüyün."
+    }
+  },
+  {
+    "id": "a2_u18_rainbow_noun",
+    "en": "rainbow",
+    "pos": "noun",
+    "ipa": "/ˈɹeɪnˌboʊ/",
+    "vi": "cầu vồng",
+    "tr": "gökkuşağı",
+    "cefr": "A2",
+    "unitId": "u18",
+    "lessonId": "u18_l5",
+    "emoji": "🌈",
+    "example": {
+      "en": "A bright double rainbow appeared right after the shower ended.",
+      "vi": "Một cầu vồng đôi rực rỡ hiện ra ngay sau cơn mưa rào.",
+      "tr": "Sağanak biter bitmez parlak bir çifte gökkuşağı belirdi."
     }
   }
 ];

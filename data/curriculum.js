@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (16 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (18 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -1186,6 +1186,157 @@ window.CURRICULUM_UNITS = [
           "a2_u16_gift_noun",
           "a2_u16_bottle_noun",
           "a2_u16_box_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u17",
+    "cefr": "A2",
+    "order": 17,
+    "icon": "plane",
+    "color": "#2563eb",
+    "legacyWorlds": [
+      "travel",
+      "vehicles"
+    ],
+    "titleVi": "Du lịch, Sân bay & Kỳ nghỉ",
+    "titleTr": "Seyahat, Havalimanı ve Tatil",
+    "lessons": [
+      {
+        "id": "u17_l1",
+        "titleVi": "Thủ tục sân bay",
+        "titleTr": "Havalimanı İşlemleri",
+        "wordIds": [
+          "a2_u17_airport_noun",
+          "a2_u17_passport_noun",
+          "a2_u17_luggage_noun",
+          "a2_u17_suitcase_noun",
+          "a2_u17_flight_noun"
+        ]
+      },
+      {
+        "id": "u17_l2",
+        "titleVi": "Lưu trú & Hành khách",
+        "titleTr": "Konaklama ve Yolcular",
+        "wordIds": [
+          "a2_u17_passenger_noun",
+          "a2_u17_holiday_noun",
+          "a2_u17_guest_noun",
+          "a2_u17_guide_noun",
+          "a2_u17_tent_noun"
+        ]
+      },
+      {
+        "id": "u17_l3",
+        "titleVi": "Đặt chỗ & Khởi hành",
+        "titleTr": "Rezervasyon ve Hareket",
+        "wordIds": [
+          "a2_u17_camp_verb",
+          "a2_u17_pack_verb",
+          "a2_u17_leave_verb",
+          "a2_u17_visit_verb",
+          "a2_u17_stay_verb"
+        ]
+      },
+      {
+        "id": "u17_l4",
+        "titleVi": "Khám phá vùng đất mới",
+        "titleTr": "Yeni Yerler ve Macera",
+        "wordIds": [
+          "a2_u17_adventure_noun",
+          "a2_u17_abroad_adv",
+          "a2_u17_foreign_adj",
+          "a2_u17_harbor_noun",
+          "a2_u17_island_noun"
+        ]
+      },
+      {
+        "id": "u17_l5",
+        "titleVi": "Cầu cống, Giao thông & Chậm trễ",
+        "titleTr": "Köprü, Trafik ve Gecikme",
+        "wordIds": [
+          "a2_u17_bridge_noun",
+          "a2_u17_traffic_noun",
+          "a2_u17_check_in_phrase",
+          "a2_u17_take_off_phrase",
+          "a2_u17_delay_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u18",
+    "cefr": "A2",
+    "order": 18,
+    "icon": "compass",
+    "color": "#059669",
+    "legacyWorlds": [
+      "travel",
+      "nature",
+      "weather"
+    ],
+    "titleVi": "Phương hướng & Địa lý",
+    "titleTr": "Yönler ve Coğrafya",
+    "lessons": [
+      {
+        "id": "u18_l1",
+        "titleVi": "Bốn phương & La bàn",
+        "titleTr": "Dört Yön ve Pusula",
+        "wordIds": [
+          "a2_u18_north_noun",
+          "a2_u18_south_noun",
+          "a2_u18_east_noun",
+          "a2_u18_west_noun",
+          "a2_u18_compass_noun"
+        ]
+      },
+      {
+        "id": "u18_l2",
+        "titleVi": "Chỉ đường trên phố",
+        "titleTr": "Yol Tarifi",
+        "wordIds": [
+          "a2_u18_corner_noun",
+          "a2_u18_cross_verb",
+          "a2_u18_straight_adv",
+          "a2_u18_opposite_adj",
+          "a2_u18_path_noun"
+        ]
+      },
+      {
+        "id": "u18_l3",
+        "titleVi": "Địa hình thiên nhiên",
+        "titleTr": "Yeryüzü Şekilleri",
+        "wordIds": [
+          "a2_u18_forest_noun",
+          "a2_u18_desert_noun",
+          "a2_u18_valley_noun",
+          "a2_u18_hill_noun",
+          "a2_u18_coast_noun"
+        ]
+      },
+      {
+        "id": "u18_l4",
+        "titleVi": "Đất nước & Kiến trúc xưa",
+        "titleTr": "Ülke, Sınır ve Tarihi Yapılar",
+        "wordIds": [
+          "a2_u18_country_noun",
+          "a2_u18_world_noun",
+          "a2_u18_flag_noun",
+          "a2_u18_castle_noun",
+          "a2_u18_tower_noun"
+        ]
+      },
+      {
+        "id": "u18_l5",
+        "titleVi": "Hiện tượng thời tiết mạnh",
+        "titleTr": "Hava Olayları",
+        "wordIds": [
+          "a2_u18_storm_noun",
+          "a2_u18_fog_noun",
+          "a2_u18_thunder_noun",
+          "a2_u18_ice_noun",
+          "a2_u18_rainbow_noun"
         ]
       }
     ]
