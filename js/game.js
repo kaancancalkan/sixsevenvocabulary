@@ -550,9 +550,10 @@ function startWeakWordsLesson(opts = {}) {
     }
     resumed = hasMeaningfulSessionProgress(cached);
   } else {
-    let dueWeak = getDueAndWeakWords();
+    const dueWeak = getDueAndWeakWords();
     if (!dueWeak.length) {
-      dueWeak = VOCAB_ALL.slice(0, 5);
+      showToast(t("weakReviewEmptyDesc"));
+      return;
     }
     const targetWords = dueWeak.slice(0, 6);
     // Ensure Match Pairs step always has at least 4 distinct non-synonym words

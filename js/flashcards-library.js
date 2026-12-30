@@ -30,7 +30,7 @@
     function renderFlashcard() {
       const fillEl = document.getElementById("fc-progress-fill");
       const streakEl = document.getElementById("fc-streak-pill");
-      if (streakEl) streakEl.textContent = `🔥 ${fcStreak}`;
+      if (streakEl) streakEl.textContent = `${fcStreak}`;
 
       if (!fcDeck.length) {
         if (fillEl) fillEl.style.width = "100%";
@@ -62,28 +62,37 @@
       cardEl.classList.add("fc-deal-in");
 
       document.getElementById("fc-counter").textContent = `${doneCount + 1} / ${fcTotal}`;
-      document.getElementById("fc-front-badge").textContent = `${w.cefr} • ${w.groupName.toUpperCase()}`;
+      document.getElementById("fc-front-badge").textContent = `${w.cefr} · ${w.groupName}`;
 
       const fcEmoji = document.getElementById("fc-emoji");
-      fcEmoji.textContent = w.emoji;
-      fcEmoji.setAttribute("data-speak", w.en);
-      fcEmoji.setAttribute("data-stop-flip", "1");
-      fcEmoji.title = `Tap to hear "${w.en}"`;
+      if (w.emoji) {
+        fcEmoji.textContent = w.emoji;
+        fcEmoji.setAttribute("data-speak", w.en);
+        fcEmoji.setAttribute("data-stop-flip", "1");
+        fcEmoji.classList.remove("hidden");
+      } else {
+        fcEmoji.textContent = "";
+        fcEmoji.classList.add("hidden");
+      }
 
       document.getElementById("fc-en").innerHTML = renderSpeakableWords(w.en, "duo-word-lg");
-      document.getElementById("fc-back-en").innerHTML = renderSpeakableWords(w.en, "duo-word-inline text-amber-300");
+      document.getElementById("fc-back-en").innerHTML = renderSpeakableWords(w.en, "duo-word-inline");
 
       const sent = getWordExample(w);
-      let html = "";
-      if (state.lang === "tr") {
-        html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2"><span class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] text-amber-300">TR</span><span>${escapeHtmlAttr(w.tr)}</span></div>`;
-      } else {
-        html += `<div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2"><span class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[10px] text-sky-300">VN</span><span>${escapeHtmlAttr(w.vi)}</span></div>`;
-      }
-      html += `<div class="mt-2 p-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-200">${renderSpeakableWords(sent.en, "duo-word-sm text-sky-200")}</div>`;
-      document.getElementById("fc-translations").innerHTML = html;
+      const meaningText = state.lang === "tr" ? w.tr : w.vi;
+      const sentTrans = state.lang === "tr" ? sent.tr : sent.vi;
+      document.getElementById("fc-translations").innerHTML = `
+        <div class="fc-meaning-box">
+          <span class="font-display" style="font-size:19px;">${escapeHtmlAttr(meaningText)}</span>
+          ${w.ipa ? `<span class="font-mono text-muted" style="font-size:12.5px;">${escapeHtmlAttr(w.ipa)}</span>` : ""}
+        </div>
+        <div class="fc-example-box">
+          <div>${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
+          ${sentTrans ? `<div class="text-muted" style="font-size:12.5px; margin-top:4px;">${escapeHtmlAttr(sentTrans)}</div>` : ""}
+        </div>
+      `;
 
-      // Duolingo-style 4-tile interactive meaning quiz directly below the 3D Roblox card (sibling controls, zero nested buttons)
+      // 4-tile interactive meaning quiz directly below the flashcard (sibling controls, zero nested buttons)
       const quizArea = document.getElementById("fc-quiz-area");
       if (quizArea) {
         const distractors = typeof pickStrictDistractors === "function"
@@ -97,10 +106,10 @@
           <div class="choice-tile" data-fc-correct="${isRight}">
             <button type="button" class="choice-answer-btn" data-fc-correct="${isRight}" data-choice-index="${idx}" onclick="answerFlashcardQuiz(this, ${isRight})">
               <span class="choice-keycap">${idx + 1}</span>
-              <span class="leading-snug truncate-2">${escapeHtmlAttr(formatMeaning(opt))}</span>
+              <span>${escapeHtmlAttr(formatMeaning(opt))}</span>
             </button>
             <button type="button" class="choice-speak-btn" data-speak="${safeEn}" aria-label="Pronounce ${safeEn}">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
             </button>
           </div>`;
         }).join("");
@@ -119,7 +128,7 @@
       if (isRight) {
         if (tile) tile.classList.add("is-correct");
         fcStreak++;
-        if (streakEl) streakEl.textContent = `🔥 ${fcStreak}`;
+        if (streakEl) streakEl.textContent = `${fcStreak}`;
         state.bux += 15;
         if (typeof recordWordResult === "function") recordWordResult(w, true);
         else state.mastered[w.en] = (state.mastered[w.en] || 0) + 1;
@@ -144,7 +153,7 @@
           el.classList.add("is-correct-hint");
         });
         fcStreak = 0;
-        if (streakEl) streakEl.textContent = `🔥 0`;
+        if (streakEl) streakEl.textContent = `0`;
         document.getElementById("fc-card")?.classList.add("is-flipped");
         Sound.cry();
         animateMascots("67-cry");
@@ -258,32 +267,30 @@
       document.getElementById("lib-tbody").innerHTML = slice.map(w => {
         const safeEn = escapeHtmlAttr(w.en);
         const sent = getWordExample(w);
-        const emojiSpan = w.emoji
-          ? `<span class="select-none cursor-pointer" data-speak="${safeEn}" title="Tap to pronounce">${w.emoji}</span>`
-          : "";
+        const posKey = `pos_${w.pos}`;
+        const posLabel = w.pos ? (t(posKey) !== posKey ? t(posKey) : w.pos) : "";
         return `
-        <tr class="lib-row transition-colors">
-          <td class="p-3">
-            <div class="flex flex-col gap-0.5">
-              <div class="inline-flex items-center gap-2 flex-wrap">
-                ${emojiSpan}
-                ${renderSpeakableWords(w.en, "duo-word-inline font-extrabold")}
-                ${w.ipa ? `<span class="font-mono text-[11px] xp-meta-text">${escapeHtmlAttr(w.ipa)}</span>` : ""}
-                ${w.pos ? `<span class="px-1.5 py-0.5 rounded bg-black/5 font-mono text-[10px] uppercase xp-meta-text">${escapeHtmlAttr(w.pos)}</span>` : ""}
+        <tr class="lib-row">
+          <td>
+            <div class="stack-sm" style="gap:4px;">
+              <div class="flex-row-wrap" style="gap:6px;">
+                ${renderSpeakableWords(w.en, "duo-word-inline")}
+                ${w.ipa ? `<span class="font-mono text-muted" style="font-size:12px;">${escapeHtmlAttr(w.ipa)}</span>` : ""}
+                ${posLabel ? `<span class="tag-pill">${escapeHtmlAttr(posLabel)}</span>` : ""}
               </div>
-              <div class="text-[11px] xp-meta-text">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
+              <div class="text-muted" style="font-size:12.5px;">${renderSpeakableWords(sent.en, "duo-word-sm")}</div>
             </div>
           </td>
-          ${showVi ? `<td class="p-3 lib-cell-muted">${escapeHtmlAttr(w.vi)}</td>` : ""}
-          ${showTr ? `<td class="p-3 lib-cell-muted">${escapeHtmlAttr(w.tr)}</td>` : ""}
-          <td class="p-3"><span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-bold border cefr-${w.cefr}">${w.cefr}</span></td>
-          <td class="p-3 text-center">
-            <div class="inline-flex items-center justify-center gap-1">
-              <button type="button" data-speak="${safeEn}" class="lib-audio-btn" title="Normal speed" aria-label="Pronounce ${safeEn}">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.5 4.2 5.2 7.5H2.5v5h2.7l4.3 3.3V4.2Zm3.7 2.3a1 1 0 0 1 1.4 0 5.2 5.2 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3.2 3.2 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/></svg>
+          ${showVi ? `<td>${escapeHtmlAttr(w.vi)}</td>` : ""}
+          ${showTr ? `<td>${escapeHtmlAttr(w.tr)}</td>` : ""}
+          <td><span class="cefr-badge cefr-${w.cefr}">${w.cefr}</span></td>
+          <td style="text-align:center;">
+            <div class="flex-row-wrap" style="justify-content:center; gap:6px; flex-wrap:nowrap;">
+              <button type="button" data-speak="${safeEn}" class="lib-audio-btn" aria-label="Pronounce ${safeEn}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
               </button>
-              <button type="button" data-speak="${safeEn}" data-speak-slow="1" class="lib-audio-btn lib-audio-slow" title="Slow Duolingo turtle speed (0.68x)" aria-label="Pronounce ${safeEn} slowly">
-                🐢
+              <button type="button" data-speak="${safeEn}" data-speak-slow="1" class="lib-audio-btn font-mono" style="font-size:11px; padding:0 8px;" aria-label="Pronounce ${safeEn} slowly">
+                0.68x
               </button>
             </div>
           </td>

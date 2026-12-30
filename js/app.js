@@ -173,18 +173,64 @@
       saveState();
     }
 
-    function toggleAmbientMotion() {
-      const paused = document.body.classList.toggle("ambient-paused");
-      const btn = document.getElementById("motion-btn");
-      const pauseIcon = document.getElementById("motion-icon-pause");
-      const playIcon = document.getElementById("motion-icon-play");
-      if (pauseIcon) pauseIcon.classList.toggle("hidden", paused);
-      if (playIcon) playIcon.classList.toggle("hidden", !paused);
-      if (btn) {
-        const label = paused ? "Resume background motion" : "Pause background motion";
-        btn.title = label;
-        btn.setAttribute("aria-label", label);
+    function exportProgressBackup() {
+      const payload = {
+        schemaVersion: 4,
+        exportedAt: new Date().toISOString(),
+        state,
+        levelCache: typeof LevelCache !== "undefined" ? LevelCache.load() : null
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sixseven-vocab-backup-${getTodayStr()}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      const stEl = document.getElementById("backup-status");
+      if (stEl) stEl.textContent = t("backupExportedToast");
+      showToast(t("backupExportedToast"));
+    }
+
+    function applyProgressBackupObject(parsed) {
+      if (!parsed || typeof parsed !== "object") return false;
+      const incomingState = parsed.state && typeof parsed.state === "object" ? parsed.state : parsed;
+      if (typeof incomingState.bux !== "number" && typeof incomingState.xp !== "number" && !incomingState.wordProgress && !incomingState.lessonProgress) {
+        return false;
       }
+      const migrated = typeof migrateSavedStateToV4 === "function" ? migrateSavedStateToV4(incomingState) : incomingState;
+      if (migrated.lang === "both" || (migrated.lang !== "vi" && migrated.lang !== "tr")) {
+        migrated.lang = "vi";
+      }
+      state = { ...state, ...migrated };
+      if (parsed.levelCache && typeof parsed.levelCache === "object" && typeof LevelCache !== "undefined") {
+        const sanitized = typeof sanitizeLevelCacheToV4 === "function" ? sanitizeLevelCacheToV4(parsed.levelCache) : parsed.levelCache;
+        LevelCache.save(sanitized);
+      }
+      saveState();
+      setLang(state.lang);
+      updateHUD();
+      renderStages();
+      renderMascotGear();
+      return true;
+    }
+
+    function importProgressBackup(ev) {
+      const file = ev?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const stEl = document.getElementById("backup-status");
+        try {
+          const parsed = JSON.parse(String(e.target?.result || ""));
+          if (!applyProgressBackupObject(parsed)) throw new Error("Invalid schema");
+          if (stEl) stEl.textContent = t("backupImportedToast");
+          showToast(t("backupImportedToast"));
+        } catch {
+          if (stEl) stEl.textContent = t("backupInvalidToast");
+          showToast(t("backupInvalidToast"));
+        }
+      };
+      reader.readAsText(file);
     }
 
     function bumpHudChip(el) {
@@ -193,29 +239,6 @@
       chip.classList.remove("hud-bump");
       void chip.offsetWidth;
       chip.classList.add("hud-bump");
-    }
-
-    function renderRobloxLeaderboard() {
-      const lbEl = document.getElementById("rblx-leaderboard-list");
-      if (!lbEl) return;
-      const bots = [
-        { name: "BaconHair99", xp: 180, isMe: false },
-        { name: "NoobMaster67", xp: 520, isMe: false },
-        { name: "ObbyQueen_VN", xp: 940, isMe: false },
-        { name: "BloxKing_TR", xp: 1450, isMe: false },
-        { name: "You (Hero)", xp: state.xp, isMe: true }
-      ];
-      bots.sort((a, b) => b.xp - a.xp);
-      const rankColors = ["text-amber-300", "text-slate-300", "text-amber-600", "text-slate-500"];
-      lbEl.innerHTML = bots.slice(0, 4).map((p, idx) => `
-        <div class="flex items-center justify-between gap-1.5 px-1.5 py-0.5 rounded-md ${p.isMe ? "bg-white/10 text-amber-300 font-extrabold" : "text-slate-300"}">
-          <span class="truncate flex items-center gap-1.5">
-            <span class="font-mono text-[10px] ${rankColors[idx] || "text-slate-500"}">#${idx + 1}</span>
-            <span class="truncate">${p.name}</span>
-          </span>
-          <span class="shrink-0 font-mono text-[11px] tabular-nums ${p.isMe ? "text-emerald-300" : "text-slate-400"}">${p.xp.toLocaleString()}</span>
-        </div>
-      `).join("");
     }
 
     function updateHUD() {
@@ -458,10 +481,6 @@
         window.CloudSync.init();
       }
 
-      if (typeof addRobloxChat === "function") {
-        addRobloxChat("Server", "Connected to 6-7 Vocab Obby Studio", "text-sky-400");
-        addRobloxChat("NoobMaster67", "Tap any English word to hear it like Duolingo!", "text-amber-300");
-      }
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }

@@ -149,6 +149,12 @@
         cloudSignedInToast: "Đã đăng nhập Google & đồng bộ đám mây!",
         cloudSignedOutToast: "Đã đăng xuất tài khoản Google.",
         cloudRestoredToast: "Đã tải tiến độ mới nhất từ đám mây!",
+        backupTitle: "Sao lưu & Khôi phục JSON",
+        backupExportBtn: "Xuất JSON",
+        backupImportBtn: "Nhập JSON",
+        backupExportedToast: "Đã tải xuống tệp sao lưu JSON",
+        backupImportedToast: "Đã khôi phục tiến độ từ tệp JSON",
+        backupInvalidToast: "Tệp sao lưu JSON không hợp lệ",
         happy67: ["6-7 nhảy cực sung! Chuẩn nhịp rồi, giữ chuỗi combo nhé!", "SIX-SEVEN DANCE! Vũ điệu chiến thắng mượt như pro!", "6-7! Vừa nhảy vừa ăn điểm XP!"],
         oofMsg: ["Hu hu... sai mất rồi! Nhân vật đang khóc nhè, xem đáp án bên dưới nhé!", "Oa oa! Trượt câu này rồi, lau nước mắt thử lại nào!", "Hu hu! Đừng buồn, xem từ đúng rồi nhảy tiếp nhé!"]
       },
@@ -299,6 +305,12 @@
         cloudSignedInToast: "Google ile giriş yapıldı, bulut kaydı aktif!",
         cloudSignedOutToast: "Google hesabından çıkış yapıldı.",
         cloudRestoredToast: "En güncel ilerleme buluttan geri yüklendi!",
+        backupTitle: "JSON Yedekleme & Geri Yükleme",
+        backupExportBtn: "JSON İndir",
+        backupImportBtn: "JSON Yükle",
+        backupExportedToast: "İlerleme yedeği JSON olarak indirildi",
+        backupImportedToast: "İlerleme JSON yedeğinden geri yüklendi",
+        backupInvalidToast: "Geçersiz JSON yedek dosyası",
         happy67: ["6-7 DANS ŞOV! Tam isabet, karakter pistin tozunu atıyor!", "SIX-SEVEN! Hem dans hem 6-7 kombosu, seriyi bozma!", "6-7! Harika ritim, BloxBux ve XP eklendi!"],
         oofMsg: ["Ühüü... yanlış oldu, karakter hüngür hüngür ağlıyor! Doğru cevaba göz at.", "Bööhüü! Gözyaşları sel oldu... Doğrusunu öğrenip bir sonrakinde dans edelim!", "Ühüü! Bu soru kaçtı, gözyaşlarını silip devam et!"]
       }

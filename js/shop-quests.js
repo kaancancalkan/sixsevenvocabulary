@@ -1,18 +1,22 @@
     const HATS = [
-      { id: "none", name: "Bacon Hair (Default)", icon: "🥓", price: 0 },
-      { id: "crown", name: "Blox Crown", icon: "👑", price: 120 },
-      { id: "dominus", name: "6-7 Dominus Aureus", icon: "😈", price: 250 },
-      { id: "wings", name: "Rainbow Obby Wings", icon: "🌈", price: 200 },
-      { id: "viking", name: "Valkyrie Helm", icon: "🛡️", price: 150 },
-      { id: "tophat", name: "Builder Club Hat", icon: "🎩", price: 180 }
+      { id: "none", nameVi: "Mặc định", nameTr: "Varsayılan", icon: "01", price: 0 },
+      { id: "crown", nameVi: "Vương miện vàng", nameTr: "Altın taç", icon: "02", price: 120 },
+      { id: "dominus", nameVi: "Mũ hào quang 6-7", nameTr: "6-7 Başlık", icon: "03", price: 250 },
+      { id: "wings", nameVi: "Cánh cầu vồng", nameTr: "Gökkuşağı kanat", icon: "04", price: 200 },
+      { id: "viking", nameVi: "Mũ chiến binh", nameTr: "Miğfer", icon: "05", price: 150 },
+      { id: "tophat", nameVi: "Mũ chóp cao", nameTr: "Silindir şapka", icon: "06", price: 180 }
     ];
     const PETS = [
-      { id: "none", name: "No Companion", icon: "—", price: 0 },
-      { id: "cat", name: "Cube Cat", icon: "🐱", price: 140 },
-      { id: "doge", name: "Golden Doge", icon: "🐶", price: 200 },
-      { id: "dragon", name: "Neon 6-7 Dragon", icon: "🐉", price: 320 },
-      { id: "slime", name: "Studio Slime", icon: "🟢", price: 110 }
+      { id: "none", nameVi: "Không có", nameTr: "Yok", icon: "—", price: 0 },
+      { id: "cat", nameVi: "Mèo vuông", nameTr: "Küp kedi", icon: "🐱", price: 140 },
+      { id: "doge", nameVi: "Cún vàng", nameTr: "Altın köpek", icon: "🐶", price: 200 },
+      { id: "dragon", nameVi: "Rồng nhỏ 6-7", nameTr: "6-7 Ejderha", icon: "🐉", price: 320 },
+      { id: "slime", nameVi: "Khối xanh", nameTr: "Yeşil küp", icon: "04", price: 110 }
     ];
+
+    function itemLocName(item) {
+      return state.lang === "tr" ? (item.nameTr || item.nameVi) : (item.nameVi || item.nameTr);
+    }
 
     function renderMascotGear() {
       const hat = state.equippedHat;
@@ -52,29 +56,35 @@
     }
 
     function renderShop() {
-      document.getElementById("shop-hats").innerHTML = HATS.map(h => {
-        const owned = state.ownedHats.includes(h.id);
-        const eq = state.equippedHat === h.id;
-        return `<div class="shop-item-tile ${eq ? "is-equipped" : ""}">
-          <div class="w-11 h-11 rounded-xl bg-black/5 border-2 border-slate-700/40 flex items-center justify-center text-2xl shadow-sm">${h.icon}</div>
-          <div class="font-display font-bold text-sm leading-tight">${escapeHtmlAttr(h.name)}</div>
-          <button type="button" onclick="buyOrEquip('hat','${h.id}',${h.price})" class="rblx-btn ${eq ? "btn-rblx-green" : owned ? "btn-rblx-blue" : "btn-rblx-yellow"} px-3 py-1.5 text-xs w-full">
-            ${eq ? escapeHtmlAttr(t("shopEquipped")) : owned ? escapeHtmlAttr(t("shopEquip")) : `${h.price} Bux`}
-          </button>
-        </div>`;
-      }).join("");
+      const hatsEl = document.getElementById("shop-hats");
+      const petsEl = document.getElementById("shop-pets");
+      if (hatsEl) {
+        hatsEl.innerHTML = HATS.map(h => {
+          const owned = state.ownedHats.includes(h.id);
+          const eq = state.equippedHat === h.id;
+          return `<div class="shop-item-tile ${eq ? "is-equipped" : ""}">
+            <div class="shop-icon-box font-mono">${escapeHtmlAttr(h.icon)}</div>
+            <div class="font-display" style="font-size:14.5px; line-height:1.25;">${escapeHtmlAttr(itemLocName(h))}</div>
+            <button type="button" onclick="buyOrEquip('hat','${h.id}',${h.price})" class="toy-btn ${eq ? "btn-green" : owned ? "btn-rblx-white" : "btn-yellow"}" style="width:100%; font-size:13px;">
+              ${eq ? escapeHtmlAttr(t("shopEquipped")) : owned ? escapeHtmlAttr(t("shopEquip")) : `${h.price} Bux`}
+            </button>
+          </div>`;
+        }).join("");
+      }
 
-      document.getElementById("shop-pets").innerHTML = PETS.map(p => {
-        const owned = state.ownedPets.includes(p.id);
-        const eq = state.equippedPet === p.id;
-        return `<div class="shop-item-tile ${eq ? "is-equipped" : ""}">
-          <div class="w-11 h-11 rounded-xl bg-black/5 border-2 border-slate-700/40 flex items-center justify-center text-2xl font-mono font-bold shadow-sm">${p.icon}</div>
-          <div class="font-display font-bold text-sm leading-tight">${escapeHtmlAttr(p.name)}</div>
-          <button type="button" onclick="buyOrEquip('pet','${p.id}',${p.price})" class="rblx-btn ${eq ? "btn-rblx-green" : owned ? "btn-rblx-blue" : "btn-rblx-yellow"} px-3 py-1.5 text-xs w-full">
-            ${eq ? escapeHtmlAttr(t("shopEquipped")) : owned ? escapeHtmlAttr(t("shopEquip")) : `${p.price} Bux`}
-          </button>
-        </div>`;
-      }).join("");
+      if (petsEl) {
+        petsEl.innerHTML = PETS.map(p => {
+          const owned = state.ownedPets.includes(p.id);
+          const eq = state.equippedPet === p.id;
+          return `<div class="shop-item-tile ${eq ? "is-equipped" : ""}">
+            <div class="shop-icon-box font-mono">${escapeHtmlAttr(p.icon)}</div>
+            <div class="font-display" style="font-size:14.5px; line-height:1.25;">${escapeHtmlAttr(itemLocName(p))}</div>
+            <button type="button" onclick="buyOrEquip('pet','${p.id}',${p.price})" class="toy-btn ${eq ? "btn-green" : owned ? "btn-rblx-white" : "btn-yellow"}" style="width:100%; font-size:13px;">
+              ${eq ? escapeHtmlAttr(t("shopEquipped")) : owned ? escapeHtmlAttr(t("shopEquip")) : `${p.price} Bux`}
+            </button>
+          </div>`;
+        }).join("");
+      }
     }
 
     function buyOrEquip(type, id, price) {
@@ -83,13 +93,12 @@
         if (type === "hat") state.equippedHat = id; else state.equippedPet = id;
         Sound.coin();
       } else {
-        if (state.bux < price) { showToast(`${price} Bux — ${t("shopNeedBuxToast")}`); return; }
+        if (state.bux < price) { showToast(`${price} Bux · ${t("shopNeedBuxToast")}`); return; }
         state.bux -= price;
         ownedArr.push(id);
         if (type === "hat") state.equippedHat = id; else state.equippedPet = id;
         Sound.crate();
         animateMascots("cheer");
-        if (typeof addRobloxChat === "function") addRobloxChat("Catalog", `Equipped ${id}`, "text-amber-300");
         spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 22);
       }
       saveState();
@@ -118,18 +127,18 @@
       ];
       const pick = pool[Math.floor(Math.random() * pool.length)];
       const ownedArr = pick.kind === "hat" ? state.ownedHats : state.ownedPets;
+      const pickLabel = itemLocName(pick);
       let msg = "";
       if (ownedArr.includes(pick.id)) {
         state.bux += 60;
-        msg = `${t("shopCrateDupPrefix")} ${pick.name} ${t("shopCrateDupSuffix")}`;
+        msg = `${t("shopCrateDupPrefix")} ${pickLabel} ${t("shopCrateDupSuffix")}`;
       } else {
         ownedArr.push(pick.id);
         if (pick.kind === "hat") state.equippedHat = pick.id; else state.equippedPet = pick.id;
-        msg = `${t("shopCrateUnlockPrefix")} ${pick.icon} ${pick.name}`;
+        msg = `${t("shopCrateUnlockPrefix")} ${pickLabel}`;
       }
       Sound.crate();
       animateMascots("67-happy");
-      if (typeof addRobloxChat === "function") addRobloxChat("Crate", msg, "text-emerald-400");
       spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.35, 32, ["6", "7"]);
       const res = document.getElementById("crate-result");
       if (res) { res.textContent = msg; res.classList.remove("hidden"); }
@@ -434,50 +443,43 @@
         const nodesHtml = branch.nodes.map((node, idx) => {
           const st = getQuestTreeNodeStatus(node);
           const tierLabel = ["I", "II", "III"][node.tier - 1] || String(node.tier);
-          const btnClass = st.claimed
-            ? "btn-rblx-white"
-            : st.ready
-              ? "btn-rblx-green"
-              : "btn-rblx-white";
+          const btnClass = st.ready ? "btn-green" : "btn-rblx-white";
           const btnLabel = st.claimed
             ? t("questsClaimedCheck")
             : !st.prereqMet
-              ? `🔒 ${t("questsLocked")}`
+              ? t("questsLocked")
               : st.ready
                 ? `${t("questsClaimBtn")} +${node.rewardBux}`
                 : `+${node.rewardBux} Bux`;
           const connector = idx < branch.nodes.length - 1
-            ? `<div class="ml-5 h-3 w-0.5 ${st.claimed ? "bg-emerald-500" : "bg-slate-500/35"}"></div>`
+            ? `<div class="trail-connector ${st.claimed ? "is-done" : ""}" style="margin:4px 0 4px 14px; height:12px;"></div>`
             : "";
 
           return `<div>
-            <div class="p-3 rounded-2xl border-2 ${st.ready ? "border-emerald-500 bg-emerald-500/10" : st.claimed ? "border-slate-500/30 bg-black/5 opacity-80" : !st.prereqMet ? "border-slate-700/25 bg-black/5 opacity-60" : "border-slate-700/40 bg-black/5"} space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-start gap-2.5 min-w-0">
-                  <span class="w-7 h-7 rounded-lg flex items-center justify-center font-mono font-bold text-xs shrink-0 ${st.claimed ? "bg-emerald-600 text-white" : st.prereqMet ? "bg-slate-900 text-amber-300" : "bg-slate-700/40 text-slate-400"}">${tierLabel}</span>
-                  <div class="min-w-0">
-                    <div class="font-display font-bold text-sm leading-tight">${escapeHtmlAttr(qLoc(node, "title"))}</div>
-                    <div class="text-xs font-semibold xp-meta-text">${escapeHtmlAttr(qLoc(node, "desc"))} <span class="font-mono">(${st.current}/${st.target})</span></div>
-                    <div class="text-[11px] font-mono font-bold text-amber-500">+${node.rewardBux} Bux • +${node.rewardXP} XP</div>
+            <div class="quest-card ${st.ready ? "is-ready" : ""}">
+              <div class="flex-between" style="flex-wrap:nowrap;">
+                <div class="flex-row-wrap" style="align-items:flex-start; flex:1; min-width:0; flex-wrap:nowrap;">
+                  <span class="choice-keycap">${tierLabel}</span>
+                  <div style="min-width:0; flex:1;">
+                    <div class="font-display" style="font-size:14.5px; line-height:1.25;">${escapeHtmlAttr(qLoc(node, "title"))}</div>
+                    <div class="text-muted" style="font-size:12.5px;">${escapeHtmlAttr(qLoc(node, "desc"))} <span class="font-mono tabular-nums">(${st.current}/${st.target})</span></div>
+                    <div class="font-mono text-muted" style="font-size:11.5px;">+${node.rewardBux} Bux · +${node.rewardXP} XP</div>
                   </div>
                 </div>
-                <button type="button" onclick="claimQuestTreeNode('${node.id}')" ${st.ready ? "" : "disabled"} class="rblx-btn ${btnClass} px-3 py-1.5 text-xs shrink-0">
+                <button type="button" onclick="claimQuestTreeNode('${node.id}')" ${st.ready ? "" : "disabled"} class="toy-btn ${btnClass}" style="min-height:38px; padding:0 12px; font-size:12.5px; flex-shrink:0;">
                   ${escapeHtmlAttr(btnLabel)}
                 </button>
               </div>
-              <div class="w-full h-1.5 bg-slate-500/20 rounded-full overflow-hidden">
-                <div class="h-full transition-all duration-300" style="width:${st.pct}%; background:${branch.accent};"></div>
+              <div class="world-mastery-track">
+                <div class="world-mastery-fill" style="width:${st.pct}%;"></div>
               </div>
             </div>
             ${connector}
           </div>`;
         }).join("");
 
-        return `<div class="p-3 rounded-2xl border-2 border-slate-700/35 bg-black/5 space-y-2">
-          <div class="flex items-center gap-2 font-display font-bold text-sm">
-            <span>${branch.icon}</span>
-            <span>${escapeHtmlAttr(qLoc(branch, "name"))}</span>
-          </div>
+        return `<div class="quest-branch stack-sm">
+          <div class="font-display" style="font-size:14.5px;">${escapeHtmlAttr(qLoc(branch, "name"))}</div>
           <div>${nodesHtml}</div>
         </div>`;
       }).join("");
@@ -494,9 +496,6 @@
       state.bux += node.rewardBux;
       Sound.levelUp();
       spawnCubes(window.innerWidth * 0.5, window.innerHeight * 0.4, 24, ["6", "7"]);
-      if (typeof addRobloxChat === "function") {
-        addRobloxChat("QuestTree", `Unlocked ${qLoc(node, "title")} (+${node.rewardBux} Bux)`, "text-purple-300");
-      }
       showToast(`${t("questTreeToastPrefix")} ${qLoc(node, "title")} (+${node.rewardBux} Bux, +${node.rewardXP} XP)`);
       addXP(node.rewardXP);
       saveState();
@@ -511,18 +510,18 @@
         const tpl = QUEST_TEMPLATES.find(x => x.id === q.id) || q;
         const pct = Math.round((q.progress / q.target) * 100);
         const ready = q.progress >= q.target && !q.claimed;
-        return `<div class="p-3.5 rounded-2xl border-2 border-slate-700/40 bg-black/5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="font-display font-bold text-sm">${escapeHtmlAttr(qLoc(tpl, "title"))}</div>
-              <div class="text-xs font-semibold xp-meta-text">${escapeHtmlAttr(qLoc(tpl, "desc"))} <span class="font-mono">(${q.progress}/${q.target})</span></div>
+        return `<div class="quest-card ${ready ? "is-ready" : ""}">
+          <div class="flex-between" style="flex-wrap:nowrap;">
+            <div style="min-width:0; flex:1;">
+              <div class="font-display" style="font-size:14.5px;">${escapeHtmlAttr(qLoc(tpl, "title"))}</div>
+              <div class="text-muted" style="font-size:12.5px;">${escapeHtmlAttr(qLoc(tpl, "desc"))} <span class="font-mono tabular-nums">(${q.progress}/${q.target})</span></div>
             </div>
-            <button type="button" onclick="claimQuest('${q.id}')" ${ready ? "" : "disabled"} class="rblx-btn ${q.claimed ? "btn-rblx-white" : ready ? "btn-rblx-green" : "btn-rblx-white"} px-3 py-1.5 text-xs shrink-0">
+            <button type="button" onclick="claimQuest('${q.id}')" ${ready ? "" : "disabled"} class="toy-btn ${ready ? "btn-green" : "btn-rblx-white"}" style="min-height:38px; padding:0 12px; font-size:12.5px; flex-shrink:0;">
               ${q.claimed ? escapeHtmlAttr(t("questsClaimed")) : `+${q.reward} Bux`}
             </button>
           </div>
-          <div class="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
-            <div class="h-full bg-emerald-500 transition-all duration-300" style="width:${pct}%"></div>
+          <div class="world-mastery-track">
+            <div class="world-mastery-fill" style="width:${pct}%;"></div>
           </div>
         </div>`;
       }).join("");
@@ -530,7 +529,7 @@
       const allDone = state.daily.quests.every(q => q.progress >= q.target);
       const grandBtn = document.getElementById("dq-grand-btn");
       grandBtn.disabled = !allDone || state.daily.grandClaimed;
-      grandBtn.className = `rblx-btn ${allDone && !state.daily.grandClaimed ? "btn-rblx-green" : "btn-rblx-dark"} px-4 py-2 text-xs sm:text-sm w-full sm:w-auto shrink-0`;
+      grandBtn.className = `toy-btn ${allDone && !state.daily.grandClaimed ? "btn-green" : "btn-rblx-white"}`;
       grandBtn.textContent = state.daily.grandClaimed ? t("questsClaimed") : allDone ? t("questsClaim500") : t("questsLocked");
 
       renderQuestTreeBody();
