@@ -1,4 +1,4 @@
-/* Verified CEFR B1 Vocabulary (250 entries) — see data/SOURCES.md */
+/* Verified CEFR B1 Vocabulary (300 entries) — see data/SOURCES.md */
 window.VOCAB_B1 = [
   {
     "id": "b1_u29_interview_noun",
@@ -4034,6 +4034,821 @@ window.VOCAB_B1 = [
       "en": "Crispy crust is the baker's open secret: steam inside the oven.",
       "vi": "Vỏ bánh giòn là bí quyết của thợ bánh: hơi nước trong lò.",
       "tr": "Çıtır kabuk fırıncının açık sırrıdır: fırının içindeki buhar."
+    }
+  },
+  {
+    "id": "b1_u39_digital_adj",
+    "en": "digital",
+    "pos": "adj",
+    "ipa": "/ˈdɪdʒətəɫ/",
+    "vi": "kỹ thuật số",
+    "tr": "dijital, sayısal",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l1",
+    "example": {
+      "en": "Museums archived fragile nineteenth-century maps as sharp digital scans.",
+      "vi": "Bảo tàng lưu trữ bản đồ thế kỷ mười chín dưới dạng bản quét số.",
+      "tr": "Müzeler kırılgan on dokuzuncu yüzyıl haritalarını net dijital taramalar olarak arşivledi."
+    }
+  },
+  {
+    "id": "b1_u39_device_noun",
+    "en": "device",
+    "pos": "noun",
+    "ipa": "/dɪˈvaɪs/",
+    "vi": "thiết bị, máy móc",
+    "tr": "cihaz, aygıt",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l1",
+    "emoji": "📱",
+    "example": {
+      "en": "Switch handheld devices to airplane mode prior to cabin takeoff.",
+      "vi": "Hãy chuyển thiết bị cầm tay sang chế độ máy bay trước khi cất cánh.",
+      "tr": "Kalkıştan önce taşınabilir cihazları uçak moduna alın."
+    }
+  },
+  {
+    "id": "b1_u39_network_noun",
+    "en": "network",
+    "pos": "noun",
+    "ipa": "/ˈnɛtˌwɝk/",
+    "vi": "mạng lưới, hệ thống mạng",
+    "tr": "ağ, şebeke",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l1",
+    "example": {
+      "en": "High-speed rail forms a dense transport network across central Europe.",
+      "vi": "Đường sắt cao tốc tạo thành mạng lưới giao thông dày ở Trung Âu.",
+      "tr": "Yüksek hızlı demiryolu Orta Avrupa genelinde yoğun bir ulaşım ağı oluşturur."
+    }
+  },
+  {
+    "id": "b1_u39_software_noun",
+    "en": "software",
+    "pos": "noun",
+    "ipa": "/ˈsɔfˌwɛɹ/",
+    "vi": "phần mềm",
+    "tr": "yazılım",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l1",
+    "example": {
+      "en": "Open-source mapping software helped volunteers chart flooded village roads.",
+      "vi": "Phần mềm bản đồ mã nguồn mở giúp tình nguyện viên vẽ đường ngập.",
+      "tr": "Açık kaynaklı haritalama yazılımı gönüllülerin su basmış köy yollarını çizmesine yardım etti."
+    }
+  },
+  {
+    "id": "b1_u39_database_noun",
+    "en": "database",
+    "pos": "noun",
+    "ipa": "/ˈdætəˌbeɪs/",
+    "vi": "cơ sở dữ liệu",
+    "tr": "veritabanı",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l1",
+    "example": {
+      "en": "Botanists searched a global seed database for drought-resistant barley.",
+      "vi": "Nhà thực vật học tra cơ sở dữ liệu hạt giống tìm lúa mạch chịu hạn.",
+      "tr": "Botanikçiler kuraklığa dayanıklı arpa için küresel bir tohum veritabanını taradı."
+    }
+  },
+  {
+    "id": "b1_u39_update_verb",
+    "en": "update",
+    "pos": "verb",
+    "ipa": "/ˈəpˌdeɪt/",
+    "vi": "cập nhật",
+    "tr": "güncellemek",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l2",
+    "example": {
+      "en": "Remember to update navigation charts before sailing unfamiliar coastal waters.",
+      "vi": "Hãy nhớ cập nhật hải đồ trước khi đi thuyền vùng biển lạ.",
+      "tr": "Tanımadığınız kıyı sularında yelken açmadan önce seyir haritalarını güncellemeyi unutmayın."
+    }
+  },
+  {
+    "id": "b1_u39_connect_verb",
+    "en": "connect",
+    "pos": "verb",
+    "ipa": "/kəˈnɛkt/",
+    "vi": "kết nối, nối liền",
+    "tr": "bağlamak, bağlanmak",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l2",
+    "example": {
+      "en": "Two suspension bridges connect the rocky peninsula to the mainland.",
+      "vi": "Hai cây cầu treo nối bán đảo đá với vùng đất liền.",
+      "tr": "İki asma köprü kayalık yarımadayı anakaraya bağlar."
+    }
+  },
+  {
+    "id": "b1_u39_invent_verb",
+    "en": "invent",
+    "pos": "verb",
+    "ipa": "/ˌɪnˈvɛnt/",
+    "vi": "phát minh, sáng chế",
+    "tr": "icat etmek",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l2",
+    "example": {
+      "en": "Engineers invented a foldable solar lamp for mountain rescue packs.",
+      "vi": "Các kỹ sư đã phát minh đèn năng lượng mặt trời gấp gọn cứu hộ.",
+      "tr": "Mühendisler dağ kurtarma çantaları için katlanabilir bir güneş lambası icat etti."
+    }
+  },
+  {
+    "id": "b1_u39_invention_noun",
+    "en": "invention",
+    "pos": "noun",
+    "ipa": "/ˌɪnˈvɛnʃən/",
+    "vi": "phát minh, sáng chế",
+    "tr": "icat, buluş",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l2",
+    "emoji": "💡",
+    "example": {
+      "en": "The printing press remains a transformative invention in human history.",
+      "vi": "Máy in vẫn là một phát minh mang tính bước ngoặt của nhân loại.",
+      "tr": "Matbaa insanlık tarihinde dönüştürücü bir icat olmayı sürdürüyor."
+    }
+  },
+  {
+    "id": "b1_u39_design_verb",
+    "en": "design",
+    "pos": "verb",
+    "ipa": "/dɪˈzaɪn/",
+    "vi": "thiết kế",
+    "tr": "tasarlamak",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l2",
+    "example": {
+      "en": "Students designed a rainwater collector for the school greenhouse roof.",
+      "vi": "Học sinh thiết kế bộ thu nước mưa cho mái nhà kính trường.",
+      "tr": "Öğrenciler okul serasının çatısı için bir yağmur suyu toplayıcısı tasarladı."
+    }
+  },
+  {
+    "id": "b1_u39_system_noun",
+    "en": "system",
+    "pos": "noun",
+    "ipa": "/ˈsɪstəm/",
+    "vi": "hệ thống",
+    "tr": "sistem, düzenek",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l3",
+    "example": {
+      "en": "An underground heating system warms the stone library floor evenly.",
+      "vi": "Hệ thống sưởi ngầm làm ấm đều sàn đá của thư viện.",
+      "tr": "Yer altı ısıtma sistemi taş kütüphane zeminini eşit biçimde ısıtır."
+    }
+  },
+  {
+    "id": "b1_u39_technique_noun",
+    "en": "technique",
+    "pos": "noun",
+    "ipa": "/tɛkˈnik/",
+    "vi": "kỹ thuật, phương pháp",
+    "tr": "teknik, yöntem",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l3",
+    "example": {
+      "en": "Woodcarvers passed that joinery technique down without using a single nail.",
+      "vi": "Thợ chạm gỗ truyền lại kỹ thuật ghép mộng không cần một chiếc đinh.",
+      "tr": "Ahşap ustaları tek bir çivi bile kullanmayan o geçme tekniğini kuşaktan kuşağa aktardı."
+    }
+  },
+  {
+    "id": "b1_u39_process_noun",
+    "en": "process",
+    "pos": "noun",
+    "ipa": "/ˈpɹɑˌsɛs/",
+    "vi": "quy trình, quá trình",
+    "tr": "süreç, işlem",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l3",
+    "example": {
+      "en": "Natural cheese aging is a slow process that rewards patience.",
+      "vi": "Ủ phô mai tự nhiên là quá trình chậm rãi đền đáp sự kiên nhẫn.",
+      "tr": "Doğal peynir olgunlaştırma sabrı ödüllendiren yavaş bir süreçtir."
+    }
+  },
+  {
+    "id": "b1_u39_feature_noun",
+    "en": "feature",
+    "pos": "noun",
+    "ipa": "/ˈfitʃɝ/",
+    "vi": "tính năng, đặc điểm nổi bật",
+    "tr": "özellik, nitelik",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l3",
+    "example": {
+      "en": "Offline pronunciation lookup is my favorite feature of this dictionary.",
+      "vi": "Tra cứu phát âm ngoại tuyến là tính năng tôi thích nhất ở từ điển.",
+      "tr": "Çevrimdışı telaffuz arama bu sözlükte en sevdiğim özelliktir."
+    }
+  },
+  {
+    "id": "b1_u39_signal_noun",
+    "en": "signal",
+    "pos": "noun",
+    "ipa": "/ˈsɪɡnəɫ/",
+    "vi": "tín hiệu",
+    "tr": "sinyal, işaret",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l3",
+    "example": {
+      "en": "Thick granite canyon walls blocked our mobile phone signal completely.",
+      "vi": "Vách hẻm núi đá hoa cương dày chặn hoàn toàn tín hiệu điện thoại.",
+      "tr": "Kalın granit kanyon duvarları cep telefonu sinyalimizi tamamen kesti."
+    }
+  },
+  {
+    "id": "b1_u39_sensor_noun",
+    "en": "sensor",
+    "pos": "noun",
+    "ipa": "/ˈsɛnsɝ/",
+    "vi": "cảm biến",
+    "tr": "sensör, algılayıcı",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l4",
+    "example": {
+      "en": "A moisture sensor shuts off garden sprinklers whenever rain begins.",
+      "vi": "Cảm biến độ ẩm tự ngắt vòi tưới vườn mỗi khi trời đổ mưa.",
+      "tr": "Nem sensörü yağmur başladığında bahçe fıskiyelerini kapatır."
+    }
+  },
+  {
+    "id": "b1_u39_engine_noun",
+    "en": "engine",
+    "pos": "noun",
+    "ipa": "/ˈɛndʒən/",
+    "vi": "động cơ",
+    "tr": "motor",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l4",
+    "emoji": "⚙️",
+    "example": {
+      "en": "Ferry mechanics shut down the diesel engine once ropes were tied.",
+      "vi": "Thợ máy phà tắt động cơ dầu ngay khi dây neo buộc xong.",
+      "tr": "Halatlar bağlanır bağlanmaz feribot teknisyenleri dizel motoru durdurdu."
+    }
+  },
+  {
+    "id": "b1_u39_automatic_adj",
+    "en": "automatic",
+    "pos": "adj",
+    "ipa": "/ˌɔtəˈmætɪk/",
+    "vi": "tự động",
+    "tr": "otomatik",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l4",
+    "example": {
+      "en": "Automatic sliding doors help travelers wheel heavy carts inside easily.",
+      "vi": "Cửa trượt tự động giúp hành khách đẩy xe hành lý nặng dễ dàng.",
+      "tr": "Otomatik kayar kapılar yolcuların ağır arabaları içeri kolayca sürmesine yardımcı olur."
+    }
+  },
+  {
+    "id": "b1_u39_efficient_adj",
+    "en": "efficient",
+    "pos": "adj",
+    "ipa": "/ɪˈfɪʃənt/",
+    "vi": "tiết kiệm, hiệu suất cao",
+    "tr": "verimli, tasarruflu",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l4",
+    "synGroup": "efficient_effective",
+    "example": {
+      "en": "LED streetlamps are far more energy efficient than old sodium bulbs.",
+      "vi": "Đèn đường LED tiết kiệm năng lượng hơn nhiều so với bóng natri cũ.",
+      "tr": "LED sokak lambaları eski sodyum ampullerden çok daha enerji verimlidir."
+    }
+  },
+  {
+    "id": "b1_u39_effective_adj",
+    "en": "effective",
+    "pos": "adj",
+    "ipa": "/ˈifɛktɪv/",
+    "vi": "hiệu quả, hữu hiệu",
+    "tr": "etkili, işe yarar",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l4",
+    "synGroup": "efficient_effective",
+    "example": {
+      "en": "Spaced repetition remains the most effective way to retain vocabulary.",
+      "vi": "Lặp lại ngắt quãng vẫn là cách hiệu quả nhất để nhớ từ vựng.",
+      "tr": "Aralıklı tekrar kelime bilgisini kalıcı kılmanın en etkili yoludur."
+    }
+  },
+  {
+    "id": "b1_u39_wireless_adj",
+    "en": "wireless",
+    "pos": "adj",
+    "ipa": "/ˈwaɪɹɫɪs/",
+    "vi": "không dây",
+    "tr": "kablosuz",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l5",
+    "example": {
+      "en": "Pair your wireless headphones before starting the listening exercise.",
+      "vi": "Hãy ghép nối tai nghe không dây trước khi vào bài luyện nghe.",
+      "tr": "Dinleme alıştırmasına başlamadan önce kablosuz kulaklığınızı eşleştirin."
+    }
+  },
+  {
+    "id": "b1_u39_future_noun",
+    "en": "future",
+    "pos": "noun",
+    "ipa": "/ˈfjutʃɝ/",
+    "vi": "tương lai",
+    "tr": "gelecek, istikbal",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l5",
+    "example": {
+      "en": "Saving rainwater today protects orchards against drier summers in the future.",
+      "vi": "Trữ nước mưa hôm nay bảo vệ vườn cây trước mùa hè khô tương lai.",
+      "tr": "Bugün yağmur suyu biriktirmek meyve bahçelerini gelecekteki kurak yazlara karşı korur."
+    }
+  },
+  {
+    "id": "b1_u39_upgrade_verb",
+    "en": "upgrade",
+    "pos": "verb",
+    "ipa": "/ˈəpˈɡɹeɪd/",
+    "vi": "nâng cấp",
+    "tr": "yükseltmek, yenilemek",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l5",
+    "example": {
+      "en": "Rail operators upgraded wooden crossings with flashing warning bells.",
+      "vi": "Ngành đường sắt đã nâng cấp đường ngang gỗ bằng chuông đèn cảnh báo.",
+      "tr": "Demiryolu işletmecileri ahşap geçitleri yanıp sönen uyarı çanlarıyla yeniledi."
+    }
+  },
+  {
+    "id": "b1_u39_launch_verb",
+    "en": "launch",
+    "pos": "verb",
+    "ipa": "/ˈɫɔntʃ/",
+    "vi": "phóng lên, ra mắt",
+    "tr": "fırlatmak, başlatmak, piyasaya sürmek",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l5",
+    "example": {
+      "en": "Researchers launched a weather balloon at dawn to measure wind layers.",
+      "vi": "Nhà nghiên cứu thả khinh khí cầu thời tiết lúc bình minh đo gió.",
+      "tr": "Araştırmacılar rüzgar katmanlarını ölçmek için şafakta bir meteoroloji balonu uçurdu."
+    }
+  },
+  {
+    "id": "b1_u39_function_noun",
+    "en": "function",
+    "pos": "noun",
+    "ipa": "/ˈfəŋkʃən/",
+    "vi": "chức năng, nhiệm vụ",
+    "tr": "işlev, görev",
+    "cefr": "B1",
+    "unitId": "u39",
+    "lessonId": "u39_l5",
+    "example": {
+      "en": "The main function of tree bark is shielding inner wood.",
+      "vi": "Chức năng chính của vỏ cây là che chở lớp gỗ bên trong.",
+      "tr": "Ağaç kabuğunun temel işlevi içteki odun dokusunu korumaktır."
+    }
+  },
+  {
+    "id": "b1_u40_crisis_noun",
+    "en": "crisis",
+    "pos": "noun",
+    "ipa": "/ˈkɹaɪsəs/",
+    "vi": "cuộc khủng hoảng",
+    "tr": "kriz, bunalım",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l1",
+    "example": {
+      "en": "Calm leadership kept the water shortage from turning into a crisis.",
+      "vi": "Sự chỉ đạo bình tĩnh ngăn đợt thiếu nước biến thành khủng hoảng.",
+      "tr": "Sakin liderlik su sıkıntısının bir krize dönüşmesini önledi."
+    }
+  },
+  {
+    "id": "b1_u40_obstacle_noun",
+    "en": "obstacle",
+    "pos": "noun",
+    "ipa": "/ˈɑbstəkəɫ/",
+    "vi": "chướng ngại vật, rào cản",
+    "tr": "engel, mani",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l1",
+    "example": {
+      "en": "Fallen pine trunks formed a sudden obstacle across the mountain track.",
+      "vi": "Thân thông đổ tạo thành chướng ngại bất ngờ chắn ngang đường núi.",
+      "tr": "Devrilmiş çam gövdeleri dağ patikasında ani bir engel oluşturdu."
+    }
+  },
+  {
+    "id": "b1_u40_risk_noun",
+    "en": "risk",
+    "pos": "noun",
+    "ipa": "/ˈɹɪsk/",
+    "vi": "rủi ro, nguy cơ",
+    "tr": "risk, tehlike olasılığı",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l1",
+    "synGroup": "risk_danger",
+    "example": {
+      "en": "Wearing a helmet sharply lowers the risk of head injury.",
+      "vi": "Đội mũ bảo hiểm làm giảm mạnh nguy cơ chấn thương vùng đầu.",
+      "tr": "Kask takmak baş yaralanması riskini büyük ölçüde düşürür."
+    }
+  },
+  {
+    "id": "b1_u40_danger_noun",
+    "en": "danger",
+    "pos": "noun",
+    "ipa": "/ˈdeɪndʒɝ/",
+    "vi": "sự nguy hiểm",
+    "tr": "tehlike",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l1",
+    "synGroup": "risk_danger",
+    "example": {
+      "en": "Red flags along the pier warn swimmers of rip current danger.",
+      "vi": "Cờ đỏ dọc cầu tàu cảnh báo người bơi về nguy hiểm dòng chảy xa bờ.",
+      "tr": "İskele boyunca çekilen kırmızı bayraklar yüzücüleri çeken akıntı tehlikesine karşı uyarır."
+    }
+  },
+  {
+    "id": "b1_u40_threat_noun",
+    "en": "threat",
+    "pos": "noun",
+    "ipa": "/ˈθɹɛt/",
+    "vi": "mối đe dọa",
+    "tr": "tehdit",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l1",
+    "example": {
+      "en": "Invasive beetles pose a serious threat to old ash forests.",
+      "vi": "Bọ cánh cứng xâm lấn là mối đe dọa lớn với rừng tần bì cổ.",
+      "tr": "İstilacı böcekler yaşlı dişbudak ormanları için ciddi bir tehdit oluşturuyor."
+    }
+  },
+  {
+    "id": "b1_u40_accident_noun",
+    "en": "accident",
+    "pos": "noun",
+    "ipa": "/ˈæksədənt/",
+    "vi": "tai nạn, sự cố",
+    "tr": "kaza",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l2",
+    "example": {
+      "en": "Reflective lane markers reduced nighttime cycling accidents along the canal.",
+      "vi": "Vạch phản quang làn đường giúp giảm tai nạn xe đạp đêm ven kênh.",
+      "tr": "Yansıtıcı şerit işaretleri kanal boyunca gece bisiklet kazalarını azalttı."
+    }
+  },
+  {
+    "id": "b1_u40_failure_noun",
+    "en": "failure",
+    "pos": "noun",
+    "ipa": "/ˈfeɪɫjɝ/",
+    "vi": "sự thất bại, sự hỏng hóc",
+    "tr": "başarısızlık, arıza",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l2",
+    "example": {
+      "en": "Investigators traced the blackout to a single transformer failure.",
+      "vi": "Điều tra viên lần ra vụ mất điện do hỏng một máy biến áp.",
+      "tr": "Müfettişler elektrik kesintisinin tek bir trafo arızasından kaynaklandığını belirledi."
+    }
+  },
+  {
+    "id": "b1_u40_fault_noun",
+    "en": "fault",
+    "pos": "noun",
+    "ipa": "/ˈfɔɫt/",
+    "vi": "lỗi, trách nhiệm",
+    "tr": "kusur, kabahat, arıza",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l2",
+    "example": {
+      "en": "Missed deliveries were nobody's fault during Tuesday's unexpected blizzard.",
+      "vi": "Giao hàng trễ không phải lỗi của ai trong trận bão tuyết thứ Ba.",
+      "tr": "Salı günkü beklenmedik kar fırtınasında geciken teslimatlar kimsenin kabahati değildi."
+    }
+  },
+  {
+    "id": "b1_u40_escape_verb",
+    "en": "escape",
+    "pos": "verb",
+    "ipa": "/ɪˈskeɪp/",
+    "vi": "thoát ra, trốn thoát",
+    "tr": "kaçmak, kurtulmak",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l2",
+    "example": {
+      "en": "Two goats escaped through a broken latch in the orchard fence.",
+      "vi": "Hai con dê thoát ra qua chốt gãy ở hàng rào vườn cây.",
+      "tr": "İki keçi meyve bahçesi çitindeki kırık mandaldan dışarı kaçtı."
+    }
+  },
+  {
+    "id": "b1_u40_survive_verb",
+    "en": "survive",
+    "pos": "verb",
+    "ipa": "/sɝˈvaɪv/",
+    "vi": "sống sót, trụ vững",
+    "tr": "hayatta kalmak, sağ çıkmak",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l2",
+    "example": {
+      "en": "Desert cacti survive months of drought by storing water internally.",
+      "vi": "Xương rồng sa mạc sống sót qua nhiều tháng hạn nhờ trữ nước.",
+      "tr": "Çöl kaktüsleri içeride su depolayarak aylarca süren kuraklıkta hayatta kalır."
+    }
+  },
+  {
+    "id": "b1_u40_rescue_verb",
+    "en": "rescue",
+    "pos": "verb",
+    "ipa": "/ˈɹɛskju/",
+    "vi": "giải cứu, cứu hộ",
+    "tr": "kurtarmak",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l3",
+    "example": {
+      "en": "Harbor patrols rescued three kayakers swept past the outer buoy.",
+      "vi": "Đội tuần tra cảng giải cứu ba người chèo kayak trôi quá phao ngoài.",
+      "tr": "Liman devriyesi dış şamandıranın ötesine sürüklenen üç kanocuyu kurtardı."
+    }
+  },
+  {
+    "id": "b1_u40_warn_verb",
+    "en": "warn",
+    "pos": "verb",
+    "ipa": "/ˈwɔɹn/",
+    "vi": "cảnh báo",
+    "tr": "uyarmak, ikaz etmek",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l3",
+    "example": {
+      "en": "Lighthouse sirens warn cargo ships whenever sea fog rolls inland.",
+      "vi": "Còi hải đăng cảnh báo tàu hàng mỗi khi sương mù biển tràn vào.",
+      "tr": "Deniz sisi kıyıya çöktüğünde deniz feneri sirenleri yük gemilerini uyarır."
+    }
+  },
+  {
+    "id": "b1_u40_avoid_verb",
+    "en": "avoid",
+    "pos": "verb",
+    "ipa": "/əˈvɔɪd/",
+    "vi": "tránh, né tránh",
+    "tr": "kaçınmak, uzak durmak",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l3",
+    "example": {
+      "en": "Leave before seven to avoid heavy commuter traffic on the ring road.",
+      "vi": "Hãy đi trước bảy giờ để tránh kẹt xe giờ đi làm đường vành đai.",
+      "tr": "Çevre yolundaki yoğun iş trafiğinden kaçınmak için yediden önce yola çıkın."
+    }
+  },
+  {
+    "id": "b1_u40_overcome_verb",
+    "en": "overcome",
+    "pos": "verb",
+    "ipa": "/ˈoʊvɝˌkəm/",
+    "vi": "vượt qua, khắc phục",
+    "tr": "üstesinden gelmek, aşmak",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l3",
+    "example": {
+      "en": "Joining a choir helped Linh overcome her fear of public stages.",
+      "vi": "Tham gia dàn hợp xướng giúp Linh vượt qua nỗi sợ đứng sân khấu.",
+      "tr": "Koroya katılmak Linh'in sahne korkusunun üstesinden gelmesine yardımcı oldu."
+    }
+  },
+  {
+    "id": "b1_u40_manage_verb",
+    "en": "manage",
+    "pos": "verb",
+    "ipa": "/ˈmænədʒ/",
+    "vi": "quản lý, xoay xở được",
+    "tr": "yönetmek, başarmak",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l3",
+    "synGroup": "manage_handle",
+    "example": {
+      "en": "How did you manage to carry four melons on one bicycle?",
+      "vi": "Làm sao bạn xoay xở chở được bốn quả dưa trên một xe đạp?",
+      "tr": "Tek bir bisiklette dört kavunu taşımayı nasıl başardın?"
+    }
+  },
+  {
+    "id": "b1_u40_handle_verb",
+    "en": "handle",
+    "pos": "verb",
+    "ipa": "/ˈhændəɫ/",
+    "vi": "xử lý, giải quyết",
+    "tr": "ele almak, başa çıkmak",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l4",
+    "synGroup": "manage_handle",
+    "example": {
+      "en": "Customer desk staff handled the delayed-baggage queue with patience.",
+      "vi": "Nhân viên quầy khách hàng kiên nhẫn xử lý hàng dài hành lý trễ.",
+      "tr": "Müşteri masası görevlileri geciken bagaj kuyruğunu sabırla yönetti."
+    }
+  },
+  {
+    "id": "b1_u40_option_noun",
+    "en": "option",
+    "pos": "noun",
+    "ipa": "/ˈɑpʃən/",
+    "vi": "phương án, tùy chọn",
+    "tr": "seçenek, alternatif",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l4",
+    "synGroup": "option_choice",
+    "example": {
+      "en": "Taking the overnight sleeper train remained our cheapest travel option.",
+      "vi": "Đi tàu giường nằm qua đêm vẫn là phương án đi lại rẻ nhất.",
+      "tr": "Gece yataklı trenine binmek en hesaplı seyahat seçeneğimiz olmayı sürdürdü."
+    }
+  },
+  {
+    "id": "b1_u40_choice_noun",
+    "en": "choice",
+    "pos": "noun",
+    "ipa": "/ˈtʃɔɪs/",
+    "vi": "sự lựa chọn",
+    "tr": "seçim, tercih",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l4",
+    "synGroup": "option_choice",
+    "example": {
+      "en": "Choosing seasonal fruit is a smart choice for flavor and budget.",
+      "vi": "Chọn trái cây theo mùa là lựa chọn khôn ngoan cho vị và túi tiền.",
+      "tr": "Mevsim meyvelerini seçmek hem lezzet hem bütçe için akıllıca bir tercihtir."
+    }
+  },
+  {
+    "id": "b1_u40_result_noun",
+    "en": "result",
+    "pos": "noun",
+    "ipa": "/ɹiˈzəɫt/",
+    "vi": "kết quả",
+    "tr": "sonuç, netice",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l4",
+    "synGroup": "result_consequence",
+    "example": {
+      "en": "Soil test results confirmed that the terrace needed extra compost.",
+      "vi": "Kết quả xét nghiệm đất xác nhận ruộng bậc thang cần thêm phân ủ.",
+      "tr": "Toprak testi sonuçları terasın fazladan komposta ihtiyaç duyduğunu doğruladı."
+    }
+  },
+  {
+    "id": "b1_u40_consequence_noun",
+    "en": "consequence",
+    "pos": "noun",
+    "ipa": "/ˈkɑnsəkwəns/",
+    "vi": "hệ quả, hậu quả",
+    "tr": "sonuç, doğurduğu etki",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l4",
+    "synGroup": "result_consequence",
+    "example": {
+      "en": "Skipping sleep before exams carries an obvious consequence for memory.",
+      "vi": "Bỏ ngủ trước kỳ thi mang lại hệ quả rõ rệt cho trí nhớ.",
+      "tr": "Sınavlardan önce uykusuz kalmak hafıza üzerinde bariz bir sonuç doğurur."
+    }
+  },
+  {
+    "id": "b1_u40_important_adj",
+    "en": "important",
+    "pos": "adj",
+    "ipa": "/ˌɪmˈpɔɹtənt/",
+    "vi": "quan trọng",
+    "tr": "önemli, mühim",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l5",
+    "synGroup": "important_major",
+    "example": {
+      "en": "Write down important emergency numbers on paper inside your wallet.",
+      "vi": "Hãy ghi các số khẩn cấp quan trọng ra giấy để trong ví.",
+      "tr": "Önemli acil durum numaralarını cüzdanınızın içine kağıda yazın."
+    }
+  },
+  {
+    "id": "b1_u40_major_adj",
+    "en": "major",
+    "pos": "adj",
+    "ipa": "/ˈmeɪdʒɝ/",
+    "vi": "lớn, chủ yếu, trọng đại",
+    "tr": "büyük, başlıca, ana",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l5",
+    "synGroup": "important_major",
+    "example": {
+      "en": "Bridge repairs caused major delays along the river highway yesterday.",
+      "vi": "Việc sửa cầu gây ùn tắc lớn dọc xa lộ ven sông hôm qua.",
+      "tr": "Köprü onarımları dün nehir otoyolu boyunca büyük gecikmelere yol açtı."
+    }
+  },
+  {
+    "id": "b1_u40_special_adj",
+    "en": "special",
+    "pos": "adj",
+    "ipa": "/ˈspɛʃəɫ/",
+    "vi": "đặc biệt, riêng biệt",
+    "tr": "özel",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l5",
+    "example": {
+      "en": "Use a special soft brush when cleaning antique camera lenses.",
+      "vi": "Hãy dùng chổi mềm chuyên dụng khi lau ống kính máy ảnh cổ.",
+      "tr": "Antika fotoğraf makinesi merceklerini temizlerken özel yumuşak bir fırça kullanın."
+    }
+  },
+  {
+    "id": "b1_u40_real_adj",
+    "en": "real",
+    "pos": "adj",
+    "ipa": "/ˈɹiɫ/",
+    "vi": "thật, thực tế",
+    "tr": "gerçek, hakiki",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l5",
+    "example": {
+      "en": "Practicing dialogues aloud prepares learners for real airport conversations.",
+      "vi": "Luyện hội thoại thành tiếng chuẩn bị cho giao tiếp sân bay thực tế.",
+      "tr": "Diyalogları sesli çalışmak öğrencileri gerçek havalimanı konuşmalarına hazırlar."
+    }
+  },
+  {
+    "id": "b1_u40_daily_adj",
+    "en": "daily",
+    "pos": "adj",
+    "ipa": "/ˈdeɪɫi/",
+    "vi": "hàng ngày",
+    "tr": "günlük",
+    "cefr": "B1",
+    "unitId": "u40",
+    "lessonId": "u40_l5",
+    "example": {
+      "en": "Fifteen minutes of daily review beats cramming once on Sunday.",
+      "vi": "Mười lăm phút ôn tập hàng ngày tốt hơn nhồi nhét Chủ Nhật.",
+      "tr": "Günlük on beş dakikalık tekrar pazar günü tek seferde ezber yapmaktan iyidir."
     }
   }
 ];

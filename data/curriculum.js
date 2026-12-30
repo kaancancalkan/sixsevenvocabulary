@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (38 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (40 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -2826,6 +2826,156 @@ window.CURRICULUM_UNITS = [
           "b1_u38_personal_adj",
           "b1_u38_positive_adj",
           "b1_u38_secret_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u39",
+    "cefr": "B1",
+    "order": 39,
+    "icon": "cpu",
+    "color": "#4f46e5",
+    "legacyWorlds": [
+      "tech_b1",
+      "science_b1"
+    ],
+    "titleVi": "Công nghệ số, Kỹ thuật & Đổi mới",
+    "titleTr": "Dijital Teknoloji, Mühendislik ve Yenilik",
+    "lessons": [
+      {
+        "id": "u39_l1",
+        "titleVi": "Thiết bị, Mạng & Phần mềm",
+        "titleTr": "Dijital Ağlar ve Yazılım",
+        "wordIds": [
+          "b1_u39_digital_adj",
+          "b1_u39_device_noun",
+          "b1_u39_network_noun",
+          "b1_u39_software_noun",
+          "b1_u39_database_noun"
+        ]
+      },
+      {
+        "id": "u39_l2",
+        "titleVi": "Kết nối, Phát minh & Thiết kế",
+        "titleTr": "Bağlantı, İcat ve Tasarım",
+        "wordIds": [
+          "b1_u39_update_verb",
+          "b1_u39_connect_verb",
+          "b1_u39_invent_verb",
+          "b1_u39_invention_noun",
+          "b1_u39_design_verb"
+        ]
+      },
+      {
+        "id": "u39_l3",
+        "titleVi": "Hệ thống, Kỹ thuật & Tín hiệu",
+        "titleTr": "Sistem, Teknik ve Sinyal",
+        "wordIds": [
+          "b1_u39_system_noun",
+          "b1_u39_technique_noun",
+          "b1_u39_process_noun",
+          "b1_u39_feature_noun",
+          "b1_u39_signal_noun"
+        ]
+      },
+      {
+        "id": "u39_l4",
+        "titleVi": "Cảm biến, Động cơ & Hiệu suất",
+        "titleTr": "Sensör, Motor ve Verimlilik",
+        "wordIds": [
+          "b1_u39_sensor_noun",
+          "b1_u39_engine_noun",
+          "b1_u39_automatic_adj",
+          "b1_u39_efficient_adj",
+          "b1_u39_effective_adj"
+        ]
+      },
+      {
+        "id": "u39_l5",
+        "titleVi": "Không dây, Tương lai & Vận hành",
+        "titleTr": "Kablosuz, Gelecek ve İşlev",
+        "wordIds": [
+          "b1_u39_wireless_adj",
+          "b1_u39_future_noun",
+          "b1_u39_upgrade_verb",
+          "b1_u39_launch_verb",
+          "b1_u39_function_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u40",
+    "cefr": "B1",
+    "order": 40,
+    "icon": "shield",
+    "color": "#ea580c",
+    "legacyWorlds": [
+      "travel_b1",
+      "city"
+    ],
+    "titleVi": "Rủi ro, Ứng phó & Giải quyết vấn đề",
+    "titleTr": "Risk, Kriz Yönetimi ve Kararlar",
+    "lessons": [
+      {
+        "id": "u40_l1",
+        "titleVi": "Khủng hoảng, Trở ngại & Nguy cơ",
+        "titleTr": "Kriz, Engel ve Tehdit",
+        "wordIds": [
+          "b1_u40_crisis_noun",
+          "b1_u40_obstacle_noun",
+          "b1_u40_risk_noun",
+          "b1_u40_danger_noun",
+          "b1_u40_threat_noun"
+        ]
+      },
+      {
+        "id": "u40_l2",
+        "titleVi": "Sự cố, Thoát hiểm & Sinh tồn",
+        "titleTr": "Kaza, Kurtuluş ve Hayatta Kalma",
+        "wordIds": [
+          "b1_u40_accident_noun",
+          "b1_u40_failure_noun",
+          "b1_u40_fault_noun",
+          "b1_u40_escape_verb",
+          "b1_u40_survive_verb"
+        ]
+      },
+      {
+        "id": "u40_l3",
+        "titleVi": "Cứu hộ, Cảnh báo & Vượt qua",
+        "titleTr": "Kurtarma, Uyarı ve Üstesinden Gelme",
+        "wordIds": [
+          "b1_u40_rescue_verb",
+          "b1_u40_warn_verb",
+          "b1_u40_avoid_verb",
+          "b1_u40_overcome_verb",
+          "b1_u40_manage_verb"
+        ]
+      },
+      {
+        "id": "u40_l4",
+        "titleVi": "Xử lý, Lựa chọn & Hệ quả",
+        "titleTr": "Seçenek, Sonuç ve Sorumluluk",
+        "wordIds": [
+          "b1_u40_handle_verb",
+          "b1_u40_option_noun",
+          "b1_u40_choice_noun",
+          "b1_u40_result_noun",
+          "b1_u40_consequence_noun"
+        ]
+      },
+      {
+        "id": "u40_l5",
+        "titleVi": "Mức độ ưu tiên hàng ngày",
+        "titleTr": "Önem, Öncelik ve Günlük Gerçekler",
+        "wordIds": [
+          "b1_u40_important_adj",
+          "b1_u40_major_adj",
+          "b1_u40_special_adj",
+          "b1_u40_real_adj",
+          "b1_u40_daily_adj"
         ]
       }
     ]

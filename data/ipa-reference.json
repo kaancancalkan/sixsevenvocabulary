@@ -6,6 +6,9 @@
   "abroad": [
     "/əˈbɹɔd/"
   ],
+  "accident": [
+    "/ˈæksədənt/"
+  ],
   "account": [
     "/əˈkaʊnt/"
   ],
@@ -137,8 +140,15 @@
     "/ˈænt/",
     "/ˈɔnt/"
   ],
+  "automatic": [
+    "/ˌɔtəˈmætɪk/",
+    "/ˌɔtoʊˈmætɪk/"
+  ],
   "autumn": [
     "/ˈɔtəm/"
+  ],
+  "avoid": [
+    "/əˈvɔɪd/"
   ],
   "away": [
     "/əˈweɪ/"
@@ -470,6 +480,9 @@
   "child": [
     "/ˈtʃaɪɫd/"
   ],
+  "choice": [
+    "/ˈtʃɔɪs/"
+  ],
   "choose": [
     "/ˈtʃuz/"
   ],
@@ -587,6 +600,12 @@
   "confident": [
     "/ˈkɑnfədənt/"
   ],
+  "connect": [
+    "/kəˈnɛkt/"
+  ],
+  "consequence": [
+    "/ˈkɑnsəkwəns/"
+  ],
   "contract": [
     "/ˈkɑnˌtɹækt/",
     "/kənˈtɹækt/"
@@ -642,6 +661,9 @@
   "crime": [
     "/ˈkɹaɪm/"
   ],
+  "crisis": [
+    "/ˈkɹaɪsəs/"
+  ],
   "crop": [
     "/ˈkɹɑp/"
   ],
@@ -669,6 +691,9 @@
   "cute": [
     "/ˈkjut/"
   ],
+  "daily": [
+    "/ˈdeɪɫi/"
+  ],
   "damage": [
     "/ˈdæmədʒ/",
     "/ˈdæmɪdʒ/"
@@ -676,9 +701,16 @@
   "dance": [
     "/ˈdæns/"
   ],
+  "danger": [
+    "/ˈdeɪndʒɝ/"
+  ],
   "data": [
     "/ˈdætə/",
     "/ˈdeɪtə/"
+  ],
+  "database": [
+    "/ˈdætəˌbeɪs/",
+    "/ˈdeɪtəˌbeɪs/"
   ],
   "date": [
     "/ˈdeɪt/"
@@ -725,6 +757,9 @@
     "/ˈdɛzɝt/",
     "/dɪˈzɝt/"
   ],
+  "design": [
+    "/dɪˈzaɪn/"
+  ],
   "desk": [
     "/ˈdɛsk/"
   ],
@@ -737,11 +772,18 @@
   "develop": [
     "/dɪˈvɛɫəp/"
   ],
+  "device": [
+    "/dɪˈvaɪs/"
+  ],
   "dictionary": [
     "/ˈdɪkʃəˌnɛɹi/"
   ],
   "diet": [
     "/ˈdaɪət/"
+  ],
+  "digital": [
+    "/ˈdɪdʒətəɫ/",
+    "/ˈdɪdʒɪtəɫ/"
   ],
   "dinner": [
     "/ˈdɪnɝ/"
@@ -847,6 +889,13 @@
     "/ˈɛdətɝ/",
     "/ˈɛdɪtɝ/"
   ],
+  "effective": [
+    "/ˈifɛktɪv/",
+    "/ɪˈfɛktɪv/"
+  ],
+  "efficient": [
+    "/ɪˈfɪʃənt/"
+  ],
   "effort": [
     "/ˈɛfɝt/"
   ],
@@ -885,6 +934,10 @@
   "energy": [
     "/ˈɛnɝdʒi/"
   ],
+  "engine": [
+    "/ˈɛndʒən/",
+    "/ˈɪndʒən/"
+  ],
   "engineer": [
     "/ˈɛndʒəˈnɪɹ/"
   ],
@@ -904,6 +957,9 @@
   "eraser": [
     "/iˈɹeɪsɝ/",
     "/ɪˈɹeɪsɝ/"
+  ],
+  "escape": [
+    "/ɪˈskeɪp/"
   ],
   "evening": [
     "/ˈivnɪŋ/"
@@ -951,6 +1007,9 @@
   "face": [
     "/ˈfeɪs/"
   ],
+  "failure": [
+    "/ˈfeɪɫjɝ/"
+  ],
   "fair": [
     "/ˈfɛɹ/"
   ],
@@ -972,6 +1031,12 @@
   ],
   "father": [
     "/ˈfɑðɝ/"
+  ],
+  "fault": [
+    "/ˈfɔɫt/"
+  ],
+  "feature": [
+    "/ˈfitʃɝ/"
   ],
   "feed": [
     "/ˈfid/"
@@ -1113,8 +1178,14 @@
   "fun": [
     "/ˈfən/"
   ],
+  "function": [
+    "/ˈfəŋkʃən/"
+  ],
   "funny": [
     "/ˈfəni/"
+  ],
+  "future": [
+    "/ˈfjutʃɝ/"
   ],
   "game": [
     "/ˈɡeɪm/"
@@ -1236,6 +1307,9 @@
   "hand": [
     "/ˈhænd/"
   ],
+  "handle": [
+    "/ˈhændəɫ/"
+  ],
   "happy": [
     "/ˈhæpi/"
   ],
@@ -1355,6 +1429,9 @@
   "immune": [
     "/ˌɪmˈjun/"
   ],
+  "important": [
+    "/ˌɪmˈpɔɹtənt/"
+  ],
   "improve": [
     "/ˌɪmˈpɹuv/"
   ],
@@ -1394,6 +1471,12 @@
   "introduce": [
     "/ˌɪntɹəˈdus/",
     "/ˌɪntɹoʊˈdus/"
+  ],
+  "invent": [
+    "/ˌɪnˈvɛnt/"
+  ],
+  "invention": [
+    "/ˌɪnˈvɛnʃən/"
   ],
   "invest": [
     "/ˌɪnˈvɛst/"
@@ -1483,6 +1566,9 @@
   ],
   "laugh": [
     "/ˈɫæf/"
+  ],
+  "launch": [
+    "/ˈɫɔntʃ/"
   ],
   "law": [
     "/ˈɫɑ/",
@@ -1593,11 +1679,18 @@
   "magic": [
     "/ˈmædʒɪk/"
   ],
+  "major": [
+    "/ˈmeɪdʒɝ/"
+  ],
   "make": [
     "/ˈmeɪk/"
   ],
   "man": [
     "/ˈmæn/"
+  ],
+  "manage": [
+    "/ˈmænədʒ/",
+    "/ˈmænɪdʒ/"
   ],
   "manager": [
     "/ˈmænədʒɝ/",
@@ -1745,6 +1838,9 @@
   "nervous": [
     "/ˈnɝvəs/"
   ],
+  "network": [
+    "/ˈnɛtˌwɝk/"
+  ],
   "never": [
     "/ˈnɛvɝ/"
   ],
@@ -1800,6 +1896,9 @@
   "observe": [
     "/əbˈzɝv/"
   ],
+  "obstacle": [
+    "/ˈɑbstəkəɫ/"
+  ],
   "of": [
     "/ˈəv/"
   ],
@@ -1839,6 +1938,10 @@
     "/ˈɑpəzət/",
     "/ˈɑpzət/"
   ],
+  "option": [
+    "/ˈɑpʃən/",
+    "/ˈɔpʃən/"
+  ],
   "orange": [
     "/ˈɔɹəndʒ/",
     "/ˈɔɹɪndʒ/"
@@ -1860,6 +1963,9 @@
   ],
   "oven": [
     "/ˈəvən/"
+  ],
+  "overcome": [
+    "/ˈoʊvɝˌkəm/"
   ],
   "oxygen": [
     "/ˈɑksədʒən/",
@@ -2043,6 +2149,10 @@
     "/ˈpɹɪnɝ/",
     "/ˈpɹɪntɝ/"
   ],
+  "process": [
+    "/ˈpɹɑˌsɛs/",
+    "/ˈpɹɔˌsɛs/"
+  ],
   "produce": [
     "/ˈpɹoʊdus/",
     "/pɹəˈdus/"
@@ -2135,6 +2245,9 @@
   "ready": [
     "/ˈɹɛdi/"
   ],
+  "real": [
+    "/ˈɹiɫ/"
+  ],
   "receipt": [
     "/ɹiˈsit/",
     "/ɹɪˈsit/"
@@ -2187,6 +2300,9 @@
     "/ɹiˈpɔɹt/",
     "/ɹɪˈpɔɹt/"
   ],
+  "rescue": [
+    "/ˈɹɛskju/"
+  ],
   "research": [
     "/ˈɹisɝtʃ/",
     "/ɹiˈsɝtʃ/"
@@ -2207,6 +2323,10 @@
   "restaurant": [
     "/ˈɹɛsˌtɹɑnt/",
     "/ˈɹɛstɝˌɑnt/"
+  ],
+  "result": [
+    "/ɹiˈzəɫt/",
+    "/ɹɪˈzəɫt/"
   ],
   "resume": [
     "/ˈɹɛzəˌmeɪ/",
@@ -2236,6 +2356,9 @@
   ],
   "ring": [
     "/ˈɹɪŋ/"
+  ],
+  "risk": [
+    "/ˈɹɪsk/"
   ],
   "river": [
     "/ˈɹɪvɝ/"
@@ -2337,6 +2460,9 @@
   "send": [
     "/ˈsɛnd/"
   ],
+  "sensor": [
+    "/ˈsɛnsɝ/"
+  ],
   "serious": [
     "/ˈsɪɹiəs/"
   ],
@@ -2379,6 +2505,9 @@
   ],
   "sick": [
     "/ˈsɪk/"
+  ],
+  "signal": [
+    "/ˈsɪɡnəɫ/"
   ],
   "silver": [
     "/ˈsɪɫvɝ/"
@@ -2458,6 +2587,10 @@
   "sofa": [
     "/ˈsoʊfə/"
   ],
+  "software": [
+    "/ˈsɔfˌwɛɹ/",
+    "/ˈsɔftˌwɛɹ/"
+  ],
   "soil": [
     "/ˈsɔɪɫ/"
   ],
@@ -2497,6 +2630,9 @@
   ],
   "speaker": [
     "/ˈspikɝ/"
+  ],
+  "special": [
+    "/ˈspɛʃəɫ/"
   ],
   "species": [
     "/ˈspiʃiz/"
@@ -2626,6 +2762,9 @@
     "/ˈsɝˌveɪ/",
     "/sɝˈveɪ/"
   ],
+  "survive": [
+    "/sɝˈvaɪv/"
+  ],
   "sustainable": [
     "/səˈsteɪnəbəɫ/"
   ],
@@ -2646,6 +2785,9 @@
   ],
   "symptom": [
     "/ˈsɪmptəm/"
+  ],
+  "system": [
+    "/ˈsɪstəm/"
   ],
   "table": [
     "/ˈteɪbəɫ/"
@@ -2673,6 +2815,9 @@
   ],
   "team": [
     "/ˈtim/"
+  ],
+  "technique": [
+    "/tɛkˈnik/"
   ],
   "telescope": [
     "/ˈtɛɫəˌskoʊp/"
@@ -2711,6 +2856,9 @@
   ],
   "thirsty": [
     "/ˈθɝsti/"
+  ],
+  "threat": [
+    "/ˈθɹɛt/"
   ],
   "three": [
     "/ˈθɹi/"
@@ -2841,6 +2989,14 @@
   "up": [
     "/ˈəp/"
   ],
+  "update": [
+    "/ˈəpˌdeɪt/",
+    "/əpˈdeɪt/"
+  ],
+  "upgrade": [
+    "/ˈəpˈɡɹeɪd/",
+    "/əpˈɡɹeɪd/"
+  ],
   "use": [
     "/ˈjus/",
     "/ˈjuz/"
@@ -2902,6 +3058,9 @@
   "warm": [
     "/ˈwɔɹm/"
   ],
+  "warn": [
+    "/ˈwɔɹn/"
+  ],
   "wash": [
     "/ˈwɑʃ/"
   ],
@@ -2961,6 +3120,9 @@
   ],
   "winter": [
     "/ˈwɪntɝ/"
+  ],
+  "wireless": [
+    "/ˈwaɪɹɫɪs/"
   ],
   "wish": [
     "/ˈwɪʃ/"
