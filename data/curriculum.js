@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (22 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (24 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -1633,6 +1633,154 @@ window.CURRICULUM_UNITS = [
           "a2_u22_tight_adj",
           "a2_u22_loose_adj",
           "a2_u22_bright_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u23",
+    "cefr": "A2",
+    "order": 23,
+    "icon": "cpu",
+    "color": "#0891b2",
+    "legacyWorlds": [
+      "tech"
+    ],
+    "titleVi": "Đời sống số & Thiết bị",
+    "titleTr": "Dijital Yaşam ve Cihazlar",
+    "lessons": [
+      {
+        "id": "u23_l1",
+        "titleVi": "Phần cứng & Phụ kiện",
+        "titleTr": "Donanım ve Aksesuarlar",
+        "wordIds": [
+          "a2_u23_laptop_noun",
+          "a2_u23_keyboard_noun",
+          "a2_u23_battery_noun",
+          "a2_u23_cable_noun",
+          "a2_u23_button_noun"
+        ]
+      },
+      {
+        "id": "u23_l2",
+        "titleVi": "Mạng & Bảo mật",
+        "titleTr": "İnternet ve Güvenlik",
+        "wordIds": [
+          "a2_u23_internet_noun",
+          "a2_u23_website_noun",
+          "a2_u23_password_noun",
+          "a2_u23_message_noun",
+          "a2_u23_email_noun"
+        ]
+      },
+      {
+        "id": "u23_l3",
+        "titleVi": "Thao tác trên máy tính",
+        "titleTr": "Bilgisayar İşlemleri",
+        "wordIds": [
+          "a2_u23_file_noun",
+          "a2_u23_folder_noun",
+          "a2_u23_click_verb",
+          "a2_u23_type_verb",
+          "a2_u23_download_verb"
+        ]
+      },
+      {
+        "id": "u23_l4",
+        "titleVi": "Ứng dụng & Robot",
+        "titleTr": "Uygulama, Kod ve Robot",
+        "wordIds": [
+          "a2_u23_send_verb",
+          "a2_u23_delete_verb",
+          "a2_u23_online_adv",
+          "a2_u23_code_noun",
+          "a2_u23_robot_noun"
+        ]
+      },
+      {
+        "id": "u23_l5",
+        "titleVi": "Âm thanh, In ấn & Kết nối",
+        "titleTr": "Video, Yazıcı ve Bağlantı",
+        "wordIds": [
+          "a2_u23_video_noun",
+          "a2_u23_speaker_noun",
+          "a2_u23_printer_noun",
+          "a2_u23_charge_verb",
+          "a2_u23_turn_off_phrase"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u24",
+    "cefr": "A2",
+    "order": 24,
+    "icon": "music",
+    "color": "#7c3aed",
+    "legacyWorlds": [
+      "hobbies"
+    ],
+    "titleVi": "Truyền thông, Sách & Giải trí",
+    "titleTr": "Medya, Kitaplar ve Eğlence",
+    "lessons": [
+      {
+        "id": "u24_l1",
+        "titleVi": "Nhạc cụ biểu diễn",
+        "titleTr": "Müzik Aletleri ve Konser",
+        "wordIds": [
+          "a2_u24_guitar_noun",
+          "a2_u24_piano_noun",
+          "a2_u24_drum_noun",
+          "a2_u24_violin_noun",
+          "a2_u24_concert_noun"
+        ]
+      },
+      {
+        "id": "u24_l2",
+        "titleVi": "Sân khấu & Bảo tàng",
+        "titleTr": "Tiyatro ve Müze",
+        "wordIds": [
+          "a2_u24_theater_noun",
+          "a2_u24_museum_noun",
+          "a2_u24_actor_noun",
+          "a2_u24_stage_noun",
+          "a2_u24_ticket_verb"
+        ]
+      },
+      {
+        "id": "u24_l3",
+        "titleVi": "Đọc sách & Đố vui",
+        "titleTr": "Okuma ve Bulmaca",
+        "wordIds": [
+          "a2_u24_comic_noun",
+          "a2_u24_novel_noun",
+          "a2_u24_magazine_noun",
+          "a2_u24_newspaper_noun",
+          "a2_u24_puzzle_noun"
+        ]
+      },
+      {
+        "id": "u24_l4",
+        "titleVi": "Đồ chơi & Thủ công",
+        "titleTr": "Oyuncak, Resim ve El İşi",
+        "wordIds": [
+          "a2_u24_toy_noun",
+          "a2_u24_kite_noun",
+          "a2_u24_paint_verb",
+          "a2_u24_collect_verb",
+          "a2_u24_enjoy_verb"
+        ]
+      },
+      {
+        "id": "u24_l5",
+        "titleVi": "Hội họa, Tin tức & Yêu thích",
+        "titleTr": "Sanat, Kanal ve Beğeni",
+        "wordIds": [
+          "a2_u24_magic_noun",
+          "a2_u24_channel_noun",
+          "a2_u24_radio_noun",
+          "a2_u24_boring_adj",
+          "a2_u24_exciting_adj"
         ]
       }
     ]

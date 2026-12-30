@@ -6,6 +6,9 @@
   "abroad": [
     "/əˈbɹɔd/"
   ],
+  "actor": [
+    "/ˈæktɝ/"
+  ],
   "adventure": [
     "/ædˈvɛntʃɝ/",
     "/ədˈvɛntʃɝ/"
@@ -84,6 +87,9 @@
   "bathroom": [
     "/ˈbæˌθɹum/"
   ],
+  "battery": [
+    "/ˈbætɝi/"
+  ],
   "beach": [
     "/ˈbitʃ/"
   ],
@@ -145,6 +151,9 @@
   "boot": [
     "/ˈbut/"
   ],
+  "boring": [
+    "/ˈbɔɹɪŋ/"
+  ],
   "borrow": [
     "/ˈbɑˌɹoʊ/"
   ],
@@ -202,8 +211,14 @@
   "butter": [
     "/ˈbətɝ/"
   ],
+  "button": [
+    "/ˈbətən/"
+  ],
   "buy": [
     "/ˈbaɪ/"
+  ],
+  "cable": [
+    "/ˈkeɪbəɫ/"
   ],
   "cafe": [
     "/kæˈfeɪ/",
@@ -256,6 +271,12 @@
   "change": [
     "/ˈtʃeɪndʒ/"
   ],
+  "channel": [
+    "/ˈtʃænəɫ/"
+  ],
+  "charge": [
+    "/ˈtʃɑɹdʒ/"
+  ],
   "cheap": [
     "/ˈtʃip/"
   ],
@@ -289,6 +310,9 @@
   "clean": [
     "/ˈkɫin/"
   ],
+  "click": [
+    "/ˈkɫɪk/"
+  ],
   "climb": [
     "/ˈkɫaɪm/"
   ],
@@ -311,6 +335,9 @@
   "coat": [
     "/ˈkoʊt/"
   ],
+  "code": [
+    "/ˈkoʊd/"
+  ],
   "coffee": [
     "/ˈkɑfi/",
     "/ˈkɔfi/"
@@ -321,17 +348,27 @@
   "cold": [
     "/ˈkoʊɫd/"
   ],
+  "collect": [
+    "/kəˈɫɛkt/"
+  ],
   "come": [
     "/ˈkəm/"
   ],
   "comfortable": [
     "/ˈkəmfɝtəbəɫ/"
   ],
+  "comic": [
+    "/ˈkɑmɪk/"
+  ],
   "compass": [
     "/ˈkəmpəs/"
   ],
   "computer": [
     "/kəmˈpjutɝ/"
+  ],
+  "concert": [
+    "/ˈkɑnsɝt/",
+    "/kənˈsɝt/"
   ],
   "cook": [
     "/ˈkʊk/"
@@ -387,6 +424,9 @@
   "delay": [
     "/dɪˈɫeɪ/"
   ],
+  "delete": [
+    "/dɪˈɫit/"
+  ],
   "delicious": [
     "/dɪˈɫɪʃəs/"
   ],
@@ -425,6 +465,9 @@
   "door": [
     "/ˈdɔɹ/"
   ],
+  "download": [
+    "/ˈdaʊnˌɫoʊd/"
+  ],
   "draw": [
     "/ˈdɹɔ/"
   ],
@@ -442,6 +485,9 @@
   ],
   "driver": [
     "/ˈdɹaɪvɝ/"
+  ],
+  "drum": [
+    "/ˈdɹəm/"
   ],
   "dry": [
     "/ˈdɹaɪ/"
@@ -477,12 +523,22 @@
   "elevator": [
     "/ˈɛɫəˌveɪtɝ/"
   ],
+  "email": [
+    "/iˈmeɪɫ/"
+  ],
+  "enjoy": [
+    "/ˌɛnˈdʒɔɪ/",
+    "/ɪnˈdʒɔɪ/"
+  ],
   "eraser": [
     "/iˈɹeɪsɝ/",
     "/ɪˈɹeɪsɝ/"
   ],
   "evening": [
     "/ˈivnɪŋ/"
+  ],
+  "exciting": [
+    "/ɪkˈsaɪtɪŋ/"
   ],
   "expensive": [
     "/ɪkˈspɛnsɪv/"
@@ -517,6 +573,9 @@
   ],
   "fever": [
     "/ˈfivɝ/"
+  ],
+  "file": [
+    "/ˈfaɪɫ/"
   ],
   "find": [
     "/ˈfaɪnd/"
@@ -561,6 +620,9 @@
   "fog": [
     "/ˈfɑɡ/",
     "/ˈfɔɡ/"
+  ],
+  "folder": [
+    "/ˈfoʊɫdɝ/"
   ],
   "foot": [
     "/ˈfʊt/"
@@ -675,6 +737,9 @@
   "guide": [
     "/ˈɡaɪd/"
   ],
+  "guitar": [
+    "/ɡɪˈtɑɹ/"
+  ],
   "gym": [
     "/ˈdʒɪm/"
   ],
@@ -774,6 +839,9 @@
     "/ˈɪn/",
     "/ɪn/"
   ],
+  "internet": [
+    "/ˈɪntɝˌnɛt/"
+  ],
   "island": [
     "/ˈaɪɫənd/"
   ],
@@ -790,6 +858,9 @@
   "key": [
     "/ˈki/"
   ],
+  "keyboard": [
+    "/ˈkiˌbɔɹd/"
+  ],
   "kick": [
     "/ˈkɪk/"
   ],
@@ -798,6 +869,9 @@
   ],
   "kitchen": [
     "/ˈkɪtʃən/"
+  ],
+  "kite": [
+    "/ˈkaɪt/"
   ],
   "knee": [
     "/ˈni/"
@@ -810,6 +884,9 @@
   ],
   "lamp": [
     "/ˈɫæmp/"
+  ],
+  "laptop": [
+    "/ˈɫæpˌtɑp/"
   ],
   "late": [
     "/ˈɫeɪt/"
@@ -879,6 +956,12 @@
   "lunch": [
     "/ˈɫəntʃ/"
   ],
+  "magazine": [
+    "/ˈmæɡəˌzin/"
+  ],
+  "magic": [
+    "/ˈmædʒɪk/"
+  ],
   "make": [
     "/ˈmeɪk/"
   ],
@@ -906,6 +989,10 @@
   ],
   "menu": [
     "/ˈmɛnju/"
+  ],
+  "message": [
+    "/ˈmɛsədʒ/",
+    "/ˈmɛsɪdʒ/"
   ],
   "metal": [
     "/ˈmɛtəɫ/"
@@ -958,6 +1045,10 @@
   "movie": [
     "/ˈmuvi/"
   ],
+  "museum": [
+    "/ˈmjuziəm/",
+    "/mjuˈziəm/"
+  ],
   "music": [
     "/ˈmjuzɪk/"
   ],
@@ -979,6 +1070,9 @@
   "new": [
     "/ˈnju/",
     "/ˈnu/"
+  ],
+  "newspaper": [
+    "/ˈnuzˌpeɪpɝ/"
   ],
   "nice": [
     "/ˈnaɪs/",
@@ -1002,6 +1096,9 @@
   "notebook": [
     "/ˈnoʊtˌbʊk/"
   ],
+  "novel": [
+    "/ˈnɑvəɫ/"
+  ],
   "now": [
     "/ˈnaʊ/"
   ],
@@ -1023,6 +1120,9 @@
   ],
   "onion": [
     "/ˈənjən/"
+  ],
+  "online": [
+    "/ˈɔnˌɫaɪn/"
   ],
   "open": [
     "/ˈoʊpən/"
@@ -1053,6 +1153,9 @@
   "pain": [
     "/ˈpeɪn/"
   ],
+  "paint": [
+    "/ˈpeɪnt/"
+  ],
   "pants": [
     "/ˈpænts/"
   ],
@@ -1070,6 +1173,9 @@
   ],
   "passport": [
     "/ˈpæsˌpɔɹt/"
+  ],
+  "password": [
+    "/ˈpæsˌwɝd/"
   ],
   "path": [
     "/ˈpæθ/"
@@ -1100,6 +1206,10 @@
   ],
   "photo": [
     "/ˈfoʊˌtoʊ/"
+  ],
+  "piano": [
+    "/piˈænə/",
+    "/piˈænoʊ/"
   ],
   "pig": [
     "/ˈpɪɡ/"
@@ -1144,11 +1254,18 @@
   "price": [
     "/ˈpɹaɪs/"
   ],
+  "printer": [
+    "/ˈpɹɪnɝ/",
+    "/ˈpɹɪntɝ/"
+  ],
   "purple": [
     "/ˈpɝpəɫ/"
   ],
   "put": [
     "/ˈpʊt/"
+  ],
+  "puzzle": [
+    "/ˈpəzəɫ/"
   ],
   "question": [
     "/ˈkwɛstʃən/",
@@ -1163,6 +1280,9 @@
   ],
   "race": [
     "/ˈɹeɪs/"
+  ],
+  "radio": [
+    "/ˈɹeɪdiˌoʊ/"
   ],
   "rain": [
     "/ˈɹeɪn/"
@@ -1217,6 +1337,10 @@
   "road": [
     "/ˈɹoʊd/"
   ],
+  "robot": [
+    "/ˈɹoʊˌbɑt/",
+    "/ˈɹoʊˌbət/"
+  ],
   "roof": [
     "/ˈɹuf/",
     "/ˈɹʊf/"
@@ -1268,6 +1392,9 @@
   ],
   "sell": [
     "/ˈsɛɫ/"
+  ],
+  "send": [
+    "/ˈsɛnd/"
   ],
   "seven": [
     "/ˈsɛvən/"
@@ -1383,6 +1510,9 @@
   "speak": [
     "/ˈspik/"
   ],
+  "speaker": [
+    "/ˈspikɝ/"
+  ],
   "spend": [
     "/ˈspɛnd/"
   ],
@@ -1398,6 +1528,9 @@
   ],
   "stadium": [
     "/ˈsteɪdiəm/"
+  ],
+  "stage": [
+    "/ˈsteɪdʒ/"
   ],
   "stairs": [
     "/ˈstɛɹz/"
@@ -1512,6 +1645,9 @@
   "test": [
     "/ˈtɛst/"
   ],
+  "theater": [
+    "/ˈθiətɝ/"
+  ],
   "thirsty": [
     "/ˈθɝsti/"
   ],
@@ -1565,6 +1701,9 @@
   "town": [
     "/ˈtaʊn/"
   ],
+  "toy": [
+    "/ˈtɔɪ/"
+  ],
   "traffic": [
     "/ˈtɹæfɪk/"
   ],
@@ -1586,12 +1725,18 @@
   "try": [
     "/ˈtɹaɪ/"
   ],
+  "turn": [
+    "/ˈtɝn/"
+  ],
   "twenty": [
     "/ˈtwɛni/",
     "/ˈtwɛnti/"
   ],
   "two": [
     "/ˈtu/"
+  ],
+  "type": [
+    "/ˈtaɪp/"
   ],
   "umbrella": [
     "/ˈəmˌbɹɛɫə/",
@@ -1613,9 +1758,15 @@
   "valley": [
     "/ˈvæɫi/"
   ],
+  "video": [
+    "/ˈvɪdioʊ/"
+  ],
   "village": [
     "/ˈvɪɫədʒ/",
     "/ˈvɪɫɪdʒ/"
+  ],
+  "violin": [
+    "/vaɪəˈɫɪn/"
   ],
   "visit": [
     "/ˈvɪzɪt/"
@@ -1660,6 +1811,9 @@
   ],
   "wear": [
     "/ˈwɛɹ/"
+  ],
+  "website": [
+    "/ˈwɛbˌsaɪt/"
   ],
   "week": [
     "/ˈwik/"

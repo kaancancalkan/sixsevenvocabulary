@@ -1,4 +1,4 @@
-/* Verified CEFR A2 Vocabulary (200 entries) — see data/SOURCES.md */
+/* Verified CEFR A2 Vocabulary (250 entries) — see data/SOURCES.md */
 window.VOCAB_A2 = [
   {
     "id": "a2_u15_butter_noun",
@@ -3283,6 +3283,827 @@ window.VOCAB_A2 = [
       "en": "Cyclists wear bright vests so drivers notice them at dusk.",
       "vi": "Người đi xe đạp mặc áo phản quang sáng để tài xế dễ thấy.",
       "tr": "Bisikletçiler alacakaranlıkta sürücülerin fark etmesi için parlak yelek giyer."
+    }
+  },
+  {
+    "id": "a2_u23_laptop_noun",
+    "en": "laptop",
+    "pos": "noun",
+    "ipa": "/ˈɫæpˌtɑp/",
+    "vi": "máy tính xách tay",
+    "tr": "dizüstü bilgisayar",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l1",
+    "emoji": "💻",
+    "example": {
+      "en": "Close your laptop lid before sliding it into the sleeve.",
+      "vi": "Hãy gập nắp máy tính xách tay trước khi bỏ vào túi.",
+      "tr": "Kılıfına koymadan önce dizüstü bilgisayarının kapağını kapat."
+    }
+  },
+  {
+    "id": "a2_u23_keyboard_noun",
+    "en": "keyboard",
+    "pos": "noun",
+    "ipa": "/ˈkiˌbɔɹd/",
+    "vi": "bàn phím",
+    "tr": "klavye",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l1",
+    "emoji": "⌨️",
+    "example": {
+      "en": "Crumbs got stuck beneath two keys on my mechanical keyboard.",
+      "vi": "Vụn bánh bị kẹt dưới hai phím trên bàn phím cơ.",
+      "tr": "Mekanik klavyemdeki iki tuşun altına ekmek kırıntıları sıkıştı."
+    }
+  },
+  {
+    "id": "a2_u23_battery_noun",
+    "en": "battery",
+    "pos": "noun",
+    "ipa": "/ˈbætɝi/",
+    "vi": "cục pin, thời lượng pin",
+    "tr": "pil, batarya",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l1",
+    "emoji": "🔋",
+    "example": {
+      "en": "Charge the camera battery overnight before our mountain hike.",
+      "vi": "Hãy sạc đầy pin máy ảnh qua đêm trước chuyến leo núi.",
+      "tr": "Dağ yürüyüşümüzden önce kamera bataryasını gece boyunca şarj edin."
+    }
+  },
+  {
+    "id": "a2_u23_cable_noun",
+    "en": "cable",
+    "pos": "noun",
+    "ipa": "/ˈkeɪbəɫ/",
+    "vi": "dây cáp",
+    "tr": "kablo",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l1",
+    "example": {
+      "en": "Coil the white charging cable loosely so it lasts longer.",
+      "vi": "Hãy cuộn dây cáp sạc màu trắng lỏng tay cho bền.",
+      "tr": "Daha uzun dayanması için beyaz şarj kablosunu gevşekçe sarın."
+    }
+  },
+  {
+    "id": "a2_u23_button_noun",
+    "en": "button",
+    "pos": "noun",
+    "ipa": "/ˈbətən/",
+    "vi": "nút bấm",
+    "tr": "düğme, tuş",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l1",
+    "example": {
+      "en": "Hold the green power button down for three seconds.",
+      "vi": "Hãy nhấn giữ nút nguồn màu xanh lá trong ba giây.",
+      "tr": "Yeşil güç düğmesini üç saniye boyunca basılı tutun."
+    }
+  },
+  {
+    "id": "a2_u23_internet_noun",
+    "en": "internet",
+    "pos": "noun",
+    "ipa": "/ˈɪntɝˌnɛt/",
+    "vi": "mạng internet",
+    "tr": "internet",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l2",
+    "example": {
+      "en": "Stormy weather knocked out internet service across the whole island.",
+      "vi": "Thời tiết giông bão làm mất mạng internet trên toàn đảo.",
+      "tr": "Fırtınalı hava bütün adada internet hizmetini kesti."
+    }
+  },
+  {
+    "id": "a2_u23_website_noun",
+    "en": "website",
+    "pos": "noun",
+    "ipa": "/ˈwɛbˌsaɪt/",
+    "vi": "trang web",
+    "tr": "internet sitesi",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l2",
+    "example": {
+      "en": "Check the train timetable directly on the official railway website.",
+      "vi": "Hãy tra giờ tàu trực tiếp trên trang web đường sắt chính thức.",
+      "tr": "Tren saatlerini doğrudan resmi demiryolu internet sitesinden kontrol edin."
+    }
+  },
+  {
+    "id": "a2_u23_password_noun",
+    "en": "password",
+    "pos": "noun",
+    "ipa": "/ˈpæsˌwɝd/",
+    "vi": "mật khẩu",
+    "tr": "şifre, parola",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l2",
+    "example": {
+      "en": "Never write your banking password on a sticky paper note.",
+      "vi": "Đừng bao giờ ghi mật khẩu ngân hàng lên giấy nhớ dán.",
+      "tr": "Bankacılık şifrenizi asla yapışkanlı bir not kağıdına yazmayın."
+    }
+  },
+  {
+    "id": "a2_u23_message_noun",
+    "en": "message",
+    "pos": "noun",
+    "ipa": "/ˈmɛsədʒ/",
+    "vi": "tin nhắn, lời nhắn",
+    "tr": "mesaj, ileti",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l2",
+    "example": {
+      "en": "Leave a short voice message if nobody answers the desk.",
+      "vi": "Hãy để lại tin nhắn thoại ngắn nếu không ai bắt máy.",
+      "tr": "Masada kimse cevap vermezse kısa bir sesli mesaj bırakın."
+    }
+  },
+  {
+    "id": "a2_u23_email_noun",
+    "en": "email",
+    "pos": "noun",
+    "ipa": "/iˈmeɪɫ/",
+    "vi": "thư điện tử",
+    "tr": "e-posta",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l2",
+    "example": {
+      "en": "Our teacher sent the reading list by email this morning.",
+      "vi": "Cô giáo đã gửi danh sách bài đọc qua thư điện tử sáng nay.",
+      "tr": "Öğretmenimiz okuma listesini bu sabah e-posta ile gönderdi."
+    }
+  },
+  {
+    "id": "a2_u23_file_noun",
+    "en": "file",
+    "pos": "noun",
+    "ipa": "/ˈfaɪɫ/",
+    "vi": "tệp tin, hồ sơ",
+    "tr": "dosya",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l3",
+    "emoji": "📁",
+    "example": {
+      "en": "Back up every important project file onto an external drive.",
+      "vi": "Hãy sao lưu mọi tệp dự án quan trọng sang ổ rời.",
+      "tr": "Her önemli proje dosyasını harici bir sürücüye yedekleyin."
+    }
+  },
+  {
+    "id": "a2_u23_folder_noun",
+    "en": "folder",
+    "pos": "noun",
+    "ipa": "/ˈfoʊɫdɝ/",
+    "vi": "thư mục",
+    "tr": "klasör",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l3",
+    "emoji": "📂",
+    "example": {
+      "en": "Sort your travel photos by year inside separate folders.",
+      "vi": "Hãy sắp xếp ảnh du lịch theo năm vào từng thư mục riêng.",
+      "tr": "Seyahat fotoğraflarınızı yıllara göre ayrı klasörlerin içinde düzenleyin."
+    }
+  },
+  {
+    "id": "a2_u23_click_verb",
+    "en": "click",
+    "pos": "verb",
+    "ipa": "/ˈkɫɪk/",
+    "vi": "nhấp chuột",
+    "tr": "tıklamak",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l3",
+    "example": {
+      "en": "Click the speaker icon once to replay the example sentence.",
+      "vi": "Hãy nhấp biểu tượng cái loa một lần để nghe lại câu mẫu.",
+      "tr": "Örnek cümleyi tekrar dinlemek için hoparlör simgesine bir kez tıklayın."
+    }
+  },
+  {
+    "id": "a2_u23_type_verb",
+    "en": "type",
+    "pos": "verb",
+    "ipa": "/ˈtaɪp/",
+    "vi": "gõ phím, đánh máy",
+    "tr": "klavyeyle yazmak",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l3",
+    "example": {
+      "en": "Type the missing English verb carefully into the answer box.",
+      "vi": "Hãy gõ động từ tiếng Anh còn thiếu vào ô trả lời.",
+      "tr": "Eksik İngilizce fiili cevap kutusuna dikkatlice yazın."
+    }
+  },
+  {
+    "id": "a2_u23_download_verb",
+    "en": "download",
+    "pos": "verb",
+    "ipa": "/ˈdaʊnˌɫoʊd/",
+    "vi": "tải xuống",
+    "tr": "indirmek",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l3",
+    "example": {
+      "en": "Download the city map beforehand so it works offline.",
+      "vi": "Hãy tải trước bản đồ thành phố để dùng khi ngoại tuyến.",
+      "tr": "Çevrimdışı çalışması için şehir haritasını önceden indirin."
+    }
+  },
+  {
+    "id": "a2_u23_send_verb",
+    "en": "send",
+    "pos": "verb",
+    "ipa": "/ˈsɛnd/",
+    "vi": "gửi đi",
+    "tr": "göndermek, yollamak",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l4",
+    "example": {
+      "en": "Remember to send Grandma a postcard from the seaside village.",
+      "vi": "Hãy nhớ gửi cho bà một tấm bưu thiếp từ làng biển.",
+      "tr": "Sahil köyünden büyükannene bir kartpostal göndermeyi unutma."
+    }
+  },
+  {
+    "id": "a2_u23_delete_verb",
+    "en": "delete",
+    "pos": "verb",
+    "ipa": "/dɪˈɫit/",
+    "vi": "xóa bỏ",
+    "tr": "silmek",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l4",
+    "example": {
+      "en": "Delete blurry duplicate pictures to free up phone memory.",
+      "vi": "Hãy xóa bớt ảnh trùng bị mờ để giải phóng bộ nhớ máy.",
+      "tr": "Telefon hafızasında yer açmak için bulanık kopya resimleri silin."
+    }
+  },
+  {
+    "id": "a2_u23_online_adv",
+    "en": "online",
+    "pos": "adv",
+    "ipa": "/ˈɔnˌɫaɪn/",
+    "vi": "trực tuyến, trên mạng",
+    "tr": "çevrimiçi, internette",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l4",
+    "example": {
+      "en": "Two thousand learners practiced pronunciation together online yesterday.",
+      "vi": "Hai nghìn học viên cùng luyện phát âm trực tuyến hôm qua.",
+      "tr": "Dün iki bin öğrenci internette birlikte telaffuz pratiği yaptı."
+    }
+  },
+  {
+    "id": "a2_u23_code_noun",
+    "en": "code",
+    "pos": "noun",
+    "ipa": "/ˈkoʊd/",
+    "vi": "mã lệnh, mật mã",
+    "tr": "kod, şifre kodu",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l4",
+    "example": {
+      "en": "Enter the four-digit gate code to unlock the courtyard.",
+      "vi": "Hãy nhập mã cổng gồm bốn chữ số để mở sân trong.",
+      "tr": "Avlunun kilidini açmak için dört haneli kapı kodunu girin."
+    }
+  },
+  {
+    "id": "a2_u23_robot_noun",
+    "en": "robot",
+    "pos": "noun",
+    "ipa": "/ˈɹoʊˌbɑt/",
+    "vi": "người máy, rô-bốt",
+    "tr": "robot",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l4",
+    "emoji": "🤖",
+    "example": {
+      "en": "High school students built a small robot that follows lines.",
+      "vi": "Học sinh cấp ba chế tạo một rô-bốt nhỏ đi theo vạch.",
+      "tr": "Lise öğrencileri çizgileri takip eden küçük bir robot yaptı."
+    }
+  },
+  {
+    "id": "a2_u23_video_noun",
+    "en": "video",
+    "pos": "noun",
+    "ipa": "/ˈvɪdioʊ/",
+    "vi": "đoạn băng hình, video",
+    "tr": "video",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l5",
+    "emoji": "📹",
+    "example": {
+      "en": "We recorded a short cooking video for our cousin.",
+      "vi": "Chúng tôi quay một đoạn video nấu ăn ngắn gửi anh họ.",
+      "tr": "Kuzenimiz için kısa bir yemek pişirme videosu kaydettik."
+    }
+  },
+  {
+    "id": "a2_u23_speaker_noun",
+    "en": "speaker",
+    "pos": "noun",
+    "ipa": "/ˈspikɝ/",
+    "vi": "loa phát thanh, người nói",
+    "tr": "hoparlör, konuşmacı",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l5",
+    "emoji": "🔊",
+    "example": {
+      "en": "Lower the Bluetooth speaker volume after nine in the evening.",
+      "vi": "Hãy vặn nhỏ âm lượng loa không dây sau chín giờ tối.",
+      "tr": "Akşam saat dokuzdan sonra kablosuz hoparlörün sesini kısın."
+    }
+  },
+  {
+    "id": "a2_u23_printer_noun",
+    "en": "printer",
+    "pos": "noun",
+    "ipa": "/ˈpɹɪnɝ/",
+    "vi": "máy in",
+    "tr": "yazıcı",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l5",
+    "emoji": "🖨️",
+    "example": {
+      "en": "Load twenty sheets of plain paper into the office printer.",
+      "vi": "Hãy nạp hai mươi tờ giấy trắng vào máy in văn phòng.",
+      "tr": "Ofis yazıcısına yirmi yaprak düz kağıt yerleştirin."
+    }
+  },
+  {
+    "id": "a2_u23_charge_verb",
+    "en": "charge",
+    "pos": "verb",
+    "ipa": "/ˈtʃɑɹdʒ/",
+    "vi": "sạc điện, tính phí",
+    "tr": "şarj etmek",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l5",
+    "example": {
+      "en": "Plug in your tablet now so it charges before class.",
+      "vi": "Hãy cắm điện máy tính bảng ngay để kịp sạc trước giờ học.",
+      "tr": "Dersten önce şarj olması için tabletini şimdi fişe tak."
+    }
+  },
+  {
+    "id": "a2_u23_turn_off_phrase",
+    "en": "turn off",
+    "pos": "phrase",
+    "ipa": "/ˈtɝn ˈɔf/",
+    "vi": "tắt đi",
+    "tr": "kapatmak (cihaz, ışık)",
+    "cefr": "A2",
+    "unitId": "u23",
+    "lessonId": "u23_l5",
+    "example": {
+      "en": "Please turn off the projector once the presentation ends.",
+      "vi": "Làm ơn tắt máy chiếu ngay sau khi bài trình bày kết thúc.",
+      "tr": "Sunum bittiğinde lütfen projeksiyon cihazını kapatın."
+    }
+  },
+  {
+    "id": "a2_u24_guitar_noun",
+    "en": "guitar",
+    "pos": "noun",
+    "ipa": "/ɡɪˈtɑɹ/",
+    "vi": "đàn ghi-ta",
+    "tr": "gitar",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l1",
+    "emoji": "🎸",
+    "example": {
+      "en": "He tuned all six strings on his wooden acoustic guitar.",
+      "vi": "Anh ấy lên dây cả sáu sợi trên cây đàn ghi-ta gỗ.",
+      "tr": "Ahşap akustik gitarındaki altı telin tamamını akort etti."
+    }
+  },
+  {
+    "id": "a2_u24_piano_noun",
+    "en": "piano",
+    "pos": "noun",
+    "ipa": "/piˈænə/",
+    "vi": "đàn dương cầm",
+    "tr": "piyano",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l1",
+    "emoji": "🎹",
+    "example": {
+      "en": "Sunlight fell across the black grand piano near the window.",
+      "vi": "Ánh nắng trải dài trên cây dương cầm đen cạnh cửa sổ.",
+      "tr": "Güneş ışığı pencerenin yanındaki siyah kuyruklu piyanonun üzerine düştü."
+    }
+  },
+  {
+    "id": "a2_u24_drum_noun",
+    "en": "drum",
+    "pos": "noun",
+    "ipa": "/ˈdɹəm/",
+    "vi": "cái trống",
+    "tr": "davul",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l1",
+    "emoji": "🥁",
+    "example": {
+      "en": "Festival dancers marched to the steady beat of a drum.",
+      "vi": "Vũ công lễ hội bước đều theo nhịp trống dồn dập.",
+      "tr": "Festival dansçıları davulun düzenli ritmiyle yürüyüş yaptı."
+    }
+  },
+  {
+    "id": "a2_u24_violin_noun",
+    "en": "violin",
+    "pos": "noun",
+    "ipa": "/vaɪəˈɫɪn/",
+    "vi": "đàn vĩ cầm",
+    "tr": "keman",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l1",
+    "emoji": "🎻",
+    "example": {
+      "en": "She tucked her violin case carefully under her left arm.",
+      "vi": "Cô ấy kẹp hộp đàn vĩ cầm cẩn thận dưới cánh tay trái.",
+      "tr": "Keman kutusunu dikkatlice sol kolunun altına sıkıştırdı."
+    }
+  },
+  {
+    "id": "a2_u24_concert_noun",
+    "en": "concert",
+    "pos": "noun",
+    "ipa": "/ˈkɑnsɝt/",
+    "vi": "buổi hòa nhạc",
+    "tr": "konser",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l1",
+    "example": {
+      "en": "Hundreds gathered on the lawn for the free jazz concert.",
+      "vi": "Hàng trăm người tụ họp trên bãi cỏ nghe hòa nhạc jazz.",
+      "tr": "Ücretsiz caz konseri için çimlerin üzerinde yüzlerce kişi toplandı."
+    }
+  },
+  {
+    "id": "a2_u24_theater_noun",
+    "en": "theater",
+    "pos": "noun",
+    "ipa": "/ˈθiətɝ/",
+    "vi": "nhà hát, rạp kịch",
+    "tr": "tiyatro",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l2",
+    "emoji": "🎭",
+    "example": {
+      "en": "Arrive early because theater doors close once the play starts.",
+      "vi": "Hãy đến sớm vì cửa nhà hát đóng ngay khi vở kịch mở màn.",
+      "tr": "Oyun başladığında tiyatro kapıları kapandığı için erken gelin."
+    }
+  },
+  {
+    "id": "a2_u24_museum_noun",
+    "en": "museum",
+    "pos": "noun",
+    "ipa": "/ˈmjuziəm/",
+    "vi": "viện bảo tàng",
+    "tr": "müze",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l2",
+    "emoji": "🏛️",
+    "example": {
+      "en": "Admission to the maritime museum is free every first Sunday.",
+      "vi": "Vé vào bảo tàng hàng hải miễn phí mỗi Chủ Nhật đầu tháng.",
+      "tr": "Denizcilik müzesine giriş her ayın ilk pazar günü ücretsizdir."
+    }
+  },
+  {
+    "id": "a2_u24_actor_noun",
+    "en": "actor",
+    "pos": "noun",
+    "ipa": "/ˈæktɝ/",
+    "vi": "nam/nữ diễn viên",
+    "tr": "oyuncu, aktör",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l2",
+    "example": {
+      "en": "The lead actor memorized forty pages of historical dialogue.",
+      "vi": "Diễn viên chính đã học thuộc bốn mươi trang thoại lịch sử.",
+      "tr": "Başrol oyuncusu kırk sayfalık tarihi diyaloğu ezberledi."
+    }
+  },
+  {
+    "id": "a2_u24_stage_noun",
+    "en": "stage",
+    "pos": "noun",
+    "ipa": "/ˈsteɪdʒ/",
+    "vi": "sân khấu, chặng",
+    "tr": "sahne, aşama",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l2",
+    "example": {
+      "en": "Nervous students stepped onto the wooden stage to recite poems.",
+      "vi": "Các học sinh hồi hộp bước lên sân khấu gỗ đọc thơ.",
+      "tr": "Heyecanlı öğrenciler şiir okumak için ahşap sahneye çıktı."
+    }
+  },
+  {
+    "id": "a2_u24_ticket_verb",
+    "en": "ticket",
+    "pos": "verb",
+    "ipa": "/ˈtɪkət/",
+    "vi": "xuất vé, ghi phạt",
+    "tr": "ceza kesmek, biletlemek",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l2",
+    "example": {
+      "en": "Wardens ticket cars parked illegally in front of fire hydrants.",
+      "vi": "Nhân viên ghi vé phạt xe đỗ sai quy định trước trụ cứu hỏa.",
+      "tr": "Görevliler yangın musluklarının önüne hatalı park eden araçlara ceza keser."
+    }
+  },
+  {
+    "id": "a2_u24_comic_noun",
+    "en": "comic",
+    "pos": "noun",
+    "ipa": "/ˈkɑmɪk/",
+    "vi": "truyện tranh",
+    "tr": "çizgi roman",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l3",
+    "example": {
+      "en": "My nephew collects vintage adventure comics from small bookstalls.",
+      "vi": "Cháu trai tôi sưu tầm truyện tranh phiêu lưu cũ ở sạp sách.",
+      "tr": "Yeğenim küçük sahaflardan eski macera çizgi romanları topluyor."
+    }
+  },
+  {
+    "id": "a2_u24_novel_noun",
+    "en": "novel",
+    "pos": "noun",
+    "ipa": "/ˈnɑvəɫ/",
+    "vi": "tiểu thuyết",
+    "tr": "roman",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l3",
+    "emoji": "📕",
+    "example": {
+      "en": "That mystery novel kept me awake reading until midnight.",
+      "vi": "Cuốn tiểu thuyết trinh thám đó khiến tôi thức đọc tới nửa đêm.",
+      "tr": "O polisiye roman gece yarısına kadar beni uyanık tutup okuttu."
+    }
+  },
+  {
+    "id": "a2_u24_magazine_noun",
+    "en": "magazine",
+    "pos": "noun",
+    "ipa": "/ˈmæɡəˌzin/",
+    "vi": "tạp chí",
+    "tr": "dergi",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l3",
+    "example": {
+      "en": "Flip through this travel magazine while waiting for the dentist.",
+      "vi": "Hãy lật xem cuốn tạp chí du lịch này trong lúc chờ nha sĩ.",
+      "tr": "Diş hekimini beklerken bu seyahat dergisine göz atın."
+    }
+  },
+  {
+    "id": "a2_u24_newspaper_noun",
+    "en": "newspaper",
+    "pos": "noun",
+    "ipa": "/ˈnuzˌpeɪpɝ/",
+    "vi": "tờ báo",
+    "tr": "gazete",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l3",
+    "emoji": "📰",
+    "example": {
+      "en": "Grandfather solves the crossword in the morning newspaper daily.",
+      "vi": "Ông giải ô chữ trên tờ báo buổi sáng mỗi ngày.",
+      "tr": "Dedem her gün sabah gazetesindeki bulmacayı çözer."
+    }
+  },
+  {
+    "id": "a2_u24_puzzle_noun",
+    "en": "puzzle",
+    "pos": "noun",
+    "ipa": "/ˈpəzəɫ/",
+    "vi": "trò ghép hình, câu đố",
+    "tr": "yapboz, bulmaca",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l3",
+    "emoji": "🧩",
+    "example": {
+      "en": "It took three rainy evenings to finish the thousand-piece puzzle.",
+      "vi": "Phải mất ba buổi tối mưa mới ghép xong bộ hình nghìn mảnh.",
+      "tr": "Bin parçalık yapbozu bitirmek üç yağmurlu akşam sürdü."
+    }
+  },
+  {
+    "id": "a2_u24_toy_noun",
+    "en": "toy",
+    "pos": "noun",
+    "ipa": "/ˈtɔɪ/",
+    "vi": "đồ chơi",
+    "tr": "oyuncak",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l4",
+    "emoji": "🧸",
+    "example": {
+      "en": "Put every wooden block toy back into the wicker basket.",
+      "vi": "Hãy cất mọi món đồ chơi khối gỗ trở lại giỏ mây.",
+      "tr": "Her ahşap blok oyuncağı hasır sepetin içine geri koyun."
+    }
+  },
+  {
+    "id": "a2_u24_kite_noun",
+    "en": "kite",
+    "pos": "noun",
+    "ipa": "/ˈkaɪt/",
+    "vi": "con diều",
+    "tr": "uçurtma",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l4",
+    "emoji": "🪁",
+    "example": {
+      "en": "Steady coastal breeze lifted our red paper kite effortlessly.",
+      "vi": "Gió biển thổi đều nâng con diều giấy đỏ bay lên dễ dàng.",
+      "tr": "Düzenli sahil esintisi kırmızı kağıt uçurtmamızı zahmetsizce yükseltti."
+    }
+  },
+  {
+    "id": "a2_u24_paint_verb",
+    "en": "paint",
+    "pos": "verb",
+    "ipa": "/ˈpeɪnt/",
+    "vi": "vẽ màu, sơn",
+    "tr": "boyamak, resim yapmak",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l4",
+    "example": {
+      "en": "Volunteers helped paint the school fence bright sky blue.",
+      "vi": "Tình nguyện viên giúp sơn hàng rào trường màu xanh da trời.",
+      "tr": "Gönüllüler okul çitini parlak gök mavisine boyamaya yardım etti."
+    }
+  },
+  {
+    "id": "a2_u24_collect_verb",
+    "en": "collect",
+    "pos": "verb",
+    "ipa": "/kəˈɫɛkt/",
+    "vi": "sưu tầm, thu gom",
+    "tr": "toplamak, biriktirmek",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l4",
+    "example": {
+      "en": "My uncle collects rare postage stamps from island nations.",
+      "vi": "Chú tôi sưu tầm những con tem bưu chính hiếm từ các quốc đảo.",
+      "tr": "Amcam ada ülkelerinden nadir posta pulları biriktiriyor."
+    }
+  },
+  {
+    "id": "a2_u24_enjoy_verb",
+    "en": "enjoy",
+    "pos": "verb",
+    "ipa": "/ˌɛnˈdʒɔɪ/",
+    "vi": "thích thú, tận hưởng",
+    "tr": "keyif almak, tadını çıkarmak",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l4",
+    "example": {
+      "en": "Did your parents enjoy their boat tour along the bay?",
+      "vi": "Bố mẹ bạn có thích chuyến du ngoạn bằng thuyền dọc vịnh không?",
+      "tr": "Ailen körfez boyunca yaptıkları tekne turundan keyif aldı mı?"
+    }
+  },
+  {
+    "id": "a2_u24_magic_noun",
+    "en": "magic",
+    "pos": "noun",
+    "ipa": "/ˈmædʒɪk/",
+    "vi": "ảo thuật, phép thuật",
+    "tr": "sihirbazlık, sihir",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l5",
+    "example": {
+      "en": "Children clapped wildly after the coin magic trick succeeded.",
+      "vi": "Lũ trẻ vỗ tay nồng nhiệt sau khi màn ảo thuật đồng xu thành công.",
+      "tr": "Bozuk para sihirbazlığı numarası başarılı olunca çocuklar coşkuyla alkışladı."
+    }
+  },
+  {
+    "id": "a2_u24_channel_noun",
+    "en": "channel",
+    "pos": "noun",
+    "ipa": "/ˈtʃænəɫ/",
+    "vi": "kênh (truyền hình, nước)",
+    "tr": "kanal",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l5",
+    "example": {
+      "en": "Switch to the documentary channel at eight for wildlife news.",
+      "vi": "Hãy chuyển sang kênh phim tài liệu lúc tám giờ xem tin hoang dã.",
+      "tr": "Yaban hayatı haberleri için saat sekizde belgesel kanalına geçin."
+    }
+  },
+  {
+    "id": "a2_u24_radio_noun",
+    "en": "radio",
+    "pos": "noun",
+    "ipa": "/ˈɹeɪdiˌoʊ/",
+    "vi": "đài phát thanh",
+    "tr": "radyo",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l5",
+    "emoji": "📻",
+    "example": {
+      "en": "Fishermen listen to the marine weather report on radio.",
+      "vi": "Ngư dân nghe bản tin thời tiết biển trên đài phát thanh.",
+      "tr": "Balıkçılar deniz hava durumu raporunu radyodan dinler."
+    }
+  },
+  {
+    "id": "a2_u24_boring_adj",
+    "en": "boring",
+    "pos": "adj",
+    "ipa": "/ˈbɔɹɪŋ/",
+    "vi": "nhàm chán, tẻ nhạt",
+    "tr": "sıkıcı",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l5",
+    "example": {
+      "en": "Long speeches without real examples quickly sound boring.",
+      "vi": "Những bài diễn văn dài thiếu ví dụ thực tế nhanh gây chán.",
+      "tr": "Gerçek örnekler içermeyen uzun konuşmalar kulağa hızla sıkıcı gelir."
+    }
+  },
+  {
+    "id": "a2_u24_exciting_adj",
+    "en": "exciting",
+    "pos": "adj",
+    "ipa": "/ɪkˈsaɪtɪŋ/",
+    "vi": "hào hứng, kịch tính",
+    "tr": "heyecan verici",
+    "cefr": "A2",
+    "unitId": "u24",
+    "lessonId": "u24_l5",
+    "example": {
+      "en": "The last five minutes of the cup final were exciting.",
+      "vi": "Năm phút cuối cùng của trận chung kết cúp thật kịch tính.",
+      "tr": "Kupa finalinin son beş dakikası çok heyecan vericiydi."
     }
   }
 ];
