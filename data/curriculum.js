@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (10 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (12 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -738,6 +738,155 @@ window.CURRICULUM_UNITS = [
           "a1_u10_left_noun",
           "a1_u10_right_noun",
           "a1_u10_outside_adv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u11",
+    "cefr": "A1",
+    "order": 11,
+    "icon": "truck",
+    "color": "#e11d48",
+    "legacyWorlds": [
+      "vehicles",
+      "travel"
+    ],
+    "titleVi": "Phương tiện & Đi lại",
+    "titleTr": "Ulaşım ve Yolculuk",
+    "lessons": [
+      {
+        "id": "u11_l1",
+        "titleVi": "Xe cộ trên đường",
+        "titleTr": "Kara ve Hava Araçları",
+        "wordIds": [
+          "a1_u11_car_noun",
+          "a1_u11_bus_noun",
+          "a1_u11_bike_noun",
+          "a1_u11_train_noun",
+          "a1_u11_plane_noun"
+        ]
+      },
+      {
+        "id": "u11_l2",
+        "titleVi": "Tàu thuyền & Đường ngầm",
+        "titleTr": "Deniz ve Şehir Ulaşımı",
+        "wordIds": [
+          "a1_u11_boat_noun",
+          "a1_u11_ship_noun",
+          "a1_u11_taxi_noun",
+          "a1_u11_truck_noun",
+          "a1_u11_subway_noun"
+        ]
+      },
+      {
+        "id": "u11_l3",
+        "titleVi": "Hành trang lên đường",
+        "titleTr": "Yolculuk Hazırlığı",
+        "wordIds": [
+          "a1_u11_ticket_noun",
+          "a1_u11_map_noun",
+          "a1_u11_bag_noun",
+          "a1_u11_trip_noun",
+          "a1_u11_drive_verb"
+        ]
+      },
+      {
+        "id": "u11_l4",
+        "titleVi": "Di chuyển & Chuyển động",
+        "titleTr": "Hareket Fiilleri",
+        "wordIds": [
+          "a1_u11_ride_verb",
+          "a1_u11_fly_verb",
+          "a1_u11_walk_verb",
+          "a1_u11_run_verb",
+          "a1_u11_stop_verb"
+        ]
+      },
+      {
+        "id": "u11_l5",
+        "titleVi": "Đến nơi & Khởi hành",
+        "titleTr": "Beklemek ve Varmak",
+        "wordIds": [
+          "a1_u11_wait_verb",
+          "a1_u11_arrive_verb",
+          "a1_u11_go_verb",
+          "a1_u11_come_verb",
+          "a1_u11_fast_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u12",
+    "cefr": "A1",
+    "order": 12,
+    "icon": "zap",
+    "color": "#d97706",
+    "legacyWorlds": [
+      "verbs"
+    ],
+    "titleVi": "Động từ hàng ngày",
+    "titleTr": "Temel Günlük Fiiller",
+    "lessons": [
+      {
+        "id": "u12_l1",
+        "titleVi": "Làm, Có & Trao nhận",
+        "titleTr": "Yapmak, Almak ve Vermek",
+        "wordIds": [
+          "a1_u12_make_verb",
+          "a1_u12_do_verb",
+          "a1_u12_have_verb",
+          "a1_u12_take_verb",
+          "a1_u12_give_verb"
+        ]
+      },
+      {
+        "id": "u12_l2",
+        "titleVi": "Mở đóng & Quan sát",
+        "titleTr": "Açmak, Kapatmak ve Görmek",
+        "wordIds": [
+          "a1_u12_open_verb",
+          "a1_u12_close_verb",
+          "a1_u12_look_verb",
+          "a1_u12_see_verb",
+          "a1_u12_watch_verb"
+        ]
+      },
+      {
+        "id": "u12_l3",
+        "titleVi": "Nghe, Nói & Hỏi chuyện",
+        "titleTr": "Duymak, Konuşmak ve Sormak",
+        "wordIds": [
+          "a1_u12_hear_verb",
+          "a1_u12_speak_verb",
+          "a1_u12_say_verb",
+          "a1_u12_tell_verb",
+          "a1_u12_ask_verb"
+        ]
+      },
+      {
+        "id": "u12_l4",
+        "titleVi": "Giúp đỡ, Làm việc & Mua bán",
+        "titleTr": "Yardım, İş ve Alışveriş",
+        "wordIds": [
+          "a1_u12_help_verb",
+          "a1_u12_play_verb",
+          "a1_u12_work_verb",
+          "a1_u12_buy_verb",
+          "a1_u12_pay_verb"
+        ]
+      },
+      {
+        "id": "u12_l5",
+        "titleVi": "Tìm kiếm & Sử dụng đồ vật",
+        "titleTr": "Bulmak, Taşımak ve Kullanmak",
+        "wordIds": [
+          "a1_u12_find_verb",
+          "a1_u12_put_verb",
+          "a1_u12_bring_verb",
+          "a1_u12_carry_verb",
+          "a1_u12_use_verb"
         ]
       }
     ]

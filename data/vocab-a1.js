@@ -1,4 +1,4 @@
-/* Verified CEFR A1 Vocabulary (250 entries) — see data/SOURCES.md */
+/* Verified CEFR A1 Vocabulary (300 entries) — see data/SOURCES.md */
 window.VOCAB_A1 = [
   {
     "id": "a1_u01_dog_noun",
@@ -4126,6 +4126,827 @@ window.VOCAB_A1 = [
       "en": "Leave your wet umbrella outside on the front porch.",
       "vi": "Hãy để chiếc ô ướt ở bên ngoài hiên trước nhà.",
       "tr": "Islak şemsiyeni dışarıda ön verandada bırak."
+    }
+  },
+  {
+    "id": "a1_u11_car_noun",
+    "en": "car",
+    "pos": "noun",
+    "ipa": "/ˈkɑɹ/",
+    "vi": "xe hơi, ô tô",
+    "tr": "araba",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l1",
+    "emoji": "🚗",
+    "example": {
+      "en": "Dad parked our silver car behind the grocery store.",
+      "vi": "Bố đỗ chiếc xe hơi màu bạc sau cửa hàng tạp hóa.",
+      "tr": "Babam gümüş rengi arabamızı marketin arkasına park etti."
+    }
+  },
+  {
+    "id": "a1_u11_bus_noun",
+    "en": "bus",
+    "pos": "noun",
+    "ipa": "/ˈbəs/",
+    "vi": "xe buýt",
+    "tr": "otobüs",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l1",
+    "emoji": "🚌",
+    "example": {
+      "en": "The yellow school bus stops at our corner at seven.",
+      "vi": "Xe buýt trường học màu vàng dừng ở góc phố lúc bảy giờ.",
+      "tr": "Sarı okul otobüsü saat yedide bizim köşede durur."
+    }
+  },
+  {
+    "id": "a1_u11_bike_noun",
+    "en": "bike",
+    "pos": "noun",
+    "ipa": "/ˈbaɪk/",
+    "vi": "xe đạp",
+    "tr": "bisiklet",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l1",
+    "emoji": "🚲",
+    "example": {
+      "en": "She locked her green bike to the metal rail.",
+      "vi": "Cô ấy khóa chiếc xe đạp xanh vào thanh chắn kim loại.",
+      "tr": "Yeşil bisikletini metal korkuluğa kilitledi."
+    }
+  },
+  {
+    "id": "a1_u11_train_noun",
+    "en": "train",
+    "pos": "noun",
+    "ipa": "/ˈtɹeɪn/",
+    "vi": "tàu hỏa",
+    "tr": "tren",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l1",
+    "emoji": "🚆",
+    "example": {
+      "en": "The night train leaves from platform three in ten minutes.",
+      "vi": "Chuyến tàu đêm rời sân ga số ba sau mười phút nữa.",
+      "tr": "Gece treni on dakika içinde üç numaralı perondan kalkıyor."
+    }
+  },
+  {
+    "id": "a1_u11_plane_noun",
+    "en": "plane",
+    "pos": "noun",
+    "ipa": "/ˈpɫeɪn/",
+    "vi": "máy bay",
+    "tr": "uçak",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l1",
+    "emoji": "✈️",
+    "example": {
+      "en": "Our plane landed smoothly despite the strong evening wind.",
+      "vi": "Máy bay của chúng tôi hạ cánh êm dù gió tối mạnh.",
+      "tr": "Uçağımız akşamki sert rüzgara rağmen yumuşak bir iniş yaptı."
+    }
+  },
+  {
+    "id": "a1_u11_boat_noun",
+    "en": "boat",
+    "pos": "noun",
+    "ipa": "/ˈboʊt/",
+    "vi": "con thuyền",
+    "tr": "tekne, kayık",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l2",
+    "emoji": "⛵",
+    "example": {
+      "en": "Two wooden boats floated quietly near the wooden pier.",
+      "vi": "Hai con thuyền gỗ trôi êm đềm gần bến tàu gỗ.",
+      "tr": "İki ahşap tekne tahta iskelenin yanında sessizce süzülüyordu."
+    }
+  },
+  {
+    "id": "a1_u11_ship_noun",
+    "en": "ship",
+    "pos": "noun",
+    "ipa": "/ˈʃɪp/",
+    "vi": "tàu thủy lớn",
+    "tr": "gemi",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l2",
+    "emoji": "🚢",
+    "example": {
+      "en": "A huge cargo ship entered the harbor before noon.",
+      "vi": "Một con tàu chở hàng lớn tiến vào cảng trước buổi trưa.",
+      "tr": "Büyük bir yük gemisi öğleden önce limana girdi."
+    }
+  },
+  {
+    "id": "a1_u11_taxi_noun",
+    "en": "taxi",
+    "pos": "noun",
+    "ipa": "/ˈtæksi/",
+    "vi": "xe taxi",
+    "tr": "taksi",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l2",
+    "emoji": "🚕",
+    "example": {
+      "en": "We shared a taxi home because our bags were heavy.",
+      "vi": "Chúng tôi đi chung taxi về nhà vì túi xách quá nặng.",
+      "tr": "Çantalarımız ağır olduğu için eve taksiyle birlikte döndük."
+    }
+  },
+  {
+    "id": "a1_u11_truck_noun",
+    "en": "truck",
+    "pos": "noun",
+    "ipa": "/ˈtɹək/",
+    "vi": "xe tải",
+    "tr": "kamyon",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l2",
+    "emoji": "🚚",
+    "example": {
+      "en": "A delivery truck brought fresh milk to the school kitchen.",
+      "vi": "Xe tải giao hàng chở sữa tươi tới bếp ăn nhà trường.",
+      "tr": "Bir dağıtım kamyonu okul mutfağına taze süt getirdi."
+    }
+  },
+  {
+    "id": "a1_u11_subway_noun",
+    "en": "subway",
+    "pos": "noun",
+    "ipa": "/ˈsəbˌweɪ/",
+    "vi": "tàu điện ngầm",
+    "tr": "metro",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l2",
+    "emoji": "🚇",
+    "example": {
+      "en": "Taking the city subway avoids morning traffic on the bridge.",
+      "vi": "Đi tàu điện ngầm giúp tránh kẹt xe buổi sáng trên cầu.",
+      "tr": "Şehir metrosuna binmek köprüdeki sabah trafiğini önler."
+    }
+  },
+  {
+    "id": "a1_u11_ticket_noun",
+    "en": "ticket",
+    "pos": "noun",
+    "ipa": "/ˈtɪkət/",
+    "vi": "tấm vé",
+    "tr": "bilet",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l3",
+    "emoji": "🎫",
+    "example": {
+      "en": "Keep your return ticket safe inside your front pocket.",
+      "vi": "Hãy giữ tấm vé khứ hồi cẩn thận trong túi trước.",
+      "tr": "Dönüş biletini ön cebinin içinde güvende tut."
+    }
+  },
+  {
+    "id": "a1_u11_map_noun",
+    "en": "map",
+    "pos": "noun",
+    "ipa": "/ˈmæp/",
+    "vi": "bản đồ",
+    "tr": "harita",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l3",
+    "emoji": "🗺️",
+    "example": {
+      "en": "Check the paper map before choosing the left trail.",
+      "vi": "Hãy xem bản đồ giấy trước khi chọn lối mòn bên trái.",
+      "tr": "Soldaki patikayı seçmeden önce kağıt haritayı kontrol et."
+    }
+  },
+  {
+    "id": "a1_u11_bag_noun",
+    "en": "bag",
+    "pos": "noun",
+    "ipa": "/ˈbæɡ/",
+    "vi": "chiếc túi, giỏ",
+    "tr": "çanta, torba",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l3",
+    "emoji": "👜",
+    "example": {
+      "en": "Pack a light jacket in your overnight travel bag.",
+      "vi": "Hãy xếp một chiếc áo khoác mỏng vào túi du lịch qua đêm.",
+      "tr": "Gece kalmalı seyahat çantana ince bir ceket koy."
+    }
+  },
+  {
+    "id": "a1_u11_trip_noun",
+    "en": "trip",
+    "pos": "noun",
+    "ipa": "/ˈtɹɪp/",
+    "vi": "chuyến đi",
+    "tr": "gezi, yolculuk",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l3",
+    "example": {
+      "en": "How was your weekend trip to the old coastal town?",
+      "vi": "Chuyến đi cuối tuần của bạn tới phố biển cổ thế nào?",
+      "tr": "Eski sahil kasabasına yaptığın hafta sonu gezisi nasıl geçti?"
+    }
+  },
+  {
+    "id": "a1_u11_drive_verb",
+    "en": "drive",
+    "pos": "verb",
+    "ipa": "/ˈdɹaɪv/",
+    "vi": "lái xe (ô tô)",
+    "tr": "araba sürmek",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l3",
+    "example": {
+      "en": "My aunt drives slowly whenever fog covers the highway.",
+      "vi": "Dì tôi luôn lái xe chậm mỗi khi sương mù phủ đường.",
+      "tr": "Teyzem otoyolu sis kapladığında her zaman yavaş araba sürer."
+    }
+  },
+  {
+    "id": "a1_u11_ride_verb",
+    "en": "ride",
+    "pos": "verb",
+    "ipa": "/ˈɹaɪd/",
+    "vi": "đi, cưỡi (xe đạp, ngựa)",
+    "tr": "binmek, sürmek",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l4",
+    "example": {
+      "en": "Many students ride bicycles along the river path to class.",
+      "vi": "Nhiều sinh viên đạp xe dọc bờ sông để đến lớp.",
+      "tr": "Birçok öğrenci derse nehir yolundan bisiklet sürerek gider."
+    }
+  },
+  {
+    "id": "a1_u11_fly_verb",
+    "en": "fly",
+    "pos": "verb",
+    "ipa": "/ˈfɫaɪ/",
+    "vi": "bay, đi máy bay",
+    "tr": "uçmak",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l4",
+    "example": {
+      "en": "Wild geese fly south together before the first winter snow.",
+      "vi": "Ngỗng trời bay về phương nam trước đợt tuyết đầu đông.",
+      "tr": "Yaban kazları kışın ilk karından önce birlikte güneye uçar."
+    }
+  },
+  {
+    "id": "a1_u11_walk_verb",
+    "en": "walk",
+    "pos": "verb",
+    "ipa": "/ˈwɑk/",
+    "vi": "đi bộ",
+    "tr": "yürümek",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l4",
+    "example": {
+      "en": "Let's walk through the shady park instead of taking a cab.",
+      "vi": "Hãy đi bộ qua công viên râm mát thay vì bắt taxi.",
+      "tr": "Taksiye binmek yerine gölgeli parkın içinden yürüyelim."
+    }
+  },
+  {
+    "id": "a1_u11_run_verb",
+    "en": "run",
+    "pos": "verb",
+    "ipa": "/ˈɹən/",
+    "vi": "chạy",
+    "tr": "koşmak",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l4",
+    "example": {
+      "en": "He ran down the steps to catch the early bus.",
+      "vi": "Cậu ấy chạy xuống bậc thang để kịp chuyến xe buýt sớm.",
+      "tr": "Erken otobüse yetişmek için basamaklardan aşağı koştu."
+    }
+  },
+  {
+    "id": "a1_u11_stop_verb",
+    "en": "stop",
+    "pos": "verb",
+    "ipa": "/ˈstɑp/",
+    "vi": "dừng lại",
+    "tr": "durmak, durdurmak",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l4",
+    "example": {
+      "en": "Every driver must stop before a white crosswalk line.",
+      "vi": "Mọi tài xế phải dừng lại trước vạch trắng qua đường.",
+      "tr": "Her sürücü beyaz yaya geçidi çizgisinden önce durmalıdır."
+    }
+  },
+  {
+    "id": "a1_u11_wait_verb",
+    "en": "wait",
+    "pos": "verb",
+    "ipa": "/ˈweɪt/",
+    "vi": "chờ, đợi",
+    "tr": "beklemek",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l5",
+    "example": {
+      "en": "Please wait inside the warm hall until your father comes.",
+      "vi": "Hãy đợi trong sảnh ấm cho tới khi bố bạn đến.",
+      "tr": "Baban gelene kadar lütfen sıcak salonda bekle."
+    }
+  },
+  {
+    "id": "a1_u11_arrive_verb",
+    "en": "arrive",
+    "pos": "verb",
+    "ipa": "/ɝˈaɪv/",
+    "vi": "đến nơi",
+    "tr": "varmak, ulaşmak",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l5",
+    "example": {
+      "en": "What time does the afternoon ferry arrive at the island?",
+      "vi": "Mấy giờ chuyến phà buổi chiều cập bến ngoài đảo?",
+      "tr": "Öğleden sonraki feribot adaya saat kaçta varıyor?"
+    }
+  },
+  {
+    "id": "a1_u11_go_verb",
+    "en": "go",
+    "pos": "verb",
+    "ipa": "/ˈɡoʊ/",
+    "vi": "đi",
+    "tr": "gitmek",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l5",
+    "example": {
+      "en": "My sister went to the bakery for fresh rolls.",
+      "vi": "Chị gái tôi đã đi ra tiệm bánh mua bánh mì mới.",
+      "tr": "Ablam taze ekmek almak için fırına gitti."
+    }
+  },
+  {
+    "id": "a1_u11_come_verb",
+    "en": "come",
+    "pos": "verb",
+    "ipa": "/ˈkəm/",
+    "vi": "đến, tới",
+    "tr": "gelmek",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l5",
+    "example": {
+      "en": "Come into the kitchen and taste this sweet mango!",
+      "vi": "Hãy vào bếp và nếm thử miếng xoài ngọt này xem!",
+      "tr": "Mutfağa gel ve bu tatlı mangonun tadına bak!"
+    }
+  },
+  {
+    "id": "a1_u11_fast_adj",
+    "en": "fast",
+    "pos": "adj",
+    "ipa": "/ˈfæst/",
+    "vi": "nhanh",
+    "tr": "hızlı",
+    "cefr": "A1",
+    "unitId": "u11",
+    "lessonId": "u11_l5",
+    "synGroup": "fast_quick",
+    "example": {
+      "en": "Modern express trains are clean, quiet, and surprisingly fast.",
+      "vi": "Tàu tốc hành hiện đại vừa sạch, êm lại nhanh bất ngờ.",
+      "tr": "Modern ekspres trenler temiz, sessiz ve şaşırtıcı derecede hızlıdır."
+    }
+  },
+  {
+    "id": "a1_u12_make_verb",
+    "en": "make",
+    "pos": "verb",
+    "ipa": "/ˈmeɪk/",
+    "vi": "làm, chế tạo, pha",
+    "tr": "yapmak, hazırlamak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l1",
+    "example": {
+      "en": "Grandma made warm ginger tea for everyone after the rain.",
+      "vi": "Bà pha trà gừng ấm cho mọi người sau cơn mưa.",
+      "tr": "Büyükannem yağmurdan sonra herkese sıcak zencefil çayı hazırladı."
+    }
+  },
+  {
+    "id": "a1_u12_do_verb",
+    "en": "do",
+    "pos": "verb",
+    "ipa": "/ˈdu/",
+    "vi": "thực hiện, làm",
+    "tr": "yapmak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l1",
+    "example": {
+      "en": "Always do your best work even on simple tasks.",
+      "vi": "Hãy luôn làm hết sức ngay cả với việc đơn giản.",
+      "tr": "Basit işlerde bile her zaman elinden gelenin en iyisini yap."
+    }
+  },
+  {
+    "id": "a1_u12_have_verb",
+    "en": "have",
+    "pos": "verb",
+    "ipa": "/ˈhæv/",
+    "vi": "có",
+    "tr": "sahip olmak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l1",
+    "example": {
+      "en": "Do you have an extra pen inside your pencil case?",
+      "vi": "Bạn có cây bút mực dư nào trong hộp bút không?",
+      "tr": "Kalem kutunun içinde fazladan bir kalemin var mı?"
+    }
+  },
+  {
+    "id": "a1_u12_take_verb",
+    "en": "take",
+    "pos": "verb",
+    "ipa": "/ˈteɪk/",
+    "vi": "lấy, mang theo",
+    "tr": "almak, götürmek",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l1",
+    "example": {
+      "en": "Take a warm scarf because evening temperatures drop quickly.",
+      "vi": "Hãy mang khăn choàng ấm vì nhiệt độ tối giảm nhanh.",
+      "tr": "Yanına sıcak bir atkı al çünkü akşam sıcaklığı hızla düşüyor."
+    }
+  },
+  {
+    "id": "a1_u12_give_verb",
+    "en": "give",
+    "pos": "verb",
+    "ipa": "/ˈɡɪv/",
+    "vi": "đưa, tặng, cho",
+    "tr": "vermek",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l1",
+    "example": {
+      "en": "She gave the postman a glass of cold lemonade.",
+      "vi": "Cô ấy đưa chú đưa thư một ly nước chanh mát.",
+      "tr": "Postacıya bir bardak soğuk limonata verdi."
+    }
+  },
+  {
+    "id": "a1_u12_open_verb",
+    "en": "open",
+    "pos": "verb",
+    "ipa": "/ˈoʊpən/",
+    "vi": "mở ra",
+    "tr": "açmak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l2",
+    "example": {
+      "en": "Could you open that glass jar of honey for me?",
+      "vi": "Bạn mở giúp tôi lọ mật ong thủy tinh đó được không?",
+      "tr": "Benim için o cam bal kavanozunu açabilir misin?"
+    }
+  },
+  {
+    "id": "a1_u12_close_verb",
+    "en": "close",
+    "pos": "verb",
+    "ipa": "/ˈkɫoʊs/",
+    "vi": "đóng lại",
+    "tr": "kapatmak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l2",
+    "example": {
+      "en": "Close the garden gate tightly so the dog stays safe.",
+      "vi": "Hãy đóng chặt cổng vườn để chú chó được an toàn.",
+      "tr": "Köpeğin güvende kalması için bahçe kapısını sıkıca kapat."
+    }
+  },
+  {
+    "id": "a1_u12_look_verb",
+    "en": "look",
+    "pos": "verb",
+    "ipa": "/ˈɫʊk/",
+    "vi": "nhìn",
+    "tr": "bakmak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l2",
+    "synGroup": "look_see_watch",
+    "example": {
+      "en": "Look both ways carefully before stepping onto the street.",
+      "vi": "Hãy nhìn kỹ hai phía trước khi bước xuống lòng đường.",
+      "tr": "Caddeye adım atmadan önce her iki yöne dikkatle bak."
+    }
+  },
+  {
+    "id": "a1_u12_see_verb",
+    "en": "see",
+    "pos": "verb",
+    "ipa": "/ˈsi/",
+    "vi": "nhìn thấy, thấy",
+    "tr": "görmek",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l2",
+    "synGroup": "look_see_watch",
+    "example": {
+      "en": "From the balcony we saw fishing boats returning home.",
+      "vi": "Từ ban công chúng tôi thấy thuyền đánh cá trở về.",
+      "tr": "Balkondan eve dönen balıkçı teknelerini gördük."
+    }
+  },
+  {
+    "id": "a1_u12_watch_verb",
+    "en": "watch",
+    "pos": "verb",
+    "ipa": "/ˈwɑtʃ/",
+    "vi": "xem, theo dõi",
+    "tr": "izlemek, seyretmek",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l2",
+    "synGroup": "look_see_watch",
+    "example": {
+      "en": "Thousands of fans watched the final match at the stadium.",
+      "vi": "Hàng nghìn cổ động viên xem trận chung kết tại sân.",
+      "tr": "Stadyumda binlerce taraftar final maçını izledi."
+    }
+  },
+  {
+    "id": "a1_u12_hear_verb",
+    "en": "hear",
+    "pos": "verb",
+    "ipa": "/ˈhiɹ/",
+    "vi": "nghe thấy",
+    "tr": "duymak, işitmek",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l3",
+    "synGroup": "hear_listen",
+    "example": {
+      "en": "Did you hear thunder rolling across the valley just now?",
+      "vi": "Bạn vừa nghe tiếng sấm vang qua thung lũng chứ?",
+      "tr": "Az önce vadinin karşısında gürleyen gök gürültüsünü duydun mu?"
+    }
+  },
+  {
+    "id": "a1_u12_speak_verb",
+    "en": "speak",
+    "pos": "verb",
+    "ipa": "/ˈspik/",
+    "vi": "nói (ngôn ngữ, phát biểu)",
+    "tr": "konuşmak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l3",
+    "synGroup": "speak_say_tell",
+    "example": {
+      "en": "Our tour guide speaks Vietnamese, Turkish, and clear English.",
+      "vi": "Hướng dẫn viên của chúng tôi nói tiếng Việt, Thổ và Anh.",
+      "tr": "Tur rehberimiz Vietnamca, Türkçe ve akıcı İngilizce konuşuyor."
+    }
+  },
+  {
+    "id": "a1_u12_say_verb",
+    "en": "say",
+    "pos": "verb",
+    "ipa": "/ˈseɪ/",
+    "vi": "nói rằng, nói",
+    "tr": "söylemek, demek",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l3",
+    "synGroup": "speak_say_tell",
+    "example": {
+      "en": "Remember to say thank you whenever someone helps you.",
+      "vi": "Hãy nhớ nói lời cảm ơn mỗi khi có người giúp bạn.",
+      "tr": "Biri sana yardım ettiğinde teşekkür etmeyi unutma."
+    }
+  },
+  {
+    "id": "a1_u12_tell_verb",
+    "en": "tell",
+    "pos": "verb",
+    "ipa": "/ˈtɛɫ/",
+    "vi": "kể, bảo cho biết",
+    "tr": "anlatmak, söylemek",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l3",
+    "synGroup": "speak_say_tell",
+    "example": {
+      "en": "Please tell your brother that lunch is on the table.",
+      "vi": "Nhờ bạn báo với em trai rằng bữa trưa đã dọn.",
+      "tr": "Lütfen kardeşine öğle yemeğinin masada olduğunu söyle."
+    }
+  },
+  {
+    "id": "a1_u12_ask_verb",
+    "en": "ask",
+    "pos": "verb",
+    "ipa": "/ˈæsk/",
+    "vi": "hỏi, yêu cầu",
+    "tr": "sormak, istemek",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l3",
+    "example": {
+      "en": "Ask the station clerk which platform goes to Izmir.",
+      "vi": "Hãy hỏi nhân viên nhà ga xem sân nào đi Izmir.",
+      "tr": "İstasyon görevlisine İzmir'e hangi peronun gittiğini sor."
+    }
+  },
+  {
+    "id": "a1_u12_help_verb",
+    "en": "help",
+    "pos": "verb",
+    "ipa": "/ˈhɛɫp/",
+    "vi": "giúp đỡ",
+    "tr": "yardım etmek",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l4",
+    "example": {
+      "en": "Two teenagers helped the elderly woman carry her groceries.",
+      "vi": "Hai thiếu niên giúp cụ bà xách túi đồ tạp hóa.",
+      "tr": "İki genç yaşlı kadının market poşetlerini taşımasına yardım etti."
+    }
+  },
+  {
+    "id": "a1_u12_play_verb",
+    "en": "play",
+    "pos": "verb",
+    "ipa": "/ˈpɫeɪ/",
+    "vi": "chơi, chơi nhạc",
+    "tr": "oynamak, çalmak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l4",
+    "example": {
+      "en": "Neighborhood kids play hide and seek until dinner time.",
+      "vi": "Trẻ em trong xóm chơi trốn tìm cho đến giờ ăn tối.",
+      "tr": "Mahalledeki çocuklar akşam yemeği vaktine kadar saklambaç oynar."
+    }
+  },
+  {
+    "id": "a1_u12_work_verb",
+    "en": "work",
+    "pos": "verb",
+    "ipa": "/ˈwɝk/",
+    "vi": "làm việc",
+    "tr": "çalışmak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l4",
+    "example": {
+      "en": "Bakers work very early while the town still sleeps.",
+      "vi": "Thợ làm bánh làm việc từ rất sớm khi phố còn ngủ.",
+      "tr": "Fırıncılar kasaba hala uyurken çok erken saatte çalışır."
+    }
+  },
+  {
+    "id": "a1_u12_buy_verb",
+    "en": "buy",
+    "pos": "verb",
+    "ipa": "/ˈbaɪ/",
+    "vi": "mua",
+    "tr": "satın almak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l4",
+    "example": {
+      "en": "Where did you buy those fresh brown eggs today?",
+      "vi": "Hôm nay bạn mua chỗ trứng gà tươi đó ở đâu?",
+      "tr": "Bugün o taze kahverengi yumurtaları nereden satın aldın?"
+    }
+  },
+  {
+    "id": "a1_u12_pay_verb",
+    "en": "pay",
+    "pos": "verb",
+    "ipa": "/ˈpeɪ/",
+    "vi": "trả tiền, thanh toán",
+    "tr": "ödemek",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l4",
+    "example": {
+      "en": "You can pay by cash or card at the counter.",
+      "vi": "Bạn có thể trả tiền mặt hoặc thẻ ngay tại quầy.",
+      "tr": "Kasada nakit ya da kartla ödeme yapabilirsiniz."
+    }
+  },
+  {
+    "id": "a1_u12_find_verb",
+    "en": "find",
+    "pos": "verb",
+    "ipa": "/ˈfaɪnd/",
+    "vi": "tìm thấy",
+    "tr": "bulmak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l5",
+    "example": {
+      "en": "I finally found my lost glasses behind the sofa cushion.",
+      "vi": "Cuối cùng tôi đã tìm thấy kính mắt sau đệm ghế sô-pha.",
+      "tr": "Sonunda kayıp gözlüğümü kanepe minderinin arkasında buldum."
+    }
+  },
+  {
+    "id": "a1_u12_put_verb",
+    "en": "put",
+    "pos": "verb",
+    "ipa": "/ˈpʊt/",
+    "vi": "đặt, để",
+    "tr": "koymak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l5",
+    "example": {
+      "en": "Put your clean dishes neatly onto the dry wooden shelf.",
+      "vi": "Hãy xếp bát đĩa sạch gọn gàng lên kệ gỗ khô.",
+      "tr": "Temiz tabaklarını kuru ahşap rafa düzgünce koy."
+    }
+  },
+  {
+    "id": "a1_u12_bring_verb",
+    "en": "bring",
+    "pos": "verb",
+    "ipa": "/ˈbɹɪŋ/",
+    "vi": "mang đến, đem theo",
+    "tr": "getirmek",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l5",
+    "example": {
+      "en": "Don't forget to bring a water bottle to gym class.",
+      "vi": "Đừng quên mang theo bình nước đến tiết thể dục.",
+      "tr": "Beden eğitimi dersine su matarası getirmeyi unutma."
+    }
+  },
+  {
+    "id": "a1_u12_carry_verb",
+    "en": "carry",
+    "pos": "verb",
+    "ipa": "/ˈkæɹi/",
+    "vi": "mang, vác, xách",
+    "tr": "taşımak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l5",
+    "example": {
+      "en": "Let me carry one side of that heavy wooden box.",
+      "vi": "Để tôi khiêng phụ một đầu chiếc thùng gỗ nặng đó.",
+      "tr": "O ağır tahta kutunun bir ucunu taşımama izin ver."
+    }
+  },
+  {
+    "id": "a1_u12_use_verb",
+    "en": "use",
+    "pos": "verb",
+    "ipa": "/ˈjus/",
+    "vi": "dùng, sử dụng",
+    "tr": "kullanmak",
+    "cefr": "A1",
+    "unitId": "u12",
+    "lessonId": "u12_l5",
+    "example": {
+      "en": "Chefs use sharp knives to slice vegetables evenly.",
+      "vi": "Đầu bếp dùng dao sắc để thái rau củ thật đều.",
+      "tr": "Aşçılar sebzeleri eşit dilimlemek için keskin bıçaklar kullanır."
     }
   }
 ];
