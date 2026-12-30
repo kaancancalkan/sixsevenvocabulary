@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (28 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (30 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -2080,6 +2080,155 @@ window.CURRICULUM_UNITS = [
           "a2_u28_make_the_bed_phrase",
           "a2_u28_get_ready_phrase",
           "a2_u28_have_fun_phrase"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u29",
+    "cefr": "B1",
+    "order": 29,
+    "icon": "briefcase",
+    "color": "#4338ca",
+    "legacyWorlds": [
+      "work_b1",
+      "jobs"
+    ],
+    "titleVi": "Sự nghiệp, Phỏng vấn & Công sở",
+    "titleTr": "Kariyer, Mülakat ve İş Yeri",
+    "lessons": [
+      {
+        "id": "u29_l1",
+        "titleVi": "Ứng tuyển & Phỏng vấn",
+        "titleTr": "Başvuru ve Mülakat",
+        "wordIds": [
+          "b1_u29_interview_noun",
+          "b1_u29_apply_verb",
+          "b1_u29_resume_noun",
+          "b1_u29_experience_noun",
+          "b1_u29_skill_noun"
+        ]
+      },
+      {
+        "id": "u29_l2",
+        "titleVi": "Đồng nghiệp & Quản lý",
+        "titleTr": "Meslektaşlar ve Yönetim",
+        "wordIds": [
+          "b1_u29_colleague_noun",
+          "b1_u29_manager_noun",
+          "b1_u29_staff_noun",
+          "b1_u29_profession_noun",
+          "b1_u29_career_noun"
+        ]
+      },
+      {
+        "id": "u29_l3",
+        "titleVi": "Lương thưởng & Hợp đồng",
+        "titleTr": "Maaş, Terfi ve Sözleşme",
+        "wordIds": [
+          "b1_u29_salary_noun",
+          "b1_u29_contract_noun",
+          "b1_u29_promote_verb",
+          "b1_u29_retire_verb",
+          "b1_u29_hire_verb"
+        ]
+      },
+      {
+        "id": "u29_l4",
+        "titleVi": "Tiến độ & Họp hành",
+        "titleTr": "Teslim Tarihi ve Sunum",
+        "wordIds": [
+          "b1_u29_deadline_noun",
+          "b1_u29_presentation_noun",
+          "b1_u29_schedule_noun",
+          "b1_u29_task_noun",
+          "b1_u29_effort_noun"
+        ]
+      },
+      {
+        "id": "u29_l5",
+        "titleVi": "Cơ hội & Thành tựu",
+        "titleTr": "Fırsat, Başarı ve Sorumluluk",
+        "wordIds": [
+          "b1_u29_opportunity_noun",
+          "b1_u29_success_noun",
+          "b1_u29_responsible_adj",
+          "b1_u29_independent_adj",
+          "b1_u29_achieve_verb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u30",
+    "cefr": "B1",
+    "order": 30,
+    "icon": "trending-up",
+    "color": "#0f766e",
+    "legacyWorlds": [
+      "work_b1"
+    ],
+    "titleVi": "Kinh doanh, Tài chính & Dự án",
+    "titleTr": "İş Dünyası, Finans ve Projeler",
+    "lessons": [
+      {
+        "id": "u30_l1",
+        "titleVi": "Doanh nghiệp & Ngân sách",
+        "titleTr": "Şirket, Bütçe ve Kâr",
+        "wordIds": [
+          "b1_u30_company_noun",
+          "b1_u30_project_noun",
+          "b1_u30_budget_noun",
+          "b1_u30_profit_noun",
+          "b1_u30_loss_noun"
+        ]
+      },
+      {
+        "id": "u30_l2",
+        "titleVi": "Thị trường & Quảng bá",
+        "titleTr": "Reklam, Marka ve Tüketici",
+        "wordIds": [
+          "b1_u30_advertise_verb",
+          "b1_u30_product_noun",
+          "b1_u30_service_noun",
+          "b1_u30_brand_noun",
+          "b1_u30_industry_noun"
+        ]
+      },
+      {
+        "id": "u30_l3",
+        "titleVi": "Đầu tư, Thuế & Nợ",
+        "titleTr": "Hesap, Yatırım ve Vergi",
+        "wordIds": [
+          "b1_u30_account_noun",
+          "b1_u30_loan_noun",
+          "b1_u30_debt_noun",
+          "b1_u30_tax_noun",
+          "b1_u30_invest_verb"
+        ]
+      },
+      {
+        "id": "u30_l4",
+        "titleVi": "Tổ chức, Sản xuất & Giao hàng",
+        "titleTr": "Üretim, Teslimat ve Kalite",
+        "wordIds": [
+          "b1_u30_afford_verb",
+          "b1_u30_organize_verb",
+          "b1_u30_deliver_verb",
+          "b1_u30_produce_verb",
+          "b1_u30_quality_noun"
+        ]
+      },
+      {
+        "id": "u30_l5",
+        "titleVi": "Tăng trưởng & Giá trị",
+        "titleTr": "Değer, Miktar ve Talep",
+        "wordIds": [
+          "b1_u30_quantity_noun",
+          "b1_u30_value_noun",
+          "b1_u30_increase_verb",
+          "b1_u30_reduce_verb",
+          "b1_u30_supply_noun"
         ]
       }
     ]

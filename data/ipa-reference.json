@@ -6,12 +6,24 @@
   "abroad": [
     "/əˈbɹɔd/"
   ],
+  "account": [
+    "/əˈkaʊnt/"
+  ],
+  "achieve": [
+    "/əˈtʃiv/"
+  ],
   "actor": [
     "/ˈæktɝ/"
   ],
   "adventure": [
     "/ædˈvɛntʃɝ/",
     "/ədˈvɛntʃɝ/"
+  ],
+  "advertise": [
+    "/ˈædvɝˌtaɪz/"
+  ],
+  "afford": [
+    "/əˈfɔɹd/"
   ],
   "afraid": [
     "/əˈfɹeɪd/"
@@ -40,6 +52,9 @@
   ],
   "apple": [
     "/ˈæpəɫ/"
+  ],
+  "apply": [
+    "/əˈpɫaɪ/"
   ],
   "arm": [
     "/ˈɑɹm/"
@@ -200,6 +215,9 @@
   "brain": [
     "/ˈbɹeɪn/"
   ],
+  "brand": [
+    "/ˈbɹænd/"
+  ],
   "brave": [
     "/ˈbɹeɪv/"
   ],
@@ -229,6 +247,9 @@
   ],
   "brush": [
     "/ˈbɹəʃ/"
+  ],
+  "budget": [
+    "/ˈbədʒɪt/"
   ],
   "build": [
     "/ˈbɪɫd/"
@@ -283,6 +304,9 @@
   ],
   "card": [
     "/ˈkɑɹd/"
+  ],
+  "career": [
+    "/kɝˈɪɹ/"
   ],
   "careful": [
     "/ˈkɛɹfəɫ/"
@@ -404,6 +428,9 @@
   "cold": [
     "/ˈkoʊɫd/"
   ],
+  "colleague": [
+    "/ˈkɑɫiɡ/"
+  ],
   "collect": [
     "/kəˈɫɛkt/"
   ],
@@ -416,6 +443,9 @@
   "comic": [
     "/ˈkɑmɪk/"
   ],
+  "company": [
+    "/ˈkəmpəˌni/"
+  ],
   "compass": [
     "/ˈkəmpəs/"
   ],
@@ -425,6 +455,10 @@
   "concert": [
     "/ˈkɑnsɝt/",
     "/kənˈsɝt/"
+  ],
+  "contract": [
+    "/ˈkɑnˌtɹækt/",
+    "/kənˈtɹækt/"
   ],
   "conversation": [
     "/ˌkɑnvɝˈseɪʃən/"
@@ -492,6 +526,12 @@
   "day": [
     "/ˈdeɪ/"
   ],
+  "deadline": [
+    "/ˈdɛdˌɫaɪn/"
+  ],
+  "debt": [
+    "/ˈdɛt/"
+  ],
   "delay": [
     "/dɪˈɫeɪ/"
   ],
@@ -500,6 +540,9 @@
   ],
   "delicious": [
     "/dɪˈɫɪʃəs/"
+  ],
+  "deliver": [
+    "/dɪˈɫɪvɝ/"
   ],
   "dentist": [
     "/ˈdɛnɪst/",
@@ -595,6 +638,9 @@
   "eat": [
     "/ˈit/"
   ],
+  "effort": [
+    "/ˈɛfɝt/"
+  ],
   "egg": [
     "/ˈɛɡ/"
   ],
@@ -636,6 +682,9 @@
   ],
   "expensive": [
     "/ɪkˈspɛnsɪv/"
+  ],
+  "experience": [
+    "/ɪkˈspɪɹiəns/"
   ],
   "explain": [
     "/ɪksˈpɫeɪn/"
@@ -922,6 +971,10 @@
   "hill": [
     "/ˈhɪɫ/"
   ],
+  "hire": [
+    "/ˈhaɪɝ/",
+    "/ˈhaɪɹ/"
+  ],
   "history": [
     "/ˈhɪstɝi/",
     "/ˈhɪstɹi/"
@@ -986,12 +1039,28 @@
     "/ˈɪn/",
     "/ɪn/"
   ],
+  "increase": [
+    "/ˈɪnˌkɹis/",
+    "/ˌɪnˈkɹis/"
+  ],
+  "independent": [
+    "/ˌɪndɪˈpɛndənt/"
+  ],
+  "industry": [
+    "/ˈɪndəstɹi/"
+  ],
   "internet": [
     "/ˈɪntɝˌnɛt/"
+  ],
+  "interview": [
+    "/ˈɪntɝvˌju/"
   ],
   "introduce": [
     "/ˌɪntɹəˈdus/",
     "/ˌɪntɹoʊˈdus/"
+  ],
+  "invest": [
+    "/ˌɪnˈvɛst/"
   ],
   "invite": [
     "/ˌɪnˈvaɪt/"
@@ -1101,6 +1170,9 @@
     "/ˈɫaɪv/",
     "/ˈɫɪv/"
   ],
+  "loan": [
+    "/ˈɫoʊn/"
+  ],
   "lock": [
     "/ˈɫɑk/"
   ],
@@ -1118,6 +1190,9 @@
   ],
   "lose": [
     "/ˈɫuz/"
+  ],
+  "loss": [
+    "/ˈɫɔs/"
   ],
   "loud": [
     "/ˈɫaʊd/"
@@ -1143,6 +1218,10 @@
   ],
   "man": [
     "/ˈmæn/"
+  ],
+  "manager": [
+    "/ˈmænədʒɝ/",
+    "/ˈmænɪdʒɝ/"
   ],
   "mango": [
     "/ˈmæŋɡoʊ/"
@@ -1333,6 +1412,9 @@
   "open": [
     "/ˈoʊpən/"
   ],
+  "opportunity": [
+    "/ˌɑpɝˈtunəti/"
+  ],
   "opposite": [
     "/ˈɑpəzət/",
     "/ˈɑpzət/"
@@ -1343,6 +1425,9 @@
   ],
   "order": [
     "/ˈɔɹdɝ/"
+  ],
+  "organize": [
+    "/ˈɔɹɡəˌnaɪz/"
   ],
   "other": [
     "/ˈəðɝ/"
@@ -1481,6 +1566,9 @@
     "/ˈpɹæktəs/",
     "/ˈpɹæktɪs/"
   ],
+  "presentation": [
+    "/ˌpɹɛzənˈteɪʃən/"
+  ],
   "price": [
     "/ˈpɹaɪs/"
   ],
@@ -1488,8 +1576,29 @@
     "/ˈpɹɪnɝ/",
     "/ˈpɹɪntɝ/"
   ],
+  "produce": [
+    "/ˈpɹoʊdus/",
+    "/pɹəˈdus/"
+  ],
+  "product": [
+    "/ˈpɹɑdəkt/"
+  ],
+  "profession": [
+    "/pɹəˈfɛʃən/"
+  ],
+  "profit": [
+    "/ˈpɹɑfət/",
+    "/ˈpɹɑfɪt/"
+  ],
+  "project": [
+    "/ˈpɹɑdʒɛkt/",
+    "/pɹəˈdʒɛkt/"
+  ],
   "promise": [
     "/ˈpɹɑməs/"
+  ],
+  "promote": [
+    "/pɹəˈmoʊt/"
   ],
   "proud": [
     "/ˈpɹaʊd/"
@@ -1502,6 +1611,12 @@
   ],
   "puzzle": [
     "/ˈpəzəɫ/"
+  ],
+  "quality": [
+    "/ˈkwɑɫəti/"
+  ],
+  "quantity": [
+    "/ˈkwɑntəti/"
   ],
   "question": [
     "/ˈkwɛstʃən/",
@@ -1540,6 +1655,11 @@
   "red": [
     "/ˈɹɛd/"
   ],
+  "reduce": [
+    "/ɹəˈdus/",
+    "/ɹiˈdus/",
+    "/ɹɪˈdus/"
+  ],
   "relax": [
     "/ɹiˈɫæks/",
     "/ɹɪˈɫæks/"
@@ -1555,12 +1675,25 @@
     "/ɹiˈpit/",
     "/ɹɪˈpit/"
   ],
+  "responsible": [
+    "/ɹiˈspɑnsəbəɫ/"
+  ],
   "rest": [
     "/ˈɹɛst/"
   ],
   "restaurant": [
     "/ˈɹɛsˌtɹɑnt/",
     "/ˈɹɛstɝˌɑnt/"
+  ],
+  "resume": [
+    "/ˈɹɛzəˌmeɪ/",
+    "/ɹiˈzum/",
+    "/ɹɪˈzum/"
+  ],
+  "retire": [
+    "/ˌɹiˈtaɪɝ/",
+    "/ɹiˈtaɪɹ/",
+    "/ɹɪˈtaɪɹ/"
   ],
   "return": [
     "/ɹiˈtɝn/",
@@ -1610,6 +1743,9 @@
   "salad": [
     "/ˈsæɫəd/"
   ],
+  "salary": [
+    "/ˈsæɫɝi/"
+  ],
   "salt": [
     "/ˈsɔɫt/"
   ],
@@ -1621,6 +1757,10 @@
   ],
   "scarf": [
     "/ˈskɑɹf/"
+  ],
+  "schedule": [
+    "/ˈskɛdʒuɫ/",
+    "/ˈskɛdʒʊɫ/"
   ],
   "school": [
     "/ˈskuɫ/"
@@ -1651,6 +1791,10 @@
   ],
   "serious": [
     "/ˈsɪɹiəs/"
+  ],
+  "service": [
+    "/ˈsɝvəs/",
+    "/ˈsɝvɪs/"
   ],
   "seven": [
     "/ˈsɛvən/"
@@ -1714,6 +1858,9 @@
   ],
   "skate": [
     "/ˈskeɪt/"
+  ],
+  "skill": [
+    "/ˈskɪɫ/"
   ],
   "skin": [
     "/ˈskɪn/"
@@ -1801,6 +1948,9 @@
   "stadium": [
     "/ˈsteɪdiəm/"
   ],
+  "staff": [
+    "/ˈstæf/"
+  ],
   "stage": [
     "/ˈsteɪdʒ/"
   ],
@@ -1852,6 +2002,9 @@
   "subway": [
     "/ˈsəbˌweɪ/"
   ],
+  "success": [
+    "/səkˈsɛs/"
+  ],
   "sugar": [
     "/ˈʃʊɡɝ/"
   ],
@@ -1870,6 +2023,9 @@
   ],
   "supermarket": [
     "/ˈsupɝˌmɑɹkɪt/"
+  ],
+  "supply": [
+    "/səˈpɫaɪ/"
   ],
   "sure": [
     "/ˈʃʊɹ/"
@@ -1902,6 +2058,12 @@
   ],
   "tall": [
     "/ˈtɔɫ/"
+  ],
+  "task": [
+    "/ˈtæsk/"
+  ],
+  "tax": [
+    "/ˈtæks/"
   ],
   "taxi": [
     "/ˈtæksi/"
@@ -2063,6 +2225,9 @@
   ],
   "valley": [
     "/ˈvæɫi/"
+  ],
+  "value": [
+    "/ˈvæɫju/"
   ],
   "video": [
     "/ˈvɪdioʊ/"
