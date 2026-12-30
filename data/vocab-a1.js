@@ -1,4 +1,4 @@
-/* Verified CEFR A1 Vocabulary (200 entries) — see data/SOURCES.md */
+/* Verified CEFR A1 Vocabulary (250 entries) — see data/SOURCES.md */
 window.VOCAB_A1 = [
   {
     "id": "a1_u01_dog_noun",
@@ -3296,6 +3296,836 @@ window.VOCAB_A1 = [
       "en": "Dinner is ready on the table right now.",
       "vi": "Bữa tối đã dọn sẵn trên bàn ngay lúc này.",
       "tr": "Akşam yemeği şu anda masada hazır."
+    }
+  },
+  {
+    "id": "a1_u09_sun_noun",
+    "en": "sun",
+    "pos": "noun",
+    "ipa": "/ˈsən/",
+    "vi": "mặt trời",
+    "tr": "güneş",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l1",
+    "emoji": "☀️",
+    "example": {
+      "en": "The bright sun dried our wet clothes in one hour.",
+      "vi": "Mặt trời rực rỡ làm khô quần áo ướt trong một tiếng.",
+      "tr": "Parlak güneş ıslak çamaşırlarımızı bir saatte kuruttu."
+    }
+  },
+  {
+    "id": "a1_u09_moon_noun",
+    "en": "moon",
+    "pos": "noun",
+    "ipa": "/ˈmun/",
+    "vi": "mặt trăng",
+    "tr": "ay (gökyüzü)",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l1",
+    "emoji": "🌙",
+    "example": {
+      "en": "A full moon shone brightly above the quiet sea.",
+      "vi": "Trăng tròn chiếu sáng rực phía trên mặt biển tĩnh lặng.",
+      "tr": "Dolunay sakin denizin üzerinde parlakça ışıldadı."
+    }
+  },
+  {
+    "id": "a1_u09_star_noun",
+    "en": "star",
+    "pos": "noun",
+    "ipa": "/ˈstɑɹ/",
+    "vi": "ngôi sao",
+    "tr": "yıldız",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l1",
+    "emoji": "⭐",
+    "example": {
+      "en": "Can you see that bright star near the horizon?",
+      "vi": "Bạn có thấy ngôi sao sáng gần đường chân trời không?",
+      "tr": "Ufka yakın o parlak yıldızı görebiliyor musun?"
+    }
+  },
+  {
+    "id": "a1_u09_sky_noun",
+    "en": "sky",
+    "pos": "noun",
+    "ipa": "/ˈskaɪ/",
+    "vi": "bầu trời",
+    "tr": "gökyüzü",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l1",
+    "example": {
+      "en": "Kites flew high across the clear autumn sky.",
+      "vi": "Những cánh diều bay cao trên bầu trời thu trong vắt.",
+      "tr": "Uçurtmalar berrak sonbahar gökyüzünde yükseklere uçtu."
+    }
+  },
+  {
+    "id": "a1_u09_cloud_noun",
+    "en": "cloud",
+    "pos": "noun",
+    "ipa": "/ˈkɫaʊd/",
+    "vi": "đám mây",
+    "tr": "bulut",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l1",
+    "emoji": "☁️",
+    "example": {
+      "en": "Dark clouds gathered quickly above the western mountains.",
+      "vi": "Những đám mây đen tụ lại nhanh trên dãy núi phía tây.",
+      "tr": "Batıdaki dağların üzerinde hızla kara bulutlar toplandı."
+    }
+  },
+  {
+    "id": "a1_u09_rain_noun",
+    "en": "rain",
+    "pos": "noun",
+    "ipa": "/ˈɹeɪn/",
+    "vi": "cơn mưa, mưa",
+    "tr": "yağmur",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l2",
+    "emoji": "🌧️",
+    "example": {
+      "en": "Heavy rain kept all the children inside during break.",
+      "vi": "Cơn mưa lớn giữ tất cả học sinh ở trong giờ ra chơi.",
+      "tr": "Şiddetli yağmur teneffüste bütün çocukları içeride tuttu."
+    }
+  },
+  {
+    "id": "a1_u09_snow_noun",
+    "en": "snow",
+    "pos": "noun",
+    "ipa": "/ˈsnoʊ/",
+    "vi": "tuyết",
+    "tr": "kar",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l2",
+    "emoji": "❄️",
+    "example": {
+      "en": "Soft white snow fell silently throughout the winter night.",
+      "vi": "Tuyết trắng mềm rơi lặng lẽ suốt đêm mùa đông.",
+      "tr": "Yumuşak beyaz kar kış gecesi boyunca sessizce yağdı."
+    }
+  },
+  {
+    "id": "a1_u09_wind_noun",
+    "en": "wind",
+    "pos": "noun",
+    "ipa": "/ˈwaɪnd/",
+    "vi": "cơn gió, gió",
+    "tr": "rüzgar",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l2",
+    "example": {
+      "en": "Strong wind blew several dry leaves through our gate.",
+      "vi": "Gió mạnh thổi nhiều chiếc lá khô bay qua cổng nhà.",
+      "tr": "Kuvvetli rüzgar bahçe kapımızdan birkaç kuru yaprak savurdu."
+    }
+  },
+  {
+    "id": "a1_u09_tree_noun",
+    "en": "tree",
+    "pos": "noun",
+    "ipa": "/ˈtɹi/",
+    "vi": "cái cây",
+    "tr": "ağaç",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l2",
+    "emoji": "🌳",
+    "example": {
+      "en": "Two old mango trees give cool shade behind the school.",
+      "vi": "Hai cây xoài cổ thụ tỏa bóng mát phía sau trường.",
+      "tr": "Okulun arkasında iki yaşlı mango ağacı serin gölge veriyor."
+    }
+  },
+  {
+    "id": "a1_u09_flower_noun",
+    "en": "flower",
+    "pos": "noun",
+    "ipa": "/ˈfɫaʊɝ/",
+    "vi": "bông hoa",
+    "tr": "çiçek",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l2",
+    "emoji": "🌸",
+    "example": {
+      "en": "He picked fresh yellow flowers to put on the table.",
+      "vi": "Anh ấy hái những bông hoa vàng tươi để cắm trên bàn.",
+      "tr": "Masaya koymak için taze sarı çiçekler topladı."
+    }
+  },
+  {
+    "id": "a1_u09_grass_noun",
+    "en": "grass",
+    "pos": "noun",
+    "ipa": "/ˈɡɹæs/",
+    "vi": "bãi cỏ, cỏ",
+    "tr": "çimen, ot",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l3",
+    "emoji": "🌿",
+    "example": {
+      "en": "Morning dew made the green grass wet underfoot.",
+      "vi": "Sương sớm làm bãi cỏ xanh ướt đẫm dưới chân.",
+      "tr": "Sabah çiyi ayaklarımızın altındaki yeşil çimenleri ıslattı."
+    }
+  },
+  {
+    "id": "a1_u09_leaf_noun",
+    "en": "leaf",
+    "pos": "noun",
+    "ipa": "/ˈɫif/",
+    "vi": "chiếc lá",
+    "tr": "yaprak",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l3",
+    "emoji": "🍃",
+    "example": {
+      "en": "Golden leaves floated gently down the narrow stream.",
+      "vi": "Những chiếc lá vàng trôi nhẹ nhàng xuôi theo dòng suối hẹp.",
+      "tr": "Altın sarısı yapraklar dar dereden aşağı nazikçe süzüldü."
+    }
+  },
+  {
+    "id": "a1_u09_river_noun",
+    "en": "river",
+    "pos": "noun",
+    "ipa": "/ˈɹɪvɝ/",
+    "vi": "dòng sông",
+    "tr": "nehir, ırmak",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l3",
+    "example": {
+      "en": "Small fishing boats cross the wide river at dawn.",
+      "vi": "Những chiếc thuyền câu nhỏ qua sông rộng lúc bình minh.",
+      "tr": "Küçük balıkçı tekneleri şafak vakti geniş nehri geçer."
+    }
+  },
+  {
+    "id": "a1_u09_sea_noun",
+    "en": "sea",
+    "pos": "noun",
+    "ipa": "/ˈsi/",
+    "vi": "biển",
+    "tr": "deniz",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l3",
+    "emoji": "🌊",
+    "example": {
+      "en": "The calm sea looked like blue glass at sunrise.",
+      "vi": "Biển lặng trông như tấm kính xanh lúc mặt trời mọc.",
+      "tr": "Durgun deniz gün doğumunda mavi bir cam gibi görünüyordu."
+    }
+  },
+  {
+    "id": "a1_u09_lake_noun",
+    "en": "lake",
+    "pos": "noun",
+    "ipa": "/ˈɫeɪk/",
+    "vi": "hồ nước",
+    "tr": "göl",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l3",
+    "example": {
+      "en": "Families walked along the wooden path around the lake.",
+      "vi": "Các gia đình đi dạo dọc lối gỗ quanh bờ hồ.",
+      "tr": "Aileler gölün etrafındaki ahşap yürüyüş yolunda gezindi."
+    }
+  },
+  {
+    "id": "a1_u09_mountain_noun",
+    "en": "mountain",
+    "pos": "noun",
+    "ipa": "/ˈmaʊntən/",
+    "vi": "ngọn núi",
+    "tr": "dağ",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l4",
+    "emoji": "⛰️",
+    "example": {
+      "en": "White snow stays on that high mountain until June.",
+      "vi": "Tuyết trắng đọng trên ngọn núi cao đó tới tháng Sáu.",
+      "tr": "O yüksek dağın üzerinde hazirana kadar beyaz kar kalır."
+    }
+  },
+  {
+    "id": "a1_u09_beach_noun",
+    "en": "beach",
+    "pos": "noun",
+    "ipa": "/ˈbitʃ/",
+    "vi": "bãi biển",
+    "tr": "plaj, kumsal",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l4",
+    "emoji": "🏖️",
+    "example": {
+      "en": "Kids built a tall sand castle on the sunny beach.",
+      "vi": "Lũ trẻ xây lâu đài cát cao trên bãi biển đầy nắng.",
+      "tr": "Çocuklar güneşli kumsalda yüksek bir kumdan kale yaptı."
+    }
+  },
+  {
+    "id": "a1_u09_stone_noun",
+    "en": "stone",
+    "pos": "noun",
+    "ipa": "/ˈstoʊn/",
+    "vi": "hòn đá",
+    "tr": "taş",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l4",
+    "emoji": "🪨",
+    "example": {
+      "en": "Step across those flat gray stones to stay dry.",
+      "vi": "Hãy bước qua những hòn đá xám phẳng để khỏi ướt chân.",
+      "tr": "Kuru kalmak için o düz gri taşların üzerinden geç."
+    }
+  },
+  {
+    "id": "a1_u09_fire_noun",
+    "en": "fire",
+    "pos": "noun",
+    "ipa": "/ˈfaɪɝ/",
+    "vi": "ngọn lửa",
+    "tr": "ateş",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l4",
+    "emoji": "🔥",
+    "example": {
+      "en": "Campers sat around the warm fire singing old songs.",
+      "vi": "Người cắm trại ngồi quanh đống lửa ấm hát nhạc xưa.",
+      "tr": "Kampçılar sıcak ateşin etrafında oturup eski şarkılar söyledi."
+    }
+  },
+  {
+    "id": "a1_u09_spring_noun",
+    "en": "spring",
+    "pos": "noun",
+    "ipa": "/ˈspɹɪŋ/",
+    "vi": "mùa xuân",
+    "tr": "ilkbahar",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l4",
+    "example": {
+      "en": "Warm breezes and green buds return every spring.",
+      "vi": "Gió ấm và chồi non xanh biếc quay về mỗi mùa xuân.",
+      "tr": "Ilık esintiler ve yeşil tomurcuklar her ilkbaharda geri döner."
+    }
+  },
+  {
+    "id": "a1_u09_summer_noun",
+    "en": "summer",
+    "pos": "noun",
+    "ipa": "/ˈsəmɝ/",
+    "vi": "mùa hè",
+    "tr": "yaz",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l5",
+    "example": {
+      "en": "Schools close for two months during the summer break.",
+      "vi": "Trường học nghỉ hai tháng trong dịp nghỉ hè.",
+      "tr": "Yaz tatili boyunca okullar iki aylığına kapanır."
+    }
+  },
+  {
+    "id": "a1_u09_autumn_noun",
+    "en": "autumn",
+    "pos": "noun",
+    "ipa": "/ˈɔtəm/",
+    "vi": "mùa thu",
+    "tr": "sonbahar",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l5",
+    "example": {
+      "en": "Farmers pick ripe apples across the valley in autumn.",
+      "vi": "Nông dân thu hoạch táo chín khắp thung lũng vào mùa thu.",
+      "tr": "Çiftçiler sonbaharda vadi boyunca olgun elmaları toplar."
+    }
+  },
+  {
+    "id": "a1_u09_winter_noun",
+    "en": "winter",
+    "pos": "noun",
+    "ipa": "/ˈwɪntɝ/",
+    "vi": "mùa đông",
+    "tr": "kış",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l5",
+    "example": {
+      "en": "Nights grow long and quiet during northern winters.",
+      "vi": "Đêm trở nên dài và tĩnh mịch trong mùa đông phương bắc.",
+      "tr": "Kuzey kışlarında geceler uzar ve sessizleşir."
+    }
+  },
+  {
+    "id": "a1_u09_hot_adj",
+    "en": "hot",
+    "pos": "adj",
+    "ipa": "/ˈhɑt/",
+    "vi": "nóng",
+    "tr": "sıcak",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l5",
+    "example": {
+      "en": "Be careful because the metal tea pot is still hot.",
+      "vi": "Hãy cẩn thận vì ấm trà kim loại vẫn còn nóng.",
+      "tr": "Dikkatli ol çünkü metal çaydanlık hala sıcak."
+    }
+  },
+  {
+    "id": "a1_u09_cold_adj",
+    "en": "cold",
+    "pos": "adj",
+    "ipa": "/ˈkoʊɫd/",
+    "vi": "lạnh",
+    "tr": "soğuk",
+    "cefr": "A1",
+    "unitId": "u09",
+    "lessonId": "u09_l5",
+    "example": {
+      "en": "Put on thick gloves before touching the cold snow.",
+      "vi": "Hãy đeo găng tay dày trước khi chạm vào tuyết lạnh.",
+      "tr": "Soğuk kara dokunmadan önce kalın eldivenlerini giy."
+    }
+  },
+  {
+    "id": "a1_u10_city_noun",
+    "en": "city",
+    "pos": "noun",
+    "ipa": "/ˈsɪti/",
+    "vi": "thành phố",
+    "tr": "şehir, kent",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l1",
+    "emoji": "🏙️",
+    "example": {
+      "en": "Millions of people live and work in this coastal city.",
+      "vi": "Hàng triệu người sống và làm việc tại thành phố biển này.",
+      "tr": "Bu sahil şehrinde milyonlarca insan yaşıyor ve çalışıyor."
+    }
+  },
+  {
+    "id": "a1_u10_town_noun",
+    "en": "town",
+    "pos": "noun",
+    "ipa": "/ˈtaʊn/",
+    "vi": "thị trấn",
+    "tr": "kasaba",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l1",
+    "example": {
+      "en": "Everybody knows each other in our quiet mountain town.",
+      "vi": "Mọi người đều quen biết nhau ở thị trấn núi yên bình.",
+      "tr": "Sakin dağ kasabamızda herkes birbirini tanır."
+    }
+  },
+  {
+    "id": "a1_u10_village_noun",
+    "en": "village",
+    "pos": "noun",
+    "ipa": "/ˈvɪɫədʒ/",
+    "vi": "ngôi làng",
+    "tr": "köy",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l1",
+    "emoji": "🏡",
+    "example": {
+      "en": "A stone bridge connects the small village to the main road.",
+      "vi": "Một cây cầu đá nối ngôi làng nhỏ với đường chính.",
+      "tr": "Taş bir köprü küçük köyü ana yola bağlıyor."
+    }
+  },
+  {
+    "id": "a1_u10_street_noun",
+    "en": "street",
+    "pos": "noun",
+    "ipa": "/ˈstɹit/",
+    "vi": "đường phố, con phố",
+    "tr": "sokak, cadde",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l1",
+    "synGroup": "street_road",
+    "example": {
+      "en": "Lanterns lit up the narrow old street at dusk.",
+      "vi": "Đèn lồng thắp sáng con phố cổ nhỏ hẹp lúc hoàng hôn.",
+      "tr": "Alacakaranlıkta fenerler dar eski sokağı aydınlattı."
+    }
+  },
+  {
+    "id": "a1_u10_road_noun",
+    "en": "road",
+    "pos": "noun",
+    "ipa": "/ˈɹoʊd/",
+    "vi": "con đường",
+    "tr": "yol",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l1",
+    "synGroup": "street_road",
+    "example": {
+      "en": "Follow this country road north for three kilometers.",
+      "vi": "Hãy đi dọc con đường quê này về hướng bắc ba cây số.",
+      "tr": "Bu köy yolunu kuzeye doğru üç kilometre takip et."
+    }
+  },
+  {
+    "id": "a1_u10_park_noun",
+    "en": "park",
+    "pos": "noun",
+    "ipa": "/ˈpɑɹk/",
+    "vi": "công viên",
+    "tr": "park",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l2",
+    "emoji": "🏞️",
+    "example": {
+      "en": "Runners circle the green city park before seven o'clock.",
+      "vi": "Người chạy bộ chạy quanh công viên xanh trước bảy giờ sáng.",
+      "tr": "Koşucular saat yediden önce yeşil şehir parkını turlar."
+    }
+  },
+  {
+    "id": "a1_u10_shop_noun",
+    "en": "shop",
+    "pos": "noun",
+    "ipa": "/ˈʃɑp/",
+    "vi": "cửa hàng, tiệm",
+    "tr": "dükkan, mağaza",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l2",
+    "emoji": "🛍️",
+    "example": {
+      "en": "That corner flower shop sells fresh roses every day.",
+      "vi": "Tiệm hoa ở góc phố bán hoa hồng tươi mỗi ngày.",
+      "tr": "Köşedeki o çiçekçi dükkanı her gün taze gül satıyor."
+    }
+  },
+  {
+    "id": "a1_u10_market_noun",
+    "en": "market",
+    "pos": "noun",
+    "ipa": "/ˈmɑɹkət/",
+    "vi": "khu chợ",
+    "tr": "pazar, çarşı",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l2",
+    "emoji": "🛒",
+    "example": {
+      "en": "Farmers bring fresh vegetables to the morning market early.",
+      "vi": "Nông dân mang rau tươi ra chợ sáng từ rất sớm.",
+      "tr": "Çiftçiler sabah pazarına erkenden taze sebzeler getirir."
+    }
+  },
+  {
+    "id": "a1_u10_supermarket_noun",
+    "en": "supermarket",
+    "pos": "noun",
+    "ipa": "/ˈsupɝˌmɑɹkɪt/",
+    "vi": "siêu thị",
+    "tr": "süpermarket",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l2",
+    "example": {
+      "en": "Dad bought milk, eggs, and bread at the supermarket.",
+      "vi": "Bố mua sữa, trứng và bánh mì ở siêu thị.",
+      "tr": "Babam süpermarketten süt, yumurta ve ekmek aldı."
+    }
+  },
+  {
+    "id": "a1_u10_bank_noun",
+    "en": "bank",
+    "pos": "noun",
+    "ipa": "/ˈbæŋk/",
+    "vi": "ngân hàng",
+    "tr": "banka",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l2",
+    "emoji": "🏦",
+    "example": {
+      "en": "The bank next to the post office closes at five.",
+      "vi": "Ngân hàng cạnh bưu điện đóng cửa lúc năm giờ chiều.",
+      "tr": "Postanenin yanındaki banka saat beşte kapanır."
+    }
+  },
+  {
+    "id": "a1_u10_hospital_noun",
+    "en": "hospital",
+    "pos": "noun",
+    "ipa": "/ˈhɑˌspɪtəɫ/",
+    "vi": "bệnh viện",
+    "tr": "hastane",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l3",
+    "emoji": "🏥",
+    "example": {
+      "en": "Two ambulances parked in front of the central hospital.",
+      "vi": "Hai chiếc xe cấp cứu đỗ trước cổng bệnh viện trung tâm.",
+      "tr": "Merkez hastanesinin önüne iki ambulans park etti."
+    }
+  },
+  {
+    "id": "a1_u10_hotel_noun",
+    "en": "hotel",
+    "pos": "noun",
+    "ipa": "/hoʊˈtɛɫ/",
+    "vi": "khách sạn",
+    "tr": "otel",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l3",
+    "emoji": "🏨",
+    "example": {
+      "en": "Our seaside hotel overlooks the boats in the harbor.",
+      "vi": "Khách sạn ven biển của chúng tôi nhìn ra thuyền ở cảng.",
+      "tr": "Sahildeki otelimiz limandaki teknelere bakıyor."
+    }
+  },
+  {
+    "id": "a1_u10_cafe_noun",
+    "en": "cafe",
+    "pos": "noun",
+    "ipa": "/kæˈfeɪ/",
+    "vi": "quán cà phê",
+    "tr": "kafe",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l3",
+    "emoji": "☕",
+    "example": {
+      "en": "Let's meet at the quiet book cafe near the square.",
+      "vi": "Hãy gặp nhau ở quán cà phê sách yên tĩnh gần quảng trường.",
+      "tr": "Meydanın yakınındaki sakin kitap kafede buluşalım."
+    }
+  },
+  {
+    "id": "a1_u10_restaurant_noun",
+    "en": "restaurant",
+    "pos": "noun",
+    "ipa": "/ˈɹɛsˌtɹɑnt/",
+    "vi": "nhà hàng",
+    "tr": "restoran, lokanta",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l3",
+    "example": {
+      "en": "This family restaurant serves hot noodle soup until midnight.",
+      "vi": "Nhà hàng gia đình này phục vụ phở nóng tới nửa đêm.",
+      "tr": "Bu aile lokantası gece yarısına kadar sıcak erişte çorbası sunuyor."
+    }
+  },
+  {
+    "id": "a1_u10_cinema_noun",
+    "en": "cinema",
+    "pos": "noun",
+    "ipa": "/ˈsɪnəmə/",
+    "vi": "rạp chiếu phim",
+    "tr": "sinema",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l3",
+    "emoji": "🍿",
+    "example": {
+      "en": "Tickets for Saturday night's movie sold out at the cinema.",
+      "vi": "Vé xem phim tối thứ Bảy đã bán hết tại rạp.",
+      "tr": "Cumartesi gecesi filminin biletleri sinemada tükendi."
+    }
+  },
+  {
+    "id": "a1_u10_zoo_noun",
+    "en": "zoo",
+    "pos": "noun",
+    "ipa": "/ˈzu/",
+    "vi": "sở thú",
+    "tr": "hayvanat bahçesi",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l4",
+    "example": {
+      "en": "Schoolchildren watched tall giraffes eating leaves at the zoo.",
+      "vi": "Học sinh xem hươu cao cổ ăn lá cây ở sở thú.",
+      "tr": "Okul çocukları hayvanat bahçesinde yaprak yiyen uzun zürafaları izledi."
+    }
+  },
+  {
+    "id": "a1_u10_farm_noun",
+    "en": "farm",
+    "pos": "noun",
+    "ipa": "/ˈfɑɹm/",
+    "vi": "trang trại, nông trại",
+    "tr": "çiftlik",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l4",
+    "emoji": "🚜",
+    "example": {
+      "en": "We picked sweet strawberries on my uncle's country farm.",
+      "vi": "Chúng tôi hái dâu tây ngọt tại nông trại quê của chú.",
+      "tr": "Amcamın köydeki çiftliğinde tatlı çilekler topladık."
+    }
+  },
+  {
+    "id": "a1_u10_library_noun",
+    "en": "library",
+    "pos": "noun",
+    "ipa": "/ˈɫaɪbɹɛˌɹi/",
+    "vi": "thư viện",
+    "tr": "kütüphane",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l4",
+    "emoji": "📚",
+    "example": {
+      "en": "Please whisper while others are studying inside the library.",
+      "vi": "Vui lòng nói khẽ khi người khác đang học trong thư viện.",
+      "tr": "Kütüphanede başkaları ders çalışırken lütfen fısıldayarak konuşun."
+    }
+  },
+  {
+    "id": "a1_u10_station_noun",
+    "en": "station",
+    "pos": "noun",
+    "ipa": "/ˈsteɪʃən/",
+    "vi": "nhà ga",
+    "tr": "istasyon, gar",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l4",
+    "emoji": "🚉",
+    "example": {
+      "en": "Meet me under the big clock at the train station.",
+      "vi": "Hãy gặp tôi dưới chiếc đồng hồ lớn ở nhà ga tàu.",
+      "tr": "Tren istasyonundaki büyük saatin altında benimle buluş."
+    }
+  },
+  {
+    "id": "a1_u10_bus_stop_phrase",
+    "en": "bus stop",
+    "pos": "phrase",
+    "ipa": "/ˈbəs ˈstɑp/",
+    "vi": "trạm xe buýt",
+    "tr": "otobüs durağı",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l4",
+    "example": {
+      "en": "Five passengers stood under the shelter at the bus stop.",
+      "vi": "Năm hành khách đứng dưới mái che tại trạm xe buýt.",
+      "tr": "Otobüs durağındaki tente altında beş yolcu bekliyordu."
+    }
+  },
+  {
+    "id": "a1_u10_near_adj",
+    "en": "near",
+    "pos": "adj",
+    "ipa": "/ˈnɪɹ/",
+    "vi": "gần",
+    "tr": "yakın",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l5",
+    "example": {
+      "en": "Is there a clean public restroom near this museum?",
+      "vi": "Có nhà vệ sinh công cộng sạch nào gần bảo tàng không?",
+      "tr": "Bu müzenin yakınında temiz bir umumi tuvalet var mı?"
+    }
+  },
+  {
+    "id": "a1_u10_far_adv",
+    "en": "far",
+    "pos": "adv",
+    "ipa": "/ˈfɑɹ/",
+    "vi": "xa",
+    "tr": "uzak",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l5",
+    "example": {
+      "en": "Do not swim too far from the sandy shore.",
+      "vi": "Đừng bơi quá xa khỏi bờ cát nhé.",
+      "tr": "Kumlu kıyıdan çok uzağa yüzmeyin."
+    }
+  },
+  {
+    "id": "a1_u10_left_noun",
+    "en": "left",
+    "pos": "noun",
+    "ipa": "/ˈɫɛft/",
+    "vi": "bên trái",
+    "tr": "sol",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l5",
+    "example": {
+      "en": "Turn to the left right after passing the bakery.",
+      "vi": "Hãy rẽ sang bên trái ngay sau khi qua tiệm bánh.",
+      "tr": "Fırını geçtikten hemen sonra sola dönün."
+    }
+  },
+  {
+    "id": "a1_u10_right_noun",
+    "en": "right",
+    "pos": "noun",
+    "ipa": "/ˈɹaɪt/",
+    "vi": "bên phải",
+    "tr": "sağ",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l5",
+    "example": {
+      "en": "Keep to the right when riding along the bike lane.",
+      "vi": "Hãy đi sát bên phải khi đạp xe trên làn đường riêng.",
+      "tr": "Bisiklet yolunda ilerlerken sağ taraftan gidin."
+    }
+  },
+  {
+    "id": "a1_u10_outside_adv",
+    "en": "outside",
+    "pos": "adv",
+    "ipa": "/ˈaʊtˈsaɪd/",
+    "vi": "bên ngoài",
+    "tr": "dışarıda, dışarıya",
+    "cefr": "A1",
+    "unitId": "u10",
+    "lessonId": "u10_l5",
+    "example": {
+      "en": "Leave your wet umbrella outside on the front porch.",
+      "vi": "Hãy để chiếc ô ướt ở bên ngoài hiên trước nhà.",
+      "tr": "Islak şemsiyeni dışarıda ön verandada bırak."
     }
   }
 ];

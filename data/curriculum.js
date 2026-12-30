@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (8 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (10 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -589,6 +589,155 @@ window.CURRICULUM_UNITS = [
           "a1_u08_early_adv",
           "a1_u08_late_adj",
           "a1_u08_now_adv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u09",
+    "cefr": "A1",
+    "order": 9,
+    "icon": "sun",
+    "color": "#15803d",
+    "legacyWorlds": [
+      "nature",
+      "weather"
+    ],
+    "titleVi": "Thời tiết & Thiên nhiên",
+    "titleTr": "Hava Durumu ve Doğa",
+    "lessons": [
+      {
+        "id": "u09_l1",
+        "titleVi": "Bầu trời & Thời tiết",
+        "titleTr": "Gökyüzü ve Hava",
+        "wordIds": [
+          "a1_u09_sun_noun",
+          "a1_u09_moon_noun",
+          "a1_u09_star_noun",
+          "a1_u09_sky_noun",
+          "a1_u09_cloud_noun"
+        ]
+      },
+      {
+        "id": "u09_l2",
+        "titleVi": "Mưa gió & Cây cỏ",
+        "titleTr": "Yağmur, Rüzgar ve Bitkiler",
+        "wordIds": [
+          "a1_u09_rain_noun",
+          "a1_u09_snow_noun",
+          "a1_u09_wind_noun",
+          "a1_u09_tree_noun",
+          "a1_u09_flower_noun"
+        ]
+      },
+      {
+        "id": "u09_l3",
+        "titleVi": "Sông, Biển & Mặt đất",
+        "titleTr": "Nehir, Deniz ve Toprak",
+        "wordIds": [
+          "a1_u09_grass_noun",
+          "a1_u09_leaf_noun",
+          "a1_u09_river_noun",
+          "a1_u09_sea_noun",
+          "a1_u09_lake_noun"
+        ]
+      },
+      {
+        "id": "u09_l4",
+        "titleVi": "Núi đồi & Bốn mùa",
+        "titleTr": "Dağ, Sahil ve Mevsimler",
+        "wordIds": [
+          "a1_u09_mountain_noun",
+          "a1_u09_beach_noun",
+          "a1_u09_stone_noun",
+          "a1_u09_fire_noun",
+          "a1_u09_spring_noun"
+        ]
+      },
+      {
+        "id": "u09_l5",
+        "titleVi": "Các mùa & Nhiệt độ",
+        "titleTr": "Mevsimler ve Sıcaklık",
+        "wordIds": [
+          "a1_u09_summer_noun",
+          "a1_u09_autumn_noun",
+          "a1_u09_winter_noun",
+          "a1_u09_hot_adj",
+          "a1_u09_cold_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u10",
+    "cefr": "A1",
+    "order": 10,
+    "icon": "map-pin",
+    "color": "#0284c7",
+    "legacyWorlds": [
+      "city"
+    ],
+    "titleVi": "Phố phường & Địa điểm",
+    "titleTr": "Şehir ve Mekanlar",
+    "lessons": [
+      {
+        "id": "u10_l1",
+        "titleVi": "Thành phố & Con đường",
+        "titleTr": "Şehir, Kasaba ve Sokaklar",
+        "wordIds": [
+          "a1_u10_city_noun",
+          "a1_u10_town_noun",
+          "a1_u10_village_noun",
+          "a1_u10_street_noun",
+          "a1_u10_road_noun"
+        ]
+      },
+      {
+        "id": "u10_l2",
+        "titleVi": "Mua sắm & Giao dịch",
+        "titleTr": "Alışveriş Noktaları",
+        "wordIds": [
+          "a1_u10_park_noun",
+          "a1_u10_shop_noun",
+          "a1_u10_market_noun",
+          "a1_u10_supermarket_noun",
+          "a1_u10_bank_noun"
+        ]
+      },
+      {
+        "id": "u10_l3",
+        "titleVi": "Dịch vụ & Ẩm thực",
+        "titleTr": "Hizmet ve Yeme İçme Yerleri",
+        "wordIds": [
+          "a1_u10_hospital_noun",
+          "a1_u10_hotel_noun",
+          "a1_u10_cafe_noun",
+          "a1_u10_restaurant_noun",
+          "a1_u10_cinema_noun"
+        ]
+      },
+      {
+        "id": "u10_l4",
+        "titleVi": "Điểm tham quan & Nhà ga",
+        "titleTr": "Gezi Yerleri ve İstasyon",
+        "wordIds": [
+          "a1_u10_zoo_noun",
+          "a1_u10_farm_noun",
+          "a1_u10_library_noun",
+          "a1_u10_station_noun",
+          "a1_u10_bus_stop_phrase"
+        ]
+      },
+      {
+        "id": "u10_l5",
+        "titleVi": "Vị trí & Phương hướng gần",
+        "titleTr": "Konum ve Yönler",
+        "wordIds": [
+          "a1_u10_near_adj",
+          "a1_u10_far_adv",
+          "a1_u10_left_noun",
+          "a1_u10_right_noun",
+          "a1_u10_outside_adv"
         ]
       }
     ]
