@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (12 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (14 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -887,6 +887,157 @@ window.CURRICULUM_UNITS = [
           "a1_u12_bring_verb",
           "a1_u12_carry_verb",
           "a1_u12_use_verb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u13",
+    "cefr": "A1",
+    "order": 13,
+    "icon": "smile",
+    "color": "#c026d3",
+    "legacyWorlds": [
+      "adjectives"
+    ],
+    "titleVi": "Tính từ & Cảm xúc cơ bản",
+    "titleTr": "Temel Sıfatlar ve Duygular",
+    "lessons": [
+      {
+        "id": "u13_l1",
+        "titleVi": "Kích thước & Phẩm chất",
+        "titleTr": "Boyut ve Nitelik",
+        "wordIds": [
+          "a1_u13_good_adj",
+          "a1_u13_bad_adj",
+          "a1_u13_big_adj",
+          "a1_u13_small_adj",
+          "a1_u13_tall_adj"
+        ]
+      },
+      {
+        "id": "u13_l2",
+        "titleVi": "Độ dài & Vui buồn",
+        "titleTr": "Uzunluk, Mutluluk ve Hüzün",
+        "wordIds": [
+          "a1_u13_short_adj",
+          "a1_u13_long_adj",
+          "a1_u13_new_adj",
+          "a1_u13_happy_adj",
+          "a1_u13_sad_adj"
+        ]
+      },
+      {
+        "id": "u13_l3",
+        "titleVi": "Trạng thái cơ thể & Thời gian rảnh",
+        "titleTr": "Yorgunluk, Susuzluk ve Meşguliyet",
+        "wordIds": [
+          "a1_u13_tired_adj",
+          "a1_u13_angry_adj",
+          "a1_u13_thirsty_adj",
+          "a1_u13_busy_adj",
+          "a1_u13_free_adj"
+        ]
+      },
+      {
+        "id": "u13_l4",
+        "titleVi": "Độ khó, Tốc độ & Nhiệt độ êm dịu",
+        "titleTr": "Kolaylık, Hız ve Ilıklık",
+        "wordIds": [
+          "a1_u13_easy_adj",
+          "a1_u13_hard_adj",
+          "a1_u13_slow_adj",
+          "a1_u13_warm_adj",
+          "a1_u13_cool_adj"
+        ]
+      },
+      {
+        "id": "u13_l5",
+        "titleVi": "Tính cách & Âm lượng",
+        "titleTr": "Karakter ve Ses Düzeyi",
+        "wordIds": [
+          "a1_u13_nice_adj",
+          "a1_u13_funny_adj",
+          "a1_u13_kind_adj",
+          "a1_u13_quiet_adj",
+          "a1_u13_loud_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u14",
+    "cefr": "A1",
+    "order": 14,
+    "icon": "briefcase",
+    "color": "#4f46e5",
+    "legacyWorlds": [
+      "jobs",
+      "hobbies",
+      "sports",
+      "tech"
+    ],
+    "titleVi": "Nghề nghiệp, Sở thích & Công nghệ",
+    "titleTr": "Meslekler, Hobiler ve Teknoloji",
+    "lessons": [
+      {
+        "id": "u14_l1",
+        "titleVi": "Nghề nghiệp quen thuộc 1",
+        "titleTr": "Tanıdık Meslekler 1",
+        "wordIds": [
+          "a1_u14_doctor_noun",
+          "a1_u14_nurse_noun",
+          "a1_u14_police_noun",
+          "a1_u14_driver_noun",
+          "a1_u14_farmer_noun"
+        ]
+      },
+      {
+        "id": "u14_l2",
+        "titleVi": "Nghề nghiệp & Nghệ thuật",
+        "titleTr": "Sanat ve Eğlence",
+        "wordIds": [
+          "a1_u14_cook_verb",
+          "a1_u14_singer_noun",
+          "a1_u14_artist_noun",
+          "a1_u14_game_noun",
+          "a1_u14_music_noun"
+        ]
+      },
+      {
+        "id": "u14_l3",
+        "titleVi": "Phim ảnh, Ca hát & Thể thao",
+        "titleTr": "Şarkı, Film ve Spor",
+        "wordIds": [
+          "a1_u14_song_noun",
+          "a1_u14_movie_noun",
+          "a1_u14_photo_noun",
+          "a1_u14_ball_noun",
+          "a1_u14_swim_verb"
+        ]
+      },
+      {
+        "id": "u14_l4",
+        "titleVi": "Vận động & Thiết bị số",
+        "titleTr": "Hareket ve Cihazlar",
+        "wordIds": [
+          "a1_u14_dance_verb",
+          "a1_u14_sing_verb",
+          "a1_u14_jump_verb",
+          "a1_u14_phone_noun",
+          "a1_u14_computer_noun"
+        ]
+      },
+      {
+        "id": "u14_l5",
+        "titleVi": "Màn hình, Ánh sáng & Liên lạc",
+        "titleTr": "Ekran, Işık ve İletişim",
+        "wordIds": [
+          "a1_u14_screen_noun",
+          "a1_u14_camera_noun",
+          "a1_u14_light_noun",
+          "a1_u14_sound_noun",
+          "a1_u14_call_verb"
         ]
       }
     ]

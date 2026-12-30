@@ -1,4 +1,4 @@
-/* Verified CEFR A1 Vocabulary (300 entries) — see data/SOURCES.md */
+/* Verified CEFR A1 Vocabulary (350 entries) — see data/SOURCES.md */
 window.VOCAB_A1 = [
   {
     "id": "a1_u01_dog_noun",
@@ -4947,6 +4947,829 @@ window.VOCAB_A1 = [
       "en": "Chefs use sharp knives to slice vegetables evenly.",
       "vi": "Đầu bếp dùng dao sắc để thái rau củ thật đều.",
       "tr": "Aşçılar sebzeleri eşit dilimlemek için keskin bıçaklar kullanır."
+    }
+  },
+  {
+    "id": "a1_u13_good_adj",
+    "en": "good",
+    "pos": "adj",
+    "ipa": "/ˈɡʊd/",
+    "vi": "tốt, giỏi, ngon",
+    "tr": "iyi, güzel",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l1",
+    "example": {
+      "en": "Fresh sleep and clean water are good for your body.",
+      "vi": "Ngủ đủ giấc và nước sạch rất tốt cho cơ thể.",
+      "tr": "İyi bir uyku ve temiz su vücudunuz için faydalıdır."
+    }
+  },
+  {
+    "id": "a1_u13_bad_adj",
+    "en": "bad",
+    "pos": "adj",
+    "ipa": "/ˈbæd/",
+    "vi": "xấu, tệ, có hại",
+    "tr": "kötü, zararlı",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l1",
+    "example": {
+      "en": "Reading in dim light is bad for tired eyes.",
+      "vi": "Đọc sách dưới ánh sáng mờ có hại cho mắt mỏi.",
+      "tr": "Loş ışıkta okumak yorgun gözler için kötüdür."
+    }
+  },
+  {
+    "id": "a1_u13_big_adj",
+    "en": "big",
+    "pos": "adj",
+    "ipa": "/ˈbɪɡ/",
+    "vi": "to, lớn",
+    "tr": "büyük",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l1",
+    "synGroup": "big_large",
+    "example": {
+      "en": "A big oak tree stands right beside the village well.",
+      "vi": "Một cây sồi lớn đứng ngay bên cạnh giếng làng.",
+      "tr": "Köy kuyusunun hemen yanında büyük bir meşe ağacı duruyor."
+    }
+  },
+  {
+    "id": "a1_u13_small_adj",
+    "en": "small",
+    "pos": "adj",
+    "ipa": "/ˈsmɔɫ/",
+    "vi": "nhỏ, bé",
+    "tr": "küçük",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l1",
+    "synGroup": "small_little",
+    "example": {
+      "en": "This coat feels too small around my shoulders now.",
+      "vi": "Chiếc áo khoác này giờ đã hơi chật quanh vai tôi.",
+      "tr": "Bu palto artık omuzlarıma fazla küçük geliyor."
+    }
+  },
+  {
+    "id": "a1_u13_tall_adj",
+    "en": "tall",
+    "pos": "adj",
+    "ipa": "/ˈtɔɫ/",
+    "vi": "cao",
+    "tr": "uzun boylu, yüksek",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l1",
+    "example": {
+      "en": "My younger cousin grew quite tall over the summer.",
+      "vi": "Em họ tôi đã cao lên khá nhiều sau mùa hè.",
+      "tr": "Küçük kuzenim yaz boyunca epey uzun boylu oldu."
+    }
+  },
+  {
+    "id": "a1_u13_short_adj",
+    "en": "short",
+    "pos": "adj",
+    "ipa": "/ˈʃɔɹt/",
+    "vi": "ngắn, thấp",
+    "tr": "kısa",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l2",
+    "example": {
+      "en": "December days are short, so lamps come on by five.",
+      "vi": "Ngày tháng Mười Hai rất ngắn nên năm giờ đã bật đèn.",
+      "tr": "Aralık günleri kısadır, bu yüzden lambalar beşte yanar."
+    }
+  },
+  {
+    "id": "a1_u13_long_adj",
+    "en": "long",
+    "pos": "adj",
+    "ipa": "/ˈɫɔŋ/",
+    "vi": "dài, lâu",
+    "tr": "uzun",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l2",
+    "example": {
+      "en": "Passengers stood in a long line outside the ticket booth.",
+      "vi": "Hành khách xếp một hàng dài bên ngoài quầy bán vé.",
+      "tr": "Yolcular bilet gişesinin dışında uzun bir kuyrukta bekledi."
+    }
+  },
+  {
+    "id": "a1_u13_new_adj",
+    "en": "new",
+    "pos": "adj",
+    "ipa": "/ˈnju/",
+    "vi": "mới",
+    "tr": "yeni",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l2",
+    "example": {
+      "en": "Have you tried the new noodle shop near our office?",
+      "vi": "Bạn đã thử quán mì mới mở gần văn phòng chưa?",
+      "tr": "Ofisimizin yakınındaki yeni erişte dükkanını denedin mi?"
+    }
+  },
+  {
+    "id": "a1_u13_happy_adj",
+    "en": "happy",
+    "pos": "adj",
+    "ipa": "/ˈhæpi/",
+    "vi": "vui vẻ, hạnh phúc",
+    "tr": "mutlu",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l2",
+    "synGroup": "happy_glad",
+    "example": {
+      "en": "Grandpa looked so happy holding his newborn grandson.",
+      "vi": "Ông trông thật hạnh phúc khi bế cháu trai mới sinh.",
+      "tr": "Dedem yeni doğan torununu kucağında tutarken çok mutlu görünüyordu."
+    }
+  },
+  {
+    "id": "a1_u13_sad_adj",
+    "en": "sad",
+    "pos": "adj",
+    "ipa": "/ˈsæd/",
+    "vi": "buồn",
+    "tr": "üzgün",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l2",
+    "synGroup": "sad_unhappy",
+    "example": {
+      "en": "The ending of that film made everyone feel a bit sad.",
+      "vi": "Đoạn kết bộ phim đó khiến ai cũng thấy hơi buồn.",
+      "tr": "O filmin sonu herkesi biraz üzgün hissettirdi."
+    }
+  },
+  {
+    "id": "a1_u13_tired_adj",
+    "en": "tired",
+    "pos": "adj",
+    "ipa": "/ˈtaɪɝd/",
+    "vi": "mệt mỏi",
+    "tr": "yorgun",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l3",
+    "example": {
+      "en": "Sit down and rest if your feet feel tired.",
+      "vi": "Hãy ngồi xuống nghỉ ngơi nếu chân bạn thấy mỏi.",
+      "tr": "Ayakların yorgun hissediyorsa otur ve biraz dinlen."
+    }
+  },
+  {
+    "id": "a1_u13_angry_adj",
+    "en": "angry",
+    "pos": "adj",
+    "ipa": "/ˈæŋɡɹi/",
+    "vi": "tức giận",
+    "tr": "kızgın, öfkeli",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l3",
+    "example": {
+      "en": "Take a deep breath whenever you start feeling angry.",
+      "vi": "Hãy hít thở sâu mỗi khi bạn bắt đầu thấy tức giận.",
+      "tr": "Kendini kızgın hissetmeye başladığında derin bir nefes al."
+    }
+  },
+  {
+    "id": "a1_u13_thirsty_adj",
+    "en": "thirsty",
+    "pos": "adj",
+    "ipa": "/ˈθɝsti/",
+    "vi": "khát nước",
+    "tr": "susamış",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l3",
+    "example": {
+      "en": "Working under the midday sun made every gardener thirsty.",
+      "vi": "Làm việc dưới nắng trưa khiến người làm vườn nào cũng khát.",
+      "tr": "Öğle güneşinin altında çalışmak her bahçıvanı susattı."
+    }
+  },
+  {
+    "id": "a1_u13_busy_adj",
+    "en": "busy",
+    "pos": "adj",
+    "ipa": "/ˈbɪzi/",
+    "vi": "bận rộn, đông đúc",
+    "tr": "meşgul, kalabalık",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l3",
+    "example": {
+      "en": "Friday evenings are always busy at the harbor market.",
+      "vi": "Các buổi tối thứ Sáu ở chợ bến cảng luôn đông đúc.",
+      "tr": "Liman pazarında cuma akşamları her zaman kalabalıktır."
+    }
+  },
+  {
+    "id": "a1_u13_free_adj",
+    "en": "free",
+    "pos": "adj",
+    "ipa": "/ˈfɹi/",
+    "vi": "rảnh rỗi, miễn phí",
+    "tr": "boş (vakit), ücretsiz",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l3",
+    "example": {
+      "en": "Are you free on Thursday afternoon for a coffee?",
+      "vi": "Chiều thứ Năm bạn có rảnh để đi uống cà phê không?",
+      "tr": "Perşembe öğleden sonra bir kahve içmek için boş musun?"
+    }
+  },
+  {
+    "id": "a1_u13_easy_adj",
+    "en": "easy",
+    "pos": "adj",
+    "ipa": "/ˈizi/",
+    "vi": "dễ dàng",
+    "tr": "kolay",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l4",
+    "example": {
+      "en": "This pancake recipe is easy enough for beginners to cook.",
+      "vi": "Công thức bánh kếp này đủ dễ cho người mới tập nấu.",
+      "tr": "Bu pankek tarifi yeni başlayanların pişirebileceği kadar kolaydır."
+    }
+  },
+  {
+    "id": "a1_u13_hard_adj",
+    "en": "hard",
+    "pos": "adj",
+    "ipa": "/ˈhɑɹd/",
+    "vi": "khó, cứng",
+    "tr": "zor, sert",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l4",
+    "synGroup": "hard_difficult",
+    "example": {
+      "en": "Climbing the icy hill was hard without proper boots.",
+      "vi": "Leo lên ngọn đồi băng giá thật khó khi thiếu ủng.",
+      "tr": "Uygun botlar olmadan buzlu tepeye tırmanmak zordu."
+    }
+  },
+  {
+    "id": "a1_u13_slow_adj",
+    "en": "slow",
+    "pos": "adj",
+    "ipa": "/ˈsɫoʊ/",
+    "vi": "chậm",
+    "tr": "yavaş",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l4",
+    "example": {
+      "en": "Press the turtle button to hear a slow pronunciation.",
+      "vi": "Hãy bấm nút hình rùa để nghe giọng phát âm chậm.",
+      "tr": "Yavaş bir telaffuz duymak için kaplumbağa düğmesine basın."
+    }
+  },
+  {
+    "id": "a1_u13_warm_adj",
+    "en": "warm",
+    "pos": "adj",
+    "ipa": "/ˈwɔɹm/",
+    "vi": "ấm áp",
+    "tr": "ılık, sıcak",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l4",
+    "example": {
+      "en": "Wrap the baby in a warm blanket after her bath.",
+      "vi": "Hãy quấn em bé trong chiếc chăn ấm sau khi tắm.",
+      "tr": "Banyosundan sonra bebeği sıcak bir battaniyeye sarın."
+    }
+  },
+  {
+    "id": "a1_u13_cool_adj",
+    "en": "cool",
+    "pos": "adj",
+    "ipa": "/ˈkuɫ/",
+    "vi": "mát mẻ",
+    "tr": "serin",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l4",
+    "example": {
+      "en": "Store apples in a cool dry place away from sunlight.",
+      "vi": "Hãy bảo quản táo ở nơi khô mát tránh ánh nắng.",
+      "tr": "Elmaları güneş ışığından uzak, serin ve kuru bir yerde saklayın."
+    }
+  },
+  {
+    "id": "a1_u13_nice_adj",
+    "en": "nice",
+    "pos": "adj",
+    "ipa": "/ˈnaɪs/",
+    "vi": "dễ chịu, tử tế, đẹp",
+    "tr": "hoş, nazik",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l5",
+    "example": {
+      "en": "Thank you for writing such a nice birthday note.",
+      "vi": "Cảm ơn bạn đã viết tấm thiệp chúc sinh nhật thật dễ thương.",
+      "tr": "Böyle hoş bir doğum günü notu yazdığın için teşekkür ederim."
+    }
+  },
+  {
+    "id": "a1_u13_funny_adj",
+    "en": "funny",
+    "pos": "adj",
+    "ipa": "/ˈfəni/",
+    "vi": "buồn cười, hài hước",
+    "tr": "komik, eğlenceli",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l5",
+    "example": {
+      "en": "His funny joke made everyone in the kitchen laugh.",
+      "vi": "Câu chuyện đùa hài hước của anh ấy làm cả bếp bật cười.",
+      "tr": "Komik şakası mutfaktaki herkesi güldürdü."
+    }
+  },
+  {
+    "id": "a1_u13_kind_adj",
+    "en": "kind",
+    "pos": "adj",
+    "ipa": "/ˈkaɪnd/",
+    "vi": "tốt bụng, tử tế",
+    "tr": "kibar, iyi kalpli",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l5",
+    "synGroup": "kind_friendly",
+    "example": {
+      "en": "A kind stranger shared her umbrella at the crosswalk.",
+      "vi": "Một người lạ tốt bụng chia sẻ chiếc ô ở lối sang đường.",
+      "tr": "İyi kalpli bir yabancı yaya geçidinde şemsiyesini paylaştı."
+    }
+  },
+  {
+    "id": "a1_u13_quiet_adj",
+    "en": "quiet",
+    "pos": "adj",
+    "ipa": "/ˈkwaɪət/",
+    "vi": "yên tĩnh, trật tự",
+    "tr": "sessiz, sakin",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l5",
+    "example": {
+      "en": "The whole house becomes quiet after ten at night.",
+      "vi": "Cả ngôi nhà trở nên yên tĩnh sau mười giờ đêm.",
+      "tr": "Gece saat ondan sonra bütün ev sessizleşir."
+    }
+  },
+  {
+    "id": "a1_u13_loud_adj",
+    "en": "loud",
+    "pos": "adj",
+    "ipa": "/ˈɫaʊd/",
+    "vi": "to, ồn ào",
+    "tr": "yüksek sesli, gürültülü",
+    "cefr": "A1",
+    "unitId": "u13",
+    "lessonId": "u13_l5",
+    "example": {
+      "en": "Music from the street party was too loud for sleeping.",
+      "vi": "Tiếng nhạc từ bữa tiệc ngoài phố quá ồn không ngủ được.",
+      "tr": "Sokak partisinden gelen müzik uyumak için fazla gürültülüydü."
+    }
+  },
+  {
+    "id": "a1_u14_doctor_noun",
+    "en": "doctor",
+    "pos": "noun",
+    "ipa": "/ˈdɑktɝ/",
+    "vi": "bác sĩ",
+    "tr": "doktor",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l1",
+    "emoji": "🩺",
+    "example": {
+      "en": "The family doctor checked my throat and gave me medicine.",
+      "vi": "Bác sĩ gia đình khám cổ họng và kê thuốc cho tôi.",
+      "tr": "Aile doktoru boğazımı muayene etti ve bana ilaç verdi."
+    }
+  },
+  {
+    "id": "a1_u14_nurse_noun",
+    "en": "nurse",
+    "pos": "noun",
+    "ipa": "/ˈnɝs/",
+    "vi": "y tá, điều dưỡng",
+    "tr": "hemşire",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l1",
+    "emoji": "👩‍⚕️",
+    "example": {
+      "en": "A gentle nurse bandaged the boy's scraped knee carefully.",
+      "vi": "Cô y tá nhẹ nhàng băng đầu gối trầy cho cậu bé.",
+      "tr": "Nazik bir hemşire çocuğun sıyrılan dizini dikkatle sardı."
+    }
+  },
+  {
+    "id": "a1_u14_police_noun",
+    "en": "police",
+    "pos": "noun",
+    "ipa": "/pəˈɫis/",
+    "vi": "cảnh sát, công an",
+    "tr": "polis",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l1",
+    "emoji": "👮",
+    "example": {
+      "en": "Local police helped direct cars around the fallen tree.",
+      "vi": "Cảnh sát địa phương giúp phân luồng xe quanh cây đổ.",
+      "tr": "Yerel polis devrilen ağacın etrafında araçları yönlendirmeye yardım etti."
+    }
+  },
+  {
+    "id": "a1_u14_driver_noun",
+    "en": "driver",
+    "pos": "noun",
+    "ipa": "/ˈdɹaɪvɝ/",
+    "vi": "tài xế",
+    "tr": "şoför, sürücü",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l1",
+    "emoji": "🚖",
+    "example": {
+      "en": "The bus driver greeted every passenger with a warm smile.",
+      "vi": "Bác tài xế xe buýt chào từng hành khách bằng nụ cười ấm.",
+      "tr": "Otobüs şoförü her yolcuyu sıcak bir gülümsemeyle karşıladı."
+    }
+  },
+  {
+    "id": "a1_u14_farmer_noun",
+    "en": "farmer",
+    "pos": "noun",
+    "ipa": "/ˈfɑɹmɝ/",
+    "vi": "nông dân",
+    "tr": "çiftçi",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l1",
+    "emoji": "👩‍🌾",
+    "example": {
+      "en": "Hardworking farmers water the rice fields before sunrise.",
+      "vi": "Những người nông dân chăm chỉ tưới ruộng lúa trước bình minh.",
+      "tr": "Çalışkan çiftçiler gün doğumundan önce pirinç tarlalarını sular."
+    }
+  },
+  {
+    "id": "a1_u14_cook_verb",
+    "en": "cook",
+    "pos": "verb",
+    "ipa": "/ˈkʊk/",
+    "vi": "nấu ăn",
+    "tr": "yemek pişirmek",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l2",
+    "example": {
+      "en": "My brother cooks vegetable pasta for us every Tuesday.",
+      "vi": "Anh trai tôi nấu mì Ý rau củ mỗi thứ Ba.",
+      "tr": "Ağabeyim her salı bizim için sebzeli makarna pişirir."
+    }
+  },
+  {
+    "id": "a1_u14_singer_noun",
+    "en": "singer",
+    "pos": "noun",
+    "ipa": "/ˈsɪŋɝ/",
+    "vi": "ca sĩ",
+    "tr": "şarkıcı",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l2",
+    "emoji": "🎤",
+    "example": {
+      "en": "That young singer wrote all the songs by herself.",
+      "vi": "Nữ ca sĩ trẻ đó tự mình sáng tác mọi bài hát.",
+      "tr": "O genç şarkıcı bütün şarkıları tek başına yazdı."
+    }
+  },
+  {
+    "id": "a1_u14_artist_noun",
+    "en": "artist",
+    "pos": "noun",
+    "ipa": "/ˈɑɹtəst/",
+    "vi": "họa sĩ, nghệ sĩ",
+    "tr": "sanatçı, ressam",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l2",
+    "emoji": "🎨",
+    "example": {
+      "en": "A street artist painted boats beside the old harbor.",
+      "vi": "Một họa sĩ đường phố vẽ những con thuyền bên cảng cũ.",
+      "tr": "Bir sokak ressamı eski limanın kenarında tekneleri resmetti."
+    }
+  },
+  {
+    "id": "a1_u14_game_noun",
+    "en": "game",
+    "pos": "noun",
+    "ipa": "/ˈɡeɪm/",
+    "vi": "trò chơi",
+    "tr": "oyun",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l2",
+    "emoji": "🎮",
+    "example": {
+      "en": "Board games bring the whole family together on rainy nights.",
+      "vi": "Trò chơi cờ bàn gắn kết cả nhà vào những đêm mưa.",
+      "tr": "Kutu oyunları yağmurlu gecelerde bütün aileyi bir araya getirir."
+    }
+  },
+  {
+    "id": "a1_u14_music_noun",
+    "en": "music",
+    "pos": "noun",
+    "ipa": "/ˈmjuzɪk/",
+    "vi": "âm nhạc",
+    "tr": "müzik",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l2",
+    "example": {
+      "en": "Soft piano music played quietly inside the hotel lobby.",
+      "vi": "Nhạc dương cầm êm dịu vang khẽ trong sảnh khách sạn.",
+      "tr": "Otel lobisinde kısık sesle yumuşak bir piyano müziği çalıyordu."
+    }
+  },
+  {
+    "id": "a1_u14_song_noun",
+    "en": "song",
+    "pos": "noun",
+    "ipa": "/ˈsɔŋ/",
+    "vi": "bài hát",
+    "tr": "şarkı",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l3",
+    "example": {
+      "en": "Grandmother still remembers every word of that folk song.",
+      "vi": "Bà vẫn còn nhớ từng lời của bài dân ca ấy.",
+      "tr": "Büyükannem o halk şarkısının her kelimesini hala hatırlıyor."
+    }
+  },
+  {
+    "id": "a1_u14_movie_noun",
+    "en": "movie",
+    "pos": "noun",
+    "ipa": "/ˈmuvi/",
+    "vi": "bộ phim",
+    "tr": "film",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l3",
+    "emoji": "🎬",
+    "synGroup": "movie_film",
+    "example": {
+      "en": "Which adventure movie do you want to watch tonight?",
+      "vi": "Tối nay bạn muốn xem bộ phim phiêu lưu nào?",
+      "tr": "Bu akşam hangi macera filmini izlemek istiyorsun?"
+    }
+  },
+  {
+    "id": "a1_u14_photo_noun",
+    "en": "photo",
+    "pos": "noun",
+    "ipa": "/ˈfoʊˌtoʊ/",
+    "vi": "bức ảnh",
+    "tr": "fotoğraf",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l3",
+    "emoji": "📷",
+    "example": {
+      "en": "Let's take one group photo in front of the fountain.",
+      "vi": "Chúng mình chụp chung một bức ảnh trước đài phun nước nhé.",
+      "tr": "Çeşmenin önünde bir grup fotoğrafı çekilelim."
+    }
+  },
+  {
+    "id": "a1_u14_ball_noun",
+    "en": "ball",
+    "pos": "noun",
+    "ipa": "/ˈbɔɫ/",
+    "vi": "quả bóng",
+    "tr": "top",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l3",
+    "emoji": "⚽",
+    "example": {
+      "en": "Kick the ball gently toward your teammate near the goal.",
+      "vi": "Hãy chuyền quả bóng nhẹ nhàng cho đồng đội gần khung thành.",
+      "tr": "Topu kalenin yanındaki takım arkadaşına doğru hafifçe vur."
+    }
+  },
+  {
+    "id": "a1_u14_swim_verb",
+    "en": "swim",
+    "pos": "verb",
+    "ipa": "/ˈswɪm/",
+    "vi": "bơi",
+    "tr": "yüzmek",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l3",
+    "example": {
+      "en": "My sister learned how to swim before she turned six.",
+      "vi": "Em gái tôi học biết bơi trước khi tròn sáu tuổi.",
+      "tr": "Kız kardeşim altı yaşına girmeden önce yüzmeyi öğrendi."
+    }
+  },
+  {
+    "id": "a1_u14_dance_verb",
+    "en": "dance",
+    "pos": "verb",
+    "ipa": "/ˈdæns/",
+    "vi": "nhảy múa, khiêu vũ",
+    "tr": "dans etmek",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l4",
+    "example": {
+      "en": "Two block characters dance happily whenever your answer is right.",
+      "vi": "Hai nhân vật khối vuông nhảy vui vẻ khi bạn trả lời đúng.",
+      "tr": "Cevabın doğru olduğunda iki blok karakter neşeyle dans eder."
+    }
+  },
+  {
+    "id": "a1_u14_sing_verb",
+    "en": "sing",
+    "pos": "verb",
+    "ipa": "/ˈsɪŋ/",
+    "vi": "ca hát, hát",
+    "tr": "şarkı söylemek",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l4",
+    "example": {
+      "en": "Choir members sing together on the stage every Thursday.",
+      "vi": "Các thành viên dàn hợp xướng cùng hát trên sân khấu thứ Năm.",
+      "tr": "Koro üyeleri her perşembe sahnede birlikte şarkı söyler."
+    }
+  },
+  {
+    "id": "a1_u14_jump_verb",
+    "en": "jump",
+    "pos": "verb",
+    "ipa": "/ˈdʒəmp/",
+    "vi": "nhảy bật lên",
+    "tr": "zıplamak, atlamak",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l4",
+    "example": {
+      "en": "Our cat jumped easily over the low garden wall.",
+      "vi": "Con mèo nhà tôi nhảy phắt qua bức tường vườn thấp.",
+      "tr": "Kedimiz alçak bahçe duvarının üzerinden kolayca atladı."
+    }
+  },
+  {
+    "id": "a1_u14_phone_noun",
+    "en": "phone",
+    "pos": "noun",
+    "ipa": "/ˈfoʊn/",
+    "vi": "điện thoại",
+    "tr": "telefon",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l4",
+    "emoji": "📱",
+    "example": {
+      "en": "Silence your phone before entering the quiet reading hall.",
+      "vi": "Hãy tắt chuông điện thoại trước khi vào phòng đọc yên tĩnh.",
+      "tr": "Sessiz okuma salonuna girmeden önce telefonunu sessize al."
+    }
+  },
+  {
+    "id": "a1_u14_computer_noun",
+    "en": "computer",
+    "pos": "noun",
+    "ipa": "/kəmˈpjutɝ/",
+    "vi": "máy tính",
+    "tr": "bilgisayar",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l4",
+    "emoji": "💻",
+    "example": {
+      "en": "Save your document before shutting down the office computer.",
+      "vi": "Hãy lưu tài liệu trước khi tắt máy tính văn phòng.",
+      "tr": "Ofis bilgisayarını kapatmadan önce belgeni kaydet."
+    }
+  },
+  {
+    "id": "a1_u14_screen_noun",
+    "en": "screen",
+    "pos": "noun",
+    "ipa": "/ˈskɹin/",
+    "vi": "màn hình",
+    "tr": "ekran",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l5",
+    "emoji": "🖥️",
+    "example": {
+      "en": "Clean dust off the computer screen with a soft cloth.",
+      "vi": "Hãy lau bụi trên màn hình máy tính bằng khăn mềm.",
+      "tr": "Bilgisayar ekranındaki tozu yumuşak bir bezle silin."
+    }
+  },
+  {
+    "id": "a1_u14_camera_noun",
+    "en": "camera",
+    "pos": "noun",
+    "ipa": "/ˈkæmɝə/",
+    "vi": "máy ảnh",
+    "tr": "kamera, fotoğraf makinesi",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l5",
+    "emoji": "📸",
+    "example": {
+      "en": "Bring a waterproof camera if you go diving tomorrow.",
+      "vi": "Hãy mang máy ảnh chống nước nếu mai bạn đi lặn.",
+      "tr": "Yarın dalışa gidersen yanına su geçirmez bir kamera al."
+    }
+  },
+  {
+    "id": "a1_u14_light_noun",
+    "en": "light",
+    "pos": "noun",
+    "ipa": "/ˈɫaɪt/",
+    "vi": "ánh sáng, bóng đèn",
+    "tr": "ışık, lamba",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l5",
+    "emoji": "💡",
+    "example": {
+      "en": "Remember to switch off every hall light at bedtime.",
+      "vi": "Hãy nhớ tắt hết đèn hành lang khi đến giờ ngủ.",
+      "tr": "Yatma vaktinde koridordaki her ışığı kapatmayı unutma."
+    }
+  },
+  {
+    "id": "a1_u14_sound_noun",
+    "en": "sound",
+    "pos": "noun",
+    "ipa": "/ˈsaʊnd/",
+    "vi": "âm thanh, tiếng động",
+    "tr": "ses",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l5",
+    "example": {
+      "en": "Tap the speaker button to hear the clear English sound.",
+      "vi": "Chạm nút loa để nghe âm thanh tiếng Anh rõ ràng.",
+      "tr": "Net İngilizce sesi duymak için hoparlör düğmesine dokunun."
+    }
+  },
+  {
+    "id": "a1_u14_call_verb",
+    "en": "call",
+    "pos": "verb",
+    "ipa": "/ˈkɔɫ/",
+    "vi": "gọi điện, gọi",
+    "tr": "aramak, çağırmak",
+    "cefr": "A1",
+    "unitId": "u14",
+    "lessonId": "u14_l5",
+    "example": {
+      "en": "Call your mother as soon as your plane lands safely.",
+      "vi": "Hãy gọi cho mẹ ngay khi máy bay của bạn hạ cánh.",
+      "tr": "Uçağın güvenle iner inmez anneni ara."
     }
   }
 ];
