@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (20 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (22 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -1485,6 +1485,154 @@ window.CURRICULUM_UNITS = [
           "a2_u20_practice_verb",
           "a2_u20_match_noun",
           "a2_u20_champion_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u21",
+    "cefr": "A2",
+    "order": 21,
+    "icon": "wrench",
+    "color": "#ca8a04",
+    "legacyWorlds": [
+      "house"
+    ],
+    "titleVi": "Việc nhà, Nội thất & Sửa chữa",
+    "titleTr": "Ev İşleri, Eşyalar ve Tamir",
+    "lessons": [
+      {
+        "id": "u21_l1",
+        "titleVi": "Đồ phòng ngủ & Lưu trữ",
+        "titleTr": "Yatak Odası ve Depolama",
+        "wordIds": [
+          "a2_u21_pillow_noun",
+          "a2_u21_blanket_noun",
+          "a2_u21_carpet_noun",
+          "a2_u21_curtain_noun",
+          "a2_u21_shelf_noun"
+        ]
+      },
+      {
+        "id": "u21_l2",
+        "titleVi": "Ngăn kéo & Thiết bị gia dụng",
+        "titleTr": "Çekmece ve Ev Aletleri",
+        "wordIds": [
+          "a2_u21_drawer_noun",
+          "a2_u21_sink_noun",
+          "a2_u21_oven_noun",
+          "a2_u21_stove_noun",
+          "a2_u21_elevator_noun"
+        ]
+      },
+      {
+        "id": "u21_l3",
+        "titleVi": "Dọn dẹp nhà cửa",
+        "titleTr": "Temizlik ve Düzen",
+        "wordIds": [
+          "a2_u21_trash_noun",
+          "a2_u21_sweep_verb",
+          "a2_u21_tidy_adj",
+          "a2_u21_dirty_adj",
+          "a2_u21_dry_adj"
+        ]
+      },
+      {
+        "id": "u21_l4",
+        "titleVi": "Hư hỏng & Sửa chữa",
+        "titleTr": "Arıza, Kilit ve Tamirat",
+        "wordIds": [
+          "a2_u21_wet_adj",
+          "a2_u21_fix_verb",
+          "a2_u21_break_verb",
+          "a2_u21_build_verb",
+          "a2_u21_lock_verb"
+        ]
+      },
+      {
+        "id": "u21_l5",
+        "titleVi": "Chuyển nhà & Chia sẻ không gian",
+        "titleTr": "Taşınma, Kira ve Paylaşım",
+        "wordIds": [
+          "a2_u21_move_verb",
+          "a2_u21_share_verb",
+          "a2_u21_borrow_verb",
+          "a2_u21_lend_verb",
+          "a2_u21_rent_verb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u22",
+    "cefr": "A2",
+    "order": 22,
+    "icon": "sparkles",
+    "color": "#9333ea",
+    "legacyWorlds": [
+      "clothes"
+    ],
+    "titleVi": "Thời trang, Chất liệu & Phụ kiện",
+    "titleTr": "Giyim, Kumaşlar ve Aksesuarlar",
+    "lessons": [
+      {
+        "id": "u22_l1",
+        "titleVi": "Trang phục mùa lạnh",
+        "titleTr": "Kışlık Giysiler",
+        "wordIds": [
+          "a2_u22_jacket_noun",
+          "a2_u22_sweater_noun",
+          "a2_u22_scarf_noun",
+          "a2_u22_glove_noun",
+          "a2_u22_boot_noun"
+        ]
+      },
+      {
+        "id": "u22_l2",
+        "titleVi": "Phụ kiện hàng ngày",
+        "titleTr": "Günlük Aksesuarlar",
+        "wordIds": [
+          "a2_u22_sneaker_noun",
+          "a2_u22_belt_noun",
+          "a2_u22_pocket_noun",
+          "a2_u22_uniform_noun",
+          "a2_u22_umbrella_noun"
+        ]
+      },
+      {
+        "id": "u22_l3",
+        "titleVi": "Trang sức & Vật liệu quý",
+        "titleTr": "Takı ve Değerli Maddeler",
+        "wordIds": [
+          "a2_u22_ring_noun",
+          "a2_u22_necklace_noun",
+          "a2_u22_gold_noun",
+          "a2_u22_silver_noun",
+          "a2_u22_cotton_noun"
+        ]
+      },
+      {
+        "id": "u22_l4",
+        "titleVi": "Chất liệu tự nhiên",
+        "titleTr": "Doğal Malzemeler",
+        "wordIds": [
+          "a2_u22_wool_noun",
+          "a2_u22_leather_noun",
+          "a2_u22_plastic_noun",
+          "a2_u22_wood_noun",
+          "a2_u22_glass_noun"
+        ]
+      },
+      {
+        "id": "u22_l5",
+        "titleVi": "Phong cách & Cảm giác mặc",
+        "titleTr": "Tarz ve Rahatlık",
+        "wordIds": [
+          "a2_u22_metal_noun",
+          "a2_u22_comfortable_adj",
+          "a2_u22_tight_adj",
+          "a2_u22_loose_adj",
+          "a2_u22_bright_adj"
         ]
       }
     ]

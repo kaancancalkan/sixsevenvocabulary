@@ -1,4 +1,4 @@
-/* Verified CEFR A2 Vocabulary (150 entries) — see data/SOURCES.md */
+/* Verified CEFR A2 Vocabulary (200 entries) — see data/SOURCES.md */
 window.VOCAB_A2 = [
   {
     "id": "a2_u15_butter_noun",
@@ -2464,6 +2464,825 @@ window.VOCAB_A2 = [
       "en": "The young chess champion thanked her parents and first teacher.",
       "vi": "Nhà vô địch cờ vua trẻ cảm ơn cha mẹ và thầy đầu tiên.",
       "tr": "Genç satranç şampiyonu ailesine ve ilk öğretmenine teşekkür etti."
+    }
+  },
+  {
+    "id": "a2_u21_pillow_noun",
+    "en": "pillow",
+    "pos": "noun",
+    "ipa": "/ˈpɪɫoʊ/",
+    "vi": "cái gối",
+    "tr": "yastık",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l1",
+    "emoji": "🛌",
+    "example": {
+      "en": "Fluff the feather pillow before putting on a clean cover.",
+      "vi": "Hãy vỗ phồng chiếc gối lông vũ trước khi bọc vỏ sạch.",
+      "tr": "Temiz bir kılıf geçirmeden önce kuş tüyü yastığı kabartın."
+    }
+  },
+  {
+    "id": "a2_u21_blanket_noun",
+    "en": "blanket",
+    "pos": "noun",
+    "ipa": "/ˈbɫæŋkət/",
+    "vi": "cái chăn, mền",
+    "tr": "battaniye",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l1",
+    "example": {
+      "en": "Pull an extra wool blanket over the bed tonight.",
+      "vi": "Tối nay hãy đắp thêm một chiếc chăn len lên giường.",
+      "tr": "Bu gece yatağın üzerine fazladan bir yün battaniye örtün."
+    }
+  },
+  {
+    "id": "a2_u21_carpet_noun",
+    "en": "carpet",
+    "pos": "noun",
+    "ipa": "/ˈkɑɹpət/",
+    "vi": "tấm thảm trải sàn",
+    "tr": "halı",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l1",
+    "example": {
+      "en": "Spilled grape juice left a dark spot on the carpet.",
+      "vi": "Nước ép nho đổ ra để lại vết sẫm trên thảm.",
+      "tr": "Dökülen üzüm suyu halının üzerinde koyu bir leke bıraktı."
+    }
+  },
+  {
+    "id": "a2_u21_curtain_noun",
+    "en": "curtain",
+    "pos": "noun",
+    "ipa": "/ˈkɝtən/",
+    "vi": "rèm cửa",
+    "tr": "perde",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l1",
+    "example": {
+      "en": "Draw the thick curtains early to keep afternoon heat out.",
+      "vi": "Hãy kéo rèm dày sớm để ngăn hơi nóng buổi chiều.",
+      "tr": "Öğleden sonra sıcağını dışarıda tutmak için kalın perdeleri erken çekin."
+    }
+  },
+  {
+    "id": "a2_u21_shelf_noun",
+    "en": "shelf",
+    "pos": "noun",
+    "ipa": "/ˈʃɛɫf/",
+    "vi": "giá, kệ gỗ",
+    "tr": "raf",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l1",
+    "example": {
+      "en": "Arrange the heavy encyclopedias along the bottom wooden shelf.",
+      "vi": "Hãy xếp những cuốn từ điển bách khoa nặng ở kệ dưới cùng.",
+      "tr": "Ağır ansiklopedileri en alttaki ahşap raf boyunca dizin."
+    }
+  },
+  {
+    "id": "a2_u21_drawer_noun",
+    "en": "drawer",
+    "pos": "noun",
+    "ipa": "/ˈdɹɔɹ/",
+    "vi": "ngăn kéo",
+    "tr": "çekmece",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l2",
+    "example": {
+      "en": "Scissors and tape stay inside the top desk drawer.",
+      "vi": "Kéo và băng dính được để trong ngăn kéo bàn trên cùng.",
+      "tr": "Makas ve bant çalışma masasının en üst çekmecesinde durur."
+    }
+  },
+  {
+    "id": "a2_u21_sink_noun",
+    "en": "sink",
+    "pos": "noun",
+    "ipa": "/ˈsɪŋk/",
+    "vi": "bồn rửa bát, chậu rửa",
+    "tr": "lavabo, eviye",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l2",
+    "example": {
+      "en": "Rinse your coffee mug instead of leaving it in the sink.",
+      "vi": "Hãy tráng cốc cà phê thay vì để nguyên trong bồn rửa.",
+      "tr": "Kahve kupanızı lavaboda bırakmak yerine suyla çalkalayın."
+    }
+  },
+  {
+    "id": "a2_u21_oven_noun",
+    "en": "oven",
+    "pos": "noun",
+    "ipa": "/ˈəvən/",
+    "vi": "lò nướng",
+    "tr": "fırın",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l2",
+    "example": {
+      "en": "Preheat the electric oven for ten minutes before baking.",
+      "vi": "Hãy làm nóng lò nướng điện mười phút trước khi nướng bánh.",
+      "tr": "Pişirmeye başlamadan önce elektrikli fırını on dakika ısıtın."
+    }
+  },
+  {
+    "id": "a2_u21_stove_noun",
+    "en": "stove",
+    "pos": "noun",
+    "ipa": "/ˈstoʊv/",
+    "vi": "bếp nấu",
+    "tr": "ocak",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l2",
+    "example": {
+      "en": "Double-check that the gas stove is off before leaving.",
+      "vi": "Hãy kiểm tra kỹ xem bếp ga đã tắt chưa trước khi đi.",
+      "tr": "Evden çıkmadan önce gazlı ocağın kapalı olduğunu iki kez kontrol edin."
+    }
+  },
+  {
+    "id": "a2_u21_elevator_noun",
+    "en": "elevator",
+    "pos": "noun",
+    "ipa": "/ˈɛɫəˌveɪtɝ/",
+    "vi": "thang máy",
+    "tr": "asansör",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l2",
+    "emoji": "🛗",
+    "example": {
+      "en": "Take the building elevator when carrying heavy grocery bags.",
+      "vi": "Hãy đi thang máy tòa nhà khi xách nhiều túi đồ nặng.",
+      "tr": "Ağır market poşetleri taşırken binanın asansörünü kullanın."
+    }
+  },
+  {
+    "id": "a2_u21_trash_noun",
+    "en": "trash",
+    "pos": "noun",
+    "ipa": "/ˈtɹæʃ/",
+    "vi": "rác thải",
+    "tr": "çöp",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l3",
+    "emoji": "🗑️",
+    "synGroup": "trash_garbage",
+    "example": {
+      "en": "Separate paper and plastic before taking out the kitchen trash.",
+      "vi": "Hãy phân loại giấy và nhựa trước khi đem đổ rác bếp.",
+      "tr": "Mutfak çöpünü çıkarmadan önce kağıt ve plastiği ayırın."
+    }
+  },
+  {
+    "id": "a2_u21_sweep_verb",
+    "en": "sweep",
+    "pos": "verb",
+    "ipa": "/ˈswip/",
+    "vi": "quét nhà",
+    "tr": "süpürmek",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l3",
+    "example": {
+      "en": "He swept fallen blossoms off the stone courtyard steps.",
+      "vi": "Anh ấy quét những cánh hoa rụng khỏi bậc đá sân nhà.",
+      "tr": "Taş avlu basamaklarındaki dökülmüş çiçekleri süpürdü."
+    }
+  },
+  {
+    "id": "a2_u21_tidy_adj",
+    "en": "tidy",
+    "pos": "adj",
+    "ipa": "/ˈtaɪdi/",
+    "vi": "gọn gàng, ngăn nắp",
+    "tr": "düzenli, derli toplu",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l3",
+    "example": {
+      "en": "A tidy workbench makes finding small tools much faster.",
+      "vi": "Bàn làm việc gọn gàng giúp tìm dụng cụ nhỏ nhanh hơn.",
+      "tr": "Derli toplu bir çalışma tezgahı küçük aletleri bulmayı hızlandırır."
+    }
+  },
+  {
+    "id": "a2_u21_dirty_adj",
+    "en": "dirty",
+    "pos": "adj",
+    "ipa": "/ˈdɝti/",
+    "vi": "bẩn, dơ",
+    "tr": "kirli",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l3",
+    "example": {
+      "en": "Put dirty sports socks straight into the washing machine.",
+      "vi": "Hãy bỏ tất thể thao bẩn thẳng vào trong máy giặt.",
+      "tr": "Kirli spor çoraplarını doğrudan çamaşır makinesine atın."
+    }
+  },
+  {
+    "id": "a2_u21_dry_adj",
+    "en": "dry",
+    "pos": "adj",
+    "ipa": "/ˈdɹaɪ/",
+    "vi": "khô ráo",
+    "tr": "kuru",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l3",
+    "example": {
+      "en": "Fold the cotton shirts once they are completely dry.",
+      "vi": "Hãy gấp gọn áo sơ mi vải bông khi chúng đã khô hẳn.",
+      "tr": "Pamuklu gömlekler tamamen kuruduğunda katlayın."
+    }
+  },
+  {
+    "id": "a2_u21_wet_adj",
+    "en": "wet",
+    "pos": "adj",
+    "ipa": "/ˈwɛt/",
+    "vi": "ướt, ẩm ướt",
+    "tr": "ıslak",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l4",
+    "example": {
+      "en": "Do not sit on that park bench because the paint is wet.",
+      "vi": "Đừng ngồi lên ghế công viên đó vì lớp sơn còn ướt.",
+      "tr": "Boyası ıslak olduğu için o park bankına oturmayın."
+    }
+  },
+  {
+    "id": "a2_u21_fix_verb",
+    "en": "fix",
+    "pos": "verb",
+    "ipa": "/ˈfɪks/",
+    "vi": "sửa chữa",
+    "tr": "tamir etmek, onarmak",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l4",
+    "synGroup": "fix_repair",
+    "example": {
+      "en": "Can you fix the loose wheel on my suitcase?",
+      "vi": "Bạn sửa giúp tôi bánh xe bị lỏng trên va li được không?",
+      "tr": "Bavulumdaki gevşek tekerleği tamir edebilir misin?"
+    }
+  },
+  {
+    "id": "a2_u21_break_verb",
+    "en": "break",
+    "pos": "verb",
+    "ipa": "/ˈbɹeɪk/",
+    "vi": "làm vỡ, làm gãy",
+    "tr": "kırmak, bozulmak",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l4",
+    "example": {
+      "en": "Handle thin glass cups gently so they do not break.",
+      "vi": "Hãy cầm cốc thủy tinh mỏng nhẹ tay kẻo chúng bị vỡ.",
+      "tr": "Kırılmamaları için ince cam bardakları nazikçe tutun."
+    }
+  },
+  {
+    "id": "a2_u21_build_verb",
+    "en": "build",
+    "pos": "verb",
+    "ipa": "/ˈbɪɫd/",
+    "vi": "xây dựng, lắp ghép",
+    "tr": "inşa etmek, kurmak",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l4",
+    "example": {
+      "en": "Villagers built a wooden footbridge across the narrow creek.",
+      "vi": "Dân làng xây một cây cầu đi bộ gỗ bắc qua suối hẹp.",
+      "tr": "Köylüler dar derenin üzerine ahşap bir yaya köprüsü inşa etti."
+    }
+  },
+  {
+    "id": "a2_u21_lock_verb",
+    "en": "lock",
+    "pos": "verb",
+    "ipa": "/ˈɫɑk/",
+    "vi": "khóa lại",
+    "tr": "kilitlemek",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l4",
+    "example": {
+      "en": "Always lock your bicycle frame to a solid iron post.",
+      "vi": "Luôn khóa khung xe đạp của bạn vào cột sắt chắc chắn.",
+      "tr": "Bisiklet kadronuzu her zaman sağlam bir demir direğe kilitleyin."
+    }
+  },
+  {
+    "id": "a2_u21_move_verb",
+    "en": "move",
+    "pos": "verb",
+    "ipa": "/ˈmuv/",
+    "vi": "chuyển chỗ, dọn nhà",
+    "tr": "taşınmak, hareket ettirmek",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l5",
+    "example": {
+      "en": "Help me move this heavy oak bookcase toward the corner.",
+      "vi": "Giúp tôi dịch chiếc tủ sách gỗ sồi nặng này vào góc.",
+      "tr": "Bu ağır meşe kitaplığı köşeye doğru çekmeme yardım et."
+    }
+  },
+  {
+    "id": "a2_u21_share_verb",
+    "en": "share",
+    "pos": "verb",
+    "ipa": "/ˈʃɛɹ/",
+    "vi": "chia sẻ, dùng chung",
+    "tr": "paylaşmak",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l5",
+    "example": {
+      "en": "Two exchange students share a sunny apartment above the bakery.",
+      "vi": "Hai sinh viên trao đổi ở chung căn hộ nắng trên tiệm bánh.",
+      "tr": "İki değişim öğrencisi fırının üstündeki güneşli daireyi paylaşıyor."
+    }
+  },
+  {
+    "id": "a2_u21_borrow_verb",
+    "en": "borrow",
+    "pos": "verb",
+    "ipa": "/ˈbɑˌɹoʊ/",
+    "vi": "mượn (của người khác)",
+    "tr": "ödünç almak",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l5",
+    "example": {
+      "en": "May I borrow your wooden ladder for half an hour?",
+      "vi": "Tôi mượn chiếc thang gỗ của bạn nửa tiếng được không?",
+      "tr": "Ahşap merdivenini yarım saatliğine ödünç alabilir miyim?"
+    }
+  },
+  {
+    "id": "a2_u21_lend_verb",
+    "en": "lend",
+    "pos": "verb",
+    "ipa": "/ˈɫɛnd/",
+    "vi": "cho mượn",
+    "tr": "ödünç vermek",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l5",
+    "example": {
+      "en": "Neighbors gladly lend garden tools to one another here.",
+      "vi": "Hàng xóm ở đây vui vẻ cho nhau mượn dụng cụ làm vườn.",
+      "tr": "Burada komşular birbirlerine memnuniyetle bahçe aletleri ödünç verir."
+    }
+  },
+  {
+    "id": "a2_u21_rent_verb",
+    "en": "rent",
+    "pos": "verb",
+    "ipa": "/ˈɹɛnt/",
+    "vi": "thuê (nhà, xe)",
+    "tr": "kiralamak",
+    "cefr": "A2",
+    "unitId": "u21",
+    "lessonId": "u21_l5",
+    "example": {
+      "en": "Visitors can rent city bikes by the hour downtown.",
+      "vi": "Du khách có thể thuê xe đạp theo giờ ở trung tâm phố.",
+      "tr": "Ziyaretçiler şehir merkezinde saatlik bisiklet kiralayabilir."
+    }
+  },
+  {
+    "id": "a2_u22_jacket_noun",
+    "en": "jacket",
+    "pos": "noun",
+    "ipa": "/ˈdʒækət/",
+    "vi": "áo khoác ngắn",
+    "tr": "ceket, mont",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l1",
+    "emoji": "🧥",
+    "example": {
+      "en": "Zip up your windproof jacket before cycling down the hill.",
+      "vi": "Hãy kéo khóa chiếc áo khoác chắn gió trước khi đổ đèo.",
+      "tr": "Tepeden aşağı bisikletle inmeden önce rüzgarlık ceketinin fermuarını çek."
+    }
+  },
+  {
+    "id": "a2_u22_sweater_noun",
+    "en": "sweater",
+    "pos": "noun",
+    "ipa": "/ˈswɛtɝ/",
+    "vi": "áo len dài tay",
+    "tr": "kazak",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l1",
+    "emoji": "🧶",
+    "example": {
+      "en": "Grandmother knitted a thick green sweater for my birthday.",
+      "vi": "Bà đan một chiếc áo len xanh dày tặng sinh nhật tôi.",
+      "tr": "Büyükannem doğum günüm için kalın yeşil bir kazak ördü."
+    }
+  },
+  {
+    "id": "a2_u22_scarf_noun",
+    "en": "scarf",
+    "pos": "noun",
+    "ipa": "/ˈskɑɹf/",
+    "vi": "khăn quàng cổ",
+    "tr": "atkı, eşarp",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l1",
+    "emoji": "🧣",
+    "example": {
+      "en": "Tuck your red scarf inside your coat so wind stays out.",
+      "vi": "Hãy giấu khăn quàng đỏ vào trong áo khoác chắn gió.",
+      "tr": "Rüzgar girmemesi için kırmızı atkını paltonun içine sok."
+    }
+  },
+  {
+    "id": "a2_u22_glove_noun",
+    "en": "glove",
+    "pos": "noun",
+    "ipa": "/ˈɡɫəv/",
+    "vi": "găng tay",
+    "tr": "eldiven",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l1",
+    "emoji": "🧤",
+    "example": {
+      "en": "Leather gloves protect a gardener's fingers from sharp thorns.",
+      "vi": "Găng tay da bảo vệ ngón tay người làm vườn khỏi gai nhọn.",
+      "tr": "Deri eldivenler bahçıvanın parmaklarını keskin dikenlerden korur."
+    }
+  },
+  {
+    "id": "a2_u22_boot_noun",
+    "en": "boot",
+    "pos": "noun",
+    "ipa": "/ˈbut/",
+    "vi": "giày bốt, ủng",
+    "tr": "bot, çizme",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l1",
+    "emoji": "🥾",
+    "example": {
+      "en": "Rubber rain boots kept our socks dry across muddy fields.",
+      "vi": "Đôi ủng cao su đi mưa giữ tất khô qua ruộng bùn.",
+      "tr": "Lastik yağmur çizmeleri çamurlu tarlalarda çoraplarımızı kuru tuttu."
+    }
+  },
+  {
+    "id": "a2_u22_sneaker_noun",
+    "en": "sneaker",
+    "pos": "noun",
+    "ipa": "/ˈsnikɝ/",
+    "vi": "giày thể thao",
+    "tr": "spor ayakkabı",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l2",
+    "emoji": "👟",
+    "example": {
+      "en": "Tie both laces on your running sneakers before the race.",
+      "vi": "Hãy buộc chặt dây đôi giày chạy bộ trước cuộc đua.",
+      "tr": "Yarıştan önce koşu ayakkabılarının her iki bağcığını da bağla."
+    }
+  },
+  {
+    "id": "a2_u22_belt_noun",
+    "en": "belt",
+    "pos": "noun",
+    "ipa": "/ˈbɛɫt/",
+    "vi": "thắt lưng, dây nịt",
+    "tr": "kemer",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l2",
+    "example": {
+      "en": "He tightened his brown leather belt by one notch.",
+      "vi": "Anh ấy thắt chặt chiếc dây nịt da nâu thêm một nấc.",
+      "tr": "Kahverengi deri kemerini bir delik daha sıktı."
+    }
+  },
+  {
+    "id": "a2_u22_pocket_noun",
+    "en": "pocket",
+    "pos": "noun",
+    "ipa": "/ˈpɑkət/",
+    "vi": "túi áo, túi quần",
+    "tr": "cep",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l2",
+    "example": {
+      "en": "Empty every pants pocket before starting the laundry cycle.",
+      "vi": "Hãy lấy hết đồ trong túi quần trước khi bấm máy giặt.",
+      "tr": "Çamaşır makinesini çalıştırmadan önce her pantolon cebini boşaltın."
+    }
+  },
+  {
+    "id": "a2_u22_uniform_noun",
+    "en": "uniform",
+    "pos": "noun",
+    "ipa": "/ˈjunəˌfɔɹm/",
+    "vi": "đồng phục",
+    "tr": "üniforma, forma",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l2",
+    "emoji": "👔",
+    "example": {
+      "en": "Airline pilots wear crisp navy uniforms while on duty.",
+      "vi": "Phi công hàng không mặc đồng phục xanh sẫm phẳng phiu khi trực.",
+      "tr": "Havayolu pilotları görevdeyken ütülü lacivert üniforma giyer."
+    }
+  },
+  {
+    "id": "a2_u22_umbrella_noun",
+    "en": "umbrella",
+    "pos": "noun",
+    "ipa": "/ˈəmˌbɹɛɫə/",
+    "vi": "chiếc ô, cây dù",
+    "tr": "şemsiye",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l2",
+    "emoji": "☂️",
+    "example": {
+      "en": "Fold your wet umbrella neatly before boarding the crowded bus.",
+      "vi": "Hãy gấp chiếc ô ướt gọn gàng trước khi lên xe buýt đông.",
+      "tr": "Kalabalık otobüse binmeden önce ıslak şemsiyenizi düzgünce katlayın."
+    }
+  },
+  {
+    "id": "a2_u22_ring_noun",
+    "en": "ring",
+    "pos": "noun",
+    "ipa": "/ˈɹɪŋ/",
+    "vi": "chiếc nhẫn",
+    "tr": "yüzük",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l3",
+    "emoji": "💍",
+    "example": {
+      "en": "Her grandmother's simple silver ring still shines like new.",
+      "vi": "Chiếc nhẫn bạc giản dị của bà cô ấy vẫn sáng như mới.",
+      "tr": "Büyükannesinin sade gümüş yüzüğü hala yeni gibi parlıyor."
+    }
+  },
+  {
+    "id": "a2_u22_necklace_noun",
+    "en": "necklace",
+    "pos": "noun",
+    "ipa": "/ˈnɛkɫəs/",
+    "vi": "vòng cổ, dây chuyền",
+    "tr": "kolye",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l3",
+    "emoji": "📿",
+    "example": {
+      "en": "She fastened a pearl necklace gently around her collar.",
+      "vi": "Cô ấy cài nhẹ sợi dây chuyền ngọc trai quanh cổ áo.",
+      "tr": "Yakasına nazikçe incili bir kolye taktı."
+    }
+  },
+  {
+    "id": "a2_u22_gold_noun",
+    "en": "gold",
+    "pos": "noun",
+    "ipa": "/ˈɡoʊɫd/",
+    "vi": "vàng, màu vàng kim",
+    "tr": "altın",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l3",
+    "emoji": "🥇",
+    "example": {
+      "en": "Ancient coins made of pure gold appeared during the dig.",
+      "vi": "Những đồng xu cổ bằng vàng ròng lộ ra trong cuộc khai quật.",
+      "tr": "Kazı sırasında saf altından yapılmış antik sikkeler ortaya çıktı."
+    }
+  },
+  {
+    "id": "a2_u22_silver_noun",
+    "en": "silver",
+    "pos": "noun",
+    "ipa": "/ˈsɪɫvɝ/",
+    "vi": "bạc, màu bạc",
+    "tr": "gümüş",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l3",
+    "emoji": "🥈",
+    "example": {
+      "en": "Polish the tarnished silver teapot with a clean cloth.",
+      "vi": "Hãy đánh bóng ấm trà bạc bị xỉn bằng khăn sạch.",
+      "tr": "Kararmış gümüş çaydanlığı temiz bir bezle parlatın."
+    }
+  },
+  {
+    "id": "a2_u22_cotton_noun",
+    "en": "cotton",
+    "pos": "noun",
+    "ipa": "/ˈkɑtən/",
+    "vi": "vải bông, sợi bông",
+    "tr": "pamuk, pamuklu",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l3",
+    "example": {
+      "en": "Loose cotton shirts feel breathable during humid August afternoons.",
+      "vi": "Áo sơ mi vải bông rộng thoáng mát những chiều tháng Tám ẩm.",
+      "tr": "Bol pamuklu gömlekler nemli ağustos öğleden sonralarında ferah tutar."
+    }
+  },
+  {
+    "id": "a2_u22_wool_noun",
+    "en": "wool",
+    "pos": "noun",
+    "ipa": "/ˈwʊɫ/",
+    "vi": "len, sợi len",
+    "tr": "yün",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l4",
+    "emoji": "🧶",
+    "example": {
+      "en": "Wash thick wool sweaters in cool water by hand.",
+      "vi": "Hãy giặt tay những chiếc áo len dày bằng nước mát.",
+      "tr": "Kalın yün kazakları serin suda elde yıkayın."
+    }
+  },
+  {
+    "id": "a2_u22_leather_noun",
+    "en": "leather",
+    "pos": "noun",
+    "ipa": "/ˈɫɛðɝ/",
+    "vi": "chất liệu da thuộc",
+    "tr": "deri (malzeme)",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l4",
+    "example": {
+      "en": "Good leather boots last for years with regular care.",
+      "vi": "Giày bốt da tốt bền suốt nhiều năm nếu bảo dưỡng đều.",
+      "tr": "Kaliteli deri botlar düzenli bakımla yıllarca dayanır."
+    }
+  },
+  {
+    "id": "a2_u22_plastic_noun",
+    "en": "plastic",
+    "pos": "noun",
+    "ipa": "/ˈpɫæstɪk/",
+    "vi": "nhựa",
+    "tr": "plastik",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l4",
+    "example": {
+      "en": "Bring a cloth tote instead of using single-use plastic bags.",
+      "vi": "Hãy mang túi vải thay vì dùng túi nhựa một lần.",
+      "tr": "Tek kullanımlık plastik poşetler yerine bez çanta getirin."
+    }
+  },
+  {
+    "id": "a2_u22_wood_noun",
+    "en": "wood",
+    "pos": "noun",
+    "ipa": "/ˈwʊd/",
+    "vi": "gỗ, củi",
+    "tr": "ahşap, odun",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l4",
+    "emoji": "🪵",
+    "example": {
+      "en": "Stack dry wood under the shed roof before rain starts.",
+      "vi": "Hãy xếp gỗ củi khô dưới mái chòi trước khi mưa.",
+      "tr": "Yağmur başlamadan önce kuru yakacak odunları sundurmanın altına istifleyin."
+    }
+  },
+  {
+    "id": "a2_u22_glass_noun",
+    "en": "glass",
+    "pos": "noun",
+    "ipa": "/ˈɡɫæs/",
+    "vi": "thủy tinh, cái ly",
+    "tr": "cam, bardak",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l4",
+    "example": {
+      "en": "Sunlight streamed through the colored glass above the chapel door.",
+      "vi": "Ánh nắng chiếu qua ô kính màu phía trên cửa nhà nguyện.",
+      "tr": "Güneş ışığı şapel kapısının üzerindeki renkli camdan içeri süzüldü."
+    }
+  },
+  {
+    "id": "a2_u22_metal_noun",
+    "en": "metal",
+    "pos": "noun",
+    "ipa": "/ˈmɛtəɫ/",
+    "vi": "kim loại",
+    "tr": "metal, maden",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l5",
+    "example": {
+      "en": "Metal benches feel freezing cold on frosty January mornings.",
+      "vi": "Ghế dài kim loại lạnh buốt vào những sáng tháng Giêng giá rét.",
+      "tr": "Donlu ocak sabahlarında metal banklar buz gibi soğuk olur."
+    }
+  },
+  {
+    "id": "a2_u22_comfortable_adj",
+    "en": "comfortable",
+    "pos": "adj",
+    "ipa": "/ˈkəmfɝtəbəɫ/",
+    "vi": "thoải mái, dễ chịu",
+    "tr": "rahat, konforlu",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l5",
+    "example": {
+      "en": "Choose comfortable walking shoes before touring the old quarter.",
+      "vi": "Hãy chọn đôi giày đi bộ thoải mái trước khi dạo phố cổ.",
+      "tr": "Eski mahalleyi gezmeden önce rahat bir yürüyüş ayakkabısı seçin."
+    }
+  },
+  {
+    "id": "a2_u22_tight_adj",
+    "en": "tight",
+    "pos": "adj",
+    "ipa": "/ˈtaɪt/",
+    "vi": "chật, bó sát",
+    "tr": "dar, sıkı",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l5",
+    "example": {
+      "en": "This collar feels too tight when I button the top.",
+      "vi": "Cổ áo này hơi chật khi tôi cài chiếc cúc trên cùng.",
+      "tr": "En üst düğmeyi iliklediğimde bu yaka fazla sıkı geliyor."
+    }
+  },
+  {
+    "id": "a2_u22_loose_adj",
+    "en": "loose",
+    "pos": "adj",
+    "ipa": "/ˈɫus/",
+    "vi": "rộng, lỏng",
+    "tr": "bol, gevşek",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l5",
+    "example": {
+      "en": "Sew that loose button back on before it falls off.",
+      "vi": "Hãy khâu lại chiếc cúc bị lỏng đó trước khi nó rơi.",
+      "tr": "Düşmeden önce o gevşek düğmeyi yerine dikin."
+    }
+  },
+  {
+    "id": "a2_u22_bright_adj",
+    "en": "bright",
+    "pos": "adj",
+    "ipa": "/ˈbɹaɪt/",
+    "vi": "tươi sáng, rực rỡ",
+    "tr": "parlak, canlı",
+    "cefr": "A2",
+    "unitId": "u22",
+    "lessonId": "u22_l5",
+    "example": {
+      "en": "Cyclists wear bright vests so drivers notice them at dusk.",
+      "vi": "Người đi xe đạp mặc áo phản quang sáng để tài xế dễ thấy.",
+      "tr": "Bisikletçiler alacakaranlıkta sürücülerin fark etmesi için parlak yelek giyer."
     }
   }
 ];
