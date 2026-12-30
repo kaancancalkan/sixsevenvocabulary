@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (32 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (34 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -2379,6 +2379,155 @@ window.CURRICULUM_UNITS = [
           "b1_u32_resource_noun",
           "b1_u32_renewable_adj",
           "b1_u32_sustainable_adj"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u33",
+    "cefr": "B1",
+    "order": 33,
+    "icon": "activity",
+    "color": "#059669",
+    "legacyWorlds": [
+      "health_b1"
+    ],
+    "titleVi": "Y tế, Dinh dưỡng & Tinh thần",
+    "titleTr": "Tıp, Beslenme ve Ruh Sağlığı",
+    "lessons": [
+      {
+        "id": "u33_l1",
+        "titleVi": "Dinh dưỡng cân bằng",
+        "titleTr": "Dengeli Beslenme",
+        "wordIds": [
+          "b1_u33_nutrition_noun",
+          "b1_u33_vitamin_noun",
+          "b1_u33_exercise_noun",
+          "b1_u33_balanced_adj",
+          "b1_u33_diet_noun"
+        ]
+      },
+      {
+        "id": "u33_l2",
+        "titleVi": "Khám bệnh & Triệu chứng",
+        "titleTr": "Belirti, Alerji ve Klinik",
+        "wordIds": [
+          "b1_u33_medicine_noun",
+          "b1_u33_symptom_noun",
+          "b1_u33_allergy_noun",
+          "b1_u33_clinic_noun",
+          "b1_u33_appointment_noun"
+        ]
+      },
+      {
+        "id": "u33_l3",
+        "titleVi": "Cấp cứu & Hồi phục",
+        "titleTr": "Acil Yardım ve İyileşme",
+        "wordIds": [
+          "b1_u33_ambulance_noun",
+          "b1_u33_surgery_noun",
+          "b1_u33_injury_noun",
+          "b1_u33_bandage_noun",
+          "b1_u33_recovery_noun"
+        ]
+      },
+      {
+        "id": "u33_l4",
+        "titleVi": "Sức khỏe tinh thần & Thói quen",
+        "titleTr": "Zihin Sağlığı ve Alışkanlıklar",
+        "wordIds": [
+          "b1_u33_immune_adj",
+          "b1_u33_mental_adj",
+          "b1_u33_stress_noun",
+          "b1_u33_habit_noun",
+          "b1_u33_prevent_verb"
+        ]
+      },
+      {
+        "id": "u33_l5",
+        "titleVi": "Điều trị & Hơi thở",
+        "titleTr": "Tedavi, Nefes ve Acil Durum",
+        "wordIds": [
+          "b1_u33_treat_verb",
+          "b1_u33_heal_verb",
+          "b1_u33_breathe_verb",
+          "b1_u33_fitness_noun",
+          "b1_u33_emergency_noun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u34",
+    "cefr": "B1",
+    "order": 34,
+    "icon": "award",
+    "color": "#2563eb",
+    "legacyWorlds": [
+      "school",
+      "verbs_b1"
+    ],
+    "titleVi": "Giáo dục bậc cao & Kỹ năng tư duy",
+    "titleTr": "Yükseköğretim ve Düşünme Becerileri",
+    "lessons": [
+      {
+        "id": "u34_l1",
+        "titleVi": "Đại học & Học bổng",
+        "titleTr": "Üniversite ve Burs",
+        "wordIds": [
+          "b1_u34_university_noun",
+          "b1_u34_lecture_noun",
+          "b1_u34_professor_noun",
+          "b1_u34_degree_noun",
+          "b1_u34_scholarship_noun"
+        ]
+      },
+      {
+        "id": "u34_l2",
+        "titleVi": "Nghiên cứu & Viết luận",
+        "titleTr": "Makale, Bilgi ve Odaklanma",
+        "wordIds": [
+          "b1_u34_knowledge_noun",
+          "b1_u34_assignment_noun",
+          "b1_u34_chapter_noun",
+          "b1_u34_topic_noun",
+          "b1_u34_concentrate_verb"
+        ]
+      },
+      {
+        "id": "u34_l3",
+        "titleVi": "Tiến bộ & Sáng tạo",
+        "titleTr": "Gelişim, Tasarım ve Çözüm",
+        "wordIds": [
+          "b1_u34_improve_verb",
+          "b1_u34_develop_verb",
+          "b1_u34_create_verb",
+          "b1_u34_solve_verb",
+          "b1_u34_compare_verb"
+        ]
+      },
+      {
+        "id": "u34_l4",
+        "titleVi": "Miêu tả, Dự đoán & Khích lệ",
+        "titleTr": "Betimleme, Tahmin ve Teşvik",
+        "wordIds": [
+          "b1_u34_describe_verb",
+          "b1_u34_predict_verb",
+          "b1_u34_encourage_verb",
+          "b1_u34_recommend_verb",
+          "b1_u34_include_verb"
+        ]
+      },
+      {
+        "id": "u34_l5",
+        "titleVi": "Mục tiêu, Thử thách & Tiến độ",
+        "titleTr": "Seviye, İlerleme ve Zorluk",
+        "wordIds": [
+          "b1_u34_level_noun",
+          "b1_u34_progress_noun",
+          "b1_u34_challenge_noun",
+          "b1_u34_fluent_adj",
+          "b1_u34_accurate_adj"
         ]
       }
     ]

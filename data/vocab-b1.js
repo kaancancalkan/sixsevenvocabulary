@@ -1,4 +1,4 @@
-/* Verified CEFR B1 Vocabulary (100 entries) — see data/SOURCES.md */
+/* Verified CEFR B1 Vocabulary (150 entries) — see data/SOURCES.md */
 window.VOCAB_B1 = [
   {
     "id": "b1_u29_interview_noun",
@@ -1621,6 +1621,812 @@ window.VOCAB_B1 = [
       "en": "Bamboo offers a fast-growing sustainable material for light flooring.",
       "vi": "Tre cung cấp vật liệu bền vững mọc nhanh làm sàn nhẹ.",
       "tr": "Bambu hafif zemin kaplaması için hızlı büyüyen sürdürülebilir bir malzeme sunar."
+    }
+  },
+  {
+    "id": "b1_u33_nutrition_noun",
+    "en": "nutrition",
+    "pos": "noun",
+    "ipa": "/nuˈtɹɪʃən/",
+    "vi": "dinh dưỡng",
+    "tr": "beslenme",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l1",
+    "example": {
+      "en": "Good childhood nutrition supports steady growth and classroom focus.",
+      "vi": "Dinh dưỡng tốt thời thơ ấu hỗ trợ tăng trưởng đều và tập trung.",
+      "tr": "Çocuklukta iyi beslenme düzenli büyümeyi ve derse odaklanmayı destekler."
+    }
+  },
+  {
+    "id": "b1_u33_vitamin_noun",
+    "en": "vitamin",
+    "pos": "noun",
+    "ipa": "/ˈvaɪtəmən/",
+    "vi": "vi-ta-min, sinh tố",
+    "tr": "vitamin",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l1",
+    "example": {
+      "en": "Citrus fruits provide plenty of vitamin C during winter.",
+      "vi": "Trái cây họ cam quýt cung cấp dồi dào vi-ta-min C mùa đông.",
+      "tr": "Turunçgiller kış boyunca bol miktarda C vitamini sağlar."
+    }
+  },
+  {
+    "id": "b1_u33_exercise_noun",
+    "en": "exercise",
+    "pos": "noun",
+    "ipa": "/ˈɛksɝˌsaɪz/",
+    "vi": "việc tập thể dục",
+    "tr": "egzersiz",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l1",
+    "example": {
+      "en": "Thirty minutes of outdoor exercise boosts energy all afternoon.",
+      "vi": "Ba mươi phút tập thể dục ngoài trời tăng năng lượng cả chiều.",
+      "tr": "Otuz dakikalık açık hava egzersizi öğleden sonra boyu enerjiyi yükseltir."
+    }
+  },
+  {
+    "id": "b1_u33_balanced_adj",
+    "en": "balanced",
+    "pos": "adj",
+    "ipa": "/ˈbæɫənst/",
+    "vi": "cân bằng",
+    "tr": "dengeli",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l1",
+    "example": {
+      "en": "A balanced meal combines whole grains, greens, and clean protein.",
+      "vi": "Một bữa ăn cân bằng kết hợp ngũ cốc nguyên cám, rau và đạm.",
+      "tr": "Dengeli bir öğün tam tahılları, yeşillikleri ve temiz proteini birleştirir."
+    }
+  },
+  {
+    "id": "b1_u33_diet_noun",
+    "en": "diet",
+    "pos": "noun",
+    "ipa": "/ˈdaɪət/",
+    "vi": "chế độ ăn uống",
+    "tr": "beslenme düzeni, diyet",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l1",
+    "example": {
+      "en": "Cutting sugary sodas from his daily diet improved his sleep.",
+      "vi": "Bỏ nước ngọt có ga khỏi chế độ ăn giúp anh ngủ ngon.",
+      "tr": "Günlük beslenme düzeninden şekerli gazozları çıkarmak uykusunu iyileştirdi."
+    }
+  },
+  {
+    "id": "b1_u33_medicine_noun",
+    "en": "medicine",
+    "pos": "noun",
+    "ipa": "/ˈmɛdəsən/",
+    "vi": "thuốc chữa bệnh, y học",
+    "tr": "ilaç, tıp",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l2",
+    "emoji": "💊",
+    "example": {
+      "en": "Measure liquid cough medicine carefully using the marked plastic spoon.",
+      "vi": "Hãy đong thuốc ho dạng nước cẩn thận bằng thìa nhựa có vạch.",
+      "tr": "Sıvı öksürük ilacını işaretli plastik kaşığı kullanarak dikkatle ölçün."
+    }
+  },
+  {
+    "id": "b1_u33_symptom_noun",
+    "en": "symptom",
+    "pos": "noun",
+    "ipa": "/ˈsɪmptəm/",
+    "vi": "triệu chứng",
+    "tr": "belirti, semptom",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l2",
+    "example": {
+      "en": "A scratchy throat is often the earliest symptom of a cold.",
+      "vi": "Rát cổ họng thường là triệu chứng sớm nhất của cảm lạnh.",
+      "tr": "Boğaz yanması çoğunlukla soğuk algınlığının en erken belirtisidir."
+    }
+  },
+  {
+    "id": "b1_u33_allergy_noun",
+    "en": "allergy",
+    "pos": "noun",
+    "ipa": "/ˈæɫɝdʒi/",
+    "vi": "chứng dị ứng",
+    "tr": "alerji",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l2",
+    "example": {
+      "en": "Inform the kitchen waiter immediately if you have a peanut allergy.",
+      "vi": "Hãy báo ngay cho phục vụ bàn nếu bạn bị dị ứng lạc.",
+      "tr": "Fıstık alerjiniz varsa mutfak garsonuna derhal bilgi verin."
+    }
+  },
+  {
+    "id": "b1_u33_clinic_noun",
+    "en": "clinic",
+    "pos": "noun",
+    "ipa": "/ˈkɫɪnɪk/",
+    "vi": "phòng khám",
+    "tr": "klinik, poliklinik",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l2",
+    "example": {
+      "en": "The neighborhood eye clinic offers free vision checks on Saturdays.",
+      "vi": "Phòng khám mắt khu phố khám thị lực miễn phí ngày thứ Bảy.",
+      "tr": "Mahalle göz kliniği cumartesi günleri ücretsiz görme muayenesi sunuyor."
+    }
+  },
+  {
+    "id": "b1_u33_appointment_noun",
+    "en": "appointment",
+    "pos": "noun",
+    "ipa": "/əˈpɔɪntmənt/",
+    "vi": "cuộc hẹn khám, lịch hẹn",
+    "tr": "randevu",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l2",
+    "example": {
+      "en": "Call reception beforehand if you need to reschedule your appointment.",
+      "vi": "Hãy gọi quầy lễ tân trước nếu bạn cần đổi lịch hẹn.",
+      "tr": "Randevunuzu ertelemeniz gerekiyorsa önceden danışmayı arayın."
+    }
+  },
+  {
+    "id": "b1_u33_ambulance_noun",
+    "en": "ambulance",
+    "pos": "noun",
+    "ipa": "/ˈæmbjəɫəns/",
+    "vi": "xe cứu thương",
+    "tr": "ambulans",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l3",
+    "emoji": "🚑",
+    "example": {
+      "en": "Drivers pulled over promptly so the ambulance could pass.",
+      "vi": "Các tài xế tấp vào lề nhanh để nhường đường xe cứu thương.",
+      "tr": "Ambulansın geçebilmesi için sürücüler hemen kenara çekildi."
+    }
+  },
+  {
+    "id": "b1_u33_surgery_noun",
+    "en": "surgery",
+    "pos": "noun",
+    "ipa": "/ˈsɝdʒɝi/",
+    "vi": "ca phẫu thuật",
+    "tr": "ameliyat, cerrahi",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l3",
+    "example": {
+      "en": "Gentle physical therapy helped her walk soon after knee surgery.",
+      "vi": "Vật lý trị liệu nhẹ nhàng giúp bà sớm đi lại sau mổ gối.",
+      "tr": "Hafif fizik tedavi diz ameliyatından kısa süre sonra yürümesine yardımcı oldu."
+    }
+  },
+  {
+    "id": "b1_u33_injury_noun",
+    "en": "injury",
+    "pos": "noun",
+    "ipa": "/ˈɪndʒɝi/",
+    "vi": "chấn thương, vết thương",
+    "tr": "yaralanma, sakatlık",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l3",
+    "example": {
+      "en": "Warming up properly prevents muscle injury during cold morning runs.",
+      "vi": "Khởi động đúng cách ngăn chấn thương cơ khi chạy sáng lạnh.",
+      "tr": "Doğru ısınma soğuk sabah koşularında kas sakatlığını önler."
+    }
+  },
+  {
+    "id": "b1_u33_bandage_noun",
+    "en": "bandage",
+    "pos": "noun",
+    "ipa": "/ˈbændɪdʒ/",
+    "vi": "băng gạc y tế",
+    "tr": "bandaj, sargı bezi",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l3",
+    "emoji": "🩹",
+    "example": {
+      "en": "Replace the sterile bandage daily until the cut heals cleanly.",
+      "vi": "Hãy thay băng gạc vô trùng mỗi ngày cho tới khi vết cắt lành.",
+      "tr": "Kesik temizce iyileşene kadar steril sargı bezini her gün değiştirin."
+    }
+  },
+  {
+    "id": "b1_u33_recovery_noun",
+    "en": "recovery",
+    "pos": "noun",
+    "ipa": "/ɹɪˈkəvɝi/",
+    "vi": "sự hồi phục",
+    "tr": "iyileşme, toparlanma",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l3",
+    "example": {
+      "en": "Quiet rest and soup sped up his recovery from flu.",
+      "vi": "Nghỉ ngơi yên tĩnh và súp nóng giúp anh hồi phục cúm nhanh.",
+      "tr": "Sessizce dinlenmek ve çorba gripten iyileşmesini hızlandırdı."
+    }
+  },
+  {
+    "id": "b1_u33_immune_adj",
+    "en": "immune",
+    "pos": "adj",
+    "ipa": "/ˌɪmˈjun/",
+    "vi": "miễn dịch",
+    "tr": "bağışıklıkla ilgili, bağışık",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l4",
+    "example": {
+      "en": "Adequate deep sleep strengthens the body's natural immune defense.",
+      "vi": "Ngủ sâu đủ giấc củng cố hàng rào miễn dịch tự nhiên cơ thể.",
+      "tr": "Yeterli derin uyku vücudun doğal bağışıklık savunmasını güçlendirir."
+    }
+  },
+  {
+    "id": "b1_u33_mental_adj",
+    "en": "mental",
+    "pos": "adj",
+    "ipa": "/ˈmɛntəɫ/",
+    "vi": "thuộc tinh thần, trí óc",
+    "tr": "zihinsel, ruhsal",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l4",
+    "example": {
+      "en": "Time in green parks restores mental clarity after intense exams.",
+      "vi": "Thời gian ở công viên xanh phục hồi minh mẫn tinh thần sau thi.",
+      "tr": "Yeşil parklarda vakit geçirmek yoğun sınavlardan sonra zihinsel berraklığı yeniler."
+    }
+  },
+  {
+    "id": "b1_u33_stress_noun",
+    "en": "stress",
+    "pos": "noun",
+    "ipa": "/ˈstɹɛs/",
+    "vi": "sự căng thẳng",
+    "tr": "stres, gerginlik",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l4",
+    "example": {
+      "en": "Slow breathing exercises lower stress before a public speech.",
+      "vi": "Bài tập thở chậm làm giảm căng thẳng trước khi diễn thuyết.",
+      "tr": "Yavaş nefes egzersizleri topluluk önünde konuşmadan önce stresi düşürür."
+    }
+  },
+  {
+    "id": "b1_u33_habit_noun",
+    "en": "habit",
+    "pos": "noun",
+    "ipa": "/ˈhæbət/",
+    "vi": "thói quen",
+    "tr": "alışkanlık",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l4",
+    "example": {
+      "en": "Reading ten pages nightly became my favorite bedtime habit.",
+      "vi": "Đọc mười trang sách mỗi tối trở thành thói quen trước ngủ tôi thích.",
+      "tr": "Her gece on sayfa okumak en sevdiğim uyku öncesi alışkanlığım oldu."
+    }
+  },
+  {
+    "id": "b1_u33_prevent_verb",
+    "en": "prevent",
+    "pos": "verb",
+    "ipa": "/pɹiˈvɛnt/",
+    "vi": "ngăn ngừa, phòng tránh",
+    "tr": "önlemek, engellemek",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l4",
+    "example": {
+      "en": "Washing hands thoroughly helps prevent seasonal infections at school.",
+      "vi": "Rửa tay kỹ càng giúp phòng ngừa bệnh truyền nhiễm theo mùa ở trường.",
+      "tr": "Elleri iyice yıkamak okulda mevsimsel enfeksiyonları önlemeye yardımcı olur."
+    }
+  },
+  {
+    "id": "b1_u33_treat_verb",
+    "en": "treat",
+    "pos": "verb",
+    "ipa": "/ˈtɹit/",
+    "vi": "điều trị, đối xử",
+    "tr": "tedavi etmek, davranmak",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l5",
+    "example": {
+      "en": "Rural doctors treat minor burns with cooling gel and clean gauze.",
+      "vi": "Bác sĩ vùng quê điều trị bỏng nhẹ bằng gel mát và gạc sạch.",
+      "tr": "Köy doktorları hafif yanıkları soğutucu jel ve temiz gazlı bezle tedavi eder."
+    }
+  },
+  {
+    "id": "b1_u33_heal_verb",
+    "en": "heal",
+    "pos": "verb",
+    "ipa": "/ˈhiɫ/",
+    "vi": "lành lại, chữa lành",
+    "tr": "iyileşmek, iyileştirmek",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l5",
+    "example": {
+      "en": "Broken wrist bones usually take six weeks to heal fully.",
+      "vi": "Xương cổ tay bị gãy thường mất sáu tuần để lành hẳn.",
+      "tr": "Kırık el bileği kemiklerinin tamamen iyileşmesi genelde altı hafta sürer."
+    }
+  },
+  {
+    "id": "b1_u33_breathe_verb",
+    "en": "breathe",
+    "pos": "verb",
+    "ipa": "/ˈbɹið/",
+    "vi": "hít thở",
+    "tr": "nefes almak",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l5",
+    "example": {
+      "en": "Step onto the balcony and breathe the crisp mountain air.",
+      "vi": "Hãy bước ra ban công và hít thở không khí núi trong lành.",
+      "tr": "Balkona çıkın ve tertemiz dağ havasını içinize çekip nefes alın."
+    }
+  },
+  {
+    "id": "b1_u33_fitness_noun",
+    "en": "fitness",
+    "pos": "noun",
+    "ipa": "/ˈfɪtnəs/",
+    "vi": "thể lực, sự sung sức",
+    "tr": "fiziksel zindelik, form",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l5",
+    "example": {
+      "en": "Cycling to work improved his overall cardiovascular fitness.",
+      "vi": "Đạp xe đi làm cải thiện thể lực tim mạch tổng thể của anh.",
+      "tr": "İşe bisikletle gitmek onun genel kalp damar zindeliğini geliştirdi."
+    }
+  },
+  {
+    "id": "b1_u33_emergency_noun",
+    "en": "emergency",
+    "pos": "noun",
+    "ipa": "/ˈimɝdʒənsi/",
+    "vi": "tình huống khẩn cấp",
+    "tr": "acil durum",
+    "cefr": "B1",
+    "unitId": "u33",
+    "lessonId": "u33_l5",
+    "example": {
+      "en": "Memorize the local emergency phone number before hiking remote trails.",
+      "vi": "Hãy thuộc số điện thoại khẩn cấp địa phương trước khi leo đường vắng.",
+      "tr": "Issız patikalarda yürüyüşe çıkmadan önce yerel acil durum numarasını ezberleyin."
+    }
+  },
+  {
+    "id": "b1_u34_university_noun",
+    "en": "university",
+    "pos": "noun",
+    "ipa": "/ˌjunəˈvɝsəti/",
+    "vi": "trường đại học",
+    "tr": "üniversite",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l1",
+    "example": {
+      "en": "Her daughter studies marine biology at a coastal university.",
+      "vi": "Con gái bà học ngành sinh học biển tại một đại học ven biển.",
+      "tr": "Kızı sahildeki bir üniversitede deniz biyolojisi okuyor."
+    }
+  },
+  {
+    "id": "b1_u34_lecture_noun",
+    "en": "lecture",
+    "pos": "noun",
+    "ipa": "/ˈɫɛktʃɝ/",
+    "vi": "bài giảng đại học",
+    "tr": "üniversite dersi, konferans",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l1",
+    "example": {
+      "en": "Take concise notes rather than transcribing the entire history lecture.",
+      "vi": "Hãy ghi chú ngắn gọn thay vì chép nguyên văn bài giảng sử.",
+      "tr": "Tüm tarih dersini kelimesi kelimesine yazmak yerine özlü notlar alın."
+    }
+  },
+  {
+    "id": "b1_u34_professor_noun",
+    "en": "professor",
+    "pos": "noun",
+    "ipa": "/pɹəˈfɛsɝ/",
+    "vi": "giáo sư",
+    "tr": "profesör",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l1",
+    "example": {
+      "en": "Our physics professor demonstrated wave motion with a water tank.",
+      "vi": "Giáo sư vật lý minh họa chuyển động sóng bằng bể nước.",
+      "tr": "Fizik profesörümüz su tankıyla dalga hareketini uygulamalı gösterdi."
+    }
+  },
+  {
+    "id": "b1_u34_degree_noun",
+    "en": "degree",
+    "pos": "noun",
+    "ipa": "/dɪˈɡɹi/",
+    "vi": "bằng cấp đại học, độ",
+    "tr": "diploma, derece",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l1",
+    "example": {
+      "en": "Earning an engineering degree required four years of studio projects.",
+      "vi": "Lấy tấm bằng kỹ sư đòi hỏi bốn năm làm đồ án.",
+      "tr": "Mühendislik diploması almak dört yıllık atölye projeleri gerektirdi."
+    }
+  },
+  {
+    "id": "b1_u34_scholarship_noun",
+    "en": "scholarship",
+    "pos": "noun",
+    "ipa": "/ˈskɑɫɝˌʃɪp/",
+    "vi": "học bổng",
+    "tr": "burs",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l1",
+    "example": {
+      "en": "A full merit scholarship covered her tuition and dormitory fees.",
+      "vi": "Học bổng toàn phần trang trải học phí và tiền ký túc xá của cô.",
+      "tr": "Tam başarı bursu onun okul ücretini ve yurt masraflarını karşıladı."
+    }
+  },
+  {
+    "id": "b1_u34_knowledge_noun",
+    "en": "knowledge",
+    "pos": "noun",
+    "ipa": "/ˈnɑɫədʒ/",
+    "vi": "kiến thức, tri thức",
+    "tr": "bilgi, birikim",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l2",
+    "example": {
+      "en": "Practical field trips turn book knowledge into lasting understanding.",
+      "vi": "Chuyến thực tế biến kiến thức sách vở thành hiểu biết lâu dài.",
+      "tr": "Uygulamalı saha gezileri kitap bilgisini kalıcı anlayışa dönüştürür."
+    }
+  },
+  {
+    "id": "b1_u34_assignment_noun",
+    "en": "assignment",
+    "pos": "noun",
+    "ipa": "/əˈsaɪnmənt/",
+    "vi": "bài tập lớn, nhiệm vụ giao",
+    "tr": "ödev, görevlendirme",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l2",
+    "example": {
+      "en": "Upload your group essay assignment in PDF format by Thursday.",
+      "vi": "Hãy tải bài tập tiểu luận nhóm định dạng PDF trước thứ Năm.",
+      "tr": "Grup makale ödevinizi perşembeye kadar PDF biçiminde yükleyin."
+    }
+  },
+  {
+    "id": "b1_u34_chapter_noun",
+    "en": "chapter",
+    "pos": "noun",
+    "ipa": "/ˈtʃæptɝ/",
+    "vi": "chương sách",
+    "tr": "bölüm (kitap)",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l2",
+    "example": {
+      "en": "Summarize the key argument at the end of chapter four.",
+      "vi": "Hãy tóm tắt luận điểm chính ở cuối chương bốn.",
+      "tr": "Dördüncü bölümün sonundaki ana argümanı özetleyin."
+    }
+  },
+  {
+    "id": "b1_u34_topic_noun",
+    "en": "topic",
+    "pos": "noun",
+    "ipa": "/ˈtɑpɪk/",
+    "vi": "chủ đề, đề tài",
+    "tr": "konu, başlık",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l2",
+    "synGroup": "topic_subject",
+    "example": {
+      "en": "Pick a narrow debate topic backed by reliable local statistics.",
+      "vi": "Hãy chọn chủ đề tranh luận hẹp có số liệu địa phương tin cậy.",
+      "tr": "Güvenilir yerel istatistiklerle desteklenen dar kapsamlı bir tartışma konusu seçin."
+    }
+  },
+  {
+    "id": "b1_u34_concentrate_verb",
+    "en": "concentrate",
+    "pos": "verb",
+    "ipa": "/ˈkɑnsənˌtɹeɪt/",
+    "vi": "tập trung cao độ",
+    "tr": "odaklanmak, yoğunlaşmak",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l2",
+    "synGroup": "focus_concentrate",
+    "example": {
+      "en": "Wearing headphones helps me concentrate inside a noisy coffeehouse.",
+      "vi": "Đeo tai nghe giúp tôi tập trung trong quán cà phê ồn.",
+      "tr": "Kulaklık takmak gürültülü bir kafede odaklanmama yardımcı oluyor."
+    }
+  },
+  {
+    "id": "b1_u34_improve_verb",
+    "en": "improve",
+    "pos": "verb",
+    "ipa": "/ˌɪmˈpɹuv/",
+    "vi": "cải thiện, tiến bộ",
+    "tr": "geliştirmek, iyileştirmek",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l3",
+    "example": {
+      "en": "Reading dialogues aloud daily will improve your natural rhythm.",
+      "vi": "Đọc to hội thoại mỗi ngày sẽ cải thiện nhịp điệu tự nhiên.",
+      "tr": "Her gün diyalogları yüksek sesle okumak doğal konuşma ritminizi geliştirecektir."
+    }
+  },
+  {
+    "id": "b1_u34_develop_verb",
+    "en": "develop",
+    "pos": "verb",
+    "ipa": "/dɪˈvɛɫəp/",
+    "vi": "phát triển, xây dựng",
+    "tr": "geliştirmek",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l3",
+    "example": {
+      "en": "Researchers developed a low-cost filter for rural rainwater tanks.",
+      "vi": "Nhà nghiên cứu phát triển bộ lọc giá rẻ cho bể nước mưa quê.",
+      "tr": "Araştırmacılar kırsal yağmur suyu depoları için düşük maliyetli bir filtre geliştirdi."
+    }
+  },
+  {
+    "id": "b1_u34_create_verb",
+    "en": "create",
+    "pos": "verb",
+    "ipa": "/kɹiˈeɪt/",
+    "vi": "tạo ra, sáng tạo",
+    "tr": "oluşturmak, yaratmak",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l3",
+    "example": {
+      "en": "Use your own examples to create memorable vocabulary flashcards.",
+      "vi": "Hãy dùng ví dụ của riêng bạn để tạo thẻ từ dễ nhớ.",
+      "tr": "Akılda kalıcı kelime kartları oluşturmak için kendi örneklerinizi kullanın."
+    }
+  },
+  {
+    "id": "b1_u34_solve_verb",
+    "en": "solve",
+    "pos": "verb",
+    "ipa": "/ˈsɑɫv/",
+    "vi": "giải quyết, giải (bài toán)",
+    "tr": "çözmek",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l3",
+    "example": {
+      "en": "Working in pairs helped students solve the geometry riddle faster.",
+      "vi": "Làm việc theo cặp giúp học sinh giải câu đố hình học nhanh hơn.",
+      "tr": "İkili çalışmak öğrencilerin geometri bilmecesini daha hızlı çözmesini sağladı."
+    }
+  },
+  {
+    "id": "b1_u34_compare_verb",
+    "en": "compare",
+    "pos": "verb",
+    "ipa": "/kəmˈpɛɹ/",
+    "vi": "so sánh",
+    "tr": "karşılaştırmak",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l3",
+    "example": {
+      "en": "Compare two translations carefully to notice subtle shifts in tone.",
+      "vi": "Hãy so sánh kỹ hai bản dịch để nhận ra sắc thái khác nhau.",
+      "tr": "Üsluptaki ince farkları görmek için iki çeviriyi dikkatle karşılaştırın."
+    }
+  },
+  {
+    "id": "b1_u34_describe_verb",
+    "en": "describe",
+    "pos": "verb",
+    "ipa": "/dɪsˈkɹaɪb/",
+    "vi": "miêu tả, mô tả",
+    "tr": "betimlemek, tanımlamak",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l4",
+    "example": {
+      "en": "Witnesses described a blue delivery van turning toward the harbor.",
+      "vi": "Nhân chứng mô tả chiếc xe tải xanh rẽ về hướng cảng.",
+      "tr": "Görgü tanıkları limana doğru dönen mavi bir dağıtım minibüsü tarif etti."
+    }
+  },
+  {
+    "id": "b1_u34_predict_verb",
+    "en": "predict",
+    "pos": "verb",
+    "ipa": "/pɹiˈdɪkt/",
+    "vi": "dự đoán",
+    "tr": "tahmin etmek, öngörmek",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l4",
+    "example": {
+      "en": "Meteorologists predict heavy snowfall across northern passes tonight.",
+      "vi": "Nhà khí tượng dự đoán tuyết rơi dày qua đèo phía bắc tối nay.",
+      "tr": "Meteorologlar bu gece kuzey geçitlerinde yoğun kar yağışı öngörüyor."
+    }
+  },
+  {
+    "id": "b1_u34_encourage_verb",
+    "en": "encourage",
+    "pos": "verb",
+    "ipa": "/ɛnˈkɝɪdʒ/",
+    "vi": "khuyến khích, động viên",
+    "tr": "teşvik etmek, cesaretlendirmek",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l4",
+    "example": {
+      "en": "Good coaches encourage beginners instead of mocking early errors.",
+      "vi": "Huấn luyện viên giỏi động viên người mới thay vì chê lỗi đầu.",
+      "tr": "İyi antrenörler ilk hatalarla alay etmek yerine yeni başlayanları cesaretlendirir."
+    }
+  },
+  {
+    "id": "b1_u34_recommend_verb",
+    "en": "recommend",
+    "pos": "verb",
+    "ipa": "/ˌɹɛkəˈmɛnd/",
+    "vi": "gợi ý, giới thiệu, khuyên dùng",
+    "tr": "tavsiye etmek, önermek",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l4",
+    "example": {
+      "en": "Librarians recommend starting with short illustrated novels in English.",
+      "vi": "Thủ thư khuyên nên bắt đầu bằng tiểu thuyết ngắn minh họa tiếng Anh.",
+      "tr": "Kütüphaneciler İngilizcede resimli kısa romanlarla başlamayı tavsiye ediyor."
+    }
+  },
+  {
+    "id": "b1_u34_include_verb",
+    "en": "include",
+    "pos": "verb",
+    "ipa": "/ˌɪnˈkɫud/",
+    "vi": "bao gồm, kèm theo",
+    "tr": "içermek, dahil etmek",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l4",
+    "example": {
+      "en": "Does the hostel room rate include a warm continental breakfast?",
+      "vi": "Giá phòng nhà nghỉ có bao gồm bữa sáng nóng không?",
+      "tr": "Konukevi oda ücretine sıcak kahvaltı dahil mi?"
+    }
+  },
+  {
+    "id": "b1_u34_level_noun",
+    "en": "level",
+    "pos": "noun",
+    "ipa": "/ˈɫɛvəɫ/",
+    "vi": "trình độ, mức độ, cấp độ",
+    "tr": "seviye, düzey",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l5",
+    "example": {
+      "en": "Choose stories written slightly above your comfortable reading level.",
+      "vi": "Hãy chọn truyện viết nhỉnh hơn trình độ đọc thoải mái một chút.",
+      "tr": "Rahat okuma seviyenizin biraz üzerinde yazılmış hikayeler seçin."
+    }
+  },
+  {
+    "id": "b1_u34_progress_noun",
+    "en": "progress",
+    "pos": "noun",
+    "ipa": "/ˈpɹɑˌɡɹɛs/",
+    "vi": "sự tiến bộ, tiến độ",
+    "tr": "ilerleme, gelişme",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l5",
+    "example": {
+      "en": "Tracking mastered words weekly makes your steady progress visible.",
+      "vi": "Theo dõi số từ thuộc hàng tuần giúp thấy rõ sự tiến bộ.",
+      "tr": "Öğrenilen kelimeleri haftalık izlemek düzenli ilerlemenizi görünür kılar."
+    }
+  },
+  {
+    "id": "b1_u34_challenge_noun",
+    "en": "challenge",
+    "pos": "noun",
+    "ipa": "/ˈtʃæɫəndʒ/",
+    "vi": "thử thách",
+    "tr": "zorlu görev, meydan okuma",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l5",
+    "example": {
+      "en": "Understanding fast native radio remains an enjoyable listening challenge.",
+      "vi": "Nghe hiểu đài bản xứ nói nhanh vẫn là thử thách thú vị.",
+      "tr": "Hızlı konuşulan ana dil radyosunu anlamak keyifli bir dinleme sınavıdır."
+    }
+  },
+  {
+    "id": "b1_u34_fluent_adj",
+    "en": "fluent",
+    "pos": "adj",
+    "ipa": "/ˈfɫuənt/",
+    "vi": "trôi chảy, lưu loát",
+    "tr": "akıcı",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l5",
+    "example": {
+      "en": "After three years in Ankara, she became fluent in Turkish.",
+      "vi": "Sau ba năm ở Ankara, cô ấy đã nói tiếng Thổ lưu loát.",
+      "tr": "Ankara'da geçen üç yılın ardından Türkçeyi akıcı konuşur hale geldi."
+    }
+  },
+  {
+    "id": "b1_u34_accurate_adj",
+    "en": "accurate",
+    "pos": "adj",
+    "ipa": "/ˈækjɝət/",
+    "vi": "chuẩn xác",
+    "tr": "doğru, isabetli, tam",
+    "cefr": "B1",
+    "unitId": "u34",
+    "lessonId": "u34_l5",
+    "synGroup": "correct_right",
+    "example": {
+      "en": "Phonemic transcription gives learners an accurate guide to vowel sounds.",
+      "vi": "Phiên âm âm vị cho người học chỉ dẫn chuẩn xác về nguyên âm.",
+      "tr": "Fonetik yazım öğrencilere ünlü sesler için tam ve doğru bir rehber sunar."
     }
   }
 ];

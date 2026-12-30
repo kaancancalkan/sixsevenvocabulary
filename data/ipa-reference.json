@@ -9,6 +9,9 @@
   "account": [
     "/əˈkaʊnt/"
   ],
+  "accurate": [
+    "/ˈækjɝət/"
+  ],
   "achieve": [
     "/əˈtʃiv/"
   ],
@@ -40,9 +43,15 @@
   "airport": [
     "/ˈɛɹˌpɔɹt/"
   ],
+  "allergy": [
+    "/ˈæɫɝdʒi/"
+  ],
   "always": [
     "/ˈɔɫˌweɪz/",
     "/ˈɔɫwiz/"
+  ],
+  "ambulance": [
+    "/ˈæmbjəɫəns/"
   ],
   "angry": [
     "/ˈæŋɡɹi/"
@@ -55,6 +64,9 @@
   ],
   "apply": [
     "/əˈpɫaɪ/"
+  ],
+  "appointment": [
+    "/əˈpɔɪntmənt/"
   ],
   "arm": [
     "/ˈɑɹm/"
@@ -71,6 +83,9 @@
   ],
   "ask": [
     "/ˈæsk/"
+  ],
+  "assignment": [
+    "/əˈsaɪnmənt/"
   ],
   "astronaut": [
     "/ˈæstɹəˌnɑt/"
@@ -115,11 +130,17 @@
   "bakery": [
     "/ˈbeɪkɝi/"
   ],
+  "balanced": [
+    "/ˈbæɫənst/"
+  ],
   "ball": [
     "/ˈbɔɫ/"
   ],
   "banana": [
     "/bəˈnænə/"
+  ],
+  "bandage": [
+    "/ˈbændɪdʒ/"
   ],
   "bank": [
     "/ˈbæŋk/"
@@ -236,6 +257,9 @@
   "breakfast": [
     "/ˈbɹɛkfəst/"
   ],
+  "breathe": [
+    "/ˈbɹið/"
+  ],
   "bridge": [
     "/ˈbɹɪdʒ/"
   ],
@@ -345,6 +369,9 @@
   "chair": [
     "/ˈtʃɛɹ/"
   ],
+  "challenge": [
+    "/ˈtʃæɫəndʒ/"
+  ],
   "champion": [
     "/ˈtʃæmpiən/"
   ],
@@ -353,6 +380,9 @@
   ],
   "channel": [
     "/ˈtʃænəɫ/"
+  ],
+  "chapter": [
+    "/ˈtʃæptɝ/"
   ],
   "charge": [
     "/ˈtʃɑɹdʒ/"
@@ -410,6 +440,9 @@
   "climb": [
     "/ˈkɫaɪm/"
   ],
+  "clinic": [
+    "/ˈkɫɪnɪk/"
+  ],
   "clock": [
     "/ˈkɫɑk/"
   ],
@@ -460,11 +493,17 @@
   "company": [
     "/ˈkəmpəˌni/"
   ],
+  "compare": [
+    "/kəmˈpɛɹ/"
+  ],
   "compass": [
     "/ˈkəmpəs/"
   ],
   "computer": [
     "/kəmˈpjutɝ/"
+  ],
+  "concentrate": [
+    "/ˈkɑnsənˌtɹeɪt/"
   ],
   "concert": [
     "/ˈkɑnsɝt/",
@@ -509,6 +548,9 @@
   ],
   "cow": [
     "/ˈkaʊ/"
+  ],
+  "create": [
+    "/kɹiˈeɪt/"
   ],
   "creative": [
     "/kɹiˈeɪtɪv/"
@@ -557,6 +599,9 @@
   "debt": [
     "/ˈdɛt/"
   ],
+  "degree": [
+    "/dɪˈɡɹi/"
+  ],
   "delay": [
     "/dɪˈɫeɪ/"
   ],
@@ -574,6 +619,9 @@
     "/ˈdɛntəst/",
     "/ˈdɛntɪst/"
   ],
+  "describe": [
+    "/dɪsˈkɹaɪb/"
+  ],
   "desert": [
     "/ˈdɛzɝt/",
     "/dɪˈzɝt/"
@@ -584,8 +632,14 @@
   "destroy": [
     "/dɪˈstɹɔɪ/"
   ],
+  "develop": [
+    "/dɪˈvɛɫəp/"
+  ],
   "dictionary": [
     "/ˈdɪkʃəˌnɛɹi/"
+  ],
+  "diet": [
+    "/ˈdaɪət/"
   ],
   "dinner": [
     "/ˈdɪnɝ/"
@@ -696,6 +750,14 @@
   "email": [
     "/iˈmeɪɫ/"
   ],
+  "emergency": [
+    "/ˈimɝdʒənsi/",
+    "/ɪˈmɝdʒənsi/"
+  ],
+  "encourage": [
+    "/ɛnˈkɝɪdʒ/",
+    "/ɪnˈkɝədʒ/"
+  ],
   "energy": [
     "/ˈɛnɝdʒi/"
   ],
@@ -728,6 +790,9 @@
   ],
   "exciting": [
     "/ɪkˈsaɪtɪŋ/"
+  ],
+  "exercise": [
+    "/ˈɛksɝˌsaɪz/"
   ],
   "expensive": [
     "/ɪkˈspɛnsɪv/"
@@ -807,6 +872,9 @@
   "fit": [
     "/ˈfɪt/"
   ],
+  "fitness": [
+    "/ˈfɪtnəs/"
+  ],
   "five": [
     "/ˈfaɪv/"
   ],
@@ -827,6 +895,9 @@
   ],
   "flower": [
     "/ˈfɫaʊɝ/"
+  ],
+  "fluent": [
+    "/ˈfɫuənt/"
   ],
   "fly": [
     "/ˈfɫaɪ/"
@@ -992,6 +1063,9 @@
   "gym": [
     "/ˈdʒɪm/"
   ],
+  "habit": [
+    "/ˈhæbət/"
+  ],
   "hair": [
     "/ˈhɛɹ/"
   ],
@@ -1021,6 +1095,9 @@
   ],
   "headache": [
     "/ˈhɛˌdeɪk/"
+  ],
+  "heal": [
+    "/ˈhiɫ/"
   ],
   "healthy": [
     "/ˈhɛɫθi/"
@@ -1101,9 +1178,18 @@
   "idea": [
     "/aɪˈdiə/"
   ],
+  "immune": [
+    "/ˌɪmˈjun/"
+  ],
+  "improve": [
+    "/ˌɪmˈpɹuv/"
+  ],
   "in": [
     "/ˈɪn/",
     "/ɪn/"
+  ],
+  "include": [
+    "/ˌɪnˈkɫud/"
   ],
   "increase": [
     "/ˈɪnˌkɹis/",
@@ -1114,6 +1200,9 @@
   ],
   "industry": [
     "/ˈɪndəstɹi/"
+  ],
+  "injury": [
+    "/ˈɪndʒɝi/"
   ],
   "internet": [
     "/ˈɪntɝˌnɛt/"
@@ -1171,6 +1260,10 @@
   "knife": [
     "/ˈnaɪf/"
   ],
+  "knowledge": [
+    "/ˈnɑɫədʒ/",
+    "/ˈnɑɫɪdʒ/"
+  ],
   "laboratory": [
     "/ˈɫæbɹəˌtɔɹi/"
   ],
@@ -1208,6 +1301,9 @@
   "leave": [
     "/ˈɫiv/"
   ],
+  "lecture": [
+    "/ˈɫɛktʃɝ/"
+  ],
   "left": [
     "/ˈɫɛft/"
   ],
@@ -1222,6 +1318,9 @@
   ],
   "lesson": [
     "/ˈɫɛsən/"
+  ],
+  "level": [
+    "/ˈɫɛvəɫ/"
   ],
   "library": [
     "/ˈɫaɪbɹɛˌɹi/"
@@ -1317,8 +1416,14 @@
   "medal": [
     "/ˈmɛdəɫ/"
   ],
+  "medicine": [
+    "/ˈmɛdəsən/"
+  ],
   "meet": [
     "/ˈmit/"
+  ],
+  "mental": [
+    "/ˈmɛntəɫ/"
   ],
   "menu": [
     "/ˈmɛnju/"
@@ -1460,6 +1565,9 @@
   ],
   "nurse": [
     "/ˈnɝs/"
+  ],
+  "nutrition": [
+    "/nuˈtɹɪʃən/"
   ],
   "observe": [
     "/əbˈzɝv/"
@@ -1660,6 +1768,10 @@
     "/ˈpɹæktəs/",
     "/ˈpɹæktɪs/"
   ],
+  "predict": [
+    "/pɹiˈdɪkt/",
+    "/pɹɪˈdɪkt/"
+  ],
   "presentation": [
     "/ˌpɹɛzənˈteɪʃən/"
   ],
@@ -1667,6 +1779,10 @@
     "/pɹəˈzɝv/",
     "/pɹiˈzɝv/",
     "/pɹɪˈzɝv/"
+  ],
+  "prevent": [
+    "/pɹiˈvɛnt/",
+    "/pɹɪˈvɛnt/"
   ],
   "price": [
     "/ˈpɹaɪs/"
@@ -1685,9 +1801,17 @@
   "profession": [
     "/pɹəˈfɛʃən/"
   ],
+  "professor": [
+    "/pɹəˈfɛsɝ/"
+  ],
   "profit": [
     "/ˈpɹɑfət/",
     "/ˈpɹɑfɪt/"
+  ],
+  "progress": [
+    "/ˈpɹɑˌɡɹɛs/",
+    "/pɹəˈɡɹɛs/",
+    "/pɹoʊˈɡɹɛs/"
   ],
   "project": [
     "/ˈpɹɑdʒɛkt/",
@@ -1756,6 +1880,13 @@
   "receipt": [
     "/ɹiˈsit/",
     "/ɹɪˈsit/"
+  ],
+  "recommend": [
+    "/ˌɹɛkəˈmɛnd/"
+  ],
+  "recovery": [
+    "/ɹɪˈkəvɝi/",
+    "/ɹɪˈkəvɹi/"
   ],
   "recycle": [
     "/ɹiˈsaɪkəɫ/"
@@ -1885,6 +2016,9 @@
   "schedule": [
     "/ˈskɛdʒuɫ/",
     "/ˈskɛdʒʊɫ/"
+  ],
+  "scholarship": [
+    "/ˈskɑɫɝˌʃɪp/"
   ],
   "school": [
     "/ˈskuɫ/"
@@ -2043,6 +2177,9 @@
   "solution": [
     "/səˈɫuʃən/"
   ],
+  "solve": [
+    "/ˈsɑɫv/"
+  ],
   "sometimes": [
     "/ˈsəmˌtaɪmz/",
     "/səmˈtaɪmz/"
@@ -2132,6 +2269,9 @@
   "street": [
     "/ˈstɹit/"
   ],
+  "stress": [
+    "/ˈstɹɛs/"
+  ],
   "strong": [
     "/ˈstɹɔŋ/"
   ],
@@ -2169,6 +2309,9 @@
   "sure": [
     "/ˈʃʊɹ/"
   ],
+  "surgery": [
+    "/ˈsɝdʒɝi/"
+  ],
   "surprise": [
     "/səˈpɹaɪz/",
     "/sɝˈpɹaɪz/"
@@ -2191,6 +2334,9 @@
   ],
   "swim": [
     "/ˈswɪm/"
+  ],
+  "symptom": [
+    "/ˈsɪmptəm/"
   ],
   "table": [
     "/ˈteɪbəɫ/"
@@ -2305,6 +2451,9 @@
   "tooth": [
     "/ˈtuθ/"
   ],
+  "topic": [
+    "/ˈtɑpɪk/"
+  ],
   "towel": [
     "/ˈtaʊəɫ/",
     "/ˈtaʊɫ/"
@@ -2326,6 +2475,9 @@
   ],
   "trash": [
     "/ˈtɹæʃ/"
+  ],
+  "treat": [
+    "/ˈtɹit/"
   ],
   "tree": [
     "/ˈtɹi/"
@@ -2368,6 +2520,9 @@
   "universe": [
     "/ˈjunəˌvɝs/"
   ],
+  "university": [
+    "/ˌjunəˈvɝsəti/"
+  ],
   "up": [
     "/ˈəp/"
   ],
@@ -2397,6 +2552,9 @@
   ],
   "visit": [
     "/ˈvɪzɪt/"
+  ],
+  "vitamin": [
+    "/ˈvaɪtəmən/"
   ],
   "volleyball": [
     "/ˈvɑɫiˌbɔɫ/"
