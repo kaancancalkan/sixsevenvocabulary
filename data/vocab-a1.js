@@ -1,4 +1,4 @@
-/* Verified CEFR A1 Vocabulary (100 entries) — see data/SOURCES.md */
+/* Verified CEFR A1 Vocabulary (150 entries) — see data/SOURCES.md */
 window.VOCAB_A1 = [
   {
     "id": "a1_u01_dog_noun",
@@ -1665,6 +1665,835 @@ window.VOCAB_A1 = [
       "en": "My aunt and uncle live near the central train station.",
       "vi": "Cô chú tôi sống ở gần nhà ga tàu trung tâm.",
       "tr": "Teyzem ve eniştem merkez tren istasyonunun yakınında yaşıyor."
+    }
+  },
+  {
+    "id": "a1_u05_school_noun",
+    "en": "school",
+    "pos": "noun",
+    "ipa": "/ˈskuɫ/",
+    "vi": "trường học",
+    "tr": "okul",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l1",
+    "emoji": "🏫",
+    "example": {
+      "en": "Our primary school opens its gates at seven thirty.",
+      "vi": "Trường tiểu học của chúng tôi mở cổng lúc bảy giờ rưỡi.",
+      "tr": "İlkokulumuz kapılarını saat yedi buçukta açıyor."
+    }
+  },
+  {
+    "id": "a1_u05_class_noun",
+    "en": "class",
+    "pos": "noun",
+    "ipa": "/ˈkɫæs/",
+    "vi": "lớp học, tiết học",
+    "tr": "sınıf, ders",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l1",
+    "example": {
+      "en": "Twenty students sit quietly when English class begins.",
+      "vi": "Hai mươi học sinh ngồi trật tự khi tiết tiếng Anh bắt đầu.",
+      "tr": "İngilizce dersi başladığında yirmi öğrenci sessizce oturur."
+    }
+  },
+  {
+    "id": "a1_u05_teacher_noun",
+    "en": "teacher",
+    "pos": "noun",
+    "ipa": "/ˈtitʃɝ/",
+    "vi": "giáo viên",
+    "tr": "öğretmen",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l1",
+    "emoji": "👩‍🏫",
+    "example": {
+      "en": "Our new music teacher plays the piano very well.",
+      "vi": "Cô giáo dạy nhạc mới của chúng tôi chơi đàn rất hay.",
+      "tr": "Yeni müzik öğretmenimiz çok iyi piyano çalıyor."
+    }
+  },
+  {
+    "id": "a1_u05_student_noun",
+    "en": "student",
+    "pos": "noun",
+    "ipa": "/ˈstudənt/",
+    "vi": "học sinh, sinh viên",
+    "tr": "öğrenci",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l1",
+    "emoji": "🧑‍🎓",
+    "example": {
+      "en": "Every student brought a dictionary to the morning lesson.",
+      "vi": "Mỗi học sinh đều mang theo từ điển đến tiết học sáng.",
+      "tr": "Her öğrenci sabah dersine bir sözlük getirdi."
+    }
+  },
+  {
+    "id": "a1_u05_book_noun",
+    "en": "book",
+    "pos": "noun",
+    "ipa": "/ˈbʊk/",
+    "vi": "quyển sách",
+    "tr": "kitap",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l1",
+    "emoji": "📘",
+    "example": {
+      "en": "I borrowed an interesting picture book from my friend.",
+      "vi": "Tôi mượn một quyển sách tranh thú vị từ bạn mình.",
+      "tr": "Arkadaşımdan ilginç bir resimli kitap ödünç aldım."
+    }
+  },
+  {
+    "id": "a1_u05_notebook_noun",
+    "en": "notebook",
+    "pos": "noun",
+    "ipa": "/ˈnoʊtˌbʊk/",
+    "vi": "quyển vở",
+    "tr": "defter",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l2",
+    "emoji": "📓",
+    "example": {
+      "en": "Write new English words inside your blue notebook.",
+      "vi": "Hãy chép các từ tiếng Anh mới vào vở bìa xanh.",
+      "tr": "Yeni İngilizce kelimeleri mavi defterinin içine yaz."
+    }
+  },
+  {
+    "id": "a1_u05_page_noun",
+    "en": "page",
+    "pos": "noun",
+    "ipa": "/ˈpeɪdʒ/",
+    "vi": "trang giấy, trang sách",
+    "tr": "sayfa",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l2",
+    "example": {
+      "en": "Turn to page twelve and read the first short story.",
+      "vi": "Hãy lật sang trang mười hai và đọc truyện ngắn đầu tiên.",
+      "tr": "On ikinci sayfayı açın ve ilk kısa hikayeyi okuyun."
+    }
+  },
+  {
+    "id": "a1_u05_pen_noun",
+    "en": "pen",
+    "pos": "noun",
+    "ipa": "/ˈpɛn/",
+    "vi": "bút mực",
+    "tr": "tükenmez kalem",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l2",
+    "emoji": "🖊️",
+    "example": {
+      "en": "Sign the form with a black or blue pen.",
+      "vi": "Hãy ký vào tờ đơn bằng bút mực đen hoặc xanh.",
+      "tr": "Formu siyah ya da mavi bir tükenmez kalemle imzalayın."
+    }
+  },
+  {
+    "id": "a1_u05_pencil_noun",
+    "en": "pencil",
+    "pos": "noun",
+    "ipa": "/ˈpɛnsəɫ/",
+    "vi": "bút chì",
+    "tr": "kurşun kalem",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l2",
+    "emoji": "✏️",
+    "example": {
+      "en": "Draw the circle lightly with a sharp wooden pencil.",
+      "vi": "Hãy vẽ hình tròn thật nhẹ bằng cây bút chì nhọn.",
+      "tr": "Sivri bir kurşun kalemle daireyi hafifçe çizin."
+    }
+  },
+  {
+    "id": "a1_u05_paper_noun",
+    "en": "paper",
+    "pos": "noun",
+    "ipa": "/ˈpeɪpɝ/",
+    "vi": "tờ giấy",
+    "tr": "kağıt",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l2",
+    "emoji": "📄",
+    "example": {
+      "en": "Fold the white paper in half to make a card.",
+      "vi": "Gấp đôi tờ giấy trắng lại để làm một tấm thiệp.",
+      "tr": "Bir kart yapmak için beyaz kağıdı ikiye katla."
+    }
+  },
+  {
+    "id": "a1_u05_ruler_noun",
+    "en": "ruler",
+    "pos": "noun",
+    "ipa": "/ˈɹuɫɝ/",
+    "vi": "thước kẻ",
+    "tr": "cetvel",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l3",
+    "emoji": "📏",
+    "example": {
+      "en": "Use a plastic ruler to draw straight lines neatly.",
+      "vi": "Dùng thước nhựa để kẻ những đường thẳng thật gọn gàng.",
+      "tr": "Düz çizgileri düzgünce çizmek için plastik cetvel kullan."
+    }
+  },
+  {
+    "id": "a1_u05_eraser_noun",
+    "en": "eraser",
+    "pos": "noun",
+    "ipa": "/iˈɹeɪsɝ/",
+    "vi": "cục tẩy, gôm",
+    "tr": "silgi",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l3",
+    "example": {
+      "en": "Can I use your soft eraser for one second?",
+      "vi": "Mình mượn cục tẩy mềm của bạn một lát được không?",
+      "tr": "Yumuşak silgini bir saniyeliğine kullanabilir miyim?"
+    }
+  },
+  {
+    "id": "a1_u05_backpack_noun",
+    "en": "backpack",
+    "pos": "noun",
+    "ipa": "/ˈbækˌpæk/",
+    "vi": "ba lô đi học",
+    "tr": "sırt çantası",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l3",
+    "emoji": "🎒",
+    "example": {
+      "en": "My red backpack feels heavy with four thick books.",
+      "vi": "Chiếc ba lô đỏ của tôi nặng trĩu bốn quyển sách dày.",
+      "tr": "Kırmızı sırt çantam dört kalın kitapla ağır geliyor."
+    }
+  },
+  {
+    "id": "a1_u05_board_noun",
+    "en": "board",
+    "pos": "noun",
+    "ipa": "/ˈbɔɹd/",
+    "vi": "bảng viết",
+    "tr": "yazı tahtası",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l3",
+    "example": {
+      "en": "Everyone copied the three sentences from the green board.",
+      "vi": "Mọi người chép ba câu mẫu từ tấm bảng xanh.",
+      "tr": "Herkes yeşil yazı tahtasındaki üç cümleyi defterine geçirdi."
+    }
+  },
+  {
+    "id": "a1_u05_homework_noun",
+    "en": "homework",
+    "pos": "noun",
+    "ipa": "/ˈhoʊmˌwɝk/",
+    "vi": "bài tập về nhà",
+    "tr": "ev ödevi",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l3",
+    "example": {
+      "en": "Finish your reading homework before turning on the television.",
+      "vi": "Hãy làm xong bài tập đọc trước khi bật tivi lên.",
+      "tr": "Televizyonu açmadan önce okuma ödevini bitir."
+    }
+  },
+  {
+    "id": "a1_u05_question_noun",
+    "en": "question",
+    "pos": "noun",
+    "ipa": "/ˈkwɛstʃən/",
+    "vi": "câu hỏi",
+    "tr": "soru",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l4",
+    "example": {
+      "en": "Raise your hand if you have any question today.",
+      "vi": "Hãy giơ tay nếu hôm nay bạn có bất kỳ câu hỏi nào.",
+      "tr": "Bugün herhangi bir sorunuz varsa elinizi kaldırın."
+    }
+  },
+  {
+    "id": "a1_u05_answer_noun",
+    "en": "answer",
+    "pos": "noun",
+    "ipa": "/ˈænsɝ/",
+    "vi": "câu trả lời, đáp án",
+    "tr": "cevap, yanıt",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l4",
+    "example": {
+      "en": "Check every answer twice before giving back your test.",
+      "vi": "Hãy kiểm tra mỗi đáp án hai lần trước khi nộp bài.",
+      "tr": "Sınav kağıdını vermeden önce her cevabı iki kez kontrol et."
+    }
+  },
+  {
+    "id": "a1_u05_test_noun",
+    "en": "test",
+    "pos": "noun",
+    "ipa": "/ˈtɛst/",
+    "vi": "bài kiểm tra",
+    "tr": "sınav, test",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l4",
+    "example": {
+      "en": "Friday's spelling test was much easier than we expected.",
+      "vi": "Bài kiểm tra chính tả hôm thứ Sáu dễ hơn chúng tôi nghĩ.",
+      "tr": "Cuma günkü yazım sınavı beklediğimizden çok daha kolaydı."
+    }
+  },
+  {
+    "id": "a1_u05_word_noun",
+    "en": "word",
+    "pos": "noun",
+    "ipa": "/ˈwɝd/",
+    "vi": "từ vựng, từ",
+    "tr": "kelime, sözcük",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l4",
+    "example": {
+      "en": "Repeat each new word aloud after listening to the audio.",
+      "vi": "Hãy đọc to từng từ mới sau khi nghe âm thanh.",
+      "tr": "Sesi dinledikten sonra her yeni kelimeyi yüksek sesle tekrarla."
+    }
+  },
+  {
+    "id": "a1_u05_story_noun",
+    "en": "story",
+    "pos": "noun",
+    "ipa": "/ˈstɔɹi/",
+    "vi": "câu chuyện",
+    "tr": "hikaye, öykü",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l4",
+    "example": {
+      "en": "Children loved the funny story about a flying bear.",
+      "vi": "Lũ trẻ rất thích câu chuyện vui về chú gấu biết bay.",
+      "tr": "Çocuklar uçan bir ayı hakkındaki komik hikayeyi çok sevdi."
+    }
+  },
+  {
+    "id": "a1_u05_read_verb",
+    "en": "read",
+    "pos": "verb",
+    "ipa": "/ˈɹɛd/",
+    "vi": "đọc",
+    "tr": "okumak",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l5",
+    "example": {
+      "en": "I read ten pages of an English story every night.",
+      "vi": "Tôi đọc mười trang truyện tiếng Anh vào mỗi buổi tối.",
+      "tr": "Her gece İngilizce bir hikayeden on sayfa okurum."
+    }
+  },
+  {
+    "id": "a1_u05_write_verb",
+    "en": "write",
+    "pos": "verb",
+    "ipa": "/ˈɹaɪt/",
+    "vi": "viết",
+    "tr": "yazmak",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l5",
+    "example": {
+      "en": "Students write short postcards to friends in another town.",
+      "vi": "Học sinh viết bưu thiếp ngắn gửi bạn ở thị trấn khác.",
+      "tr": "Öğrenciler başka bir kasabadaki arkadaşlarına kısa kartpostallar yazar."
+    }
+  },
+  {
+    "id": "a1_u05_draw_verb",
+    "en": "draw",
+    "pos": "verb",
+    "ipa": "/ˈdɹɔ/",
+    "vi": "vẽ",
+    "tr": "çizmek",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l5",
+    "example": {
+      "en": "My little brother drew a colorful boat on thick paper.",
+      "vi": "Em trai tôi vẽ một con thuyền rực rỡ trên giấy dày.",
+      "tr": "Küçük kardeşim kalın kağıda renkli bir tekne çizdi."
+    }
+  },
+  {
+    "id": "a1_u05_listen_verb",
+    "en": "listen",
+    "pos": "verb",
+    "ipa": "/ˈɫɪsən/",
+    "vi": "lắng nghe",
+    "tr": "dinlemek",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l5",
+    "synGroup": "hear_listen",
+    "example": {
+      "en": "Listen to the speaker carefully and choose the right picture.",
+      "vi": "Hãy lắng nghe người nói thật kỹ rồi chọn bức tranh đúng.",
+      "tr": "Konuşmacıyı dikkatle dinleyin ve doğru resmi seçin."
+    }
+  },
+  {
+    "id": "a1_u05_learn_verb",
+    "en": "learn",
+    "pos": "verb",
+    "ipa": "/ˈɫɝn/",
+    "vi": "học",
+    "tr": "öğrenmek",
+    "cefr": "A1",
+    "unitId": "u05",
+    "lessonId": "u05_l5",
+    "example": {
+      "en": "You can learn useful phrases by practicing ten minutes daily.",
+      "vi": "Bạn có thể học cụm từ hay khi luyện tập mười phút mỗi ngày.",
+      "tr": "Her gün on dakika pratik yaparak faydalı ifadeler öğrenebilirsin."
+    }
+  },
+  {
+    "id": "a1_u06_head_noun",
+    "en": "head",
+    "pos": "noun",
+    "ipa": "/ˈhɛd/",
+    "vi": "cái đầu",
+    "tr": "baş, kafa",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l1",
+    "example": {
+      "en": "Put a warm hat on your head before going out.",
+      "vi": "Hãy đội mũ ấm lên đầu trước khi đi ra ngoài.",
+      "tr": "Dışarı çıkmadan önce başına sıcak bir şapka tak."
+    }
+  },
+  {
+    "id": "a1_u06_face_noun",
+    "en": "face",
+    "pos": "noun",
+    "ipa": "/ˈfeɪs/",
+    "vi": "khuôn mặt",
+    "tr": "yüz, surat",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l1",
+    "example": {
+      "en": "She washed her sleepy face with cool morning water.",
+      "vi": "Cô ấy rửa khuôn mặt còn ngái ngủ bằng nước mát buổi sáng.",
+      "tr": "Uykulu yüzünü sabah serin suyla yıkadı."
+    }
+  },
+  {
+    "id": "a1_u06_eye_noun",
+    "en": "eye",
+    "pos": "noun",
+    "ipa": "/ˈaɪ/",
+    "vi": "đôi mắt, con mắt",
+    "tr": "göz",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l1",
+    "emoji": "👁️",
+    "example": {
+      "en": "Close your eyes and count slowly from one to ten.",
+      "vi": "Hãy nhắm mắt lại và đếm chậm từ một đến mười.",
+      "tr": "Gözlerini kapat ve birden ona kadar yavaşça say."
+    }
+  },
+  {
+    "id": "a1_u06_ear_noun",
+    "en": "ear",
+    "pos": "noun",
+    "ipa": "/ˈiɹ/",
+    "vi": "cái tai",
+    "tr": "kulak",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l1",
+    "emoji": "👂",
+    "example": {
+      "en": "Rabbits have long ears that hear very quiet sounds.",
+      "vi": "Thỏ có đôi tai dài nghe được những âm thanh rất khẽ.",
+      "tr": "Tavşanların çok kısık sesleri duyan uzun kulakları vardır."
+    }
+  },
+  {
+    "id": "a1_u06_nose_noun",
+    "en": "nose",
+    "pos": "noun",
+    "ipa": "/ˈnoʊz/",
+    "vi": "cái mũi",
+    "tr": "burun",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l1",
+    "emoji": "👃",
+    "example": {
+      "en": "Cold winter wind made his nose turn bright red.",
+      "vi": "Gió mùa đông lạnh buốt làm mũi cậu ấy đỏ ửng.",
+      "tr": "Soğuk kış rüzgarı burnunu kıpkırmızı yaptı."
+    }
+  },
+  {
+    "id": "a1_u06_mouth_noun",
+    "en": "mouth",
+    "pos": "noun",
+    "ipa": "/ˈmaʊθ/",
+    "vi": "cái miệng",
+    "tr": "ağız",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l2",
+    "emoji": "👄",
+    "example": {
+      "en": "Cover your mouth politely whenever you cough on the bus.",
+      "vi": "Hãy lịch sự che miệng mỗi khi bạn ho trên xe buýt.",
+      "tr": "Otobüste her öksürdüğünde ağzını kibarca kapat."
+    }
+  },
+  {
+    "id": "a1_u06_tooth_noun",
+    "en": "tooth",
+    "pos": "noun",
+    "ipa": "/ˈtuθ/",
+    "vi": "chiếc răng",
+    "tr": "diş",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l2",
+    "emoji": "🦷",
+    "example": {
+      "en": "Brush your teeth after breakfast and again before bed.",
+      "vi": "Hãy đánh răng sau bữa sáng và một lần nữa trước khi ngủ.",
+      "tr": "Kahvaltıdan sonra ve yatmadan önce dişlerini fırçala."
+    }
+  },
+  {
+    "id": "a1_u06_hair_noun",
+    "en": "hair",
+    "pos": "noun",
+    "ipa": "/ˈhɛɹ/",
+    "vi": "mái tóc",
+    "tr": "saç",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l2",
+    "example": {
+      "en": "Her dark hair was still wet after swimming class.",
+      "vi": "Mái tóc đen của cô ấy vẫn còn ướt sau giờ học bơi.",
+      "tr": "Yüzme dersinden sonra koyu renk saçları hala ıslaktı."
+    }
+  },
+  {
+    "id": "a1_u06_hand_noun",
+    "en": "hand",
+    "pos": "noun",
+    "ipa": "/ˈhænd/",
+    "vi": "bàn tay",
+    "tr": "el",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l2",
+    "emoji": "✋",
+    "example": {
+      "en": "Hold my hand tightly while we cross this busy street.",
+      "vi": "Hãy nắm chặt tay tôi khi chúng ta băng qua phố đông.",
+      "tr": "Bu işlek caddeden geçerken elimi sıkıca tut."
+    }
+  },
+  {
+    "id": "a1_u06_finger_noun",
+    "en": "finger",
+    "pos": "noun",
+    "ipa": "/ˈfɪŋɡɝ/",
+    "vi": "ngón tay",
+    "tr": "parmak",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l2",
+    "example": {
+      "en": "He pointed one finger toward the rainbow over the hill.",
+      "vi": "Cậu ấy chỉ ngón tay về phía cầu vồng trên ngọn đồi.",
+      "tr": "Parmağıyla tepenin üzerindeki gökkuşağını işaret etti."
+    }
+  },
+  {
+    "id": "a1_u06_arm_noun",
+    "en": "arm",
+    "pos": "noun",
+    "ipa": "/ˈɑɹm/",
+    "vi": "cánh tay",
+    "tr": "kol",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l3",
+    "emoji": "💪",
+    "example": {
+      "en": "She carried two bags of fresh oranges in her arms.",
+      "vi": "Cô ấy ôm hai túi cam tươi trên cánh tay.",
+      "tr": "Kollarında iki torba taze portakal taşıdı."
+    }
+  },
+  {
+    "id": "a1_u06_leg_noun",
+    "en": "leg",
+    "pos": "noun",
+    "ipa": "/ˈɫɛɡ/",
+    "vi": "cái chân",
+    "tr": "bacak",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l3",
+    "emoji": "🦵",
+    "example": {
+      "en": "Both my legs felt tired after climbing the mountain path.",
+      "vi": "Cả hai chân tôi đều mỏi sau khi leo đường núi.",
+      "tr": "Dağ patikasını tırmandıktan sonra iki bacağım da yoruldu."
+    }
+  },
+  {
+    "id": "a1_u06_foot_noun",
+    "en": "foot",
+    "pos": "noun",
+    "ipa": "/ˈfʊt/",
+    "vi": "bàn chân",
+    "tr": "ayak",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l3",
+    "emoji": "🦶",
+    "example": {
+      "en": "Thick wool socks keep your feet warm on snowy days.",
+      "vi": "Tất len dày giữ ấm đôi bàn chân vào những ngày tuyết.",
+      "tr": "Kalın yün çoraplar karlı günlerde ayaklarını sıcak tutar."
+    }
+  },
+  {
+    "id": "a1_u06_heart_noun",
+    "en": "heart",
+    "pos": "noun",
+    "ipa": "/ˈhɑɹt/",
+    "vi": "trái tim",
+    "tr": "kalp",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l3",
+    "emoji": "❤️",
+    "example": {
+      "en": "Running fast makes your heart beat much quicker.",
+      "vi": "Chạy nhanh khiến trái tim bạn đập nhanh hơn nhiều.",
+      "tr": "Hızlı koşmak kalbinizin çok daha hızlı atmasını sağlar."
+    }
+  },
+  {
+    "id": "a1_u06_back_noun",
+    "en": "back",
+    "pos": "noun",
+    "ipa": "/ˈbæk/",
+    "vi": "cái lưng",
+    "tr": "sırt",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l3",
+    "example": {
+      "en": "Sitting straight on a good chair helps your back.",
+      "vi": "Ngồi thẳng lưng trên ghế tốt sẽ có lợi cho lưng.",
+      "tr": "İyi bir sandalyede dik oturmak sırtınıza iyi gelir."
+    }
+  },
+  {
+    "id": "a1_u06_shirt_noun",
+    "en": "shirt",
+    "pos": "noun",
+    "ipa": "/ˈʃɝt/",
+    "vi": "áo sơ mi, áo thun",
+    "tr": "gömlek, tişört",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l4",
+    "emoji": "👕",
+    "example": {
+      "en": "He ironed a white shirt for Monday morning's meeting.",
+      "vi": "Anh ấy ủi một chiếc áo sơ mi trắng cho cuộc họp sáng thứ Hai.",
+      "tr": "Pazartesi sabahki toplantı için beyaz bir gömlek ütüledi."
+    }
+  },
+  {
+    "id": "a1_u06_coat_noun",
+    "en": "coat",
+    "pos": "noun",
+    "ipa": "/ˈkoʊt/",
+    "vi": "áo khoác dài",
+    "tr": "palto, mont",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l4",
+    "emoji": "🧥",
+    "example": {
+      "en": "Hang your wet rain coat near the front door.",
+      "vi": "Hãy treo chiếc áo khoác đi mưa ướt ở gần cửa trước.",
+      "tr": "Islak yağmurluk paltonu ön kapının yakınına as."
+    }
+  },
+  {
+    "id": "a1_u06_dress_noun",
+    "en": "dress",
+    "pos": "noun",
+    "ipa": "/ˈdɹɛs/",
+    "vi": "váy liền thân",
+    "tr": "elbise",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l4",
+    "emoji": "👗",
+    "example": {
+      "en": "She wore a yellow summer dress to her cousin's party.",
+      "vi": "Cô ấy mặc chiếc váy mùa hè màu vàng đến tiệc anh họ.",
+      "tr": "Kuzeninin partisine sarı bir yazlık elbise giydi."
+    }
+  },
+  {
+    "id": "a1_u06_skirt_noun",
+    "en": "skirt",
+    "pos": "noun",
+    "ipa": "/ˈskɝt/",
+    "vi": "chân váy",
+    "tr": "etek",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l4",
+    "example": {
+      "en": "That blue cotton skirt matches your white blouse nicely.",
+      "vi": "Chiếc chân váy vải bông màu xanh hợp với áo trắng của bạn.",
+      "tr": "O mavi pamuklu etek beyaz bluzunla çok güzel uyuyor."
+    }
+  },
+  {
+    "id": "a1_u06_pants_noun",
+    "en": "pants",
+    "pos": "noun",
+    "ipa": "/ˈpænts/",
+    "vi": "quần dài",
+    "tr": "pantolon",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l4",
+    "emoji": "👖",
+    "example": {
+      "en": "My black pants got muddy during the rainy walk.",
+      "vi": "Chiếc quần dài đen của tôi bị dính bùn khi đi dưới mưa.",
+      "tr": "Yağmurlu yürüyüş sırasında siyah pantolonum çamur oldu."
+    }
+  },
+  {
+    "id": "a1_u06_shoe_noun",
+    "en": "shoe",
+    "pos": "noun",
+    "ipa": "/ˈʃu/",
+    "vi": "chiếc giày",
+    "tr": "ayakkabı",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l5",
+    "emoji": "👟",
+    "example": {
+      "en": "Take off your dirty shoes before stepping onto the carpet.",
+      "vi": "Hãy cởi đôi giày bẩn trước khi bước lên tấm thảm.",
+      "tr": "Halının üzerine basmadan önce kirli ayakkabılarını çıkar."
+    }
+  },
+  {
+    "id": "a1_u06_sock_noun",
+    "en": "sock",
+    "pos": "noun",
+    "ipa": "/ˈsɑk/",
+    "vi": "tất, vớ",
+    "tr": "çorap",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l5",
+    "emoji": "🧦",
+    "example": {
+      "en": "I found only one striped sock inside the laundry basket.",
+      "vi": "Tôi chỉ tìm thấy một chiếc tất kẻ sọc trong giỏ đồ giặt.",
+      "tr": "Çamaşır sepetinin içinde sadece tek bir çizgili çorap buldum."
+    }
+  },
+  {
+    "id": "a1_u06_hat_noun",
+    "en": "hat",
+    "pos": "noun",
+    "ipa": "/ˈhæt/",
+    "vi": "cái mũ, nón",
+    "tr": "şapka",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l5",
+    "emoji": "🧢",
+    "example": {
+      "en": "A wide sun hat protects your face at the beach.",
+      "vi": "Chiếc mũ rộng vành che nắng bảo vệ mặt bạn ngoài biển.",
+      "tr": "Geniş bir güneş şapkası plajda yüzünüzü korur."
+    }
+  },
+  {
+    "id": "a1_u06_glasses_noun",
+    "en": "glasses",
+    "pos": "noun",
+    "ipa": "/ˈɡɫæsəz/",
+    "vi": "kính mắt",
+    "tr": "gözlük",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l5",
+    "emoji": "👓",
+    "example": {
+      "en": "Grandpa cannot read small letters without his reading glasses.",
+      "vi": "Ông không thể đọc chữ nhỏ nếu thiếu cặp kính đọc sách.",
+      "tr": "Dedem okuma gözlüğü olmadan küçük harfleri okuyamaz."
+    }
+  },
+  {
+    "id": "a1_u06_wear_verb",
+    "en": "wear",
+    "pos": "verb",
+    "ipa": "/ˈwɛɹ/",
+    "vi": "mặc, đội, đeo",
+    "tr": "giymek, takmak",
+    "cefr": "A1",
+    "unitId": "u06",
+    "lessonId": "u06_l5",
+    "example": {
+      "en": "Players wear green jerseys during every home soccer match.",
+      "vi": "Các cầu thủ mặc áo đấu xanh lá trong mọi trận sân nhà.",
+      "tr": "Oyuncular ev sahibi oldukları her futbol maçında yeşil forma giyer."
     }
   }
 ];

@@ -1,4 +1,4 @@
-/* Themed Units & Lessons (4 units) — see data/SOURCES.md */
+/* Themed Units & Lessons (6 units) — see data/SOURCES.md */
 window.CURRICULUM_UNITS = [
   {
     "id": "u01",
@@ -292,6 +292,155 @@ window.CURRICULUM_UNITS = [
           "a1_u04_fridge_noun",
           "a1_u04_clean_adj",
           "a1_u04_live_verb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u05",
+    "cefr": "A1",
+    "order": 5,
+    "icon": "book",
+    "color": "#2563eb",
+    "legacyWorlds": [
+      "school"
+    ],
+    "titleVi": "Trường học & Lớp học",
+    "titleTr": "Okul ve Sınıf",
+    "lessons": [
+      {
+        "id": "u05_l1",
+        "titleVi": "Ở trường mỗi ngày",
+        "titleTr": "Okulda Her Gün",
+        "wordIds": [
+          "a1_u05_school_noun",
+          "a1_u05_class_noun",
+          "a1_u05_teacher_noun",
+          "a1_u05_student_noun",
+          "a1_u05_book_noun"
+        ]
+      },
+      {
+        "id": "u05_l2",
+        "titleVi": "Đồ dùng học tập 1",
+        "titleTr": "Okul Eşyaları 1",
+        "wordIds": [
+          "a1_u05_notebook_noun",
+          "a1_u05_page_noun",
+          "a1_u05_pen_noun",
+          "a1_u05_pencil_noun",
+          "a1_u05_paper_noun"
+        ]
+      },
+      {
+        "id": "u05_l3",
+        "titleVi": "Đồ dùng học tập 2",
+        "titleTr": "Okul Eşyaları 2",
+        "wordIds": [
+          "a1_u05_ruler_noun",
+          "a1_u05_eraser_noun",
+          "a1_u05_backpack_noun",
+          "a1_u05_board_noun",
+          "a1_u05_homework_noun"
+        ]
+      },
+      {
+        "id": "u05_l4",
+        "titleVi": "Bài học & Kiểm tra",
+        "titleTr": "Ders ve Sınav",
+        "wordIds": [
+          "a1_u05_question_noun",
+          "a1_u05_answer_noun",
+          "a1_u05_test_noun",
+          "a1_u05_word_noun",
+          "a1_u05_story_noun"
+        ]
+      },
+      {
+        "id": "u05_l5",
+        "titleVi": "Kỹ năng học tập",
+        "titleTr": "Öğrenme Becerileri",
+        "wordIds": [
+          "a1_u05_read_verb",
+          "a1_u05_write_verb",
+          "a1_u05_draw_verb",
+          "a1_u05_listen_verb",
+          "a1_u05_learn_verb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u06",
+    "cefr": "A1",
+    "order": 6,
+    "icon": "shirt",
+    "color": "#9333ea",
+    "legacyWorlds": [
+      "body",
+      "clothes"
+    ],
+    "titleVi": "Cơ thể & Trang phục",
+    "titleTr": "Vücut ve Giysiler",
+    "lessons": [
+      {
+        "id": "u06_l1",
+        "titleVi": "Khuôn mặt",
+        "titleTr": "Yüzümüz",
+        "wordIds": [
+          "a1_u06_head_noun",
+          "a1_u06_face_noun",
+          "a1_u06_eye_noun",
+          "a1_u06_ear_noun",
+          "a1_u06_nose_noun"
+        ]
+      },
+      {
+        "id": "u06_l2",
+        "titleVi": "Miệng, Tóc & Đôi tay",
+        "titleTr": "Ağız, Saç ve Eller",
+        "wordIds": [
+          "a1_u06_mouth_noun",
+          "a1_u06_tooth_noun",
+          "a1_u06_hair_noun",
+          "a1_u06_hand_noun",
+          "a1_u06_finger_noun"
+        ]
+      },
+      {
+        "id": "u06_l3",
+        "titleVi": "Tay chân & Trái tim",
+        "titleTr": "Kollar, Bacaklar ve Kalp",
+        "wordIds": [
+          "a1_u06_arm_noun",
+          "a1_u06_leg_noun",
+          "a1_u06_foot_noun",
+          "a1_u06_heart_noun",
+          "a1_u06_back_noun"
+        ]
+      },
+      {
+        "id": "u06_l4",
+        "titleVi": "Quần áo thường ngày",
+        "titleTr": "Günlük Kıyafetler",
+        "wordIds": [
+          "a1_u06_shirt_noun",
+          "a1_u06_coat_noun",
+          "a1_u06_dress_noun",
+          "a1_u06_skirt_noun",
+          "a1_u06_pants_noun"
+        ]
+      },
+      {
+        "id": "u06_l5",
+        "titleVi": "Giày dép & Phụ kiện",
+        "titleTr": "Ayakkabı ve Aksesuarlar",
+        "wordIds": [
+          "a1_u06_shoe_noun",
+          "a1_u06_sock_noun",
+          "a1_u06_hat_noun",
+          "a1_u06_glasses_noun",
+          "a1_u06_wear_verb"
         ]
       }
     ]
